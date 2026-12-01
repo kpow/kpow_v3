@@ -61,6 +61,7 @@ const wheel: { k: string; v: string }[] = [
   { k: "Push and hold", v: "next effect" },
   { k: "Rock up", v: "brighter" },
   { k: "Rock down", v: "dimmer" },
+  { k: "While it sleeps", v: "push and hold wakes it; a push or a rock just shows the time for 5 seconds" },
 ];
 
 const fixes: { title: string; body: React.ReactNode }[] = [
@@ -220,6 +221,7 @@ export default function VizSpotGuide() {
                 {[
                   "Pick a mode: cover, visualizer, ambient, cycle",
                   "Choose effects, colors and speed",
+                  "Set when it goes dark at night",
                 ].map((t) => (
                   <li key={t} className="flex gap-2.5">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-green-400" />
@@ -306,6 +308,18 @@ export default function VizSpotGuide() {
                 Control page guide →
               </a>{" "}
               every section and setting, explained.
+            </p>
+          </div>
+          <div className="mt-4 rounded-xl border border-gray-200 bg-white p-6 text-[15px] text-gray-700">
+            <h3 className="mb-1 text-[15px] font-semibold text-gray-900">It sleeps at night</h3>
+            <p>
+              The panel goes dark from <b>11 pm to 8 am</b> (US Eastern time) on
+              its own. Push and hold the wheel to wake it; it nods off again after
+              10 quiet minutes. Change the hours, or turn sleep off, in the{" "}
+              <a href="/vizspot/controls#sleep" className="font-medium text-blue-600 underline">
+                Sleep section
+              </a>{" "}
+              of the control page.
             </p>
           </div>
         </section>

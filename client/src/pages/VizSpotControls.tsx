@@ -74,6 +74,7 @@ const SHOTS: Record<string, { w: number; h: number }> = {
   visualizer: { w: 876, h: 1634 },
   microphone: { w: 876, h: 636 },
   modes: { w: 876, h: 566 },
+  sleep: { w: 876, h: 710 },
   ambient: { w: 876, h: 1288 },
   spotify: { w: 876, h: 1060 },
   settings: { w: 876, h: 838 },
@@ -109,8 +110,8 @@ const cards: Card[] = [
         d: (
           <>
             Playing or paused, time and length, what the panel is showing at this
-            moment (<i>now playing</i>, <i>visualizer</i>, <i>ambient</i> or{" "}
-            <i>status</i>), and frames per second.
+            moment (<i>now playing</i>, <i>visualizer</i>, <i>ambient</i>,{" "}
+            <i>status</i> or <i>asleep</i>), and frames per second.
           </>
         ),
         how: "info",
@@ -244,6 +245,75 @@ const cards: Card[] = [
       kind: "note",
       body: "The highlighted green button is the current mode. The board remembers mode and brightness through a power cut. If Spotify isn't connected, now playing and cycle show the setup screen instead.",
     },
+  },
+  {
+    id: "sleep",
+    title: "sleep",
+    summary: "When the panel goes dark at night",
+    group: "everyday",
+    intro: "When the panel goes dark at night. It fades out at bedtime and back in at the wake time. Spotify keeps checking while it sleeps, so the cover is current the moment it wakes.",
+    rows: [
+      {
+        c: "Status line",
+        s: "Awake or ASLEEP, and the schedule",
+        d: (
+          <>
+            <b>awake</b> or <b>ASLEEP</b> and until when, then the schedule
+            (<i>dark 23:00 to 08:00</i>, or <i>schedule off</i>). A red{" "}
+            <b>no clock yet</b> means the board hasn't got the time from the
+            internet yet, so the schedule waits.
+          </>
+        ),
+        how: "info",
+      },
+      {
+        c: "go dark on a schedule",
+        s: "Sleep every night; off = only on request",
+        d: "Turns the nightly schedule on. Off, it only sleeps when you press Sleep now.",
+        v: "default on",
+        how: "save",
+      },
+      {
+        c: "Bedtime",
+        show: true,
+        d: "When it goes dark, in US Eastern time. If someone used the wheel or this page in the last few minutes (the nap time below), it waits until they stop for that long.",
+        v: "default 23:00",
+        how: "save",
+      },
+      {
+        c: "Wake up",
+        s: "When it comes back; clears Sleep now",
+        d: "When it comes back on. Every morning starts fresh, including after Sleep now. The same time as bedtime means it never sleeps.",
+        v: "default 08:00",
+        how: "save",
+      },
+      {
+        c: "Back to sleep after",
+        show: true,
+        d: "After you wake it at night, it goes dark again once nobody has touched the wheel or this page for this many minutes. 0 keeps it up until morning.",
+        v: "0–120 min · default 10",
+        how: "save",
+      },
+      {
+        c: "Sleep now",
+        s: "Go dark now, any time of day",
+        d: "Goes dark straight away, day or night. It stays dark until you wake it or the next wake time.",
+        how: "button",
+      },
+      {
+        c: "Wake",
+        s: "Light it up again",
+        d: "Wakes it now, same as holding the wheel in. At night it nods off again after the Back to sleep after minutes.",
+        how: "button",
+      },
+      {
+        c: "On the board",
+        show: true,
+        d: "Push and hold the wheel to wake it. A push or a rock while it sleeps only shows the time for 5 seconds.",
+        how: "info",
+      },
+    ],
+    tip: { kind: "save", body: "stores the checkbox, both times and the nap minutes. Sleep now and Wake act straight away." },
   },
   {
     id: "visualizer",
@@ -554,6 +624,7 @@ const recipes: { title: string; body: string; to: string }[] = [
   { title: "Always show the cover", body: "Choose now playing. It only leaves the cover when nothing has played for a while.", to: "mode" },
   { title: "Dimmer when idle", body: "Lower Ambient brightness (try 80) and press Save.", to: "modes" },
   { title: "Visualizer barely reacts", body: "Raise Mic gain one or two steps, press Save, and watch the bars.", to: "microphone" },
+  { title: "Stay on all night", body: "Untick go dark on a schedule and press Save. Or move Bedtime later.", to: "sleep" },
   { title: "Panel red or flickery", body: "The budget is higher than your supply can give. Pick the preset that matches it and press Save.", to: "settings" },
 ];
 
@@ -768,7 +839,7 @@ function SectionView({ card, rowsOpen }: { card: Card; rowsOpen: boolean }) {
 
 // Miniature of the real page: yellow now-playing box over black section bars.
 function PageSketch() {
-  const bars = ["SEARCH", "MODE", "VISUALIZER", "MICROPHONE", "MODES", "AMBIENT", "SPOTIFY", "SETTINGS"];
+  const bars = ["SEARCH", "MODE", "VISUALIZER", "MICROPHONE", "MODES", "SLEEP", "AMBIENT", "SPOTIFY", "SETTINGS"];
   return (
     <div className="w-full max-w-[300px] bg-[#f2efe6] p-4 font-sans text-[#111]" aria-hidden="true">
       <div className="mb-3 flex items-baseline justify-between border-b-[3px] border-[#111] pb-1.5">
@@ -908,7 +979,7 @@ export default function VizSpotControls() {
               <div className="px-4 pb-4 sm:px-5">
                 <Shot id="header" title="header" className="max-w-[600px]" />
                 <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm text-gray-700">
-                  <li>The header shows playing or paused, and the current mode.</li>
+                  <li>The header shows playing or paused, and the current mode. It starts with <b>ASLEEP</b> while the panel sleeps.</li>
                   <li>
                     <b>1 AT A TIME</b> in the header: when it's on, opening a section
                     closes the others.
