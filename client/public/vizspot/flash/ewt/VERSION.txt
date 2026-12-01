@@ -1,0 +1,1 @@
+esp-web-tools 10.5.2 (npm, dist/web), vendored 2026-12-01 so the page works under /vizspot's CSP (script-src 'self'). Apache-2.0, see LICENSE.

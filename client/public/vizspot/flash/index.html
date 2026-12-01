@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Install vizSpot</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Slackey&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--paper:#f2efe6;--card:#fff;--yellow:#ffd23f;--green:#1db954;--muted:#555;--red:#c0003c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 "Helvetica Neue",Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;align-items:baseline;justify-content:space-between;border-bottom:4px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+.wordmark{font-family:Slackey,"Helvetica Neue",Arial,sans-serif;font-size:36px;line-height:1}
+header small{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+section{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:18px 16px;margin-bottom:18px}
+section.hero{background:var(--yellow)}
+h1{font-size:24px;line-height:1.15;margin:0 0 10px;text-transform:uppercase;letter-spacing:-.01em;font-weight:900}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;font-weight:900}
+p{margin:8px 0}
+ol{padding-left:22px;margin:10px 0}
+ol li{margin:10px 0}
+a{color:var(--ink)}
+.btn{display:block;width:100%;background:var(--green);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:14px 16px;font:900 17px/1.2 inherit;font-family:inherit;text-transform:uppercase;letter-spacing:.03em;text-align:center;cursor:pointer;margin-top:14px;border-radius:0}
+.btn:active{transform:translate(4px,4px);box-shadow:none}
+.btn[disabled]{background:#ccc;cursor:not-allowed}
+.muted{color:var(--muted);font-size:15px}
+.err{color:var(--red);font-weight:800}
+.ver{font:800 14px/1.2 ui-monospace,Menlo,monospace;background:var(--ink);color:var(--yellow);padding:4px 8px;display:inline-block}
+[hidden]{display:none!important}
+esp-web-install-button{display:block}
+</style>
+</head>
+<body>
+<main>
+<header><span class="wordmark">vizSpot</span><small>Install / update</small></header>
+
+<section class="hero">
+<h1>Put the latest vizSpot on your board</h1>
+<p>About 2 minutes, from a computer. Your WiFi and Spotify stay connected.
+After this, the board updates itself at night.</p>
+<p>Version: <span class="ver" id="ver">…</span> <span class="muted" id="chan"></span></p>
+</section>
+
+<section id="unsupported" hidden>
+<h2 class="err">This browser can't do it</h2>
+<p>Use <b>Chrome</b> or <b>Edge</b> on a Mac or PC. Safari, Firefox and phones can't talk to USB devices.</p>
+</section>
+
+<section id="go">
+<h2>Steps</h2>
+<ol>
+<li>Keep the panel's power supply plugged in as usual.</li>
+<li>Plug a USB-C cable from the computer into the board's <b>other</b> USB-C port (not the one marked Power).</li>
+<li>Click <b>Install</b>, pick the port named <b>USB JTAG/serial debug unit</b> (or similar), then <b>Connect</b>.</li>
+<li>Choose <b>Install</b>. Leave <b>Erase device</b> unticked, or you'll have to set up WiFi and Spotify again.</li>
+<li>Wait for <b>Installation complete</b>. Unplug the computer cable. Done.</li>
+</ol>
+<esp-web-install-button id="install">
+  <button slot="activate" class="btn">Install</button>
+  <span slot="unsupported"></span>
+  <span slot="not-allowed"></span>
+</esp-web-install-button>
+</section>
+
+<section>
+<h2>If it doesn't work</h2>
+<ol>
+<li><b>No port in the list:</b> try another cable. Some USB-C cables only charge.</li>
+<li><b>Still nothing, or it fails to connect:</b> hold the board's <b>BOOT</b> button while you plug the cable in, then try again.</li>
+<li><b>Panel dark afterwards:</b> unplug everything for 5 seconds, then plug the power supply back in.</li>
+</ol>
+<p class="muted">You only need this page once: after it, the board keeps itself up to date.
+Setting it up from scratch? <a href="/vizspot/guide">The guide</a> walks through it.</p>
+</section>
+</main>
+<script type="module" src="ewt/install-button.js"></script>
+<script type="module" src="flash.js"></script>
+</body>
+</html>
