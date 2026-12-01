@@ -1,9 +1,9 @@
 {
-  "version": "1.0.0",
-  "url": "/vizspot/fw/1.0.0/vizspot-1.0.0.bin",
-  "size": 1526864,
-  "sha256": "3f0e4d410d3b1132953d0179c2fde27c304f3ad27381589504b1dc441527b8b4",
-  "sig": "MEYCIQCChGX4wVDaQSC0dyOnG9bbq5sbdmoqT8LlHY5LfWOvUAIhAJoOi5zpBZEyTTNCqUvD0Em89rfE0adKaQB/Ngz1OqQx",
-  "commit": "53254fd",
-  "built": "2026-12-01T16:20:20Z"
+  "version": "1.1.0",
+  "url": "/vizspot/fw/1.1.0/vizspot-1.1.0.bin",
+  "size": 1540608,
+  "sha256": "3e7dc662fbc44d5a8d7c39c63c18c1e5083e7588eaab67eae00aef154ec91f9c",
+  "sig": "MEUCIDK/HkgZZdGmyrqPlR+hXNbzJ9ljaR9XeCdvKcmqO08cAiEAzYm5cfOhbJK3J9gkpEy9zHwyStY7jJRVUA1bEM8jJ1c=",
+  "commit": "4074a4c",
+  "built": "2026-12-01T16:48:35Z"
 }
