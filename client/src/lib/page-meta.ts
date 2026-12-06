@@ -197,6 +197,11 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
     "The newest tinyfun firmware, and how to put it on your tinyfun from a phone over tinyfun's own Wi-Fi in about 2 minutes.",
     CARDS.tinyfun,
   ),
+  "/tinyfun/build": page(
+    "building the tinyfun M1",
+    "The bench build guide for the tinyfun M1, the first tinyfun PCB: every soldering step, every meter reading, and how far each unit has got.",
+    CARDS.tinyfun,
+  ),
   "/led": page(
     "led art",
     "Hand-built addressable-LED desktop art running WLED on an ESP32 and WS2812B. Change colors and effects from any phone or browser.",

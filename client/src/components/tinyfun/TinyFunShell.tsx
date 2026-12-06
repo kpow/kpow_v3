@@ -14,6 +14,7 @@ import "./tinyfun.css";
 const TABS = [
   { name: "guide", href: "/tinyfun" },
   { name: "updates", href: "/tinyfun/update" },
+  { name: "build", href: "/tinyfun/build" },
 ];
 
 // Not wouter links: /tinyfun-m1/ is a static page outside the React app.

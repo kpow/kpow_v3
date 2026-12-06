@@ -19,6 +19,7 @@ import { registerTinyfunRoutes } from "./routes/tinyfun-routes";
 import { registerVizbrainRoutes } from "./routes/vizbrain-routes";
 import { registerShowzRoutes } from "./routes/showz-routes";
 import { registerPhashboardRoutes } from "./routes/phashboard-routes";
+import { registerBuildProgressRoutes } from "./routes/build-progress-routes";
 import youtubeRoutes from "./routes/youtube-routes";
 import contactRoutes from "./routes/contact-routes";
 import yelpRoutes from "./routes/yelp";
@@ -64,6 +65,7 @@ export function registerRoutes(app: Express): Server {
   registerVizbrainRoutes(router);  // vizbrain install links (/vb/<code>, by invitation)
   registerShowzRoutes(router);     // k-shows concert clips (Spaces, cached)
   registerPhashboardRoutes(router); // phashboard: phish.net + phish.in + phantasyfish, cached
+  registerBuildProgressRoutes(router); // build guide progress: public read, admin write (/tinyfun/build)
 
   // Register YouTube routes
   router.use('/api/youtube', youtubeRoutes);
