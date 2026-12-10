@@ -21,8 +21,11 @@ type StepDef = {
   link?: [string, string]; cmd?: string; rd?: Reading[]; opt?: 1 | number[]; lit?: 1;
 };
 type Step = StepDef & { sec: string; rd: Reading[]; req: boolean[] };
-type Rec = { c?: boolean[]; v?: Record<string, string>; s?: string; t?: string; note?: string };
+type Rec = { c?: boolean[]; v?: Record<string, string>; s?: string; t?: string; note?: string; r?: string };
+// A unit's state is keyed by step id, plus FD: the final disposition once the
+// unit is built ({r: "1".."10" rating, note, t}).
 type UnitState = Record<string, Rec>;
+const FD = "FD";
 
 const DEFS: StepDef[] = [
   { id: "A0", m: 25, t: "Bench meter checks", why: "Check the bare board before anything goes on it.", link: ["Open the M1 meter checks page", MET], it: ["This board has no failed Must check on the meter page"], wr: "A failed Must check: don't solder this board. Tell Claude which check.", hl: [] },
@@ -67,6 +70,14 @@ const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 
 
 const MARKUP = `
 <div class="win" data-r="win" role="status"></div>
+<div class="disp" data-r="disp" hidden>
+  <b>Final disposition</b>
+  <span class="dv" data-r="dview"></span>
+  <div class="de" data-r="dedit">
+    <select data-r="drate" aria-label="Rating out of 10"><option value="">Rate</option>${Array.from({ length: 10 }, (_, i) => `<option value="${10 - i}">${10 - i}/10</option>`).join("")}</select>
+    <input data-r="dnote" maxlength="200" autocomplete="off" placeholder="Why, e.g. bad 4056" aria-label="Disposition note">
+  </div>
+</div>
 <div class="band">
   <div class="hdr">
     <select data-r="unit" aria-label="Unit"></select>
@@ -230,11 +241,22 @@ export function mountGuide(root: HTMLElement, opts: GuideOptions): () => void {
     w.classList.toggle("on", dn + sk === S.length);
     w.textContent = dn + sk === S.length ? `Unit ${unit} is built and running on battery.` : "";
   }
+  const dtext = (d: UnitState) => { const f = d[FD]; return isObj(f) && (f.r || f.note) ? [f.r ? f.r + "/10" : "", f.note || ""].filter(Boolean).join(" · ") : ""; };
+  const dclass = (r: unknown) => { const n = Number(r); return !n ? "" : n >= 8 ? "good" : n >= 5 ? "mid" : "bad"; };
+  function disp() {
+    const d = cur(), f = (isObj(d[FD]) ? d[FD] : {}) as Rec, started = S.some((s) => status(s, d)), txt = dtext(d);
+    const box = $("disp");
+    box.hidden = !txt && !(canEdit && started);
+    box.className = "disp " + dclass(f.r);
+    $("dview").textContent = canEdit ? (f.t ? `set ${f.t}` : "") : txt;
+    $("dedit").hidden = !canEdit;
+    if (canEdit) { $<HTMLSelectElement>("drate").value = String(f.r ?? ""); $<HTMLInputElement>("dnote").value = String(f.note ?? ""); }
+  }
   function units() {
     $("unit").innerHTML = Array.from({ length: N }, (_, i) => { const u = i + 1, d = all[u] || {}, n = S.filter((s) => fin(s, d)).length; return `<option value="${u}"${u === unit ? " selected" : ""}>Unit ${u} · ${n}/${S.length}</option>`; }).join("");
     $("units").innerHTML = Array.from({ length: N }, (_, i) => {
       const u = i + 1, d = all[u] || {}, n = S.filter((s) => fin(s, d)).length, nx = S.find((s) => !fin(s, d)), fail = S.some((s) => status(s, d) === "fail");
-      return `<button type="button" class="ut${u === unit ? " cur" : ""}" data-u="${u}"><b>Unit ${u}</b><span class="sb">${Object.keys(SECN).map((sc) => { const ss = S.filter((s) => s.sec === sc); return `<i><span style="width:${(ss.filter((s) => fin(s, d)).length / ss.length) * 100}%"></span></i>`; }).join("")}</span><small>${fail ? "needs a look" : n === 0 ? "not started" : nx ? "next: " + nx.id : "built"}</small></button>`;
+      return `<button type="button" class="ut${u === unit ? " cur" : ""}" data-u="${u}"><b>Unit ${u}</b><span class="sb">${Object.keys(SECN).map((sc) => { const ss = S.filter((s) => s.sec === sc); return `<i><span style="width:${(ss.filter((s) => fin(s, d)).length / ss.length) * 100}%"></span></i>`; }).join("")}</span><small>${fail ? "needs a look" : n === 0 ? "not started" : nx ? "next: " + nx.id : "built"}</small>${dtext(d) ? `<small class="ud ${dclass(d[FD]?.r)}">${esc(dtext(d))}</small>` : ""}</button>`;
     }).join("");
   }
   function render() {
@@ -266,7 +288,7 @@ export function mountGuide(root: HTMLElement, opts: GuideOptions): () => void {
     $("mdone").hidden = st === "done";
     $<HTMLButtonElement>("prev").disabled = idx === 0;
     $("next").textContent = idx === S.length - 1 ? "Done ✓" : "Next →";
-    strip(); prog(); units(); draw();
+    strip(); prog(); units(); disp(); draw();
   }
   function go(i: number) {
     idx = Math.max(0, Math.min(S.length - 1, i));
@@ -333,7 +355,7 @@ export function mountGuide(root: HTMLElement, opts: GuideOptions): () => void {
         setSave(canEdit ? "Saved progress loaded" : upd ? `View only · updated ${new Date(upd).toLocaleString()}` : "View only");
       }
       const a = document.activeElement;
-      if (!(a && root.contains(a) && a.closest('[data-r="rds"],[data-r="note"]'))) render();
+      if (!(a && root.contains(a) && a.closest('[data-r="rds"],[data-r="note"],[data-r="disp"]'))) render();
       else { strip(); prog(); units(); draw(); }
     } catch {
       if (!dead && first) setSave("Can't reach saved progress");
@@ -366,6 +388,14 @@ export function mountGuide(root: HTMLElement, opts: GuideOptions): () => void {
     strip(); prog(); units(); draw();
   });
   $("note").addEventListener("input", (e) => { if (!canEdit) return; const x = rec(S[idx].id); x.note = (e.target as HTMLTextAreaElement).value.slice(0, 1000); x.t = now(); save(); });
+  const setDisp = () => {
+    if (!canEdit) return;
+    const d = cur(), r = $<HTMLSelectElement>("drate").value, note = $<HTMLInputElement>("dnote").value.slice(0, 200);
+    if (!r && !note) delete d[FD]; else d[FD] = { r, note, t: now() };
+    save(); units(); $("disp").className = "disp " + dclass(r); $("dview").textContent = d[FD]?.t ? `set ${d[FD].t}` : "";
+  };
+  $("drate").addEventListener("change", setDisp);
+  $("dnote").addEventListener("input", setDisp);
   $("mdone").addEventListener("click", () => { const was = before(), x = rec(S[idx].id); x.s = "done"; x.t = now(); save(); changed(was); });
   $("mskip").addEventListener("click", () => { const was = before(), x = rec(S[idx].id); x.s = x.s === "skip" ? "" : "skip"; x.t = now(); save(); changed(was); });
   $("mreset").addEventListener("click", () => {
@@ -398,7 +428,7 @@ export function mountGuide(root: HTMLElement, opts: GuideOptions): () => void {
   };
   document.addEventListener("keydown", onKey);
   $("copy").addEventListener("click", async () => {
-    const d = cur(), L = [`tinyFun M1 build, unit ${unit}`, ""];
+    const d = cur(), L = [`tinyFun M1 build, unit ${unit}`, ...(dtext(d) ? [`Final disposition: ${dtext(d)}`] : []), ""];
     for (const s of S) {
       const x = d[s.id], st = status(s, d);
       if (!isObj(x)) continue;

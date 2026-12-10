@@ -37,6 +37,20 @@
 .m1g .seg.cur { outline: 3px solid var(--yel); outline-offset: 1px; }
 .m1g .win { display: none; background: var(--pass); color: #fff; padding: 14px 16px; border-radius: 10px; font-weight: 800; font-size: 18px; }
 .m1g .win.on { display: block; }
+.m1g .disp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; padding: 12px 16px; border-radius: 10px; background: var(--panel); border-left: 6px solid var(--line); }
+.m1g .disp[hidden] { display: none; }
+.m1g .disp b { font-weight: 800; }
+.m1g .disp .dv { font-weight: 600; }
+.m1g .disp .de { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 320px; }
+.m1g .disp .de[hidden] { display: none; }
+.m1g .disp .de input { flex: 1 1 200px; }
+.m1g .disp.good { border-left-color: var(--pass); }
+.m1g .disp.mid { border-left-color: var(--yel); }
+.m1g .disp.bad { border-left-color: var(--red); }
+.m1g .ut .ud { font-weight: 600; }
+.m1g .ut .ud.good { color: var(--pass); }
+.m1g .ut .ud.mid { color: #9a6b00; }
+.m1g .ut .ud.bad { color: var(--red); }
 .m1g .main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; align-items: start; }
 .m1g .pic { position: sticky; top: 80px; } /* below the site's fixed 64 px header */
 .m1g .fig { position: relative; height: min(76vh, 640px); min-height: 420px; background: var(--panel); border-radius: 14px; }
