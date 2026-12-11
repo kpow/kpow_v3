@@ -21,7 +21,7 @@ export const START_STEPS: string[] = [
 ];
 
 /** tinyfun/main.cpp showPanelTag: "PANEL M1" or "PANEL B" for 0.75 s. */
-export const START_NOTE = "A line of small white text flashes up first. That's normal.";
+export const START_NOTE = "Some small white text flashes up first. That's normal.";
 
 export const CHARGE = "Charge it with a **USB-C** cable in the port at the **bottom**.";
 /** No sleep code in the firmware. */

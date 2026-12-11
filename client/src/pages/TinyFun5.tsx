@@ -181,7 +181,7 @@ function Settings() {
       <div className="grid items-start gap-5 md:grid-cols-[300px_minmax(0,1fr)] md:gap-8">
         <div className="tf-stage tf-dark p-4" aria-hidden="true">
           <div className="rounded-[10px] bg-[#050607] p-4 shadow-[0_0_0_1.5px_#0a0a0a,inset_0_0_0_5px_#15181c]" style={{ fontFamily: "var(--vb-mono)" }}>
-            <p className="m-0 mb-3 text-[13px] font-bold tracking-wide text-[#c8cde1]">SETTINGS</p>
+            <p className="m-0 mb-3 text-[13px] font-bold tracking-wide text-[#c8cde1]">Settings</p>
             {SETTINGS.map((r) => (
               <div key={r.id}>
                 <button

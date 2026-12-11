@@ -132,7 +132,7 @@ function ScreenContent({ screen, x, y, s, uid }: { screen: Screen; x: number; y:
       <>
         <rect x={x} y={y} width={s} height={s} fill="#07080f" />
         <text x={x + s * 0.07} y={y + s * 0.15} fontFamily="Roboto Mono, monospace" fontWeight={700} fontSize={s * 0.085} fill="#c8cde1">
-          SETTINGS
+          Settings
         </text>
         {["VOLUME", "MUSIC", "BRIGHTNESS", "BATTERY", "UPDATE"].map((t, i) => (
           <g key={t}>
@@ -157,7 +157,7 @@ function ScreenContent({ screen, x, y, s, uid }: { screen: Screen; x: number; y:
       <rect x={x} y={y} width={s} height={s} fill="#0a0b1c" />
       <circle cx={cx} cy={y + s * 0.42} r={s * 0.34} fill="#1d1b4a" opacity=".9" />
       <text x={cx} y={y + s * 0.5} textAnchor="middle" fontFamily="Slackey, sans-serif" fontSize={s * 0.2} fill={`url(#${uid}t)`}>
-        tinyfun
+        TinyFun
       </text>
       <rect x={x + s * 0.16} y={y + s * 0.6} width={s * 0.68} height={1.2} fill="#22d3ee" opacity=".7" />
       <text className="blink" x={cx} y={y + s * 0.8} textAnchor="middle" fontFamily="Roboto Mono, monospace" fontWeight={700} fontSize={s * 0.072} fill="#e5e7eb">

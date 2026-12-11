@@ -32,7 +32,7 @@ export const CHARGE: string[] = [
 ];
 /** The charger's light sits under the screen (build guide step D2): Settings is the only way to see it. */
 export const CHARGE_CHECK =
-  "There's no charge light you can see. Open **Settings**: when the line under **BATTERY** turns green, it's charging. **4.20 V** is full.";
+  "There's no charge light you can see. Plug in, open **Settings** and press ▼ three times to **BATTERY**. If the line under the list turns green within a few minutes, it's charging. **4.20 V** is full.";
 export const CHARGE_NOTE = "It doesn't switch itself off. Slide the switch down when you're done.";
 
 // ------------------------------------------------------------------ buttons
@@ -89,7 +89,7 @@ export const CONTROLLER: Record<"menu" | "game" | "settings", Record<string, Doe
     ok: ["Start an update.", "Only on the UPDATE row."],
     screen: ["Volume, music, brightness, battery and update.", ""],
     switch: ["On and off.", ""],
-    usb: ["Charging.", "The line under BATTERY turns green while it charges."],
+    usb: ["Charging.", "Pick BATTERY: the line under the list turns green while it charges."],
     quit: ["Leave Settings.", "Your changes are saved, and you're back on the games."],
   },
 };
@@ -119,10 +119,10 @@ export const SETTINGS: SettingRow[] = [
     label: "BATTERY",
     value: "3.92 V",
     title: "Battery: is it charging?",
-    text: "The only way to see it's charging. Plug in and open Settings: the line under BATTERY turns green while it charges. 4.20 V is full.",
+    text: "The only way to see it's charging. Plug in and pick BATTERY: within a few minutes the line under the list turns green. 4.20 V is full, so a full one stays grey.",
     key: true,
   },
-  { id: "update", label: "UPDATE", value: "OK >", title: "Update", text: "Press OK to start an update from your phone. Up from VOLUME jumps straight here." },
+  { id: "update", label: "UPDATE", value: "WI-FI", title: "Update", text: "Press OK to start an update from your phone. Up from VOLUME jumps straight here." },
 ];
 
 // ------------------------------------------------------------------ games
@@ -214,10 +214,10 @@ export const GAMES: GameCard[] = [
       { keys: "OK", does: "roll / play" },
       { keys: "up", does: "undo a move" },
       { keys: "hold up", does: "undo the turn (before rolling: double)" },
-      { keys: "hold down", does: "hint (when doubled: drop)" },
-      { keys: "up", does: "at the end: look back over the match" },
+      { keys: "hold down", does: "hint, with Coach on (when doubled: drop)" },
+      { keys: "up", does: "at the end: step back through the game (Coach on)" },
     ],
-    how: "You play the computer. Pick a match length (1, 3, 5 or 7), Normal or Hard. Bear off all 15 to win.",
+    how: "You play the computer. Pick a match length (1, 3, 5 or 7), Normal or Hard, and Coach on or off. Coach rates your moves and gives hints. Bear off all 15 to win.",
   },
   {
     name: "Splitcourt",
@@ -277,7 +277,7 @@ export const FIXES: Fix[] = [
   { q: "I want to start a game over", a: "There's no shaking on this one: play to game over. Leaving with ◀ + ▶ keeps the game for later." },
   { q: "No sound", a: "Open **Settings** and turn **VOLUME** up (0 is silent). MUSIC off only stops the tune." },
   { q: "Too dark or too bright", a: "Open **Settings** and change **BRIGHTNESS**." },
-  { q: "Is it charging?", a: "Open **Settings** with the cable in. The line under **BATTERY** turns green while it charges." },
+  { q: "Is it charging?", a: "Plug in, open **Settings** and press ▼ to **BATTERY**. Within a few minutes the line under the list turns green. Already full (about **4.20 V**)? Then it stays grey." },
   { q: "It was flat the next day", a: "tinyfun never switches itself off. Slide the switch down when you're done." },
   { q: "Still stuck?", a: "Ask the person who gave it to you. Every tinyfun is built by hand." },
 ];
