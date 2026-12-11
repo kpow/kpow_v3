@@ -193,7 +193,19 @@ function Settings() {
                   }`}
                 >
                   <span>{r.label}</span>
-                  <span className={r.id === "battery" ? "text-[var(--vb-yellow)]" : "text-gray-400"}>{r.value}</span>
+                  {r.bars ? (
+                    <span className="flex items-end gap-[2px]" aria-label={`${r.bars[0]} of ${r.bars[1]}`}>
+                      {Array.from({ length: r.bars[1] }, (_, i) => (
+                        <span
+                          key={i}
+                          className={`w-[5px] rounded-[1px] ${i < r.bars![0] ? "bg-gray-300" : "bg-gray-700"}`}
+                          style={{ height: 4 + Math.round((8 * (i + 1)) / r.bars![1]) }}
+                        />
+                      ))}
+                    </span>
+                  ) : (
+                    <span className={r.id === "battery" ? "text-[var(--vb-yellow)]" : "text-gray-400"}>{r.value}</span>
+                  )}
                 </button>
                 {r.id === "battery" ? (
                   <p className="m-0 px-2 pb-1 text-right text-[11px] font-bold text-[#3cdc46]">SINCE OPEN +0.03 V</p>

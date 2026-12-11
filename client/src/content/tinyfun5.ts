@@ -106,14 +106,16 @@ export interface SettingRow {
   text: string;
   /** Gets the highlighted spot: the only charge indicator */
   key?: boolean;
+  /** Drawn as rising bars instead of `value`: [lit, of] (Settings.cpp pips()) */
+  bars?: [number, number];
 }
 
 export const SETTINGS_INTRO = "Settings is the 10th card. From Tetrix, press {left} once. Your changes save when you leave with {quit}.";
 
 export const SETTINGS: SettingRow[] = [
-  { id: "volume", label: "VOLUME", value: "8", title: "Volume", text: "0 to 10. Starts at 8. At 0 tinyfun is silent." },
+  { id: "volume", label: "VOLUME", value: "8", bars: [8, 10], title: "Volume", text: "0 to 10. Starts at 8. At 0 tinyfun is silent." },
   { id: "music", label: "MUSIC", value: "NORMAL", title: "Music", text: "The title tune: off, low, normal or high. Game sounds stay on." },
-  { id: "brightness", label: "BRIGHTNESS", value: "4", title: "Brightness", text: "Five steps. Starts on step 4." },
+  { id: "brightness", label: "BRIGHTNESS", value: "4", bars: [4, 5], title: "Brightness", text: "Five steps. Starts on step 4." },
   {
     id: "battery",
     label: "BATTERY",

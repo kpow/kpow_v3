@@ -65,7 +65,8 @@ function UpdateChip({ device }: { device: DeviceId | null }) {
     >
       <span className="h-2 w-2 rounded-full bg-[var(--vb-yellow)] shadow-[0_0_0_1.5px_#0a0a0a]" aria-hidden="true" />
       {device === "5" ? (
-        "up to date"
+        // no five-button download yet, so no version to call "latest"
+        "updates"
       ) : device === "3" ? (
         <>
           <span className="hidden sm:inline">update · </span>latest
