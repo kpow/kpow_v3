@@ -1,11 +1,11 @@
 // tinyfun · five buttons (/tinyfun/2 and /tinyfun/2/update).
 //
-// Source: kFun repo, branch tinyfun-proto @ cd68d30 (firmware dirs last changed
+// Source: kFun repo, branch tinyfun-2.0 @ cd68d30 (firmware dirs last changed
 // d1e56fd, Dec 9), env m1: common/engine/Registry.cpp with every TF_* flag on
 // (the game list and each how-to-play screen, plus each game's header comment),
 // common/engine/Shell.cpp (quit chord, saves, music), common/ui/Launcher.cpp
-// (UP = how to play), common/games/settings/Settings.{h,cpp}, tinyproto/main.cpp
-// (boot chime, buttons held at power-on), tinyproto/PanelLab.h, tinyproto/hal/
+// (UP = how to play), common/games/settings/Settings.{h,cpp}, tinyfun2/main.cpp
+// (boot chime, buttons held at power-on), tinyfun2/PanelLab.h, tinyfun2/hal/
 // (Imu.cpp is a stub: no shake; Battery.cpp), hardware/module-carrier/README.md
 // (switch: up = on; one USB-C charges, powers and updates) and the case notes
 // (3d/tinyfun/carrier/m1/CASE-M1.md).
@@ -283,7 +283,7 @@ export const UPDATE_NONE = "There's nothing to download for tinyfun 2.0 yet. Whe
 /** The upload page doesn't check which tinyfun a file was built for, so it must be said plainly. */
 export const UPDATE_WARNING = "Never use the tinyfun 1.0 update file on a tinyfun 2.0. It won't work on this one.";
 
-/** How an update will go, once there is a file (tinyproto/OtaMode.cpp: same hotspot and page as the three-button). */
+/** How an update will go, once there is a file (tinyfun2/OtaMode.cpp: same hotspot and page as the three-button). */
 export const UPDATE_STEPS: string[] = [
   "On your phone, download the new file from this page.",
   "On tinyfun, go to **Settings** (from Tetrix, press {left} once) and press {ok}.",

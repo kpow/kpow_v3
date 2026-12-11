@@ -15,7 +15,7 @@
 // Sources: the kFun repo (private, kpow/kfun).
 //   three buttons: branch tinyfun-v2 @ 7d1dd78 = tag tinyfun-v1.0.0, the release
 //                  kpow.xyz serves (firmware/tinyfun/manifest.json).
-//   five buttons:  branch tinyfun-proto @ cd68d30, env m1. Its games are still
+//   five buttons:  branch tinyfun-2.0 @ cd68d30, env m1. Its games are still
 //                  in revision rounds, so check tinyfun2.ts against proto HEAD
 //                  before the next change.
 // Full fact sheet with file-by-file citations:

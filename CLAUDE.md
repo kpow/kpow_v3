@@ -236,7 +236,7 @@ checked against the radar repo; styles are scoped under `.tinyradar`
 
 Two tiny game consoles from the kFun repo (private, kpow/kfun): **tinyfun 1.0**
 (three buttons; branch `tinyfun-v2`, app `tinyfun/`) and **tinyfun 2.0** (five
-buttons; branch `tinyfun-proto`, app `tinyproto/`). Visitors only ever see the names
+buttons; branch `tinyfun-2.0`, app `tinyfun2/`). Visitors only ever see the names
 1.0 / 2.0, never "3-button" / "5-button". `/tinyfun` is the "which one do you have?" picker, `/tinyfun/1`
 and `/tinyfun/2` are the guides, and `/tinyfun/update` asks which device first,
 then goes to `/tinyfun/1/update` or `/tinyfun/2/update` (the old
