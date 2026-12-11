@@ -2,11 +2,10 @@ import { CheckCircle2, Wifi } from "lucide-react";
 import { SEO } from "@/components/global/SEO";
 import { TinyFunShell } from "@/components/tinyfun/TinyFunShell";
 import { Bullets } from "@/components/labz/bits";
-import { Callout, Eyebrow, SectionHeading, VbLink, linkCls } from "@/components/vizbot/bits";
+import { Callout, Eyebrow, SectionHeading } from "@/components/vizbot/bits";
 import { TinyFun5 } from "@/components/tinyfun/DeviceArt";
 import { DeviceChip, Keys } from "@/components/tinyfun/Keys";
 import { Steps } from "@/components/tinyfun/PageBits";
-import { DEVICES } from "@/content/tinyfun";
 import { GAMES, UPDATE_NONE, UPDATE_NOTES, UPDATE_STEPS, UPDATE_WARNING } from "@/content/tinyfun5";
 
 // /tinyfun/5/update. There is no five-button update file yet (the release
@@ -43,11 +42,7 @@ export default function TinyFunUpdate5() {
         </section>
 
         <Callout kind="warn" className="mt-5 text-[15px]">
-          <b className="font-bold">{UPDATE_WARNING}</b>{" "}
-          <VbLink href={DEVICES["3"].updatePath} className={linkCls}>
-            The three-button update
-          </VbLink>{" "}
-          is only for the one with L, OK and R in a row.
+          <b className="font-bold">{UPDATE_WARNING}</b> The three-button update is only for the one with L, OK and R in a row.
         </Callout>
 
         <section className="mt-12 md:mt-14">

@@ -148,7 +148,7 @@ function Update() {
     <section id="update" className="tf-sec mt-12 md:mt-14">
       <UpdateBand
         title="Get the newest version"
-        text="New games and fixes, onto tinyfun with your phone. No computer needed."
+        text="Put the newest version on tinyfun with your phone. No computer needed."
         href={D.updatePath}
         cta="Update it"
       />

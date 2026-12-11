@@ -55,10 +55,18 @@ function Hero() {
   return (
     <section className="grid items-center gap-6 rounded-2xl border border-[var(--tf-grape-line)] bg-[var(--tf-grape-tint)] p-5 md:grid-cols-[minmax(0,1fr)_260px] md:gap-10 md:p-9">
       <div className="min-w-0">
-        <div className="mb-4">
-          <DeviceChip id="5" label={D.keysLine} />
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <div className="mb-4">
+              <DeviceChip id="5" label={D.keysLine} />
+            </div>
+            <Eyebrow className="text-[var(--tf-grape-ink)]">tinyfun · five buttons · nine games · sound</Eyebrow>
+          </div>
+          {/* phones: a small drawing up top, so a QR scan lands on "yes, this one" */}
+          <div className="-mt-1 w-[72px] flex-none md:hidden">
+            <Drawing screen={{ kind: "card", game: GAMES[0] }} label="" />
+          </div>
         </div>
-        <Eyebrow className="text-[var(--tf-grape-ink)]">tinyfun · five buttons · nine games · sound</Eyebrow>
         <h1 className="mb-4 font-slackey text-[38px] font-normal leading-[1.05] tracking-tight md:text-[54px]">
           Nine games in your pocket.
         </h1>
@@ -80,7 +88,7 @@ function Hero() {
           </VbLink>
         </div>
       </div>
-      <div className="mx-auto w-[150px] md:w-[220px]">
+      <div className="mx-auto hidden w-[220px] md:block">
         <Drawing hl={["ok"]} screen={{ kind: "card", game: GAMES[0] }} />
       </div>
     </section>
@@ -172,7 +180,7 @@ function Settings() {
       </Lead>
       <div className="grid items-start gap-5 md:grid-cols-[300px_minmax(0,1fr)] md:gap-8">
         <div className="tf-stage tf-dark p-4" aria-hidden="true">
-          <div className="tf-screen !block !aspect-auto p-4" style={{ fontFamily: "var(--vb-mono)" }}>
+          <div className="rounded-[10px] bg-[#050607] p-4 shadow-[0_0_0_1.5px_#0a0a0a,inset_0_0_0_5px_#15181c]" style={{ fontFamily: "var(--vb-mono)" }}>
             <p className="m-0 mb-3 text-[13px] font-bold tracking-wide text-[#c8cde1]">SETTINGS</p>
             {SETTINGS.map((r) => (
               <div key={r.id}>

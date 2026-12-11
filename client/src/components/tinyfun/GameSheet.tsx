@@ -58,7 +58,7 @@ export function GameGrid({ games, device }: { games: GameCard[]; device: DeviceI
                   <Icon className="h-8 w-8" style={{ color: g.tint }} strokeWidth={2} aria-hidden="true" />
                 </span>
                 <span className="block min-w-0">
-                  <span className="block font-slackey text-[19px] leading-tight text-gray-900">{g.name}</span>
+                  <span className="block break-words font-slackey text-[16px] leading-tight text-gray-900 sm:text-[19px]">{g.name}</span>
                   <span className="mt-0.5 block text-[13px] text-gray-500">{g.kind}</span>
                 </span>
                 <span className="mt-auto flex w-full flex-wrap items-center justify-between gap-2">

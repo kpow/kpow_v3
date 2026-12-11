@@ -35,19 +35,22 @@ function PickCard({ id }: { id: DeviceId }) {
       >
         {id}
       </span>
-      <span className={`block ${five ? "mt-6 h-[150px] md:h-[230px]" : "mt-4 h-[140px] md:h-[200px]"}`}>
+      {/* one floor for both drawings, so the titles below line up */}
+      <span className="mt-5 flex h-[156px] items-end justify-center md:mt-4 md:h-[236px]">
+        <span className={`block ${five ? "h-full" : "h-[80%]"}`}>
         {five ? (
           <TinyFun5 hl={["up", "down", "left", "right", "ok"]} screen={{ kind: "title" }} label="" />
         ) : (
           <TinyFun3 hl={["l", "ok", "r"]} screen={{ kind: "title" }} label="" />
         )}
+        </span>
       </span>
       <span className="mt-3 md:mt-5">
         <DeviceChip id={id} label={d.keysLine} small />
       </span>
       <span className="mt-2.5 block text-center font-slackey text-[20px] leading-tight md:text-[28px]">{five ? "Five buttons" : "Three buttons"}</span>
-      <span className="mt-1.5 block max-w-[30ch] text-center text-[13px] leading-snug text-gray-300 md:text-[15px]">{d.blurb}</span>
-      <span className="tf-go mt-4 inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#0a0a0a] px-3 py-1.5 text-center text-[13px] font-bold text-[#0a0a0a] md:px-4 md:text-[14px]">
+      <span className="mb-4 mt-1.5 block max-w-[30ch] text-center text-[13px] leading-snug text-gray-300 md:text-[15px]">{d.blurb}</span>
+      <span className="tf-go mt-auto inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#0a0a0a] px-3 py-1.5 text-center text-[13px] font-bold text-[#0a0a0a] md:px-4 md:text-[14px]">
         See how it works
         <ArrowRight className="h-4 w-4 flex-none" aria-hidden="true" />
       </span>

@@ -30,7 +30,7 @@ function screenFor(spec: Spec, mode: string, part: string, index: number): Scree
   if (mode === "settings") return { kind: "settings" };
   const g = spec.games[index];
   if (part === "quit") return mode === "game" ? { kind: "card", game: g } : { kind: "title" };
-  if (mode === "menu" && (part === "up" || (spec.device === "3" && part === "ok"))) return { kind: "help", game: g };
+  if (mode === "menu" && part === "up") return { kind: "help", game: g };
   return { kind: "card", game: g };
 }
 

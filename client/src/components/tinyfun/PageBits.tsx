@@ -12,19 +12,30 @@ import { NumBadge, Rich, VbLink } from "@/components/vizbot/bits";
 export function JumpBar({ items }: { items: { id: string; label: string }[] }) {
   const [on, setOn] = useState(items[0]?.id);
   useEffect(() => {
-    const els = items.map((i) => document.getElementById(i.id)).filter((e): e is HTMLElement => !!e);
-    if (!els.length || typeof IntersectionObserver === "undefined") return;
-    const seen = new Map<string, boolean>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) seen.set(e.target.id, e.isIntersecting);
-        const first = items.find((i) => seen.get(i.id));
-        if (first) setOn(first.id);
-      },
-      { rootMargin: "-140px 0px -55% 0px" },
-    );
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    // the last section whose top has passed just under the sticky bars
+    let raf = 0;
+    const pick = () => {
+      raf = 0;
+      let cur = items[0]?.id;
+      for (const it of items) {
+        const el = document.getElementById(it.id);
+        if (el && el.getBoundingClientRect().top <= 160) cur = it.id;
+      }
+      // at the very bottom, the last section is the one you're reading
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = items[items.length - 1]?.id;
+      setOn(cur);
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(pick);
+    };
+    pick();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
   }, [items]);
   return (
     <nav aria-label="On this page" className="tf-jump sticky top-16 z-20 -mx-2 mb-2 mt-6 border-y border-gray-200 bg-white/95 px-2 py-2 backdrop-blur sm:-mx-4 sm:px-4">

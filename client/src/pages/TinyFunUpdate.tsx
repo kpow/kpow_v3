@@ -15,21 +15,23 @@ function Choice({ id }: { id: DeviceId }) {
   const five = id === "5";
   return (
     <Link href={d.updatePath} className={`tf-pcard ${five ? "tf-d5" : "tf-d3"} no-underline`}>
-      <span className={`block ${five ? "h-[130px] md:h-[190px]" : "h-[120px] md:h-[170px]"}`}>
+      <span className="flex h-[136px] items-end justify-center md:h-[196px]">
+        <span className={`block ${five ? "h-full" : "h-[80%]"}`}>
         {five ? (
           <TinyFun5 hl={["up", "down", "left", "right", "ok"]} screen={{ kind: "off" }} label="" />
         ) : (
           <TinyFun3 hl={["l", "ok", "r"]} screen={{ kind: "off" }} label="" />
         )}
+        </span>
       </span>
       <span className="mt-3">
         <DeviceChip id={id} label={d.keysLine} small />
       </span>
       <span className="mt-2.5 block text-center font-slackey text-[20px] leading-tight md:text-[26px]">{five ? "Five buttons" : "Three buttons"}</span>
-      <span className="mt-1.5 block text-center text-[13px] leading-snug text-gray-300 md:text-[15px]">
+      <span className="mb-4 mt-1.5 block text-center text-[13px] leading-snug text-gray-300 md:text-[15px]">
         {five ? "Nothing to download yet." : "Get the newest version."}
       </span>
-      <span className="tf-go mt-4 inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#0a0a0a] px-3 py-1.5 text-[13px] font-bold text-[#0a0a0a] md:px-4 md:text-[14px]">
+      <span className="tf-go mt-auto inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#0a0a0a] px-3 py-1.5 text-[13px] font-bold text-[#0a0a0a] md:px-4 md:text-[14px]">
         {five ? "See why" : "Update it"}
         <ArrowRight className="h-4 w-4 flex-none" aria-hidden="true" />
       </span>

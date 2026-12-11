@@ -42,12 +42,12 @@ export const MENU_MOVES: Move[] = [
   { keys: "lr", does: "next game (they go round)" },
   { keys: "OK", does: "play it" },
   { keys: "up", does: "how to play (or hold OK)" },
-  { keys: "hold lr", does: "back to the title screen" },
+  { keys: "hold left + right", does: "back to the title screen" },
 ];
 
 /** Anywhere in a game (common/engine/Shell.cpp, ButtonCore quitChordMs = 800). */
 export const GAME_MOVES: Move[] = [
-  { keys: "hold lr", does: "back to the games. A ring fills first, and your game is kept." },
+  { keys: "hold left + right", does: "back to the games. A ring fills first, and your game is kept." },
   { keys: "game over", does: "OK goes back to the games" },
 ];
 
@@ -292,7 +292,7 @@ export const UPDATE_WARNING = "Never use the three-button update file on a five-
 
 /** How an update will go, once there is a file (tinyproto/OtaMode.cpp: same hotspot and page as the three-button). */
 export const UPDATE_STEPS: string[] = [
-  "Download the file here, on your phone.",
+  "On your phone, download the new file from this page.",
   "On tinyfun, go to **Settings** (from Tetrix, press {left} once) and press {ok}.",
   "Press {up} once to reach **UPDATE**, then press {ok}.",
   "tinyfun shows a Wi-Fi name, `tinyfun-` and four letters or numbers, and an **8‑digit password**. Join that Wi-Fi on your phone.",

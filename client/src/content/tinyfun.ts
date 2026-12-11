@@ -92,7 +92,7 @@ export const TRUE_FOR_BOTH: { title: string; part: "switch" | "usb" | "quit"; d3
     d3: "{keys} until the ring fills.",
     d5: "{keys} until the ring fills.",
     k3: "hold L + R",
-    k5: "hold lr",
+    k5: "hold left + right",
   },
 ];
 

@@ -107,7 +107,7 @@ function SubNav() {
   return (
     <div className="mb-7 md:mb-9">
       {/* desktop */}
-      <div className="hidden items-center justify-between gap-4 border-b border-gray-200 pb-3.5 md:flex">
+      <div className="hidden items-center justify-between gap-4 border-b border-gray-200 pb-3.5 lg:flex">
         <div className="flex items-center gap-6">
           <Brand />
           <nav aria-label="tinyfun" className="flex items-center gap-1">
@@ -117,7 +117,7 @@ function SubNav() {
                 href={t.href}
                 aria-current={t.on ? "page" : undefined}
                 className={cn(
-                  "vb-focus inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium no-underline",
+                  "vb-focus inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium no-underline",
                   t.on ? "bg-[#0a0a0a] text-white" : "text-gray-600 hover:bg-gray-100 hover:text-gray-900",
                 )}
               >
@@ -132,7 +132,7 @@ function SubNav() {
                 href={e.href}
                 aria-current={e.on ? "page" : undefined}
                 className={cn(
-                  "vb-focus inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm font-medium no-underline",
+                  "vb-focus inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium no-underline",
                   e.on ? "bg-[#0a0a0a] text-white" : "text-gray-500 hover:bg-gray-100 hover:text-gray-900",
                 )}
               >
@@ -145,12 +145,12 @@ function SubNav() {
         <UpdateChip device={device} />
       </div>
       {/* mobile */}
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <div className="mb-3 flex items-center justify-between gap-3">
           <Brand />
           <UpdateChip device={device} />
         </div>
-        <nav aria-label="tinyfun" className="grid grid-cols-4 gap-[3px] rounded-[9px] bg-gray-100 p-[3px]">
+        <nav aria-label="tinyfun" className="grid grid-cols-4 gap-[3px] rounded-[9px] bg-gray-100 p-[3px] md:max-w-[520px]">
           {tabs.map((t) => (
             <Link
               key={t.href}

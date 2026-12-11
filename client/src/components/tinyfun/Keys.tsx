@@ -124,7 +124,7 @@ export function MoveList({ moves, dark = false, device, narrow = false }: { move
   return (
     <dl className={cn("m-0 grid gap-2.5", dark && "tf-dark")}>
       {moves.map((m, i) => (
-        <div key={i} className={cn("grid items-center gap-3", narrow ? "grid-cols-[minmax(0,104px)_1fr]" : "grid-cols-[minmax(0,128px)_1fr]")}>
+        <div key={i} className={cn("grid items-center gap-3", narrow ? "grid-cols-[minmax(0,128px)_1fr]" : "grid-cols-[minmax(0,152px)_1fr]")}>
           <dt>
             <Keys text={m.keys} device={device} />
           </dt>
