@@ -1,4 +1,4 @@
-/* tinyfun section (/tinyfun, /tinyfun/3, /tinyfun/5 and their updates). The
+/* tinyfun section (/tinyfun, /tinyfun/1, /tinyfun/2 and their updates). The
    shared building blocks come from ../vizbot/vizbot.css, scoped to
    :is(.vizbot, .vizmac, .labz, .tinyradar, .tinyfun). This file sets the same
    --vb-* variables to tinyfun's accent, the lime of its case, plus the
@@ -98,8 +98,8 @@
 /* the device mark: three dots, or a cross and a dot */
 .tinyfun .tf-chip { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px 0 7px; border-radius: 999px; border: 1.5px solid #0a0a0a; font: 600 12px var(--vb-mono); white-space: nowrap; }
 .tinyfun .tf-chip svg { width: 20px; height: 15px; flex: none; }
-.tinyfun .tf-chip.tf-d3 { background: var(--vb-yellow); color: #0a0a0a; }
-.tinyfun .tf-chip.tf-d5 { background: var(--tf-grape); color: #fff; }
+.tinyfun .tf-chip.tf-d1 { background: var(--vb-yellow); color: #0a0a0a; }
+.tinyfun .tf-chip.tf-d2 { background: var(--tf-grape); color: #fff; }
 .tinyfun .tf-chip.tf-sm { height: 22px; font-size: 10.5px; padding: 0 7px 0 5px; gap: 5px; }
 .tinyfun .tf-chip.tf-sm svg { width: 16px; height: 12px; }
 
@@ -128,7 +128,7 @@
 .tinyfun .tf-pcard { --c: var(--vb-yellow); position: relative; display: flex; min-width: 0; flex-direction: column; align-items: center; color: #fff; text-decoration: none;
   border-radius: 18px; padding: 14px 10px; background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1.5px solid rgba(255,255,255,.12);
   transition: transform .18s cubic-bezier(.2,.8,.2,1), border-color .18s; }
-.tinyfun .tf-pcard.tf-d5 { --c: var(--tf-grape-soft); }
+.tinyfun .tf-pcard.tf-d2 { --c: var(--tf-grape-soft); }
 .tinyfun .tf-pcard:hover { transform: translateY(-4px); border-color: var(--c); }
 .tinyfun .tf-pcard:active { transform: none; }
 .tinyfun .tf-pcard:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
@@ -140,7 +140,7 @@
 
 .tinyfun .tf-ctrl { display: grid; gap: 0 12px; padding: 18px 14px; grid-template-columns: 124px minmax(0, 1fr);
   grid-template-areas: "eb eb" "h h" "intro intro" "seg seg" "dev info" "pads pads" "combo combo" "note note"; }
-.tinyfun .tf-ctrl.tf-ctrl3 { grid-template-columns: 136px minmax(0, 1fr); }
+.tinyfun .tf-ctrl.tf-ctrl1 { grid-template-columns: 136px minmax(0, 1fr); }
 .tinyfun .tf-ctrl > .tf-col { display: contents; }
 .tinyfun .tf-ctrl .tf-a-eb { grid-area: eb; }
 .tinyfun .tf-ctrl .tf-a-h { grid-area: h; }
@@ -152,7 +152,7 @@
 .tinyfun .tf-ctrl .tf-a-combo { grid-area: combo; }
 .tinyfun .tf-ctrl .tf-a-note { grid-area: note; }
 @media (min-width: 900px) {
-  .tinyfun .tf-ctrl, .tinyfun .tf-ctrl.tf-ctrl3 { gap: 0 44px; padding: 36px 44px; grid-template-columns: 250px minmax(0, 1fr);
+  .tinyfun .tf-ctrl, .tinyfun .tf-ctrl.tf-ctrl1 { gap: 0 44px; padding: 36px 44px; grid-template-columns: 250px minmax(0, 1fr);
     grid-template-areas: "dev eb" "dev h" "dev intro" "dev seg" "dev info" "dev pads" "dev combo" "dev note" "dev ."; }
 }
 .tinyfun .tf-seg button[aria-pressed="true"] { background: #fff; color: #0a0a0a; }

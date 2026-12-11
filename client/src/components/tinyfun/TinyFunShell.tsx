@@ -14,10 +14,11 @@ import { DeviceGlyph } from "./Keys";
 import "../vizbot/vizbot.css";
 import "./tinyfun.css";
 
-const TABS: { name: string; href: string; device?: DeviceId }[] = [
+/** `short` is the phone label: four tabs share 375px. */
+const TABS: { name: string; short?: string; href: string; device?: DeviceId }[] = [
   { name: "tinyfun", href: "/tinyfun" },
-  { name: "3-button", href: "/tinyfun/3", device: "3" },
-  { name: "5-button", href: "/tinyfun/5", device: "5" },
+  { name: "tinyfun 1.0", short: "1.0", href: "/tinyfun/1", device: "1" },
+  { name: "tinyfun 2.0", short: "2.0", href: "/tinyfun/2", device: "2" },
   { name: "updates", href: "/tinyfun/update" },
 ];
 
@@ -30,15 +31,23 @@ const KEY = "tf-device";
 
 /** Which tinyfun this page is about, from the URL. */
 export function deviceOfPath(path: string): DeviceId | null {
-  const m = /^\/tinyfun\/([35])(\/|$)/.exec(path);
+  const m = /^\/tinyfun\/([12])(\/|$)/.exec(path);
   return m ? (m[1] as DeviceId) : null;
 }
+
+/** Ids before the 1.0 / 2.0 names (Dec 2026): "3" = tinyfun 1.0, "5" = tinyfun 2.0. */
+const OLD_IDS: Record<string, DeviceId> = { "3": "1", "5": "2" };
 
 /** The tinyfun the visitor last looked at (set by the device pages). */
 export function rememberedDevice(): DeviceId | null {
   try {
-    const v = window.localStorage.getItem(KEY);
-    return v === "3" || v === "5" ? v : null;
+    let v = window.localStorage.getItem(KEY);
+    if (v && OLD_IDS[v]) {
+      // a return visitor from before the rename: move their pick over
+      v = OLD_IDS[v];
+      window.localStorage.setItem(KEY, v);
+    }
+    return v === "1" || v === "2" ? v : null;
   } catch {
     return null;
   }
@@ -64,10 +73,10 @@ function UpdateChip({ device }: { device: DeviceId | null }) {
       className="vb-mono vb-focus inline-flex items-center gap-[7px] whitespace-nowrap rounded-full border border-lime-200 bg-lime-50 px-[11px] py-1 text-xs font-medium text-lime-800 no-underline hover:bg-lime-100"
     >
       <span className="h-2 w-2 rounded-full bg-[var(--vb-yellow)] shadow-[0_0_0_1.5px_#0a0a0a]" aria-hidden="true" />
-      {device === "5" ? (
-        // no five-button download yet, so no version to call "latest"
+      {device === "2" ? (
+        // no tinyfun 2.0 download yet, so no version to call "latest"
         "updates"
-      ) : device === "3" ? (
+      ) : device === "1" ? (
         <>
           <span className="hidden sm:inline">update · </span>latest
         </>
@@ -162,7 +171,14 @@ function SubNav() {
                 t.on ? "bg-[#0a0a0a] text-white" : "text-gray-600",
               )}
             >
-              {t.name}
+              {t.short ? (
+                <>
+                  <span className="sr-only">tinyfun </span>
+                  {t.short}
+                </>
+              ) : (
+                t.name
+              )}
             </Link>
           ))}
         </nav>

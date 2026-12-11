@@ -6,8 +6,8 @@ import { TinyFunShell, rememberDevice } from "@/components/tinyfun/TinyFunShell"
 import { Bullets } from "@/components/labz/bits";
 import { Btn, Callout, Eyebrow, Lead, Rich, SectionHeading, VbLink } from "@/components/vizbot/bits";
 import { FixList } from "@/components/tinyradar/kit/bits";
-import { Controller5 } from "@/components/tinyfun/ControllerDiagram";
-import { TinyFun5 as Drawing } from "@/components/tinyfun/DeviceArt";
+import { Controller2 } from "@/components/tinyfun/ControllerDiagram";
+import { Art2 as Drawing } from "@/components/tinyfun/DeviceArt";
 import { GameGrid } from "@/components/tinyfun/GameSheet";
 import { DeviceChip, DeviceGlyph, Keys, MoveList } from "@/components/tinyfun/Keys";
 import { JumpBar, MoreLinks, Steps, UpdateBand } from "@/components/tinyfun/PageBits";
@@ -25,15 +25,15 @@ import {
   SETTINGS,
   SETTINGS_INTRO,
   START_STEPS,
-} from "@/content/tinyfun5";
+} from "@/content/tinyfun2";
 
-// /tinyfun/5: the five-button tinyfun. A QR card in the box lands here, so the
+// /tinyfun/2: the five-button tinyfun. A QR card in the box lands here, so the
 // first screen says which tinyfun this is and how to start. There's no
 // finished product photo yet: the page uses the drawing (DeviceArt.tsx) and
 // game icons, never prototype photos or game mockups. Facts come from
-// content/tinyfun5.ts.
+// content/tinyfun2.ts.
 
-const D = DEVICES["5"];
+const D = DEVICES["2"];
 
 const JUMP = [
   { id: "start", label: "Start" },
@@ -45,10 +45,10 @@ const JUMP = [
 ];
 
 const keySlots = {
-  lr: <Keys text="lr" device="5" className="mx-0.5 align-middle" />,
-  ok: <Keys text="OK" device="5" className="mx-0.5 align-middle" />,
-  left: <Keys text="left" device="5" className="mx-0.5 align-middle" />,
-  quit: <Keys text="hold left + right" device="5" className="mx-0.5 align-middle" />,
+  lr: <Keys text="lr" device="2" className="mx-0.5 align-middle" />,
+  ok: <Keys text="OK" device="2" className="mx-0.5 align-middle" />,
+  left: <Keys text="left" device="2" className="mx-0.5 align-middle" />,
+  quit: <Keys text="hold left + right" device="2" className="mx-0.5 align-middle" />,
 };
 
 function Hero() {
@@ -58,9 +58,9 @@ function Hero() {
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="mb-4">
-              <DeviceChip id="5" label={D.keysLine} />
+              <DeviceChip id="2" label={D.keysLine} />
             </div>
-            <Eyebrow className="text-[var(--tf-grape-ink)]">tinyfun · five buttons · nine games · sound</Eyebrow>
+            <Eyebrow className="text-[var(--tf-grape-ink)]">tinyfun 2.0 · nine games · sound</Eyebrow>
           </div>
           {/* phones: a small drawing up top, so a QR scan lands on "yes, this one" */}
           <div className="-mt-1 w-[72px] flex-none md:hidden">
@@ -79,11 +79,11 @@ function Hero() {
             Start here
           </Btn>
           <VbLink
-            href={DEVICES["3"].path}
+            href={DEVICES["1"].path}
             className="vb-focus inline-flex items-center gap-2 rounded-md px-1 py-2 text-[15px] font-semibold text-gray-700 no-underline hover:underline"
           >
-            <DeviceGlyph id="3" className="h-3.5 w-5" />
-            Got the one with three buttons?
+            <DeviceGlyph id="1" className="h-3.5 w-5" />
+            Got a tinyfun 1.0, with L, OK and R?
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </VbLink>
         </div>
@@ -119,7 +119,7 @@ function Start() {
           <Drawing
             hl={["switch", "usb"]}
             screen={{ kind: "title" }}
-            label="The five-button tinyfun, with the switch on its right side and the USB-C port between its feet ringed"
+            label="tinyfun 2.0, with the switch on its right side and the USB-C port between its feet ringed"
           />
           <p className="vb-mono mt-2 text-center text-xs text-gray-500">the switch · the USB-C port</p>
         </div>
@@ -131,7 +131,7 @@ function Start() {
 function Buttons() {
   return (
     <section id="buttons" className="tf-sec mt-12 md:mt-14">
-      <Controller5
+      <Controller2
         num={2}
         does={CONTROLLER}
         games={GAMES}
@@ -145,11 +145,11 @@ function Buttons() {
       <div className="mt-5 grid gap-5 rounded-xl border border-gray-200 bg-white p-[18px] md:grid-cols-2 md:gap-10 md:px-6">
         <div>
           <p className="vb-mono mb-3 text-[11.5px] font-medium uppercase tracking-[1.3px] text-[var(--tf-grape-ink)]">picking a game</p>
-          <MoveList moves={MENU_MOVES} device="5" />
+          <MoveList moves={MENU_MOVES} device="2" />
         </div>
         <div>
           <p className="vb-mono mb-3 text-[11.5px] font-medium uppercase tracking-[1.3px] text-[var(--tf-grape-ink)]">in a game</p>
-          <MoveList moves={GAME_MOVES} device="5" />
+          <MoveList moves={GAME_MOVES} device="2" />
         </div>
       </div>
       <div className="mt-4 rounded-xl border border-gray-200 bg-white p-[18px] md:px-6">
@@ -164,7 +164,7 @@ function Games() {
     <section id="games" className="tf-sec mt-12 md:mt-14">
       <SectionHeading num={3}>The games</SectionHeading>
       <Lead>Tap a game to see its buttons. Forgot on the go? Press ▲ on its card and tinyfun tells you.</Lead>
-      <GameGrid games={GAMES} device="5" />
+      <GameGrid games={GAMES} device="2" />
     </section>
   );
 }
@@ -261,20 +261,20 @@ function Update() {
     <section id="update" className="tf-sec mt-12 md:mt-14">
       <UpdateBand
         title="Your tinyfun is up to date"
-        text="There's nothing to download for the five-button tinyfun yet. When there is, it will show up here."
+        text="There's nothing to download for tinyfun 2.0 yet. When there is, it will show up here."
         href={D.updatePath}
         cta="About updates"
       />
       <Callout kind="warn" className="mt-3">
-        Never use the three-button update on this one. It won't work.
+        Never use the tinyfun 1.0 update on this one. It won't work.
       </Callout>
     </section>
   );
 }
 
-export default function TinyFun5() {
+export default function TinyFun2() {
   useHashScroll();
-  useEffect(() => rememberDevice("5"), []);
+  useEffect(() => rememberDevice("2"), []);
   return (
     <>
       <SEO />
@@ -293,7 +293,7 @@ export default function TinyFun5() {
               href: INSIDE_URL,
               icon: <Box className="h-6 w-6 text-[var(--vb-yellow-ink)]" />,
               t: "See inside",
-              d: "Spin the five-button's board around in 3D.",
+              d: "Spin the board of tinyfun 2.0 around in 3D.",
               plain: true,
             },
             {

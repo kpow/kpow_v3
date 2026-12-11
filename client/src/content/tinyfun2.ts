@@ -1,4 +1,4 @@
-// tinyfun · five buttons (/tinyfun/5 and /tinyfun/5/update).
+// tinyfun · five buttons (/tinyfun/2 and /tinyfun/2/update).
 //
 // Source: kFun repo, branch tinyfun-proto @ cd68d30 (firmware dirs last changed
 // d1e56fd, Dec 9), env m1: common/engine/Registry.cpp with every TF_* flag on
@@ -14,7 +14,7 @@
 //
 // Not published on purpose (unknown yet): charge time, play time, a "low"
 // battery voltage, and Splitcourt's two-tinyfun mode on these boards. There is
-// no five-button update file either: /tinyfun/5/update says so.
+// no five-button update file either: /tinyfun/2/update says so.
 
 import type { Does, Fix, GameCard, Move } from "./tinyfun";
 
@@ -284,13 +284,13 @@ export const FIXES: Fix[] = [
   { q: "Still stuck?", a: "Ask the person who gave it to you. Every tinyfun is built by hand." },
 ];
 
-// ------------------------------------------------------------------ update (/tinyfun/5/update)
+// ------------------------------------------------------------------ update (/tinyfun/2/update)
 
 /** No five-button release exists (the release workflow builds env:tinyfun only). Owner's pick: say so. */
-export const UPDATE_NONE = "There's nothing to download for the five-button tinyfun yet. When there is, it will show up here.";
+export const UPDATE_NONE = "There's nothing to download for tinyfun 2.0 yet. When there is, it will show up here.";
 
 /** The upload page doesn't check which tinyfun a file was built for, so it must be said plainly. */
-export const UPDATE_WARNING = "Never use the three-button update file on a five-button tinyfun. It won't work on this one.";
+export const UPDATE_WARNING = "Never use the tinyfun 1.0 update file on a tinyfun 2.0. It won't work on this one.";
 
 /** How an update will go, once there is a file (tinyproto/OtaMode.cpp: same hotspot and page as the three-button). */
 export const UPDATE_STEPS: string[] = [

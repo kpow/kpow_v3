@@ -7,7 +7,7 @@
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { DeviceId, Does, GameCard } from "@/content/tinyfun";
-import { TinyFun3, TinyFun5, type Screen } from "./DeviceArt";
+import { Art1, Art2, type Screen } from "./DeviceArt";
 import { HoldMark, KeyCap } from "./Keys";
 
 type Mode = { id: string; label: string };
@@ -70,14 +70,14 @@ function Controller({ spec, title, intro, note, num }: { spec: Spec; title: stri
   };
 
   return (
-    <div className={cn("tf-stage tf-dark tf-ctrl", spec.device === "3" && "tf-ctrl3")}>
-      <div className="tf-glow" style={{ width: 340, height: 340, left: -90, top: 60, background: spec.device === "5" ? "rgba(118,70,232,.35)" : "rgba(200,240,44,.16)" }} />
+    <div className={cn("tf-stage tf-dark tf-ctrl", spec.device === "1" && "tf-ctrl1")}>
+      <div className="tf-glow" style={{ width: 340, height: 340, left: -90, top: 60, background: spec.device === "2" ? "rgba(118,70,232,.35)" : "rgba(200,240,44,.16)" }} />
       <div className="tf-col">
         <div className="tf-a-dev pt-1 md:pt-2">
-          {spec.device === "3" ? (
-            <TinyFun3 {...(art as unknown as ComponentProps<typeof TinyFun3>)} />
+          {spec.device === "1" ? (
+            <Art1 {...(art as unknown as ComponentProps<typeof Art1>)} />
           ) : (
-            <TinyFun5 {...(art as unknown as ComponentProps<typeof TinyFun5>)} />
+            <Art2 {...(art as unknown as ComponentProps<typeof Art2>)} />
           )}
           <p className="vb-mono mt-2 text-center text-[10.5px] text-gray-500 md:text-xs">tap any part</p>
         </div>
@@ -173,14 +173,14 @@ function Controller({ spec, title, intro, note, num }: { spec: Spec; title: stri
 
 // ------------------------------------------------------------------ the two devices
 
-export function Controller3({ does, games, num }: { does: Record<string, Record<string, Does>>; games: GameCard[]; num?: number }) {
+export function Controller1({ does, games, num }: { does: Record<string, Record<string, Does>>; games: GameCard[]; num?: number }) {
   return (
     <Controller
       num={num}
-      title="Three buttons."
+      title="L, OK and R."
       intro="Tap a button on the drawing. Then switch between the games menu and a game: the same buttons do different things."
       spec={{
-        device: "3",
+        device: "1",
         modes: [
           { id: "menu", label: "Picking a game" },
           { id: "game", label: "Playing" },
@@ -206,7 +206,7 @@ export function Controller3({ does, games, num }: { does: Record<string, Record<
   );
 }
 
-export function Controller5({ does, games, note, num }: { does: Record<string, Record<string, Does>>; games: GameCard[]; note?: ReactNode; num?: number }) {
+export function Controller2({ does, games, note, num }: { does: Record<string, Record<string, Does>>; games: GameCard[]; note?: ReactNode; num?: number }) {
   return (
     <Controller
       num={num}
@@ -214,7 +214,7 @@ export function Controller5({ does, games, note, num }: { does: Record<string, R
       intro="Tap a button on the drawing. Then switch between the games menu, a game and Settings: the same buttons do different things."
       note={note}
       spec={{
-        device: "5",
+        device: "2",
         modes: [
           { id: "menu", label: "Picking" },
           { id: "game", label: "Playing" },

@@ -6,7 +6,7 @@ import { TinyFunShell, rememberDevice } from "@/components/tinyfun/TinyFunShell"
 import { Bullets, Shot } from "@/components/labz/bits";
 import { Btn, Eyebrow, Lead, Rich, SectionHeading, VbLink } from "@/components/vizbot/bits";
 import { FixList } from "@/components/tinyradar/kit/bits";
-import { Controller3 } from "@/components/tinyfun/ControllerDiagram";
+import { Controller1 } from "@/components/tinyfun/ControllerDiagram";
 import { GameGrid } from "@/components/tinyfun/GameSheet";
 import { DeviceChip, DeviceGlyph, MoveList } from "@/components/tinyfun/Keys";
 import { JumpBar, MoreLinks, Steps, UpdateBand } from "@/components/tinyfun/PageBits";
@@ -22,14 +22,14 @@ import {
   MENU_MOVES,
   START_NOTE,
   START_STEPS,
-} from "@/content/tinyfun3";
+} from "@/content/tinyfun1";
 
-// /tinyfun/3: the three-button tinyfun, for people who got one as a gift.
+// /tinyfun/1: the three-button tinyfun, for people who got one as a gift.
 // It was /tinyfun until the five-button arrived; the old anchors (#start,
 // #buttons, #games, #help) are kept, and /tinyfun forwards them here. Facts
-// come from content/tinyfun3.ts.
+// come from content/tinyfun1.ts.
 
-const D = DEVICES["3"];
+const D = DEVICES["1"];
 
 const JUMP = [
   { id: "start", label: "Start" },
@@ -44,14 +44,14 @@ function Hero() {
     <section className="grid items-center gap-7 pb-2 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-12">
       <div>
         <div className="mb-4">
-          <DeviceChip id="3" label={D.keysLine} />
+          <DeviceChip id="1" label={D.keysLine} />
         </div>
-        <Eyebrow>tinyfun · three buttons · six games</Eyebrow>
+        <Eyebrow>tinyfun 1.0 · six games</Eyebrow>
         <h1 className="mb-4 font-slackey text-[38px] font-normal leading-[1.05] tracking-tight md:text-[54px]">
           Six games in your pocket.
         </h1>
         <p className="mb-6 max-w-[44ch] text-base leading-relaxed text-gray-700 md:text-lg">
-          tinyfun is a little handheld with a tiny screen and three buttons. It remembers your high scores, and where
+          tinyfun 1.0 is a little handheld with a tiny screen and three buttons: L, OK and R. It remembers your high scores, and where
           you left off.
         </p>
         <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
@@ -59,11 +59,11 @@ function Hero() {
             Learn the buttons
           </Btn>
           <VbLink
-            href={DEVICES["5"].path}
+            href={DEVICES["2"].path}
             className="vb-focus inline-flex items-center gap-2 rounded-md px-1 py-2 text-[15px] font-semibold text-[var(--tf-grape-ink)] no-underline hover:underline"
           >
-            <DeviceGlyph id="5" className="h-3.5 w-5" />
-            Got the one with five buttons?
+            <DeviceGlyph id="2" className="h-3.5 w-5" />
+            Got a tinyfun 2.0, with the cross?
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </VbLink>
         </div>
@@ -102,15 +102,15 @@ function Start() {
 function Buttons() {
   return (
     <section id="buttons" className="tf-sec mt-12 md:mt-14">
-      <Controller3 num={2} does={CONTROLLER} games={GAMES} />
+      <Controller1 num={2} does={CONTROLLER} games={GAMES} />
       <div className="mt-5 grid gap-5 rounded-xl border border-gray-200 bg-white p-[18px] md:grid-cols-2 md:gap-10 md:px-6">
         <div>
           <p className="vb-mono mb-3 text-[11.5px] font-medium uppercase tracking-[1.3px] text-[var(--vb-yellow-ink)]">picking a game</p>
-          <MoveList moves={MENU_MOVES} device="3" />
+          <MoveList moves={MENU_MOVES} device="1" />
         </div>
         <div>
           <p className="vb-mono mb-3 text-[11.5px] font-medium uppercase tracking-[1.3px] text-[var(--vb-yellow-ink)]">in a game</p>
-          <MoveList moves={GAME_MOVES} device="3" />
+          <MoveList moves={GAME_MOVES} device="1" />
         </div>
       </div>
       <div className="mt-4 rounded-xl border border-gray-200 bg-white p-[18px] md:px-6">
@@ -125,7 +125,7 @@ function Games() {
     <section id="games" className="tf-sec mt-12 md:mt-14">
       <SectionHeading num={3}>The games</SectionHeading>
       <Lead>Tap a game to see its buttons. Forgot on the go? Hold OK on its card and tinyfun tells you.</Lead>
-      <GameGrid games={GAMES} device="3" />
+      <GameGrid games={GAMES} device="1" />
     </section>
   );
 }
@@ -156,9 +156,9 @@ function Update() {
   );
 }
 
-export default function TinyFun3() {
+export default function TinyFun1() {
   useHashScroll();
-  useEffect(() => rememberDevice("3"), []);
+  useEffect(() => rememberDevice("1"), []);
   return (
     <>
       <SEO />
@@ -173,9 +173,9 @@ export default function TinyFun3() {
         <MoreLinks
           links={[
             {
-              href: DEVICES["5"].path,
-              icon: <DeviceGlyph id="5" className="h-5 w-7 text-[var(--tf-grape)]" />,
-              t: "The five-button tinyfun",
+              href: DEVICES["2"].path,
+              icon: <DeviceGlyph id="2" className="h-5 w-7 text-[var(--tf-grape)]" />,
+              t: "tinyfun 2.0",
               d: "A cross, an OK button, nine games and sound.",
             },
             {

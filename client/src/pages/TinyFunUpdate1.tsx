@@ -8,10 +8,10 @@ import { Callout, Code, Eyebrow, Lead, NumBadge, Rich, SectionHeading } from "@/
 import { FixList, SubHead } from "@/components/tinyradar/kit/bits";
 import { DeviceChip } from "@/components/tinyfun/Keys";
 import { MANIFEST_URL, type Manifest } from "@/content/tinyfun";
-import { UPDATE_AFTER, UPDATE_FIXES, UPDATE_SAFE, UPDATE_STEPS } from "@/content/tinyfun3";
+import { UPDATE_AFTER, UPDATE_FIXES, UPDATE_SAFE, UPDATE_STEPS } from "@/content/tinyfun1";
 import { formatSize } from "@/lib/vizbot";
 
-// /tinyfun/3/update: updates for the three-button tinyfun (it was /tinyfun/update
+// /tinyfun/1/update: updates for the three-button tinyfun (it was /tinyfun/update
 // until the five-button arrived; that URL is now a chooser). tinyfun has no internet: the phone downloads the .bin here
 // first, then joins tinyfun's own hotspot and uploads it to the console's page
 // at 192.168.4.1 (tinyfun/OtaMode.cpp in the kFun repo). The private GitHub
@@ -55,9 +55,9 @@ function Head({ m }: { m: Manifest | null | undefined }) {
     <div className="flex flex-col items-start gap-2.5 bg-[#0e1014] p-[18px] text-white md:flex-row md:items-center md:justify-between md:gap-4 md:px-[26px] md:py-5">
       <div className="flex flex-wrap items-center gap-3.5">
         <span className="vb-mono rounded-full bg-[var(--vb-yellow)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[1.2px] text-[#0a0a0a]">
-          {m ? "latest" : "coming soon"}
+          {m ? "newest version" : "coming soon"}
         </span>
-        <span className="font-slackey text-[28px] leading-none md:text-[32px]">{m ? `v${m.version}` : "tinyfun update"}</span>
+        <span className="font-slackey text-[28px] leading-none md:text-[32px]">{m ? m.version : "tinyfun update"}</span>
         {m?.notes ? <span className="text-[15px] text-gray-300 md:text-[17px]">{m.notes}</span> : null}
       </div>
     </div>
@@ -103,7 +103,7 @@ function FilePanel({ m, state }: { m: Manifest | null | undefined; state: "loadi
       {label}
       <a href={href} className="vb-btn vb-btn-primary vb-btn-big vb-focus" download>
         <Download className="h-5 w-5 flex-none" strokeWidth={2.2} aria-hidden="true" />
-        <span>Download v{m.version}</span>
+        <span>Download version {m.version}</span>
       </a>
       <div className="mt-2.5 flex items-center justify-between gap-2.5">
         <span className="vb-mono break-all text-[13px] text-gray-900">{b.url}</span>
@@ -114,7 +114,7 @@ function FilePanel({ m, state }: { m: Manifest | null | undefined; state: "loadi
         Download it on the phone you'll use for the next part.
       </p>
       <p className="mt-1.5 text-[13.5px] leading-normal text-gray-700">
-        For the <b className="font-bold text-gray-900">three-button</b> tinyfun only.
+        For <b className="font-bold text-gray-900">tinyfun 1.0</b> only.
       </p>
     </div>
   );
@@ -178,7 +178,7 @@ function Wrong() {
   );
 }
 
-export default function TinyFunUpdate3() {
+export default function TinyFunUpdate1() {
   useHashScroll();
   return (
     <>
@@ -186,11 +186,11 @@ export default function TinyFunUpdate3() {
       <TinyFunShell>
         <section className="border-b border-gray-200 pb-7 md:pb-9">
           <div className="mb-4">
-            <DeviceChip id="3" label="L · OK · R" />
+            <DeviceChip id="1" label="L · OK · R" />
           </div>
-          <Eyebrow>updates · tinyfun · three buttons</Eyebrow>
+          <Eyebrow>updates · tinyfun 1.0</Eyebrow>
           <h1 className="mb-3.5 font-slackey text-[34px] font-normal leading-[1.08] md:text-[46px]">
-            Keep your three-button tinyfun up to date.
+            Keep your tinyfun 1.0 up to date.
           </h1>
           <p className="max-w-[56ch] text-base leading-relaxed text-gray-700 md:text-[17px]">
             tinyfun has no internet. Your phone gets the new version first, then hands it to tinyfun over tinyfun's own

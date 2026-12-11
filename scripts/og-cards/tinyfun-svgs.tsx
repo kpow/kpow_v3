@@ -1,9 +1,9 @@
 // Copies the tinyfun drawings (client/src/components/tinyfun/DeviceArt.tsx)
-// into cards.html as plain SVG, for the drawn share cards (tinyfun, tinyfun5).
+// into cards.html as plain SVG, for the drawn share cards (tinyfun, tinyfun2).
 // Run it after changing the drawings, then redo those cards:
 //
 //   npx tsx scripts/og-cards/tinyfun-svgs.tsx
-//   node scripts/og-cards/serve.mjs   ->  http://localhost:5199/?only=tinyfun5 (and ?only=tinyfun)
+//   node scripts/og-cards/serve.mjs   ->  http://localhost:5199/?only=tinyfun2 (and ?only=tinyfun)
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 // the app's tsconfig keeps JSX for Vite, so tsx compiles it to React.createElement
 (globalThis as { React?: typeof React }).React = React;
-const { TinyFun3, TinyFun5 } = await import("../../client/src/components/tinyfun/DeviceArt");
+const { Art1, Art2 } = await import("../../client/src/components/tinyfun/DeviceArt");
 
 // what tinyfun.css does on the page, inlined (an <img> SVG has no page CSS)
 const STYLE = "<style>.ring{fill:none;stroke:none}.hit{fill:transparent}</style>";
@@ -22,8 +22,8 @@ const svg = (el: React.ReactElement, w: number, h: number) =>
     .replace(/(<svg[^>]*>)/, `$1${STYLE}`);
 
 const svgs = {
-  tf3: svg(React.createElement(TinyFun3, { screen: { kind: "off" }, label: "" }), 200, 274),
-  tf5: svg(React.createElement(TinyFun5, { screen: { kind: "off" }, label: "" }), 200, 356),
+  tf1: svg(React.createElement(Art1, { screen: { kind: "off" }, label: "" }), 200, 274),
+  tf2: svg(React.createElement(Art2, { screen: { kind: "off" }, label: "" }), 200, 356),
 };
 
 const file = join(dirname(fileURLToPath(import.meta.url)), "cards.html");

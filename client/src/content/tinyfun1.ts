@@ -1,4 +1,4 @@
-// tinyfun · three buttons (/tinyfun/3 and /tinyfun/3/update).
+// tinyfun · three buttons (/tinyfun/1 and /tinyfun/1/update).
 //
 // Source: kFun repo, branch tinyfun-v2 @ 7d1dd78 = tag tinyfun-v1.0.0 (the
 // release kpow.xyz serves): common/engine/Registry.cpp (the game list and each
@@ -169,7 +169,7 @@ export const FIXES: Fix[] = [
   { q: "Still stuck?", a: "Ask the person who gave it to you. Every tinyfun is built by hand." },
 ];
 
-// ------------------------------------------------------------------ update (/tinyfun/3/update)
+// ------------------------------------------------------------------ update (/tinyfun/1/update)
 
 /** The phone steps (tinyfun/OtaMode.cpp). {file} is the .bin's name. */
 export const UPDATE_STEPS: string[] = [

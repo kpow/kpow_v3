@@ -3,23 +3,23 @@ import { SEO } from "@/components/global/SEO";
 import { TinyFunShell } from "@/components/tinyfun/TinyFunShell";
 import { Bullets } from "@/components/labz/bits";
 import { Callout, Eyebrow, SectionHeading } from "@/components/vizbot/bits";
-import { TinyFun5 } from "@/components/tinyfun/DeviceArt";
+import { Art2 } from "@/components/tinyfun/DeviceArt";
 import { DeviceChip, Keys } from "@/components/tinyfun/Keys";
 import { Steps } from "@/components/tinyfun/PageBits";
-import { GAMES, UPDATE_NONE, UPDATE_NOTES, UPDATE_STEPS, UPDATE_WARNING } from "@/content/tinyfun5";
+import { GAMES, UPDATE_NONE, UPDATE_NOTES, UPDATE_STEPS, UPDATE_WARNING } from "@/content/tinyfun2";
 
-// /tinyfun/5/update. There is no five-button update file yet (the release
+// /tinyfun/2/update. There is no five-button update file yet (the release
 // workflow only builds the three-button), so this page says so kindly, warns
 // off the three-button file, and shows how an update will go. No download
 // here on purpose: the owner's pick.
 
 const slots = {
-  left: <Keys text="left" device="5" className="mx-0.5 align-middle" />,
-  up: <Keys text="up" device="5" className="mx-0.5 align-middle" />,
-  ok: <Keys text="OK" device="5" className="mx-0.5 align-middle" />,
+  left: <Keys text="left" device="2" className="mx-0.5 align-middle" />,
+  up: <Keys text="up" device="2" className="mx-0.5 align-middle" />,
+  ok: <Keys text="OK" device="2" className="mx-0.5 align-middle" />,
 };
 
-export default function TinyFunUpdate5() {
+export default function TinyFunUpdate2() {
   return (
     <>
       <SEO />
@@ -27,9 +27,9 @@ export default function TinyFunUpdate5() {
         <section className="grid items-center gap-6 rounded-2xl border border-[var(--tf-grape-line)] bg-[var(--tf-grape-tint)] p-5 md:grid-cols-[minmax(0,1fr)_200px] md:gap-10 md:p-9">
           <div className="min-w-0">
             <div className="mb-4">
-              <DeviceChip id="5" label="cross + OK" />
+              <DeviceChip id="2" label="cross + OK" />
             </div>
-            <Eyebrow className="text-[var(--tf-grape-ink)]">updates · tinyfun · five buttons</Eyebrow>
+            <Eyebrow className="text-[var(--tf-grape-ink)]">updates · tinyfun 2.0</Eyebrow>
             <h1 className="mb-3.5 font-slackey text-[34px] font-normal leading-[1.08] md:text-[46px]">Your tinyfun is up to date.</h1>
             <p className="m-0 flex max-w-[52ch] items-start gap-2.5 text-base leading-relaxed text-gray-700 md:text-[17px]">
               <CheckCircle2 className="mt-1 h-5 w-5 flex-none text-[var(--tf-grape)]" aria-hidden="true" />
@@ -37,12 +37,12 @@ export default function TinyFunUpdate5() {
             </p>
           </div>
           <div className="mx-auto hidden w-[180px] md:block">
-            <TinyFun5 screen={{ kind: "card", game: GAMES[0] }} label="" />
+            <Art2 screen={{ kind: "card", game: GAMES[0] }} label="" />
           </div>
         </section>
 
         <Callout kind="warn" className="mt-5 text-[15px]">
-          <b className="font-bold">{UPDATE_WARNING}</b> The three-button update is only for the one with L, OK and R in a row.
+          <b className="font-bold">{UPDATE_WARNING}</b> The tinyfun 1.0 update is only for the one with L, OK and R in a row.
         </Callout>
 
         <section className="mt-12 md:mt-14">

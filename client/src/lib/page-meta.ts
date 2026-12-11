@@ -49,11 +49,11 @@ export const CARDS = {
   vizmac: card("vizmac", "vizMac: a lit keyboard and the desk controller showing Now Playing"),
   labz: card("8x8", "8x8 labz: a handheld for drawing 8×8 pixel icons, with its LED matrix lit"),
   tinyradar: card("tinyradar", "tinyradar: a small black cabinet with a round radar screen showing planes, and a green range button"),
-  // The three-button tinyfun: a build-log photo (scripts/og-cards can make a proper 1200x630 one).
-  tinyfun: { src: "/buildlog/kfun/media/tinyfun-v2-three.jpg", w: 1600, h: 1200, alt: "Three tinyfun handhelds: a little screen over three buttons" },
-  // Drawn, not photographed: there's no finished photo of the five-button yet.
-  tinyfunBoth: card("tinyfun", "The two tinyfuns, drawn side by side: a lime one with three buttons and a purple one with a cross and an OK button"),
-  tinyfun5: card("tinyfun5", "The five-button tinyfun, drawn: a purple handheld with a lime top, a square screen, a cross and a round OK button"),
+  // tinyfun 1.0: a build-log photo (scripts/og-cards can make a proper 1200x630 one).
+  tinyfun: { src: "/buildlog/kfun/media/tinyfun-v2-three.jpg", w: 1600, h: 1200, alt: "Three tinyfun 1.0 handhelds: a little screen over L, OK and R buttons" },
+  // Drawn, not photographed: there's no finished photo of tinyfun 2.0 yet.
+  tinyfunBoth: card("tinyfun", "tinyfun 1.0 and tinyfun 2.0, drawn side by side: a lime one with L, OK and R buttons and a purple one with a cross and an OK button"),
+  tinyfun2: card("tinyfun2", "tinyfun 2.0, drawn: a purple handheld with a lime top, a square screen, a cross and a round OK button"),
   led: card("led", "LED art: pixel grids running WLED"),
   shows: card("shows", "k-shows: concert clips"),
   phashboard: card("phashboard", "phashboard: Phish shows and PhantasyFish games"),
@@ -192,33 +192,33 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
   ),
   "/tinyfun": page(
     "tinyfun: tiny game consoles",
-    "Which tinyfun do you have? Guides for the three-button and five-button tinyfun: turning it on, charging, the buttons, every game and updates.",
+    "Which tinyfun do you have? Guides for tinyfun 1.0 and tinyfun 2.0: turning it on, charging, the buttons, every game and updates.",
     CARDS.tinyfunBoth,
   ),
-  "/tinyfun/3": page(
-    "tinyfun: six games in your pocket",
-    "How to use tinyfun, the tiny three-button game console: turning it on, the buttons, and how to play Tetris, Breakout, Snake, Invaders, SkyGrid and Backgammon.",
+  "/tinyfun/1": page(
+    "tinyfun 1.0: six games in your pocket",
+    "How to use tinyfun 1.0, the tiny game console with L, OK and R buttons: turning it on, the buttons, and how to play Tetris, Breakout, Snake, Invaders, SkyGrid and Backgammon.",
     CARDS.tinyfun,
   ),
-  "/tinyfun/5": page(
-    "tinyfun five-button: nine games and a speaker",
-    "How to use the five-button tinyfun: turning it on, charging, the cross and OK buttons, settings, and how to play all nine games.",
-    CARDS.tinyfun5,
+  "/tinyfun/2": page(
+    "tinyfun 2.0: nine games and a speaker",
+    "How to use tinyfun 2.0: turning it on, charging, the cross and OK buttons, settings, and how to play all nine games.",
+    CARDS.tinyfun2,
   ),
   "/tinyfun/update": page(
     "tinyfun updates",
-    "Which tinyfun are you updating? Each one has its own update: pick the three-button or the five-button tinyfun.",
+    "Which tinyfun are you updating? Each one has its own update: pick tinyfun 1.0 or tinyfun 2.0.",
     CARDS.tinyfunBoth,
   ),
-  "/tinyfun/3/update": page(
-    "tinyfun three-button updates",
-    "The newest version for the three-button tinyfun, and how to put it on from a phone over tinyfun's own Wi-Fi in about 2 minutes.",
+  "/tinyfun/1/update": page(
+    "tinyfun 1.0 updates",
+    "The newest software for tinyfun 1.0, and how to put it on from a phone over tinyfun's own Wi-Fi in about 2 minutes.",
     CARDS.tinyfun,
   ),
-  "/tinyfun/5/update": page(
-    "tinyfun five-button updates",
-    "Your five-button tinyfun is up to date: there's nothing to download yet. How updates will work, and why the three-button file won't.",
-    CARDS.tinyfun5,
+  "/tinyfun/2/update": page(
+    "tinyfun 2.0 updates",
+    "Your tinyfun 2.0 is up to date: there's nothing to download yet. How updates will work, and why the tinyfun 1.0 file won't.",
+    CARDS.tinyfun2,
   ),
   "/tinyfun/build": page(
     "building the tinyfun M1",
@@ -275,6 +275,18 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
   ),
   "/auth": page("sign in", "Sign in to kpow.xyz.", CARDS.home, { noindex: true }),
 };
+
+// The device pages' URLs before the 1.0 / 2.0 names (pages/TinyFunRedirect.tsx
+// forwards them in the browser). Crawlers get the new page's card and canonical.
+for (const [old, now] of [
+  ["/tinyfun/3", "/tinyfun/1"],
+  ["/tinyfun/5", "/tinyfun/2"],
+  ["/tinyfun/3/update", "/tinyfun/1/update"],
+  ["/tinyfun/5/update", "/tinyfun/2/update"],
+] as const) {
+  STATIC_PAGES[old] = { ...STATIC_PAGES[now], path: now };
+}
+
 
 export const PHASHBOARD_TABS: Record<string, string> = {
   phantasy: "PhantasyFish",

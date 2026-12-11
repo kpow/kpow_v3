@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
 import type { GameCard } from "@/content/tinyfun";
 import { GAME_ICON } from "./GameIcon";
 
-export type Part3 = "l" | "ok" | "r" | "screen" | "switch" | "usb";
-export type Part5 = "up" | "down" | "left" | "right" | "ok" | "screen" | "switch" | "usb";
+export type Part1 = "l" | "ok" | "r" | "screen" | "switch" | "usb";
+export type Part2 = "up" | "down" | "left" | "right" | "ok" | "screen" | "switch" | "usb";
 
 export type Screen =
   | { kind: "title" }
@@ -169,10 +169,10 @@ function ScreenContent({ screen, x, y, s, uid }: { screen: Screen; x: number; y:
 
 // ------------------------------------------------------------------ three buttons
 
-export function TinyFun3(a: ArtProps<Part3>) {
+export function Art1(a: ArtProps<Part1>) {
   const uid = useUid();
   const screen = a.screen ?? { kind: "title" };
-  const key = (p: Part3, cx: number) => (
+  const key = (p: Part1, cx: number) => (
     <g {...partProps(p, a)} key={p}>
       <circle className="ring" cx={cx} cy={170} r={19} />
       <rect x={cx - 13} y={160} width={26} height={22} rx={6} fill="#1b1d21" />
@@ -187,7 +187,7 @@ export function TinyFun3(a: ArtProps<Part3>) {
       {...a11y(a)}
       aria-label={
         a.label ||
-        "The three-button tinyfun from the front: a square screen, three buttons in a row under it, a switch on the right side and a USB-C port at the bottom"
+        "tinyfun 1.0 from the front: a square screen, three buttons in a row under it, a switch on the right side and a USB-C port at the bottom"
       }
     >
       <defs>
@@ -233,10 +233,10 @@ const CX = 80;
 const CY = 247;
 const ARM = "M71 214.5h18q2.5 0 2.5 2.5v12.5l-11.5 9-11.5-9V217q0-2.5 2.5-2.5z";
 
-export function TinyFun5(a: ArtProps<Part5>) {
+export function Art2(a: ArtProps<Part2>) {
   const uid = useUid();
   const screen = a.screen ?? { kind: "title" };
-  const arm = (p: Part5, rot: number): ReactNode => (
+  const arm = (p: Part2, rot: number): ReactNode => (
     <g {...partProps(p, a)} key={p}>
       <g transform={`rotate(${rot} ${CX} ${CY})`}>
         <circle className="ring" cx={CX} cy={CY - 21} r={16} />
@@ -253,7 +253,7 @@ export function TinyFun5(a: ArtProps<Part5>) {
       {...a11y(a)}
       aria-label={
         a.label ||
-        "The five-button tinyfun from the front: a square screen in a lime top, a cross of four arrow buttons with a round OK button beside it, a switch on the right side and a USB-C port between its two feet"
+        "tinyfun 2.0 from the front: a square screen in a lime top, a cross of four arrow buttons with a round OK button beside it, a switch on the right side and a USB-C port between its two feet"
       }
     >
       <defs>
@@ -324,6 +324,6 @@ export function TinyFun5(a: ArtProps<Part5>) {
 }
 
 /** Either drawing, by device. */
-export function DeviceArt({ id, ...rest }: { id: "3" | "5" } & ArtProps<string>) {
-  return id === "3" ? <TinyFun3 {...(rest as ArtProps<Part3>)} /> : <TinyFun5 {...(rest as ArtProps<Part5>)} />;
+export function DeviceArt({ id, ...rest }: { id: "1" | "2" } & ArtProps<string>) {
+  return id === "1" ? <Art1 {...(rest as ArtProps<Part1>)} /> : <Art2 {...(rest as ArtProps<Part2>)} />;
 }

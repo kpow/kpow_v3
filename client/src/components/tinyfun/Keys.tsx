@@ -50,7 +50,7 @@ export function HoldMark({ className }: { className?: string }) {
 
 /** Which tinyfun: three buttons in a row, or a cross and a dot. */
 export function DeviceGlyph({ id, className }: { id: DeviceId; className?: string }) {
-  return id === "3" ? (
+  return id === "1" ? (
     <svg viewBox="0 0 22 16" className={className} aria-hidden="true" fill="currentColor">
       <rect x="1" y="5" width="5.2" height="6" rx="1.6" />
       <rect x="8.4" y="5" width="5.2" height="6" rx="1.6" />
@@ -68,9 +68,9 @@ export function DeviceGlyph({ id, className }: { id: DeviceId; className?: strin
 /** The device mark as a chip: says which tinyfun a tip is for. */
 export function DeviceChip({ id, label, small = false, className }: { id: DeviceId; label?: string; small?: boolean; className?: string }) {
   return (
-    <span className={cn("tf-chip", id === "3" ? "tf-d3" : "tf-d5", small && "tf-sm", className)}>
+    <span className={cn("tf-chip", id === "1" ? "tf-d1" : "tf-d2", small && "tf-sm", className)}>
       <DeviceGlyph id={id} />
-      {label ?? (id === "3" ? "3-button" : "5-button")}
+      {label ?? (id === "1" ? "tinyfun 1.0" : "tinyfun 2.0")}
     </span>
   );
 }
@@ -86,7 +86,7 @@ export function KeyCap({ k, large = false, device }: { k: string; large?: boolea
       </span>
     );
   }
-  return <span className={cn("tf-key", lg, k === "OK" && device === "5" && "tf-ok5")}>{k}</span>;
+  return <span className={cn("tf-key", lg, k === "OK" && device === "2" && "tf-ok5")}>{k}</span>;
 }
 
 const CAPS = new Set(["L", "R", "OK", ...Object.keys(PAD_NAME)]);

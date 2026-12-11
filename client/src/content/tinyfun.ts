@@ -1,16 +1,22 @@
 // What the two tinyfuns share: the devices themselves, links, photos, the
 // types the guides use, and the update plumbing. Each device's own facts live
-// next to this file: tinyfun3.ts (three buttons) and tinyfun5.ts (five).
+// next to this file: tinyfun1.ts (three buttons) and tinyfun2.ts (five).
 //
 // The readers are kids and friends who got one as a gift, so: few words, no
-// jargon. Never "firmware", "OTA" or "M1" in visitor copy: say "update" and
-// "five-button tinyfun".
+// jargon. Never "firmware", "OTA" or "M1" in visitor copy: say "update".
+//
+// Names (owner's pick, Dec 2026): tinyfun 1.0 = the three-button one (L · OK · R),
+// tinyfun 2.0 = the five-button one (cross + OK). Never "3"/"5" or "3-button" as
+// a name in visitor copy; describing the buttons is fine where it helps someone
+// tell them apart. Ids, files and routes follow the names: "1" / "2",
+// tinyfun1.ts / tinyfun2.ts, /tinyfun/1 and /tinyfun/2 (old /tinyfun/3 and
+// /tinyfun/5 links redirect, see pages/TinyFunRedirect.tsx).
 //
 // Sources: the kFun repo (private, kpow/kfun).
 //   three buttons: branch tinyfun-v2 @ 7d1dd78 = tag tinyfun-v1.0.0, the release
 //                  kpow.xyz serves (firmware/tinyfun/manifest.json).
 //   five buttons:  branch tinyfun-proto @ cd68d30, env m1. Its games are still
-//                  in revision rounds, so check tinyfun5.ts against proto HEAD
+//                  in revision rounds, so check tinyfun2.ts against proto HEAD
 //                  before the next change.
 // Full fact sheet with file-by-file citations:
 // docs/comps/tinyfun-section/CONTENT-PROPOSAL.md (in the main checkout).
@@ -41,16 +47,16 @@ export const HOTSPOT_IP = "192.168.4.1";
 
 // ------------------------------------------------------------------ the two devices
 
-export type DeviceId = "3" | "5";
+export type DeviceId = "1" | "2";
 
 export interface Device {
   id: DeviceId;
-  /** "tinyfun · three buttons" */
+  /** "tinyfun 1.0": the name */
   title: string;
-  /** "three buttons" */
-  name: string;
-  /** "3-button", for tabs and chips */
+  /** "1.0": the version part of the name, for the picker numeral and phone tabs */
   short: string;
+  /** How you tell it apart, in a few words: "L, OK and R in a row" */
+  keysWords: string;
   path: string;
   updatePath: string;
   /** One line for the picker cards */
@@ -60,39 +66,39 @@ export interface Device {
 }
 
 export const DEVICES: Record<DeviceId, Device> = {
-  "3": {
-    id: "3",
-    title: "tinyfun · three buttons",
-    name: "three buttons",
-    short: "3-button",
-    path: "/tinyfun/3",
-    updatePath: "/tinyfun/3/update",
+  "1": {
+    id: "1",
+    title: "tinyfun 1.0",
+    short: "1.0",
+    keysWords: "L, OK and R in a row",
+    path: "/tinyfun/1",
+    updatePath: "/tinyfun/1/update",
     blurb: "L, OK and R in a row. Six games.",
     keysLine: "L · OK · R",
   },
-  "5": {
-    id: "5",
-    title: "tinyfun · five buttons",
-    name: "five buttons",
-    short: "5-button",
-    path: "/tinyfun/5",
-    updatePath: "/tinyfun/5/update",
+  "2": {
+    id: "2",
+    title: "tinyfun 2.0",
+    short: "2.0",
+    keysWords: "a cross and an OK button",
+    path: "/tinyfun/2",
+    updatePath: "/tinyfun/2/update",
     blurb: "A cross and an OK button. Nine games, and it plays sound.",
     keysLine: "cross + OK",
   },
 };
 
-/** /tinyfun: true on both, no device needed. `d3`/`d5` are Rich text with <Keys> strings in {keys}. */
-export const TRUE_FOR_BOTH: { title: string; part: "switch" | "usb" | "quit"; d3: string; d5: string; k3?: string; k5?: string }[] = [
-  { title: "The switch is on the right side", part: "switch", d3: "Flip it to switch on.", d5: "Slide it up, toward the screen." },
-  { title: "Charge it with USB-C, at the bottom", part: "usb", d3: "The port at the bottom.", d5: "The port between the two feet." },
+/** /tinyfun: true on both, no device needed. `d1`/`d2` are Rich text with <Keys> strings in {keys}. */
+export const TRUE_FOR_BOTH: { title: string; part: "switch" | "usb" | "quit"; d1: string; d2: string; k1?: string; k2?: string }[] = [
+  { title: "The switch is on the right side", part: "switch", d1: "Flip it to switch on.", d2: "Slide it up, toward the screen." },
+  { title: "Charge it with USB-C, at the bottom", part: "usb", d1: "The port at the bottom.", d2: "The port between the two feet." },
   {
     title: "Hold left + right to get back to the games",
     part: "quit",
-    d3: "{keys} until the ring fills.",
-    d5: "{keys} until the ring fills.",
-    k3: "hold L + R",
-    k5: "hold left + right",
+    d1: "{keys} until the ring fills.",
+    d2: "{keys} until the ring fills.",
+    k1: "hold L + R",
+    k2: "hold left + right",
   },
 ];
 
@@ -137,7 +143,7 @@ export type GameIconName =
 export interface GameCard {
   /** As on the card on tinyfun, in title case */
   name: string;
-  /** Anchor on the device page: /tinyfun/5#swarmfall */
+  /** Anchor on the device page: /tinyfun/2#swarmfall */
   slug: string;
   icon: GameIconName;
   /** The card's colour on the device */

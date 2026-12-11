@@ -2,32 +2,32 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { SEO } from "@/components/global/SEO";
 import { TinyFunShell } from "@/components/tinyfun/TinyFunShell";
-import { TinyFun3, TinyFun5 } from "@/components/tinyfun/DeviceArt";
+import { Art1, Art2 } from "@/components/tinyfun/DeviceArt";
 import { DeviceChip } from "@/components/tinyfun/Keys";
 import { DEVICES, type DeviceId } from "@/content/tinyfun";
 
 // /tinyfun/update: which tinyfun are you updating? Each has its own update
 // file and the wrong one won't work, so this page only points the way:
-// /tinyfun/3/update (the download) or /tinyfun/5/update (nothing yet).
+// /tinyfun/1/update (the download) or /tinyfun/2/update (nothing yet).
 
 function Choice({ id }: { id: DeviceId }) {
   const d = DEVICES[id];
-  const five = id === "5";
+  const five = id === "2";
   return (
-    <Link href={d.updatePath} className={`tf-pcard ${five ? "tf-d5" : "tf-d3"} no-underline`}>
+    <Link href={d.updatePath} className={`tf-pcard ${five ? "tf-d2" : "tf-d1"} no-underline`}>
       <span className="flex h-[136px] items-end justify-center md:h-[196px]">
         <span className={`block ${five ? "h-full" : "h-[80%]"}`}>
         {five ? (
-          <TinyFun5 hl={["up", "down", "left", "right", "ok"]} screen={{ kind: "off" }} label="" />
+          <Art2 hl={["up", "down", "left", "right", "ok"]} screen={{ kind: "off" }} label="" />
         ) : (
-          <TinyFun3 hl={["l", "ok", "r"]} screen={{ kind: "off" }} label="" />
+          <Art1 hl={["l", "ok", "r"]} screen={{ kind: "off" }} label="" />
         )}
         </span>
       </span>
       <span className="mt-3">
         <DeviceChip id={id} label={d.keysLine} small />
       </span>
-      <span className="mt-2.5 block text-center font-slackey text-[20px] leading-tight md:text-[26px]">{five ? "Five buttons" : "Three buttons"}</span>
+      <span className="mt-2.5 block text-center font-slackey text-[22px] leading-tight md:text-[28px]">{d.title}</span>
       <span className="mb-4 mt-1.5 block text-center text-[13px] leading-snug text-gray-300 md:text-[15px]">
         {five ? "Nothing to download yet." : "Get the newest version."}
       </span>
@@ -54,12 +54,12 @@ export default function TinyFunUpdate() {
               Each one has its own update. The wrong one won't work on yours.
             </p>
             <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2.5 md:gap-6">
-              <Choice id="3" />
-              <Choice id="5" />
+              <Choice id="1" />
+              <Choice id="2" />
             </div>
           </div>
         </section>
-        <p className="mt-5 text-center text-[14px] text-gray-500">Not sure which one? Count the buttons under the screen.</p>
+        <p className="mt-5 text-center text-[14px] text-gray-500">Not sure which one? Look under the screen: L, OK and R is tinyfun 1.0, a cross is tinyfun 2.0.</p>
       </TinyFunShell>
     </>
   );

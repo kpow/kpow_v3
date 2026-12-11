@@ -43,10 +43,11 @@ import TinyRadarUse from "@/pages/TinyRadarUse";
 import TinyRadarUpdate from "@/pages/TinyRadarUpdate";
 import TinyFun from "@/pages/TinyFun";
 import TinyFunUpdate from "@/pages/TinyFunUpdate";
-import TinyFun3 from "@/pages/TinyFun3";
-import TinyFun5 from "@/pages/TinyFun5";
-import TinyFunUpdate3 from "@/pages/TinyFunUpdate3";
-import TinyFunUpdate5 from "@/pages/TinyFunUpdate5";
+import TinyFun1 from "@/pages/TinyFun1";
+import TinyFun2 from "@/pages/TinyFun2";
+import TinyFunUpdate1 from "@/pages/TinyFunUpdate1";
+import TinyFunUpdate2 from "@/pages/TinyFunUpdate2";
+import TinyFunRedirect from "@/pages/TinyFunRedirect";
 import TinyFunBuild from "@/pages/TinyFunBuild";
 import VizMacController from "@/pages/VizMacController";
 
@@ -102,10 +103,15 @@ function Router() {
         <Route path="/tinyradar/update" component={TinyRadarUpdate} />
         <Route path="/tinyradar" component={TinyRadar} />
         <Route path="/plane-radar">{() => <Redirect to="/tinyradar" />}</Route>
-        <Route path="/tinyfun/3/update" component={TinyFunUpdate3} />
-        <Route path="/tinyfun/5/update" component={TinyFunUpdate5} />
-        <Route path="/tinyfun/3" component={TinyFun3} />
-        <Route path="/tinyfun/5" component={TinyFun5} />
+        <Route path="/tinyfun/1/update" component={TinyFunUpdate1} />
+        <Route path="/tinyfun/2/update" component={TinyFunUpdate2} />
+        <Route path="/tinyfun/1" component={TinyFun1} />
+        <Route path="/tinyfun/2" component={TinyFun2} />
+        {/* the old device URLs, from before the 1.0 / 2.0 names */}
+        <Route path="/tinyfun/3/update" component={TinyFunRedirect} />
+        <Route path="/tinyfun/5/update" component={TinyFunRedirect} />
+        <Route path="/tinyfun/3" component={TinyFunRedirect} />
+        <Route path="/tinyfun/5" component={TinyFunRedirect} />
         <Route path="/tinyfun/update" component={TinyFunUpdate} />
         <Route path="/tinyfun/build" component={TinyFunBuild} />
         <Route path="/tinyfun" component={TinyFun} />

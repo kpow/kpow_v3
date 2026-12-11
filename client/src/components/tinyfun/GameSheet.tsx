@@ -1,6 +1,6 @@
 // The games: a grid of cards, each opening a sheet with its buttons and how to
 // win. The sheet is a native <dialog> (focus trap, Esc, backdrop for free); on
-// phones it sits at the bottom like a sheet. /tinyfun/5#swarmfall opens it
+// phones it sits at the bottom like a sheet. /tinyfun/2#swarmfall opens it
 // straight away, and opening one puts its #slug in the address bar so it can
 // be shared.
 
@@ -27,7 +27,7 @@ export function GameGrid({ games, device }: { games: GameCard[]; device: DeviceI
     if (d && !d.open) d.showModal();
   }, []);
 
-  // a shared link: /tinyfun/5#tetrix
+  // a shared link: /tinyfun/2#tetrix
   useEffect(() => {
     const slug = decodeURIComponent(window.location.hash.slice(1));
     const g = games.find((x) => x.slug === slug);
@@ -65,7 +65,7 @@ export function GameGrid({ games, device }: { games: GameCard[]; device: DeviceI
                   <span className="vb-mono text-[11.5px] font-medium text-gray-600 underline decoration-gray-300 underline-offset-2 group-hover:decoration-gray-600">
                     how to play
                   </span>
-                  {g.only ? <DeviceChip id="5" label="only here" small /> : null}
+                  {g.only ? <DeviceChip id="2" label="only here" small /> : null}
                 </span>
               </button>
             </li>
@@ -114,7 +114,7 @@ export function GameGrid({ games, device }: { games: GameCard[]; device: DeviceI
               <MoveList moves={open.moves} device={device} narrow />
               <p className="m-0 rounded-xl bg-gray-50 p-3.5 text-[15px] leading-relaxed text-gray-700">{open.how}</p>
               <p className={cn("m-0 text-[13px] text-gray-500")}>
-                Forgot? On tinyfun, {device === "5" ? "press ▲ on the game's card" : "hold OK on the game's card"} to see this.
+                Forgot? On tinyfun, {device === "2" ? "press ▲ on the game's card" : "hold OK on the game's card"} to see this.
               </p>
             </div>
           </div>
