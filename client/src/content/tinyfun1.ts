@@ -80,7 +80,6 @@ export const GAMES: GameCard[] = [
   {
     name: "Tetris",
     slug: "tetris",
-    icon: "tetris",
     tint: "#00dce6",
     kind: "falling blocks",
     moves: [
@@ -93,7 +92,6 @@ export const GAMES: GameCard[] = [
   {
     name: "Breakout",
     slug: "breakout",
-    icon: "breakout",
     tint: "#ff9614",
     kind: "brick breaker",
     moves: [
@@ -105,7 +103,6 @@ export const GAMES: GameCard[] = [
   {
     name: "Snake",
     slug: "snake",
-    icon: "snake",
     tint: "#3cdc46",
     kind: "eat and grow",
     moves: [
@@ -117,7 +114,6 @@ export const GAMES: GameCard[] = [
   {
     name: "Invaders",
     slug: "invaders",
-    icon: "invaders",
     tint: "#e63cdc",
     kind: "space shooter",
     moves: [
@@ -129,7 +125,6 @@ export const GAMES: GameCard[] = [
   {
     name: "SkyGrid",
     slug: "skygrid",
-    icon: "skygrid",
     tint: "#00d2ff",
     kind: "flying",
     moves: [
@@ -142,7 +137,6 @@ export const GAMES: GameCard[] = [
   {
     name: "Backgammon",
     slug: "backgammon",
-    icon: "backgammon",
     tint: "#46dcff",
     kind: "against the computer",
     moves: [

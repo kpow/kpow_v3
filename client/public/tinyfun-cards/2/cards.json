@@ -1,0 +1,16 @@
+{
+  "screen": [240, 240],
+  "card": [240, 131],
+  "games": [
+    {"order": 0, "slug": "tetrix", "name": "TETRIX", "title": "Tetrix", "tint": "#00dfe7", "card": "tetrix.png", "screen": "tetrix-screen.png"},
+    {"order": 1, "slug": "breakout", "name": "BREAKOUT", "title": "Breakout", "tint": "#ff9610", "card": "breakout.png", "screen": "breakout-screen.png"},
+    {"order": 2, "slug": "snake", "name": "SNAKE", "title": "Snake", "tint": "#39df42", "card": "snake.png", "screen": "snake-screen.png"},
+    {"order": 3, "slug": "swarmfall", "name": "SWARMFALL", "title": "Swarmfall", "tint": "#ffcf42", "card": "swarmfall.png", "screen": "swarmfall-screen.png"},
+    {"order": 4, "slug": "skygrid", "name": "SKYGRID", "title": "SkyGrid", "tint": "#00d3ff", "card": "skygrid.png", "screen": "skygrid-screen.png"},
+    {"order": 5, "slug": "backgammon", "name": "BACKGAMMON", "title": "Backgammon", "tint": "#42dfff", "card": "backgammon.png", "screen": "backgammon-screen.png"},
+    {"order": 6, "slug": "splitcourt", "name": "SPLITCOURT", "title": "SplitCourt", "tint": "#846dff", "card": "splitcourt.png", "screen": "splitcourt-screen.png"},
+    {"order": 7, "slug": "prismworks", "name": "PRISMWORKS", "title": "Prismworks", "tint": "#7bdfff", "card": "prismworks.png", "screen": "prismworks-screen.png"},
+    {"order": 8, "slug": "tumblekeep", "name": "TUMBLEKEEP", "title": "Tumblekeep", "tint": "#ffbe7b", "card": "tumblekeep.png", "screen": "tumblekeep-screen.png"},
+    {"order": 9, "slug": "settings", "name": "SETTINGS", "title": "Settings", "tint": "#cecfe7", "card": "settings.png", "screen": "settings-screen.png"}
+  ]
+}

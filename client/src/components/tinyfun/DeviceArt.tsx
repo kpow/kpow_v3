@@ -11,8 +11,7 @@
 
 import { useId, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import type { GameCard } from "@/content/tinyfun";
-import { GAME_ICON } from "./GameIcon";
+import { gameShot, type DeviceId, type GameCard } from "@/content/tinyfun";
 
 export type Part1 = "l" | "ok" | "r" | "screen" | "switch" | "usb";
 export type Part2 = "up" | "down" | "left" | "right" | "ok" | "screen" | "switch" | "usb";
@@ -20,7 +19,7 @@ export type Part2 = "up" | "down" | "left" | "right" | "ok" | "screen" | "switch
 export type Screen =
   | { kind: "title" }
   | { kind: "off" }
-  | { kind: "card"; game: GameCard }
+  | { kind: "card"; game: GameCard; device: DeviceId }
   | { kind: "help"; game: GameCard }
   | { kind: "settings" };
 
@@ -94,23 +93,19 @@ function ScreenContent({ screen, x, y, s, uid }: { screen: Screen; x: number; y:
         <path d={`M${x} ${y + s * 0.62}L${x + s} ${y + s * 0.18}V${y}H${x}Z`} fill="#fff" opacity=".05" />
       </>
     );
-  if (screen.kind === "card") {
-    const g = screen.game;
-    const Icon = GAME_ICON[g.icon];
-    const band = s * 0.2;
+  if (screen.kind === "card")
+    // the real launcher screen (tools/cardshots), drawn pixel for pixel
     return (
-      <>
-        <rect x={x} y={y} width={s} height={s} fill="#07080f" />
-        <circle cx={cx} cy={y + s * 0.4} r={s * 0.32} fill={g.tint} opacity=".16" />
-        <Icon x={cx - s * 0.2} y={y + s * 0.2} width={s * 0.4} height={s * 0.4} color={g.tint} strokeWidth={2} aria-hidden="true" />
-        <rect x={x} y={y + s - band} width={s} height={band} fill="#05060a" opacity=".9" />
-        <rect x={x} y={y + s - band} width={s} height={1.4} fill={g.tint} />
-        <text x={cx} y={y + s - band * 0.32} textAnchor="middle" fontFamily="Slackey, sans-serif" fontSize={s * 0.115} fill={g.tint}>
-          {g.name}
-        </text>
-      </>
+      <image
+        href={gameShot(screen.device, screen.game.slug)}
+        x={x}
+        y={y}
+        width={s}
+        height={s}
+        preserveAspectRatio="none"
+        style={{ imageRendering: "pixelated" }}
+      />
     );
-  }
   if (screen.kind === "help") {
     const g = screen.game;
     return (

@@ -7,13 +7,30 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { DeviceId, GameCard } from "@/content/tinyfun";
-import { GAME_ICON } from "./GameIcon";
+import { gameShot, type DeviceId, type GameCard } from "@/content/tinyfun";
 import { DeviceChip, MoveList } from "./Keys";
 
 function setHash(slug: string | null) {
   const url = window.location.pathname + window.location.search + (slug ? "#" + slug : "");
   window.history.replaceState(window.history.state, "", url);
+}
+
+/** The game's real launcher screen, as the device draws it (tools/cardshots in the kFun repo). */
+function Shot({ device, g, className }: { device: DeviceId; g: GameCard; className?: string }) {
+  return (
+    <span className={cn("block overflow-hidden rounded-[10px] bg-[#050607] p-[5px] shadow-[0_0_0_1.5px_#0a0a0a]", className)}>
+      <img
+        src={gameShot(device, g.slug)}
+        alt={`${g.name} on the tinyfun ${device === "2" ? "2.0" : "1.0"} game menu`}
+        width={device === "2" ? 240 : 128}
+        height={device === "2" ? 240 : 128}
+        loading="lazy"
+        decoding="async"
+        className="block aspect-square h-auto w-full rounded-[5px]"
+        style={{ imageRendering: "pixelated" }}
+      />
+    </span>
+  );
 }
 
 export function GameGrid({ games, device }: { games: GameCard[]; device: DeviceId }) {
@@ -45,7 +62,6 @@ export function GameGrid({ games, device }: { games: GameCard[]; device: DeviceI
     <>
       <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 lg:grid-cols-5">
         {games.map((g) => {
-          const Icon = GAME_ICON[g.icon];
           return (
             <li key={g.slug} id={g.slug} className="tf-sec min-w-0">
               <button
@@ -54,9 +70,7 @@ export function GameGrid({ games, device }: { games: GameCard[]; device: DeviceI
                 aria-haspopup="dialog"
                 className="vb-focus group flex h-full w-full flex-col items-start gap-3 rounded-xl border border-gray-200 bg-white p-3 text-left transition-colors hover:border-gray-400 sm:p-4"
               >
-                <span className="tf-screen w-full max-w-[96px]" style={{ boxShadow: `0 0 0 1.5px #0a0a0a, inset 0 0 0 5px #15181c, inset 0 0 26px ${g.tint}33` }}>
-                  <Icon className="h-8 w-8" style={{ color: g.tint }} strokeWidth={2} aria-hidden="true" />
-                </span>
+                <Shot device={device} g={g} className="w-full" />
                 <span className="block min-w-0">
                   <span className="block break-words font-slackey text-[16px] leading-tight text-gray-900 sm:text-[19px]">{g.name}</span>
                   <span className="mt-0.5 block text-[13px] text-gray-500">{g.kind}</span>
@@ -88,12 +102,7 @@ export function GameGrid({ games, device }: { games: GameCard[]; device: DeviceI
         {open ? (
           <div className="tinyfun">
             <div className="flex items-center gap-4 border-b border-gray-100 p-4 sm:p-5">
-              <span className="tf-screen w-[64px] flex-none">
-                {(() => {
-                  const Icon = GAME_ICON[open.icon];
-                  return <Icon className="h-8 w-8" style={{ color: open.tint }} strokeWidth={2} aria-hidden="true" />;
-                })()}
-              </span>
+              <Shot device={device} g={open} className="w-[72px] flex-none" />
               <div className="min-w-0">
                 <h3 id="tf-sheet-title" className="m-0 font-slackey text-[26px] font-normal leading-tight">
                   {open.name}

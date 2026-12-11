@@ -29,9 +29,9 @@ interface Spec {
 function screenFor(spec: Spec, mode: string, part: string, index: number): Screen {
   if (mode === "settings") return { kind: "settings" };
   const g = spec.games[index];
-  if (part === "quit") return mode === "game" ? { kind: "card", game: g } : { kind: "title" };
+  if (part === "quit") return mode === "game" ? { kind: "card", game: g, device: spec.device } : { kind: "title" };
   if (mode === "menu" && part === "up") return { kind: "help", game: g };
-  return { kind: "card", game: g };
+  return { kind: "card", game: g, device: spec.device };
 }
 
 function Controller({ spec, title, intro, note, num }: { spec: Spec; title: string; intro: ReactNode; note?: ReactNode; num?: number }) {

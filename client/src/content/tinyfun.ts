@@ -127,25 +127,17 @@ export interface Fix {
   a: string;
 }
 
-/** Icon names for the game art (components/tinyfun/GameIcon.tsx). */
-export type GameIconName =
-  | "tetris"
-  | "breakout"
-  | "snake"
-  | "invaders"
-  | "swarmfall"
-  | "skygrid"
-  | "backgammon"
-  | "splitcourt"
-  | "prismworks"
-  | "tumblekeep";
+/** The real launcher screen for a game, rendered from the firmware's own drawing
+ * code by the kFun repo's tools/cardshots (re-run it whenever a card changes). */
+export function gameShot(device: DeviceId, slug: string) {
+  return `/tinyfun-cards/${device}/${slug}-screen@4x.png`;
+}
 
 export interface GameCard {
   /** As on the card on tinyfun, in title case */
   name: string;
   /** Anchor on the device page: /tinyfun/2#swarmfall */
   slug: string;
-  icon: GameIconName;
   /** The card's colour on the device */
   tint: string;
   /** A few words under the name: what kind of game */

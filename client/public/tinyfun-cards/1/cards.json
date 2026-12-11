@@ -1,0 +1,13 @@
+{
+  "screen": [128, 128],
+  "card": [128, 70],
+  "games": [
+    {"order": 0, "slug": "tetris", "name": "TETRIS", "title": "Tetris", "tint": "#00dfe7", "card": "tetris.png", "screen": "tetris-screen.png"},
+    {"order": 1, "slug": "breakout", "name": "BREAKOUT", "title": "Breakout", "tint": "#ff9610", "card": "breakout.png", "screen": "breakout-screen.png"},
+    {"order": 2, "slug": "snake", "name": "SNAKE", "title": "Snake", "tint": "#39df42", "card": "snake.png", "screen": "snake-screen.png"},
+    {"order": 3, "slug": "invaders", "name": "INVADERS", "title": "Invaders", "tint": "#e73cde", "card": "invaders.png", "screen": "invaders-screen.png"},
+    {"order": 4, "slug": "skygrid", "name": "SKYGRID", "title": "SkyGrid", "tint": "#00d3ff", "card": "skygrid.png", "screen": "skygrid-screen.png"},
+    {"order": 5, "slug": "backgammon", "name": "BACKGAMMON", "title": "Backgammon", "tint": "#42dfff", "card": "backgammon.png", "screen": "backgammon-screen.png"},
+    {"order": 6, "slug": "update", "name": "UPDATE", "title": "Update", "tint": "#00dfe7", "card": "update.png", "screen": "update-screen.png"}
+  ]
+}

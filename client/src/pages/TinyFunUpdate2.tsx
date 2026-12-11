@@ -37,7 +37,7 @@ export default function TinyFunUpdate2() {
             </p>
           </div>
           <div className="mx-auto hidden w-[180px] md:block">
-            <Art2 screen={{ kind: "card", game: GAMES[0] }} label="" />
+            <Art2 screen={{ kind: "card", game: GAMES[0], device: "2" }} label="" />
           </div>
         </section>
 

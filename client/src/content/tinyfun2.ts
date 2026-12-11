@@ -136,7 +136,6 @@ export const GAMES: GameCard[] = [
   {
     name: "Tetrix",
     slug: "tetrix",
-    icon: "tetris",
     tint: "#00dce6",
     kind: "falling blocks",
     moves: [
@@ -151,7 +150,6 @@ export const GAMES: GameCard[] = [
   {
     name: "Breakout",
     slug: "breakout",
-    icon: "breakout",
     tint: "#ff9614",
     kind: "brick breaker",
     moves: [
@@ -165,7 +163,6 @@ export const GAMES: GameCard[] = [
   {
     name: "Snake",
     slug: "snake",
-    icon: "snake",
     tint: "#3cdc46",
     kind: "eat and grow",
     moves: [
@@ -179,7 +176,6 @@ export const GAMES: GameCard[] = [
   {
     name: "Swarmfall",
     slug: "swarmfall",
-    icon: "swarmfall",
     tint: "#ffce40",
     kind: "space shooter",
     moves: [
@@ -193,7 +189,6 @@ export const GAMES: GameCard[] = [
   {
     name: "SkyGrid",
     slug: "skygrid",
-    icon: "skygrid",
     tint: "#00d2ff",
     kind: "flying",
     moves: [
@@ -207,7 +202,6 @@ export const GAMES: GameCard[] = [
   {
     name: "Backgammon",
     slug: "backgammon",
-    icon: "backgammon",
     tint: "#46dcff",
     kind: "against the computer",
     moves: [
@@ -224,7 +218,6 @@ export const GAMES: GameCard[] = [
   {
     name: "Splitcourt",
     slug: "splitcourt",
-    icon: "splitcourt",
     tint: "#826eff",
     kind: "paddle duel",
     only: true,
@@ -239,7 +232,6 @@ export const GAMES: GameCard[] = [
   {
     name: "Prismworks",
     slug: "prismworks",
-    icon: "prismworks",
     tint: "#78dcff",
     kind: "light puzzles",
     only: true,
@@ -254,7 +246,6 @@ export const GAMES: GameCard[] = [
   {
     name: "Tumblekeep",
     slug: "tumblekeep",
-    icon: "tumblekeep",
     tint: "#ffbe78",
     kind: "marble run",
     only: true,

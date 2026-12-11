@@ -55,7 +55,7 @@ function Hero() {
   return (
     <section className="grid items-center gap-6 rounded-2xl border border-[var(--tf-grape-line)] bg-[var(--tf-grape-tint)] p-5 md:grid-cols-[minmax(0,1fr)_260px] md:gap-10 md:p-9">
       <div className="min-w-0">
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-wrap-reverse items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="mb-4">
               <DeviceChip id="2" label={D.keysLine} />
@@ -64,7 +64,7 @@ function Hero() {
           </div>
           {/* phones: a small drawing up top, so a QR scan lands on "yes, this one" */}
           <div className="-mt-1 w-[72px] flex-none md:hidden">
-            <Drawing screen={{ kind: "card", game: GAMES[0] }} label="" />
+            <Drawing screen={{ kind: "card", game: GAMES[0], device: "2" }} label="" />
           </div>
         </div>
         <h1 className="mb-4 font-slackey text-[38px] font-normal leading-[1.05] tracking-tight md:text-[54px]">
@@ -89,7 +89,7 @@ function Hero() {
         </div>
       </div>
       <div className="mx-auto hidden w-[220px] md:block">
-        <Drawing hl={["ok"]} screen={{ kind: "card", game: GAMES[0] }} />
+        <Drawing hl={["ok"]} screen={{ kind: "card", game: GAMES[0], device: "2" }} />
       </div>
     </section>
   );
