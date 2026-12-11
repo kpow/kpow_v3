@@ -1,8 +1,10 @@
-/* tinyfun section (/tinyfun, /tinyfun/update). The shared building blocks come
-   from ../vizbot/vizbot.css, scoped to :is(.vizbot, .vizmac, .labz, .tinyradar,
-   .tinyfun). This file sets the same --vb-* variables to tinyfun's accent, the
-   lime of its case. Everything stays under .tinyfun, so the rest of kpow.xyz
-   keeps its blue. */
+/* tinyfun section (/tinyfun, /tinyfun/3, /tinyfun/5 and their updates). The
+   shared building blocks come from ../vizbot/vizbot.css, scoped to
+   :is(.vizbot, .vizmac, .labz, .tinyradar, .tinyfun). This file sets the same
+   --vb-* variables to tinyfun's accent, the lime of its case, plus the
+   five-button's own purple (--tf-grape*), used only to say "this is the
+   five-button". Everything stays under .tinyfun, so the rest of kpow.xyz keeps
+   its blue. Design: docs/comps/tinyfun-section/DESIGN-PROPOSAL.md (main checkout). */
 
 .tinyfun {
   --vb-yellow: #c8f02c;      /* the accent: fills only, always with ink text on it */
@@ -13,6 +15,13 @@
   --vb-ink: #0a0a0a;
   --vb-stage: #0e1014;
   --vb-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* the five-button's purple shell: identity only (its mark, card, page header) */
+  --tf-grape: #7646e8;       /* white text on it: 5.5:1 */
+  --tf-grape-soft: #a78bfa;  /* on the dark stage */
+  --tf-grape-ink: #4c1d95;   /* purple text on white: 10:1 */
+  --tf-grape-tint: #f5f3ff;
+  --tf-grape-line: #ddd6fe;
 
   color: var(--vb-ink);
 }
@@ -46,7 +55,9 @@
   background: radial-gradient(circle, #0a0a0a 42%, transparent 48%) 0 0 / 33.333% 100% repeat-x;
 }
 
-/* A key cap: L, OK, R. */
+/* ------------------------------------------------------------ key caps (Keys.tsx) */
+
+/* L, OK, R */
 .tinyfun .tf-key {
   display: inline-grid;
   place-items: center;
@@ -61,8 +72,20 @@
   color: #0a0a0a;
   white-space: nowrap;
 }
+.tinyfun .tf-key.tf-ok5 { border-radius: 999px; min-width: 34px; }
+/* a cap of the five-button cross: a white cap with the pressed arm(s) lit */
+.tinyfun .tf-key.tf-pad { width: 30px; min-width: 30px; padding: 0; background: #fff; }
+.tinyfun .tf-key.tf-pad svg { width: 21px; height: 21px; }
+.tinyfun .tf-key.tf-lg { height: 34px; min-width: 38px; font-size: 14px; border-radius: 9px; }
+.tinyfun .tf-key.tf-lg.tf-pad { width: 38px; }
+.tinyfun .tf-key.tf-lg.tf-pad svg { width: 27px; height: 27px; }
+.tinyfun .tf-hold { display: inline-flex; align-items: center; gap: 4px; font: 600 11px var(--vb-mono); text-transform: uppercase; letter-spacing: .06em; color: #4b5563; }
+.tinyfun .tf-hold svg { width: 14px; height: 14px; }
+.tinyfun .tf-dark .tf-hold { color: #aeb6c2; }
+.tinyfun .tf-kw { color: #6b7280; }
+.tinyfun .tf-dark .tf-kw { color: #9ca3af; }
 
-/* The 128x128 screen, for a game's card. */
+/* The little square screen, for a game's card. */
 .tinyfun .tf-screen {
   display: grid;
   place-items: center;
@@ -70,4 +93,89 @@
   border-radius: 10px;
   background: #050607;
   box-shadow: 0 0 0 1.5px #0a0a0a, inset 0 0 0 5px #15181c;
+}
+
+/* the device mark: three dots, or a cross and a dot */
+.tinyfun .tf-chip { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px 0 7px; border-radius: 999px; border: 1.5px solid #0a0a0a; font: 600 12px var(--vb-mono); white-space: nowrap; }
+.tinyfun .tf-chip svg { width: 20px; height: 15px; flex: none; }
+.tinyfun .tf-chip.tf-d3 { background: var(--vb-yellow); color: #0a0a0a; }
+.tinyfun .tf-chip.tf-d5 { background: var(--tf-grape); color: #fff; }
+.tinyfun .tf-chip.tf-sm { height: 22px; font-size: 10.5px; padding: 0 7px 0 5px; gap: 5px; }
+.tinyfun .tf-chip.tf-sm svg { width: 16px; height: 12px; }
+
+/* ------------------------------------------------------------ device drawings (DeviceArt.tsx) */
+
+.tinyfun .tf-dev { display: block; width: 100%; height: auto; overflow: visible; --ring: #0a0a0a; }
+.tinyfun .tf-dark .tf-dev { --ring: var(--vb-yellow); }
+.tinyfun .tf-dev .ring { fill: none; stroke: transparent; stroke-width: 3; }
+.tinyfun .tf-dev .hit { fill: transparent; }
+.tinyfun .tf-dev .part.hl .ring { stroke: var(--ring); stroke-dasharray: 5 4; animation: tf-ring 1.6s linear infinite; }
+.tinyfun .tf-dev .part.on .cap { fill: #fff; }
+.tinyfun .tf-dev .part.press .cap { transform: translateY(1.5px); }
+.tinyfun .tf-dev .part[tabindex] { cursor: pointer; outline: none; }
+.tinyfun .tf-dev .part[tabindex]:focus-visible .ring { stroke: var(--vb-yellow); stroke-dasharray: none; stroke-width: 4; }
+.tinyfun .tf-dev .blink { animation: tf-blink 1.4s steps(2, start) infinite; }
+@keyframes tf-ring { to { stroke-dashoffset: -18; } }
+@keyframes tf-blink { 50% { opacity: 0; } }
+
+/* ------------------------------------------------------------ the dark stage */
+
+.tinyfun .tf-stage { position: relative; isolation: isolate; overflow: hidden; background: var(--vb-stage); color: #fff; border-radius: 20px; }
+.tinyfun .tf-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 14px 14px; }
+.tinyfun .tf-glow { position: absolute; z-index: -1; border-radius: 50%; filter: blur(60px); pointer-events: none; }
+
+/* picker cards (/tinyfun, /tinyfun/update) */
+.tinyfun .tf-pcard { --c: var(--vb-yellow); position: relative; display: flex; min-width: 0; flex-direction: column; align-items: center; color: #fff; text-decoration: none;
+  border-radius: 18px; padding: 14px 10px; background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1.5px solid rgba(255,255,255,.12);
+  transition: transform .18s cubic-bezier(.2,.8,.2,1), border-color .18s; }
+.tinyfun .tf-pcard.tf-d5 { --c: var(--tf-grape-soft); }
+.tinyfun .tf-pcard:hover { transform: translateY(-4px); border-color: var(--c); }
+.tinyfun .tf-pcard:active { transform: none; }
+.tinyfun .tf-pcard:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
+.tinyfun .tf-pcard .tf-dev { --ring: var(--c); height: 100%; width: auto; }
+.tinyfun .tf-pcard .tf-go { background: var(--c); }
+@media (min-width: 768px) { .tinyfun .tf-pcard { padding: 24px 22px 22px; border-radius: 22px; } }
+
+/* ------------------------------------------------------------ controller (ControllerDiagram.tsx) */
+
+.tinyfun .tf-ctrl { display: grid; gap: 0 12px; padding: 18px 14px; grid-template-columns: 124px minmax(0, 1fr);
+  grid-template-areas: "eb eb" "h h" "intro intro" "seg seg" "dev info" "pads pads" "combo combo" "note note"; }
+.tinyfun .tf-ctrl.tf-ctrl3 { grid-template-columns: 136px minmax(0, 1fr); }
+.tinyfun .tf-ctrl > .tf-col { display: contents; }
+.tinyfun .tf-ctrl .tf-a-eb { grid-area: eb; }
+.tinyfun .tf-ctrl .tf-a-h { grid-area: h; }
+.tinyfun .tf-ctrl .tf-a-intro { grid-area: intro; }
+.tinyfun .tf-ctrl .tf-a-seg { grid-area: seg; }
+.tinyfun .tf-ctrl .tf-a-dev { grid-area: dev; align-self: start; }
+.tinyfun .tf-ctrl .tf-a-info { grid-area: info; align-self: start; }
+.tinyfun .tf-ctrl .tf-a-pads { grid-area: pads; }
+.tinyfun .tf-ctrl .tf-a-combo { grid-area: combo; }
+.tinyfun .tf-ctrl .tf-a-note { grid-area: note; }
+@media (min-width: 900px) {
+  .tinyfun .tf-ctrl, .tinyfun .tf-ctrl.tf-ctrl3 { gap: 0 44px; padding: 36px 44px; grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-areas: "dev eb" "dev h" "dev intro" "dev seg" "dev info" "dev pads" "dev combo" "dev note" "dev ."; }
+}
+.tinyfun .tf-seg button[aria-pressed="true"] { background: #fff; color: #0a0a0a; }
+.tinyfun .tf-pads button[aria-pressed="true"] { background: var(--vb-yellow); color: #0a0a0a; border-color: var(--vb-yellow); }
+.tinyfun .tf-combo[aria-pressed="true"] { background: rgba(200,240,44,.18); border-style: solid; }
+
+/* ------------------------------------------------------------ jump bar */
+
+.tinyfun .tf-jump ol { scrollbar-width: none; }
+.tinyfun .tf-jump ol::-webkit-scrollbar { display: none; }
+.tinyfun .tf-jump a[aria-current="true"] { background: #0a0a0a; color: #fff; border-color: #0a0a0a; }
+.tinyfun .tf-jump a[aria-current="true"] i { background: var(--vb-yellow); color: #0a0a0a; border-color: var(--vb-yellow); }
+.tinyfun .tf-sec { scroll-margin-top: 132px; }
+
+/* ------------------------------------------------------------ game sheet (GameSheet.tsx) */
+
+.tf-sheet { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 560px; max-height: 92vh; border-radius: 20px 20px 0 0; background: #fff; color: #0a0a0a; }
+@media (min-width: 640px) { .tf-sheet { margin: auto; border-radius: 20px; } }
+.tf-sheet::backdrop { background: rgba(10, 10, 12, .55); }
+.tf-sheet[open] { animation: tf-up .22s cubic-bezier(.2,.8,.2,1); }
+@keyframes tf-up { from { transform: translateY(24px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tinyfun .tf-dev .part.hl .ring, .tinyfun .tf-dev .blink, .tf-sheet[open] { animation: none; }
+  .tinyfun .tf-pcard, .tinyfun .tf-pcard:hover { transition: none; transform: none; }
 }

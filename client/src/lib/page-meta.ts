@@ -49,8 +49,11 @@ export const CARDS = {
   vizmac: card("vizmac", "vizMac: a lit keyboard and the desk controller showing Now Playing"),
   labz: card("8x8", "8x8 labz: a handheld for drawing 8×8 pixel icons, with its LED matrix lit"),
   tinyradar: card("tinyradar", "tinyradar: a small black cabinet with a round radar screen showing planes, and a green range button"),
-  // No drawn card yet: a build-log photo (scripts/og-cards can make a proper 1200x630 one).
+  // The three-button tinyfun: a build-log photo (scripts/og-cards can make a proper 1200x630 one).
   tinyfun: { src: "/buildlog/kfun/media/tinyfun-v2-three.jpg", w: 1600, h: 1200, alt: "Three tinyfun handhelds: a little screen over three buttons" },
+  // Drawn, not photographed: there's no finished photo of the five-button yet.
+  tinyfunBoth: card("tinyfun", "The two tinyfuns, drawn side by side: a lime one with three buttons and a purple one with a cross and an OK button"),
+  tinyfun5: card("tinyfun5", "The five-button tinyfun, drawn: a purple handheld with a lime top, a square screen, a cross and a round OK button"),
   led: card("led", "LED art: pixel grids running WLED"),
   shows: card("shows", "k-shows: concert clips"),
   phashboard: card("phashboard", "phashboard: Phish shows and PhantasyFish games"),
@@ -188,14 +191,34 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
     CARDS.tinyradar,
   ),
   "/tinyfun": page(
+    "tinyfun: tiny game consoles",
+    "Which tinyfun do you have? Guides for the three-button and five-button tinyfun: turning it on, charging, the buttons, every game and updates.",
+    CARDS.tinyfunBoth,
+  ),
+  "/tinyfun/3": page(
     "tinyfun: six games in your pocket",
     "How to use tinyfun, the tiny three-button game console: turning it on, the buttons, and how to play Tetris, Breakout, Snake, Invaders, SkyGrid and Backgammon.",
     CARDS.tinyfun,
   ),
+  "/tinyfun/5": page(
+    "tinyfun five-button: nine games and a speaker",
+    "How to use the five-button tinyfun: turning it on, charging, the cross and OK buttons, settings, and how to play all nine games.",
+    CARDS.tinyfun5,
+  ),
   "/tinyfun/update": page(
     "tinyfun updates",
-    "The newest tinyfun firmware, and how to put it on your tinyfun from a phone over tinyfun's own Wi-Fi in about 2 minutes.",
+    "Which tinyfun are you updating? Each one has its own update: pick the three-button or the five-button tinyfun.",
+    CARDS.tinyfunBoth,
+  ),
+  "/tinyfun/3/update": page(
+    "tinyfun three-button updates",
+    "The newest version for the three-button tinyfun, and how to put it on from a phone over tinyfun's own Wi-Fi in about 2 minutes.",
     CARDS.tinyfun,
+  ),
+  "/tinyfun/5/update": page(
+    "tinyfun five-button updates",
+    "Your five-button tinyfun is up to date: there's nothing to download yet. How updates will work, and why the three-button file won't.",
+    CARDS.tinyfun5,
   ),
   "/tinyfun/build": page(
     "building the tinyfun M1",

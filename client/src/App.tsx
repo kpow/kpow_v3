@@ -43,6 +43,10 @@ import TinyRadarUse from "@/pages/TinyRadarUse";
 import TinyRadarUpdate from "@/pages/TinyRadarUpdate";
 import TinyFun from "@/pages/TinyFun";
 import TinyFunUpdate from "@/pages/TinyFunUpdate";
+import TinyFun3 from "@/pages/TinyFun3";
+import TinyFun5 from "@/pages/TinyFun5";
+import TinyFunUpdate3 from "@/pages/TinyFunUpdate3";
+import TinyFunUpdate5 from "@/pages/TinyFunUpdate5";
 import TinyFunBuild from "@/pages/TinyFunBuild";
 import VizMacController from "@/pages/VizMacController";
 
@@ -98,6 +102,10 @@ function Router() {
         <Route path="/tinyradar/update" component={TinyRadarUpdate} />
         <Route path="/tinyradar" component={TinyRadar} />
         <Route path="/plane-radar">{() => <Redirect to="/tinyradar" />}</Route>
+        <Route path="/tinyfun/3/update" component={TinyFunUpdate3} />
+        <Route path="/tinyfun/5/update" component={TinyFunUpdate5} />
+        <Route path="/tinyfun/3" component={TinyFun3} />
+        <Route path="/tinyfun/5" component={TinyFun5} />
         <Route path="/tinyfun/update" component={TinyFunUpdate} />
         <Route path="/tinyfun/build" component={TinyFunBuild} />
         <Route path="/tinyfun" component={TinyFun} />

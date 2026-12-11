@@ -1,33 +1,105 @@
-// Every tinyfun fact the two pages share: what it is, the buttons, the games,
-// and how to update it from a phone. The readers are kids and friends who got
-// one as a gift, so: few words, no jargon.
+// What the two tinyfuns share: the devices themselves, links, photos, the
+// types the guides use, and the update plumbing. Each device's own facts live
+// next to this file: tinyfun3.ts (three buttons) and tinyfun5.ts (five).
 //
-// Keep it in step with the kFun repo (private, kpow/kfun), the tinyfun app over
-// common/: common/engine/Registry.cpp (the game list and each how-to-play
-// screen), common/engine/Shell.cpp (quit chord, shake restart, saves),
-// common/ui/Launcher.cpp, common/ui/GameOver.cpp, tinyfun/main.cpp (buttons
-// held at power-on), tinyfun/OtaMode.cpp (the update mode and its error words)
-// and the v2 case's ASSEMBLY.md (switch and charge port).
-// Checked against tinyfun-v2 e752af8, Nov 19, 2026.
+// The readers are kids and friends who got one as a gift, so: few words, no
+// jargon. Never "firmware", "OTA" or "M1" in visitor copy: say "update" and
+// "five-button tinyfun".
+//
+// Sources: the kFun repo (private, kpow/kfun).
+//   three buttons: branch tinyfun-v2 @ 7d1dd78 = tag tinyfun-v1.0.0, the release
+//                  kpow.xyz serves (firmware/tinyfun/manifest.json).
+//   five buttons:  branch tinyfun-proto @ cd68d30, env m1. Its games are still
+//                  in revision rounds, so check tinyfun5.ts against proto HEAD
+//                  before the next change.
+// Full fact sheet with file-by-file citations:
+// docs/comps/tinyfun-section/CONTENT-PROPOSAL.md (in the main checkout).
+// Checked Dec 11, 2026.
 //
 // Rich strings use the inline markup <Rich> renders (components/vizbot/bits.tsx):
 // **bold**, `code`, [text](href).
+//
+// Key strings (Move.keys) are read by <Keys> (components/tinyfun/Keys.tsx):
+// space-separated tokens. L, R, OK = key caps; up, down, left, right, lr, ud,
+// cross = a cap of the five-button cross with those arms lit; hold = the hold
+// mark; + and / are separators; anything else is plain words.
 
 export const BUILDLOG_URL = "/builds/kfun";
-/** The static 3D model of the M1 board (client/public/tinyfun-m1/, not a React page). The
+/** The bench build guide for the five-button board (pages/TinyFunBuild.tsx). */
+export const BUILD_URL = "/tinyfun/build";
+/** The static 3D model of the five-button board (client/public/tinyfun-m1/, not a React page). The
  * server serves no directory index, so the link names index.html. */
 export const INSIDE_URL = "/tinyfun-m1/index.html";
 
-/** Where kpow.xyz keeps the firmware (server/routes/tinyfun-routes.ts). */
+/** Where kpow.xyz keeps the three-button update file (server/routes/tinyfun-routes.ts). */
 export const FIRMWARE_DIR = "/tinyfun/firmware/";
 export const MANIFEST_URL = FIRMWARE_DIR + "manifest.json";
 
-/** The console's own update hotspot and page (tinyfun/OtaMode.cpp). */
+/** The console's own update hotspot and page (tinyfun/OtaMode.cpp, the same on both). */
 export const HOTSPOT = "tinyfun-XXXX";
 export const HOTSPOT_IP = "192.168.4.1";
 
+// ------------------------------------------------------------------ the two devices
+
+export type DeviceId = "3" | "5";
+
+export interface Device {
+  id: DeviceId;
+  /** "tinyfun · three buttons" */
+  title: string;
+  /** "three buttons" */
+  name: string;
+  /** "3-button", for tabs and chips */
+  short: string;
+  path: string;
+  updatePath: string;
+  /** One line for the picker cards */
+  blurb: string;
+  /** The keys, for the picker's chip */
+  keysLine: string;
+}
+
+export const DEVICES: Record<DeviceId, Device> = {
+  "3": {
+    id: "3",
+    title: "tinyfun · three buttons",
+    name: "three buttons",
+    short: "3-button",
+    path: "/tinyfun/3",
+    updatePath: "/tinyfun/3/update",
+    blurb: "L, OK and R in a row. Six games.",
+    keysLine: "L · OK · R",
+  },
+  "5": {
+    id: "5",
+    title: "tinyfun · five buttons",
+    name: "five buttons",
+    short: "5-button",
+    path: "/tinyfun/5",
+    updatePath: "/tinyfun/5/update",
+    blurb: "A cross and an OK button. Nine games, and it plays sound.",
+    keysLine: "cross + OK",
+  },
+};
+
+/** /tinyfun: true on both, no device needed. `d3`/`d5` are Rich text with <Keys> strings in {keys}. */
+export const TRUE_FOR_BOTH: { title: string; part: "switch" | "usb" | "quit"; d3: string; d5: string; k3?: string; k5?: string }[] = [
+  { title: "The switch is on the right side", part: "switch", d3: "Flip it to switch on.", d5: "Slide it up, toward the screen." },
+  { title: "Charge it with USB-C, at the bottom", part: "usb", d3: "The port at the bottom.", d5: "The port between the two feet." },
+  {
+    title: "Hold left + right to get back to the games",
+    part: "quit",
+    d3: "{keys} until the ring fills.",
+    d5: "{keys} until the ring fills.",
+    k3: "hold L + R",
+    k5: "hold lr",
+  },
+];
+
 // ------------------------------------------------------------------ photos
 // From the build log (client/public/buildlog/kfun/media, synced from kpow-buildlog).
+// Three-button only: there is no finished photo of the five-button yet, so its
+// pages use the drawing (components/tinyfun/DeviceArt.tsx).
 
 const M = "/buildlog/kfun/media/";
 
@@ -36,180 +108,56 @@ export const PHOTOS = {
   three: { src: M + "tinyfun-v2-three.jpg", w: 1600, h: 1200, alt: "Three tinyfun cases from the front: a screen, three buttons under it and a switch on the right side" },
 };
 
-// ------------------------------------------------------------------ start
+// ------------------------------------------------------------------ shared types
 
-/** Switch and charge port: the v2 case (ASSEMBLY.md). Nothing in the firmware reads the battery. */
-export const START_STEPS: string[] = [
-  "Flip the **switch on the right side**.",
-  "**TinyFun** pops up. Press any button.",
-  "Pick a game and play.",
-];
-
-export const CHARGE = "Charge it with a **USB-C** cable in the port at the **bottom**.";
-
-// ------------------------------------------------------------------ buttons
-
-export type Key = "L" | "OK" | "R";
-
-/** One line of the controls: which keys, then what it does. */
+/** One line of the controls: which keys (see the header), then what it does. */
 export interface Move {
   keys: string;
   does: string;
 }
 
-/** The launcher (common/ui/Launcher.cpp). The carousel wraps round. */
-export const MENU_MOVES: Move[] = [
-  { keys: "L / R", does: "next game" },
-  { keys: "OK", does: "play it" },
-  { keys: "hold OK", does: "how to play (any button goes back)" },
-];
-
-/** Anywhere in a game (common/engine/Shell.cpp, tinyfun/hal/Imu.cpp). */
-export const GAME_MOVES: Move[] = [
-  { keys: "hold L + R", does: "back to the games. A ring fills in the corner first." },
-  { keys: "shake it", does: "start this game over (a hard shake, while you play)" },
-  { keys: "game over", does: "OK goes back to the games" },
-];
-
-export const GOOD_TO_KNOW: string[] = [
-  "Left a game with L + R? Pick it again and it carries on where you were. (SkyGrid always starts fresh.)",
-  "Your best score for each game is on its card, and stays when you switch off.",
-  "On the games, hold L + R again to see the title screen.",
-];
-
-// ------------------------------------------------------------------ games
-// In launcher order. Controls and words from each game's how-to-play screen
-// (kHelp* in Registry.cpp), shortened. `tint` is the card's colour on the device.
-
-export interface GameCard {
-  name: string;
-  tint: string;
-  moves: Move[];
-  how: string;
+export interface Fix {
+  q: string;
+  a: string;
 }
 
-export const GAMES: GameCard[] = [
-  {
-    name: "Tetris",
-    tint: "#00dce6",
-    moves: [
-      { keys: "L / R", does: "move" },
-      { keys: "OK", does: "turn" },
-      { keys: "hold OK", does: "drop" },
-    ],
-    how: "Fill a row to clear it. Four rows at once scores far more.",
-  },
-  {
-    name: "Breakout",
-    tint: "#ff9614",
-    moves: [
-      { keys: "L / R", does: "paddle" },
-      { keys: "OK", does: "launch the ball" },
-    ],
-    how: "Break the whole wall. Higher rows are worth more. You get three balls.",
-  },
-  {
-    name: "Snake",
-    tint: "#3cdc46",
-    moves: [
-      { keys: "L / R", does: "turn" },
-      { keys: "OK", does: "pause" },
-    ],
-    how: "L and R turn the snake left or right from the way it's going, not the screen. Eat to grow. Don't hit a wall or your tail.",
-  },
-  {
-    name: "Invaders",
-    tint: "#e63cdc",
-    moves: [
-      { keys: "L / R", does: "move" },
-      { keys: "OK", does: "pause" },
-    ],
-    how: "Your cannon shoots by itself: just aim. Hide under the bunkers. Don't let them reach the ground.",
-  },
-  {
-    name: "SkyGrid",
-    tint: "#00d2ff",
-    moves: [
-      { keys: "L / R", does: "bank" },
-      { keys: "hold OK", does: "boost" },
-      { keys: "OK", does: "glide on / off" },
-    ],
-    how: "Fly the grid and grab the orbs. Each orb buys time, pylons cost time. Boosting scores triple.",
-  },
-  {
-    name: "Backgammon",
-    tint: "#46dcff",
-    moves: [
-      { keys: "L / R", does: "pick a move" },
-      { keys: "OK", does: "play it" },
-      { keys: "hold OK", does: "undo" },
-      { keys: "hold OK + R", does: "double" },
-    ],
-    how: "You play the computer. First choose how long a match is, and Normal or Hard. Only moves that are allowed come up, so flick through and choose. Bear off all 15 to win.",
-  },
-];
+/** Icon names for the game art (components/tinyfun/GameIcon.tsx). */
+export type GameIconName =
+  | "tetris"
+  | "breakout"
+  | "snake"
+  | "invaders"
+  | "swarmfall"
+  | "skygrid"
+  | "backgammon"
+  | "splitcourt"
+  | "prismworks"
+  | "tumblekeep";
 
-// ------------------------------------------------------------------ fixes (landing page)
+export interface GameCard {
+  /** As on the card on tinyfun, in title case */
+  name: string;
+  /** Anchor on the device page: /tinyfun/5#swarmfall */
+  slug: string;
+  icon: GameIconName;
+  /** The card's colour on the device */
+  tint: string;
+  /** A few words under the name: what kind of game */
+  kind: string;
+  moves: Move[];
+  how: string;
+  /** Only on the five-button */
+  only?: boolean;
+}
 
-export const FIXES: { q: string; a: string }[] = [
-  { q: "The screen stays dark", a: "Charge it for a while. Then switch it on without touching any button." },
-  {
-    q: "A strange screen came up",
-    a: "A button was held while it switched on. Switch it off and on again, hands off the buttons. A screen that says **Update** goes away with **hold L + R**.",
-  },
-  { q: "Stuck in a game", a: "Hold **L + R** until the ring fills. You're back on the games." },
-];
+/** One answer from the controller diagram: what a part does, then a little more. */
+export type Does = [string, string?];
 
-// ------------------------------------------------------------------ update (/tinyfun/update)
+// ------------------------------------------------------------------ updates
 
-/** What /tinyfun/firmware/manifest.json holds (kfun repo, the tinyfun release workflow). */
+/** What /tinyfun/firmware/manifest.json holds (kfun repo, the tinyfun release workflow). Three-button only. */
 export interface Manifest {
   version: string;
   notes?: string;
   builds: { s3?: { url: string; size: number; md5: string } };
 }
-
-/** The phone steps (tinyfun/OtaMode.cpp). {file} is the .bin's name. */
-export const UPDATE_STEPS: string[] = [
-  "On your phone, tap **Download**. An iPhone saves it in **Files › Downloads**, Android in **Downloads**.",
-  "On tinyfun, press **L** or **R** until you see the **Update** card (a Wi-Fi fan). From Tetris it's one press of **L**. Press **OK**.",
-  "tinyfun shows a Wi-Fi name, `tinyfun-` and four letters or numbers, and an **8‑digit password**. Join that Wi-Fi on your phone. If the phone says **no internet**, stay connected.",
-  "In your phone's browser, go to `192.168.4.1`.",
-  "Tap **Choose File**, pick {file}, then tap **Upload**. A bar fills on the phone and on tinyfun.",
-  "tinyfun says **DONE - RESTARTING** and starts up on the new version.",
-];
-
-export const UPDATE_AFTER: string[] = [
-  "Switch your phone back to your normal Wi-Fi.",
-  "Your games, saves and high scores are all kept.",
-  "Changed your mind? Hold **L + R** on tinyfun to leave without updating.",
-];
-
-export const UPDATE_SAFE: string[] = [
-  "The new version goes into a spare space first. If the upload fails or gets cut off, nothing changes: tinyfun keeps the version it had.",
-  "Then just try again. The password is new each time, so read it off the screen again.",
-];
-
-/** What tinyfun's screen can say instead of the bar (OtaMode.cpp), and what to do. */
-export const UPDATE_FIXES: { q: string; a: string }[] = [
-  {
-    q: "It says NOT A TINYFUN .BIN",
-    a: "That's the wrong file. Download it again from this page and pick the file that ends in `.bin`.",
-  },
-  {
-    q: "It says UPLOAD CUT OFF",
-    a: "The phone lost tinyfun's Wi-Fi. Keep the phone close, with its screen on, and try again.",
-  },
-  {
-    q: "It says WRITE FAILED or NO ROOM - TRY AGAIN",
-    a: "Hold **L + R** to restart tinyfun, open the **Update** card again and start over.",
-  },
-  {
-    q: "The page at 192.168.4.1 won't open",
-    a: "Check the phone is still on the `tinyfun-` Wi-Fi. Some phones jump back to home Wi-Fi when there's no internet.",
-  },
-  {
-    q: "Which version do I have?",
-    a: "The page at `192.168.4.1` tells you: **This tinyfun runs** and the version.",
-  },
-];

@@ -1,272 +1,172 @@
-import type { ReactNode } from "react";
-import { ArrowRight, Blocks, Box, BrickWall, Dices, Download, Gamepad2, Ghost, Hammer, Plane, Worm, Zap, type LucideIcon } from "lucide-react";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { ArrowRight, Hammer, Wrench } from "lucide-react";
+import { Link, useLocation } from "wouter";
 import { SEO } from "@/components/global/SEO";
-import { useHashScroll } from "@/components/vizbot/VizBotShell";
-import { TinyFunShell } from "@/components/tinyfun/TinyFunShell";
-import { Bullets, Shot } from "@/components/labz/bits";
-import { Btn, Eyebrow, Lead, NumBadge, Rich, SectionHeading, VbLink } from "@/components/vizbot/bits";
-import { FixList } from "@/components/tinyradar/kit/bits";
-import {
-  BUILDLOG_URL,
-  CHARGE,
-  FIXES,
-  GAMES,
-  GAME_MOVES,
-  GOOD_TO_KNOW,
-  INSIDE_URL,
-  MENU_MOVES,
-  PHOTOS,
-  START_STEPS,
-  type GameCard,
-  type Move,
-} from "@/content/tinyfun";
+import { TinyFunShell, rememberedDevice } from "@/components/tinyfun/TinyFunShell";
+import { TinyFun3, TinyFun5, type Part3, type Part5 } from "@/components/tinyfun/DeviceArt";
+import { DeviceChip, Keys } from "@/components/tinyfun/Keys";
+import { MoreLinks, UpdateBand } from "@/components/tinyfun/PageBits";
+import { Rich, SectionHeading } from "@/components/vizbot/bits";
+import { BUILDLOG_URL, BUILD_URL, DEVICES, TRUE_FOR_BOTH, type DeviceId } from "@/content/tinyfun";
 
-// tinyfun: the whole guide on one page, for people who got one as a gift.
-// Facts come from content/tinyfun.ts (checked against the kFun repo); updates
-// are /tinyfun/update.
+// /tinyfun: "Which tinyfun do you have?" Two cards, one per device, then what
+// is true for both, updates and links. The guide that used to live here is
+// /tinyfun/3 now; its old anchors (/tinyfun#games …) are forwarded there.
 
-/** "hold L + R" -> the words with L, R and OK drawn as key caps. */
-function Keys({ text }: { text: string }) {
-  const parts = text.split(/\b(L|R|OK)\b/);
+/** Old /tinyfun anchors -> the three-button page. */
+const OLD_ANCHORS = new Set(["start", "buttons", "games", "help", "fixes"]);
+
+function useForwardOldAnchors() {
+  const [, navigate] = useLocation();
+  useLayoutEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (OLD_ANCHORS.has(id)) navigate(`${DEVICES["3"].path}#${id}`, { replace: true });
+  }, [navigate]);
+}
+
+function PickCard({ id }: { id: DeviceId }) {
+  const d = DEVICES[id];
+  const five = id === "5";
   return (
-    <span className="inline-flex flex-wrap items-center gap-1.5">
-      {parts.map((p, i) =>
-        p === "L" || p === "R" || p === "OK" ? (
-          <span key={i} className="tf-key">
-            {p}
-          </span>
-        ) : p.trim() ? (
-          <span key={i} className="text-[13px] font-medium text-gray-500">
-            {p.trim()}
-          </span>
-        ) : null,
-      )}
-    </span>
+    <Link href={d.path} className={`tf-pcard ${five ? "tf-d5" : "tf-d3"} no-underline`}>
+      <span
+        className="absolute left-3 top-2 font-slackey text-[46px] leading-none text-white/15 md:left-5 md:top-3 md:text-[72px]"
+        aria-hidden="true"
+      >
+        {id}
+      </span>
+      <span className={`block ${five ? "mt-6 h-[150px] md:h-[230px]" : "mt-4 h-[140px] md:h-[200px]"}`}>
+        {five ? (
+          <TinyFun5 hl={["up", "down", "left", "right", "ok"]} screen={{ kind: "title" }} label="" />
+        ) : (
+          <TinyFun3 hl={["l", "ok", "r"]} screen={{ kind: "title" }} label="" />
+        )}
+      </span>
+      <span className="mt-3 md:mt-5">
+        <DeviceChip id={id} label={d.keysLine} small />
+      </span>
+      <span className="mt-2.5 block text-center font-slackey text-[20px] leading-tight md:text-[28px]">{five ? "Five buttons" : "Three buttons"}</span>
+      <span className="mt-1.5 block max-w-[30ch] text-center text-[13px] leading-snug text-gray-300 md:text-[15px]">{d.blurb}</span>
+      <span className="tf-go mt-4 inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#0a0a0a] px-3 py-1.5 text-center text-[13px] font-bold text-[#0a0a0a] md:px-4 md:text-[14px]">
+        See how it works
+        <ArrowRight className="h-4 w-4 flex-none" aria-hidden="true" />
+      </span>
+    </Link>
   );
 }
 
-function MoveList({ moves, dark = false }: { moves: Move[]; dark?: boolean }) {
+function WelcomeBack() {
+  const [id, setId] = useState<DeviceId | null>(null);
+  useEffect(() => setId(rememberedDevice()), []);
+  if (!id) return null;
   return (
-    <dl className="m-0 grid gap-2.5">
-      {moves.map((m) => (
-        <div key={m.keys} className="grid grid-cols-[minmax(0,128px)_1fr] items-center gap-3">
-          <dt className={dark ? "[&_.text-gray-500]:text-gray-400" : undefined}>
-            <Keys text={m.keys} />
-          </dt>
-          <dd className={`m-0 text-[15px] leading-snug ${dark ? "text-gray-200" : "text-gray-700"}`}>{m.does}</dd>
-        </div>
-      ))}
-    </dl>
+    <Link
+      href={DEVICES[id].path}
+      className="vb-focus mb-3 flex items-center gap-2.5 rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-[14px] text-gray-700 no-underline hover:border-gray-400"
+    >
+      <DeviceChip id={id} small />
+      <span>
+        Welcome back. <b className="text-gray-900">Your tinyfun's guide</b>
+      </span>
+      <ArrowRight className="ml-auto h-4 w-4 flex-none text-gray-400" aria-hidden="true" />
+    </Link>
   );
 }
 
-function Hero() {
+function Picker() {
   return (
-    <section className="grid items-center gap-7 border-b border-gray-200 pb-10 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-12 lg:pb-11">
-      <div>
-        <Eyebrow>a tiny game console · six games · three buttons</Eyebrow>
-        <h1 className="mb-4 font-slackey text-[38px] font-normal leading-[1.05] tracking-tight md:text-[54px]">
-          Six games in your pocket.
-        </h1>
-        <p className="mb-6 max-w-[44ch] text-base leading-relaxed text-gray-700 md:text-lg">
-          tinyfun is a little handheld with a tiny screen and three buttons. It remembers your high scores, and where
-          you left off.
-        </p>
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-          <Btn href="#games" icon={<Gamepad2 className="h-[17px] w-[17px]" />}>
-            How to play
-          </Btn>
-          <Btn href="/tinyfun/update" kind="outline" icon={<Download className="h-[17px] w-[17px]" />}>
-            Updates
-          </Btn>
+    <section className="tf-stage tf-dark px-3 pb-5 pt-7 md:px-10 md:pb-10 md:pt-11">
+      <div className="tf-glow" style={{ width: 380, height: 380, left: "-8%", top: "30%", background: "rgba(200,240,44,.16)" }} />
+      <div className="tf-glow" style={{ width: 380, height: 380, right: "-8%", top: "30%", background: "rgba(118,70,232,.38)" }} />
+      <div className="mx-auto max-w-[760px] text-center">
+        <p className="vb-mono mb-3 text-[11.5px] font-medium uppercase tracking-[1.5px] text-[var(--vb-yellow)]">tiny game consoles · made by kpow</p>
+        <h1 className="m-0 font-slackey text-[34px] font-normal leading-[1.05] text-white md:text-[56px]">Which tinyfun do you have?</h1>
+        <p className="mx-auto mb-6 mt-3 max-w-[40ch] text-[16px] text-gray-300 md:mb-9 md:text-lg">Count the buttons under the screen.</p>
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2.5 md:gap-6">
+          <PickCard id="3" />
+          <PickCard id="5" />
         </div>
-      </div>
-      <Shot photo={PHOTOS.boot} priority ratio="aspect-video" caption="three tinyfuns, switched on" />
-    </section>
-  );
-}
-
-function Start() {
-  return (
-    <section id="start" className="mt-10 scroll-mt-24 md:mt-12">
-      <SectionHeading>Turn it on</SectionHeading>
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10">
-        <div>
-          <ol className="m-0 grid list-none gap-3 p-0">
-            {START_STEPS.map((s, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <NumBadge n={i + 1} size={28} />
-                <span className="pt-0.5 text-[16px] leading-normal text-gray-700">
-                  <Rich text={s} />
-                </span>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-5 flex items-start gap-3 rounded-xl border border-gray-200 bg-white p-4">
-            <span className="grid h-10 w-10 flex-none place-items-center rounded-[10px] border-[1.5px] border-[#0a0a0a] bg-[var(--vb-yellow)]">
-              <Zap className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
-            </span>
-            <p className="m-0 pt-1.5 text-[15px] leading-relaxed text-gray-700">
-              <Rich text={CHARGE} />
-            </p>
-          </div>
-        </div>
-        <Shot photo={PHOTOS.three} caption="screen, L · OK · R, and the switch on the side" />
       </div>
     </section>
   );
 }
 
-function Buttons() {
+function Half({ id, item }: { id: DeviceId; item: (typeof TRUE_FOR_BOTH)[number] }) {
+  const quit = item.part === "quit";
+  const text = id === "3" ? item.d3 : item.d5;
+  const k = id === "3" ? item.k3 : item.k5;
+  const slots = k ? { keys: <Keys text={k} device={id} className="align-middle" /> } : undefined;
   return (
-    <section id="buttons" className="mt-12 scroll-mt-24 md:mt-14">
-      <div className="rounded-2xl bg-[#0e1014] px-5 py-6 text-white shadow-[0_18px_50px_rgba(0,0,0,.28)] md:px-11 md:py-10">
-        <Eyebrow className="text-[var(--vb-yellow)]">the controls</Eyebrow>
-        <h2 className="font-slackey text-[28px] font-normal leading-tight text-white md:text-4xl">Three buttons.</h2>
-        <div className="my-5 flex items-center gap-3" aria-label="the buttons: L, OK, R">
-          {["L", "OK", "R"].map((k) => (
-            <span key={k} className="tf-key !h-11 !min-w-[56px] !text-[17px]">
-              {k}
-            </span>
-          ))}
-        </div>
-        <div className="grid gap-7 md:grid-cols-2 md:gap-10">
-          <div>
-            <p className="vb-mono mb-3 text-[11.5px] font-medium uppercase tracking-[1.3px] text-[var(--vb-yellow)]">
-              picking a game
-            </p>
-            <MoveList moves={MENU_MOVES} dark />
-          </div>
-          <div>
-            <p className="vb-mono mb-3 text-[11.5px] font-medium uppercase tracking-[1.3px] text-[var(--vb-yellow)]">
-              in a game
-            </p>
-            <MoveList moves={GAME_MOVES} dark />
-          </div>
-        </div>
+    <div className="min-w-0">
+      <div className="mx-auto h-[118px] w-fit">
+        {id === "3" ? (
+          <TinyFun3 hl={quit ? (["l", "r"] as Part3[]) : [item.part as Part3]} on={quit ? ["l", "r"] : []} screen={{ kind: "off" }} className="!h-full !w-auto" label="" />
+        ) : (
+          <TinyFun5 hl={quit ? (["left", "right"] as Part5[]) : [item.part as Part5]} on={quit ? ["left", "right"] : []} screen={{ kind: "off" }} className="!h-full !w-auto" label="" />
+        )}
       </div>
-      <div className="mt-5 rounded-xl border border-gray-200 bg-white p-[18px] md:px-6">
-        <Bullets items={GOOD_TO_KNOW} />
+      <div className="mt-2">
+        <DeviceChip id={id} small />
       </div>
-    </section>
+      <p className="m-0 mt-1.5 text-[13.5px] leading-snug text-gray-700">
+        <Rich text={text} slots={slots} />
+      </p>
+    </div>
   );
 }
 
-// A picture for each game's little screen (the card art on the device is drawn in code).
-const GAME_ICON: Record<string, LucideIcon> = {
-  Tetris: Blocks,
-  Breakout: BrickWall,
-  Snake: Worm,
-  Invaders: Ghost,
-  SkyGrid: Plane,
-  Backgammon: Dices,
-};
-
-function Game({ g }: { g: GameCard }) {
-  const Icon = GAME_ICON[g.name] ?? Gamepad2;
+function TrueForBoth() {
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white">
-      <div className="flex items-center gap-4 border-b border-gray-100 p-4">
-        <div className="tf-screen w-[60px] flex-none">
-          <Icon className="h-7 w-7" style={{ color: g.tint }} strokeWidth={2} aria-hidden="true" />
-        </div>
-        <h3 className="m-0 font-slackey text-[22px] font-normal leading-tight">{g.name}</h3>
-      </div>
-      <div className="grid gap-3.5 px-4 pb-5 pt-4">
-        <MoveList moves={g.moves} />
-        <p className="m-0 text-[14.5px] leading-relaxed text-gray-700">{g.how}</p>
-      </div>
-    </article>
-  );
-}
-
-function Games() {
-  return (
-    <section id="games" className="mt-12 scroll-mt-24 md:mt-14">
-      <SectionHeading>The games</SectionHeading>
-      <Lead>Forgot how one works? Hold OK on its card and tinyfun tells you.</Lead>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {GAMES.map((g) => (
-          <Game key={g.name} g={g} />
+    <section className="mt-12 md:mt-14">
+      <SectionHeading>True for both</SectionHeading>
+      <div className="mt-5 grid gap-3 md:grid-cols-3">
+        {TRUE_FOR_BOTH.map((t) => (
+          <article key={t.part} className="flex flex-col rounded-xl border border-gray-200 bg-white p-4">
+            <h3 className="m-0 text-[16px] font-bold leading-snug text-gray-900">{t.title}</h3>
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <Half id="3" item={t} />
+              <Half id="5" item={t} />
+            </div>
+          </article>
         ))}
       </div>
     </section>
   );
 }
 
-function Fixes() {
-  return (
-    <section id="help" className="mt-12 scroll-mt-24 md:mt-14">
-      <SectionHeading>Something wrong?</SectionHeading>
-      <FixList items={FIXES} />
-    </section>
-  );
-}
-
-function Next() {
-  const cards: { href: string; icon: ReactNode; t: string; d: string; plain?: boolean }[] = [
-    {
-      href: "/tinyfun/update",
-      icon: <Download className="h-6 w-6 text-[var(--vb-yellow-ink)]" />,
-      t: "Updates",
-      d: "Get the newest version onto tinyfun with your phone.",
-    },
-    {
-      href: INSIDE_URL,
-      icon: <Box className="h-6 w-6 text-[var(--vb-yellow-ink)]" />,
-      t: "What's inside",
-      d: "Spin the board around in 3D.",
-      plain: true,
-    },
-    {
-      href: BUILDLOG_URL,
-      icon: <Hammer className="h-6 w-6 text-[var(--vb-yellow-ink)]" />,
-      t: "The build log",
-      d: "How tinyfun and its bigger siblings got made.",
-    },
-  ];
-  const cls =
-    "vb-focus flex items-center gap-4 rounded-xl border border-gray-200 bg-white px-5 py-5 no-underline hover:border-gray-300 hover:bg-gray-50";
-  const body = (c: (typeof cards)[number]) => (
-    <>
-      <span className="grid h-[52px] w-[52px] flex-none place-items-center rounded-lg bg-[var(--vb-tint)]">{c.icon}</span>
-      <span className="block">
-        <span className="block text-[15px] font-bold text-gray-900">{c.t}</span>
-        <span className="mt-0.5 block text-[13.5px] text-muted-foreground">{c.d}</span>
-      </span>
-      <ArrowRight className="ml-auto h-4 w-4 flex-none text-gray-400" />
-    </>
-  );
-  return (
-    <section className="mt-12 grid gap-4 md:mt-14 md:grid-cols-3">
-      {cards.map((c) =>
-        c.plain ? (
-          // a static page outside the React app: a plain link, not wouter
-          <a key={c.href} href={c.href} className={cls}>
-            {body(c)}
-          </a>
-        ) : (
-          <VbLink key={c.href} href={c.href} className={cls}>
-            {body(c)}
-          </VbLink>
-        ),
-      )}
-    </section>
-  );
-}
-
 export default function TinyFun() {
-  useHashScroll();
+  useForwardOldAnchors();
   return (
     <>
       <SEO />
       <TinyFunShell>
-        <Hero />
-        <Start />
-        <Buttons />
-        <Games />
-        <Fixes />
-        <Next />
+        <WelcomeBack />
+        <Picker />
+        <TrueForBoth />
+        <section className="mt-12 md:mt-14">
+          <UpdateBand
+            title="Updates"
+            text="Each tinyfun has its own update. Pick yours and your phone does the rest."
+            href="/tinyfun/update"
+            cta="Find your update"
+          />
+        </section>
+        <MoreLinks
+          links={[
+            {
+              href: BUILD_URL,
+              icon: <Wrench className="h-6 w-6 text-[var(--vb-yellow-ink)]" />,
+              t: "How it's built",
+              d: "The five-button tinyfun, step by step on the bench.",
+            },
+            {
+              href: BUILDLOG_URL,
+              icon: <Hammer className="h-6 w-6 text-[var(--vb-yellow-ink)]" />,
+              t: "The build log",
+              d: "How tinyfun and its siblings got made.",
+            },
+          ]}
+        />
       </TinyFunShell>
     </>
   );

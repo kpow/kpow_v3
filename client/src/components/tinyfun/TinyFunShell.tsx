@@ -1,41 +1,78 @@
 // The tinyfun section wrapper, the sibling of TinyRadarShell. `.tinyfun`
 // scopes the lime accent (tinyfun.css) and opts into vizBot's shared building
 // blocks (vizbot.css). It sits inside the site's normal Layout card and adds
-// the sub-nav.
+// the sub-nav: the picker, one tab per tinyfun, updates, then the build guide
+// and the build log. The update chip goes to the update page of the tinyfun
+// you're looking at (or last looked at), else to the chooser.
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { BUILDLOG_URL, INSIDE_URL } from "@/content/tinyfun";
+import { BUILDLOG_URL, BUILD_URL, DEVICES, type DeviceId } from "@/content/tinyfun";
+import { DeviceGlyph } from "./Keys";
 import "../vizbot/vizbot.css";
 import "./tinyfun.css";
 
-const TABS = [
-  { name: "guide", href: "/tinyfun" },
+const TABS: { name: string; href: string; device?: DeviceId }[] = [
+  { name: "tinyfun", href: "/tinyfun" },
+  { name: "3-button", href: "/tinyfun/3", device: "3" },
+  { name: "5-button", href: "/tinyfun/5", device: "5" },
   { name: "updates", href: "/tinyfun/update" },
-  { name: "build", href: "/tinyfun/build" },
 ];
 
-// Not wouter links: /tinyfun-m1/ is a static page outside the React app.
 const EXTRA = [
-  { name: "inside", href: INSIDE_URL, plain: true },
-  { name: "build log", href: BUILDLOG_URL, plain: false },
+  { name: "build", href: BUILD_URL },
+  { name: "build log", href: BUILDLOG_URL },
 ];
+
+const KEY = "tf-device";
+
+/** Which tinyfun this page is about, from the URL. */
+export function deviceOfPath(path: string): DeviceId | null {
+  const m = /^\/tinyfun\/([35])(\/|$)/.exec(path);
+  return m ? (m[1] as DeviceId) : null;
+}
+
+/** The tinyfun the visitor last looked at (set by the device pages). */
+export function rememberedDevice(): DeviceId | null {
+  try {
+    const v = window.localStorage.getItem(KEY);
+    return v === "3" || v === "5" ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+export function rememberDevice(id: DeviceId) {
+  try {
+    window.localStorage.setItem(KEY, id);
+  } catch {
+    /* private mode: fine */
+  }
+}
 
 export function Mark({ size = 22, className }: { size?: number; className?: string }) {
   return <span className={cn("tf-mark", className)} style={{ width: size, height: size * 1.25 }} aria-hidden="true" />;
 }
 
-function UpdateChip() {
+function UpdateChip({ device }: { device: DeviceId | null }) {
+  const href = device ? DEVICES[device].updatePath : "/tinyfun/update";
   return (
     <Link
-      href="/tinyfun/update"
+      href={href}
       className="vb-mono vb-focus inline-flex items-center gap-[7px] whitespace-nowrap rounded-full border border-lime-200 bg-lime-50 px-[11px] py-1 text-xs font-medium text-lime-800 no-underline hover:bg-lime-100"
     >
       <span className="h-2 w-2 rounded-full bg-[var(--vb-yellow)] shadow-[0_0_0_1.5px_#0a0a0a]" aria-hidden="true" />
-      <span className="hidden sm:inline">firmware · </span>
-      latest
+      {device === "5" ? (
+        "up to date"
+      ) : device === "3" ? (
+        <>
+          <span className="hidden sm:inline">update · </span>latest
+        </>
+      ) : (
+        "updates"
+      )}
     </Link>
   );
 }
@@ -49,98 +86,101 @@ function Brand() {
   );
 }
 
-function Extra({ e, className }: { e: (typeof EXTRA)[number]; className: string }) {
-  const inner = (
-    <>
-      {e.name} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-    </>
-  );
-  return e.plain ? (
-    <a href={e.href} className={className}>
-      {inner}
-    </a>
-  ) : (
-    <Link href={e.href} className={className}>
-      {inner}
-    </Link>
-  );
+function isOn(path: string, href: string) {
+  if (href === "/tinyfun/update") return path.startsWith("/tinyfun") && path.endsWith("/update");
+  if (href === "/tinyfun") return path === "/tinyfun";
+  if (href === BUILD_URL) return path === BUILD_URL;
+  return (path === href || path.startsWith(href + "/")) && !path.endsWith("/update");
 }
 
 function SubNav() {
   const [location] = useLocation();
   const path = location.replace(/\/+$/, "") || "/";
-  const tabs = TABS.map((t) => ({ ...t, on: path === t.href }));
+  const fromPath = deviceOfPath(path);
+  const [remembered, setRemembered] = useState<DeviceId | null>(null);
+  useEffect(() => setRemembered(rememberedDevice()), [path]);
+  const device = fromPath ?? remembered;
+
+  const tabs = TABS.map((t) => ({ ...t, on: isOn(path, t.href) }));
+  const extras = EXTRA.map((e) => ({ ...e, on: isOn(path, e.href) }));
+
   return (
     <div className="mb-7 md:mb-9">
       {/* desktop */}
       <div className="hidden items-center justify-between gap-4 border-b border-gray-200 pb-3.5 md:flex">
-        <div className="flex items-center gap-7">
+        <div className="flex items-center gap-6">
           <Brand />
-          <nav aria-label="tinyfun" className="flex gap-1">
+          <nav aria-label="tinyfun" className="flex items-center gap-1">
             {tabs.map((t) => (
               <Link
                 key={t.href}
                 href={t.href}
                 aria-current={t.on ? "page" : undefined}
                 className={cn(
-                  "vb-focus rounded-md px-3 py-1.5 text-sm font-medium no-underline",
+                  "vb-focus inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium no-underline",
                   t.on ? "bg-[#0a0a0a] text-white" : "text-gray-600 hover:bg-gray-100 hover:text-gray-900",
                 )}
               >
+                {t.device ? <DeviceGlyph id={t.device} className="h-3 w-[17px] opacity-80" /> : null}
                 {t.name}
               </Link>
             ))}
-            {EXTRA.map((e) => (
-              <Extra
+            <span className="mx-1.5 h-5 w-px bg-gray-200" aria-hidden="true" />
+            {extras.map((e) => (
+              <Link
                 key={e.href}
-                e={e}
-                className="vb-focus inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium text-gray-600 no-underline hover:bg-gray-100 hover:text-gray-900"
-              />
+                href={e.href}
+                aria-current={e.on ? "page" : undefined}
+                className={cn(
+                  "vb-focus inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm font-medium no-underline",
+                  e.on ? "bg-[#0a0a0a] text-white" : "text-gray-500 hover:bg-gray-100 hover:text-gray-900",
+                )}
+              >
+                {e.name}
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             ))}
           </nav>
         </div>
-        <UpdateChip />
+        <UpdateChip device={device} />
       </div>
       {/* mobile */}
       <div className="md:hidden">
         <div className="mb-3 flex items-center justify-between gap-3">
           <Brand />
-          <UpdateChip />
+          <UpdateChip device={device} />
         </div>
-        <nav aria-label="tinyfun" className="flex gap-[3px] rounded-[9px] bg-gray-100 p-[3px]">
+        <nav aria-label="tinyfun" className="grid grid-cols-4 gap-[3px] rounded-[9px] bg-gray-100 p-[3px]">
           {tabs.map((t) => (
             <Link
               key={t.href}
               href={t.href}
               aria-current={t.on ? "page" : undefined}
               className={cn(
-                "vb-focus flex-auto whitespace-nowrap rounded-md px-1.5 py-[7px] text-center text-[13px] font-medium no-underline",
+                "vb-focus whitespace-nowrap rounded-md px-1 py-[7px] text-center text-[13px] font-medium no-underline",
                 t.on ? "bg-[#0a0a0a] text-white" : "text-gray-600",
               )}
             >
               {t.name}
             </Link>
           ))}
-          {EXTRA.map((e) =>
-            e.plain ? (
-              <a
-                key={e.href}
-                href={e.href}
-                className="vb-focus flex-auto whitespace-nowrap rounded-md px-1.5 py-[7px] text-center text-[13px] font-medium text-gray-600 no-underline"
-              >
-                {e.name}
-              </a>
-            ) : (
-              <Link
-                key={e.href}
-                href={e.href}
-                className="vb-focus flex-auto whitespace-nowrap rounded-md px-1.5 py-[7px] text-center text-[13px] font-medium text-gray-600 no-underline"
-              >
-                {e.name}
-              </Link>
-            ),
-          )}
         </nav>
+        <div className="mt-1.5 flex justify-end gap-3 px-1">
+          {extras.map((e) => (
+            <Link
+              key={e.href}
+              href={e.href}
+              aria-current={e.on ? "page" : undefined}
+              className={cn(
+                "vb-focus inline-flex items-center gap-0.5 rounded text-[12.5px] font-medium no-underline",
+                e.on ? "text-gray-900 underline" : "text-gray-500",
+              )}
+            >
+              {e.name}
+              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
       </div>
     </div>
   );
