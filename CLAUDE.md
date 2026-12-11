@@ -232,14 +232,28 @@ checked against the radar repo; styles are scoped under `.tinyradar`
 - Never put Wi-Fi names, IPs, MACs or home coordinates on these pages, and no
   screenshots of the bench radar's map: it shows the owner's home.
 
-## tinyfun (`/tinyfun`, `/tinyfun/update`)
+## tinyfun (`/tinyfun`, `/tinyfun/1`, `/tinyfun/2`, `/tinyfun/update`)
 
-The tiny three-button game console from the kFun repo (private, kpow/kfun; the
-tinyfun app over `common/`). Copy lives in `client/src/content/tinyfun.ts`,
-checked against that repo; styles are scoped under `.tinyfun`
-(`components/tinyfun/tinyfun.css`, lime accent). Readers are kids and friends
-who got one as a gift: keep it short and plain.
+Two tiny game consoles from the kFun repo (private, kpow/kfun): **tinyfun 1.0**
+(three buttons; branch `tinyfun-v2`, app `tinyfun/`) and **tinyfun 2.0** (five
+buttons; branch `tinyfun-proto`, app `tinyproto/`). Visitors only ever see the names
+1.0 / 2.0, never "3-button" / "5-button". `/tinyfun` is the "which one do you have?" picker, `/tinyfun/1`
+and `/tinyfun/2` are the guides, and `/tinyfun/update` asks which device first,
+then goes to `/tinyfun/1/update` or `/tinyfun/2/update` (the old
+`/tinyfun/3` and `/tinyfun/5` paths redirect). Copy lives in
+`client/src/content/tinyfun.ts` (shared), `tinyfun1.ts` and `tinyfun2.ts`, each
+fact citing its firmware file and branch. Styles are scoped under `.tinyfun`
+(`components/tinyfun/tinyfun.css`). Readers are kids and friends who got one as a
+gift: keep it short and plain, and never say "firmware", "OTA" or "M1" in guide copy.
 
+**Living pages.** Any player-visible firmware change (games, controls, help text,
+launcher, Settings, update flow) updates `tinyfun1.ts` / `tinyfun2.ts` in the same
+task, and re-renders the changed game cards with the kFun repo's
+`tools/cardshots/render.sh` into `client/public/tinyfun-cards/{1,2}/`. Never create
+a `client/public/tinyfun/` folder (see below).
+
+- Never offer the tinyfun 1.0 `.bin` on tinyfun 2.0 pages: the 2.0 accepts any
+  image, and the wrong one leaves it with a dark screen.
 - tinyfun has no internet. `/tinyfun/update` offers the `.bin` from
   `/tinyfun/firmware/manifest.json` (`{version, notes, builds.s3.{url,size,md5}}`);
   the phone then joins the console's own hotspot and uploads it at `192.168.4.1`.
