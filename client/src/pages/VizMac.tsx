@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { ArrowRight, BookOpen, Hammer } from "lucide-react";
 import { SEO } from "@/components/global/SEO";
 import { useHashScroll } from "@/components/vizbot/VizBotShell";
@@ -54,7 +55,14 @@ function Hero() {
             See the five modes
           </a>
         </div>
-        <p className="vm-stats">{HERO.stats}</p>
+        <p className="vm-stats">
+          {HERO.stats.split(" · ").map((item, i) => (
+            <Fragment key={item}>
+              {i > 0 && " · "}
+              <span style={{ whiteSpace: "nowrap" }}>{item}</span>
+            </Fragment>
+          ))}
+        </p>
       </div>
       <FleetCards />
     </section>

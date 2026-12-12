@@ -254,10 +254,10 @@ export const FLEET_MODES: FleetMode[] = [
     body: "Your lights: on, off, brightness, presets, effects and palettes, with a live peek.",
     ctl: { screen: F + "ctl-wled.jpg", leds: L + "wled.png" },
     mini: { screen: F + "mini-wled.png" },
-    ck: [["turn", "move"], ["KO", "open"]],
+    ck: [["turn", "move"], ["KO", "on/off"]],
     mk: [["▲▼", "move"], ["OK", "open"]],
     rows: [
-      ["On the LEDs", "the light you're on, live"], // [V2 step 4]
+      ["On the LEDs", "one bar per light, or the light you're on, live"], // [V2 step 4]
       ["Hold KO / OK", "that light on or off"],
     ],
     more: "wled",
@@ -341,7 +341,7 @@ export const SPREADS: Record<DeviceId, { chip: string; eyebrow: string; title: s
     specs: [
       ["Screen", "240 × 240, every page redrawn for the square"], // [CFG mini block] [BL 12-12]
       ["Controls", "a cross and OK. **Up means more** on any value"], // [GS "Buttons"]
-      ["Light", "one LED glows the mode's colour. The effect preview is on the screen"], // [BL 12-12]
+      ["Light", "one LED glows the average colour of the mode's LEDs. The effect preview is on the screen"], // [BL 12-12]
       ["Sound", "tinyfun's menu sounds, a note per mode, a chime when a timer ends"], // [BL 12-12-sound] [MINI D78-81]
       ["Updates", "its own, from the web UI. It only takes firmware made for the mini"], // [GS "Updates"]
     ],
