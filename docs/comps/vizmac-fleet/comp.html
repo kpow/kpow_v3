@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>vizMac · the fleet · comp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600;700&family=Slackey&display=block" rel="stylesheet" />
+<script src="art.js"></script>
+<!--
+vizMac /vizmac redesign: "The fleet".
+Comp only (static, placeholder copy, real media). Spec: spec.md in this folder.
+
+The page used to show one controller. vizMac is now four things that work
+together: the Mac app, the keyboard, the desk controller and vizMac mini (plus
+the WLED lights they run). The big idea is the tinyfun "player select" moved to
+a desk: one dark stage with every device drawn in the same language, then how
+they connect, then the five modes on both controllers side by side, then one
+spread per device with the real photos.
+
+Orange dashed TBC tags are comp-only: copy or media the content pass must
+confirm. They are not part of the design.
+-->
+<style>
+/* ================================================================ tokens */
+:root {
+  --ink: #0a0a0a;
+  --g9: #111827; --g7: #374151; --g6: #4b5563; --g5: #6b7280; --line: #e5e7eb; --wash: #f9fafb;
+  /* vizMac accent: the controller's ACCENT (ui_gfx.h 0x7AA2FF). Fill only; ink text on it (8.0:1). */
+  --acc: #7AA2FF; --acc-hi: #9AB8FF; --acc-ink: #3730A3; --acc-tint: #EEF2FF; --acc-line: #C7D2FE;
+  --stage: #0e1014; --stage-2: #161a22;
+  /* mode hues, firmware ui_gfx.h: dots and fills on dark only, never text on white */
+  --h-keys: #FF9A3C; --h-np: #B18CFF; --h-clock: #5EEAD4; --h-wled: #FFD166; --h-mac: #5AA9FF;
+  /* device identity (chips, spread headers) */
+  --d-mac: #7AA2FF; --d-kbd: #FF9A3C; --d-ctl: #C8CCD2; --d-mini: #7646e8;
+  --mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --display: "Slackey", system-ui, sans-serif;
+  --body: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+img, video { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ================================================================ site shell (as kpow.xyz) */
+.bg-pattern {
+  background-color: #fafafa;
+  background-image: linear-gradient(30deg, #ebebeb 12%, transparent 12.5%, transparent 87%, #ebebeb 87.5%, #ebebeb),
+    linear-gradient(150deg, #ebebeb 12%, transparent 12.5%, transparent 87%, #ebebeb 87.5%, #ebebeb),
+    linear-gradient(30deg, #ebebeb 12%, transparent 12.5%, transparent 87%, #ebebeb 87.5%, #ebebeb),
+    linear-gradient(150deg, #ebebeb 12%, transparent 12.5%, transparent 87%, #ebebeb 87.5%, #ebebeb),
+    linear-gradient(60deg, #ebebeb77 25%, transparent 25.5%, transparent 75%, #ebebeb77 75%, #ebebeb77),
+    linear-gradient(60deg, #ebebeb77 25%, transparent 25.5%, transparent 75%, #ebebeb77 75%, #ebebeb77);
+  background-size: 38px 67px;
+  background-position: 0 0, 0 0, 19px 33px, 19px 33px, 0 0, 19px 33px;
+}
+.site-hd { position: sticky; top: 0; z-index: 50; height: 64px; background: rgba(0,0,0,.95); color: #fff; }
+.site-hd .in { max-width: 1400px; margin: 0 auto; height: 100%; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; }
+.site-hd .logo { display: flex; align-items: center; gap: 10px; font: 400 26px var(--display); }
+.site-hd .skull { width: 64px; height: 64px; margin-top: 18px; border-radius: 50%; background: #000; display: grid; place-items: center; }
+.site-hd .skull img { width: 40px; }
+.site-hd .burger { width: 44px; height: 44px; display: grid; place-items: center; }
+.site-hd .burger i { display: block; width: 20px; height: 2px; background: #fff; box-shadow: 0 6px #fff, 0 -6px #fff; }
+.site-main { max-width: 1400px; margin: 0 auto; padding: 24px 8px 48px; }
+.site-card { background: #fff; border-radius: 8px; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1); padding: 8px; }
+@media (min-width: 768px) { .site-main { padding: 32px 16px 48px; } .site-card { padding: 24px; } }
+@media (min-width: 1024px) { .site-card { padding: 32px; } }
+
+/* comp-only annotations: never shipped */
+.tbc { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; font: 600 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #9a3412; background: #fff7ed; border: 1px dashed #fdba74; border-radius: 4px; padding: 3px 5px; margin-left: 6px; white-space: nowrap; }
+.tbc.dk { color: #fed7aa; background: rgba(251,146,60,.12); border-color: rgba(253,186,116,.5); }
+.comp-note { font: 12px/1.45 var(--mono); color: #9a3412; background: #fff7ed; border: 1px dashed #fdba74; border-radius: 8px; padding: 10px 12px; margin: 0 0 16px; }
+
+/* ================================================================ section wrapper + sub-nav (VizMacShell) */
+.vizmac { max-width: 1152px; margin: 0 auto; padding: 8px; }
+@media (min-width: 640px) { .vizmac { padding: 16px; } }
+.subnav { margin-bottom: 20px; }
+.subnav .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; }
+.subnav .row .tabs { order: 3; width: 100%; }
+.chip-fw .ext-i { display: none; }
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; min-height: 44px; }
+.brand .mk { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; border: 1.5px solid var(--ink); background: var(--acc); }
+.brand .mk img { width: 19px; filter: invert(1); }
+.brand b { font: 400 22px/1 var(--display); }
+.tabs { display: flex; gap: 3px; padding: 3px; border-radius: 10px; background: #f3f4f6; margin-top: 10px; }
+.tabs a { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 8px; border-radius: 7px; font-size: 13.5px; font-weight: 500; color: var(--g6); text-decoration: none; white-space: nowrap; }
+.tabs a[aria-current="page"] { background: var(--ink); color: #fff; }
+.tabs .ext { display: none; }
+.chip-fw { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--acc-line); background: var(--acc-tint); color: var(--acc-ink); font: 500 12px var(--mono); text-decoration: none; white-space: nowrap; }
+.chip-fw i { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 1.5px var(--ink); }
+@media (min-width: 768px) {
+  .subnav { margin-bottom: 28px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .subnav .row { flex-wrap: nowrap; justify-content: flex-start; gap: 28px; }
+  .subnav .row .tabs { order: 0; width: auto; }
+  .chip-fw .ext-i { display: inline; }
+  .tabs { background: none; padding: 0; margin: 0; gap: 2px; }
+  .tabs a { flex: none; min-height: 36px; padding: 0 12px; font-size: 14px; }
+  .tabs a:not([aria-current]):hover { background: #f3f4f6; color: var(--ink); }
+  .tabs .ext { display: flex; }
+  .subnav .chip-fw { margin-left: auto; }
+}
+
+/* ================================================================ type + atoms */
+.eyebrow { font: 500 11.5px/1.3 var(--mono); letter-spacing: .13em; text-transform: uppercase; color: var(--acc-ink); }
+.dk .eyebrow, .eyebrow.dk { color: var(--acc); }
+.h-sec { font-size: 26px; line-height: 1.1; }
+@media (min-width: 768px) { .h-sec { font-size: 32px; } }
+.lead { font-size: 16px; line-height: 1.55; color: var(--g7); max-width: 60ch; }
+.dk .lead { color: #cfd5de; }
+.sec { margin-top: 48px; scroll-margin-top: 132px; }
+@media (min-width: 768px) { .sec { margin-top: 64px; } }
+.sec-hd { margin-bottom: 18px; }
+.sec-hd .lead { margin-top: 8px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 10px; font: 700 15px var(--body); text-decoration: none; border: 1.5px solid var(--ink); white-space: nowrap; }
+.btn svg { width: 17px; height: 17px; }
+.btn-acc { background: var(--acc); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.btn-acc:hover { background: var(--acc-hi); }
+.btn-ghost-dk { color: #fff; border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.06); }
+.btn-ghost-dk:hover { border-color: #fff; }
+.btn-dark { background: var(--ink); color: #fff; }
+.link-dk { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--acc); font-weight: 500; font-size: 15px; text-decoration: none; }
+.link-dk:hover { text-decoration: underline; text-underline-offset: 3px; }
+.link { color: var(--acc-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--acc-line); }
+.link:hover { text-decoration-color: var(--acc-ink); }
+
+/* the device mark: a line glyph + name, one per device, used everywhere */
+.vm-glyph { width: 20px; height: 16px; flex: none; }
+.dchip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 8px; border-radius: 999px; border: 1.5px solid var(--ink); background: #fff; font: 600 12px var(--mono); white-space: nowrap; color: var(--ink); text-decoration: none; }
+.dchip .sw { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--ink); }
+.dk .dchip { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.22); color: #e5e7eb; }
+.dk .dchip .sw { box-shadow: none; }
+.tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; font: 500 11px var(--mono); background: #f3f4f6; color: var(--g6); white-space: nowrap; }
+.dk .tag { background: rgba(255,255,255,.08); color: #c3cad5; }
+
+/* drawings */
+.vm-dev { display: block; width: 100%; height: auto; overflow: visible; --ring: var(--ink); }
+.dk .vm-dev { --ring: var(--acc); }
+.vm-dev .ring { fill: none; stroke: transparent; stroke-width: 3; }
+.vm-dev .part.hl .ring { stroke: var(--ring); stroke-dasharray: 5 4; animation: vm-ring 1.6s linear infinite; }
+@keyframes vm-ring { to { stroke-dashoffset: -18; } }
+
+/* ================================================================ the dark stage (same as .tf-stage) */
+.stage { position: relative; isolation: isolate; overflow: hidden; background: var(--stage); color: #fff; border-radius: 20px; }
+.stage::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 14px 14px; }
+.glow { position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); pointer-events: none; }
+
+/* ================================================================ 1. hero: the fleet */
+.hero { padding: 26px 12px 14px; }
+@media (min-width: 768px) { .hero { padding: 44px 36px 30px; } }
+.hero-hd { text-align: center; max-width: 820px; margin: 0 auto; }
+.hero-hd h1 { font-size: 36px; line-height: 1.02; margin-top: 12px; }
+@media (min-width: 768px) { .hero-hd h1 { font-size: 58px; } }
+.hero-hd .lead { margin: 14px auto 0; max-width: 46ch; color: #cfd5de; font-size: 16px; }
+@media (min-width: 768px) { .hero-hd .lead { font-size: 18px; } }
+.hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+.hero-cta .btn { flex: 1 1 150px; max-width: 220px; }
+@media (min-width: 768px) { .hero-cta .btn { flex: none; } }
+
+.fleet { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+@media (min-width: 900px) { .fleet { margin-top: 38px; gap: 14px; grid-template-columns: 1.08fr 1.46fr .9fr .9fr; } }
+.fcard { --c: var(--acc); position: relative; height: 100%; display: flex; flex-direction: column; text-decoration: none; color: #fff;
+  border-radius: 18px; padding: 14px 14px 14px; background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.02)); border: 1.5px solid rgba(255,255,255,.12);
+  transition: transform .18s cubic-bezier(.2,.8,.2,1), border-color .18s; }
+.fcard:hover { transform: translateY(-4px); border-color: var(--c); }
+.fcard:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
+.fcard .num { font: 600 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+.fcard .art { display: flex; align-items: flex-end; justify-content: center; height: 128px; margin: 10px 0 12px; }
+.fcard .art > svg { height: 100%; width: auto; max-width: 100%; }
+.fcard .art.wide > svg { height: auto; width: 100%; }
+.fcard h2 { font-size: 21px; line-height: 1.05; }
+.fcard .role { margin-top: 3px; font: 500 12px var(--mono); color: #aeb6c2; }
+.fcard p { margin-top: 8px; font-size: 13.5px; line-height: 1.45; color: #cfd5de; }
+.fcard .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.fcard .go { margin-top: auto; padding-top: 12px; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--c); }
+.fcard .go svg { width: 15px; height: 15px; }
+.fcard.d-mac { --c: #9AB8FF; } .fcard.d-kbd { --c: #FFB46B; } .fcard.d-ctl { --c: #D7DBE0; } .fcard.d-mini { --c: #B9A2FF; }
+/* phones: the Mac and the keyboard take a whole row, art beside the words; the two controllers pair up */
+.fleet > li.full { grid-column: 1 / -1; }
+.fcard.full { display: grid; grid-template-columns: 44% minmax(0,1fr); grid-template-areas: "num num" "art txt"; column-gap: 14px; }
+.fcard.full .num { grid-area: num; }
+.fcard.full .art { grid-area: art; height: auto; margin: 10px 0 0; align-items: center; }
+.fcard.full .txt { grid-area: txt; align-self: center; padding-top: 8px; }
+.fcard .txt { display: flex; flex-direction: column; flex: 1; }
+@media (min-width: 900px) {
+  .fcard { padding: 18px 18px 16px; border-radius: 22px; }
+  .fleet > li.full { grid-column: auto; }
+  .fcard.full { display: flex; flex-direction: column; }
+  .fcard.full .art { height: 200px; margin: 12px 0 14px; align-items: flex-end; }
+  .fcard.full .txt { padding-top: 0; }
+  .fcard .art { height: 200px; margin: 12px 0 14px; }
+  .fcard h2 { font-size: 24px; }
+  .fcard p { font-size: 14.5px; }
+}
+.fleet-also { margin-top: 10px; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; border: 1.5px dashed rgba(255,255,255,.2); color: #cfd5de; font-size: 13.5px; line-height: 1.45; }
+.fleet-also .art { width: 92px; flex: none; }
+.fleet-also b { color: #fff; }
+@media (min-width: 900px) { .fleet-also { margin-top: 14px; padding: 12px 20px; font-size: 14.5px; } .fleet-also .art { width: 120px; } }
+
+/* ================================================================ jump bar (PageBits JumpBar) */
+.jump { position: sticky; top: 64px; z-index: 20; margin: 16px -8px 0; padding: 8px; background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-block: 1px solid var(--line); }
+.jump ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.jump ol::-webkit-scrollbar { display: none; }
+.jump a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px 0 5px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 13px; font-weight: 600; color: var(--g7); text-decoration: none; white-space: nowrap; }
+.jump a i { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #d1d5db; font-style: normal; color: var(--g6); }
+.jump a i .vm-glyph { width: 15px; height: 12px; }
+.jump a[aria-current="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.jump a[aria-current="true"] i { background: var(--acc); border-color: var(--acc); color: var(--ink); }
+@media (min-width: 768px) { .jump { margin: 20px -16px 0; padding: 8px 16px; } }
+
+/* ================================================================ 2. how it fits together */
+.hub { border: 1px solid var(--line); border-radius: 16px; background: #fff; overflow: hidden; }
+.hub-svg { display: none; }
+@media (min-width: 900px) {
+  .hub-svg { display: block; padding: 20px 28px 6px; background:
+    radial-gradient(circle at 50% 38%, var(--acc-tint), transparent 46%),
+    radial-gradient(#e5e7eb 1px, transparent 1.2px) 0 0 / 16px 16px; }
+  .hub-svg svg { display: block; width: 100%; height: auto; }
+}
+.hub-tree { list-style: none; margin: 0; padding: 16px 14px 6px; position: relative; }
+.hub-tree .root { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.hub-tree .root .art { width: 104px; flex: none; }
+.hub-tree .root b { font: 400 20px var(--display); }
+.hub-tree .root span { display: block; font: 500 12px var(--mono); color: var(--g6); margin-top: 2px; }
+.hub-tree li.br { position: relative; display: grid; grid-template-columns: 34px 86px minmax(0,1fr); align-items: center; gap: 10px; padding: 8px 0; }
+.hub-tree li.br::before { content: ""; position: absolute; left: 16px; top: -8px; bottom: 50%; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); width: 14px; border-bottom-left-radius: 8px; }
+.hub-tree li.br:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 50%; bottom: -8px; border-left: 2px solid var(--ink); }
+.hub-tree li.br .wire { grid-column: 1; }
+.hub-tree li.br .art { display: flex; justify-content: center; gap: 4px; align-items: flex-end; height: 64px; }
+.hub-tree li.br .art svg { height: 100%; width: auto; }
+.hub-tree li.br .art.wide svg { width: 100%; height: auto; }
+.hub-tree li.br b { display: block; font-size: 15px; }
+.hub-tree li.br .via { display: inline-block; margin-top: 3px; font: 600 11px var(--mono); color: var(--acc-ink); background: var(--acc-tint); border-radius: 5px; padding: 2px 6px; }
+@media (min-width: 900px) { .hub-tree { display: none; } }
+.wires { display: grid; gap: 10px; padding: 12px 14px 14px; border-top: 1px solid var(--line); background: var(--wash); }
+@media (min-width: 768px) { .wires { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; padding: 18px 24px 22px; } }
+.wire-card { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.wire-card .hd { display: flex; align-items: center; gap: 8px; font: 600 12px var(--mono); color: var(--g7); }
+.wire-card .hd .k { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--ink); color: #fff; font: 700 11px var(--mono); }
+.wire-card h3 { font-size: 17px; line-height: 1.15; }
+.wire-card p { font-size: 14.5px; line-height: 1.5; color: var(--g7); }
+
+/* ================================================================ 3. five modes, two controllers */
+.modes { padding: 18px 12px 16px; }
+@media (min-width: 900px) { .modes { padding: 32px 40px 34px; } }
+.mtabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 16px -12px 0; padding: 0 12px 2px; }
+.mtabs::-webkit-scrollbar { display: none; }
+@media (min-width: 900px) { .mtabs { margin: 20px 0 0; padding: 0; } }
+.mtabs button { --h: #fff; flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: #e5e7eb; font-size: 14.5px; font-weight: 600; }
+.mtabs button i { width: 10px; height: 10px; border-radius: 50%; background: var(--h); }
+.mtabs button[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #fff; }
+.mtabs button[aria-pressed="true"] i { box-shadow: 0 0 0 1.5px var(--ink); }
+.mpanel { margin-top: 18px; display: grid; gap: 18px; }
+@media (min-width: 900px) { .mpanel { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 26px; } }
+.mduo { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 10px; align-items: end; }
+.mduo figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.mduo .art { height: 250px; display: flex; align-items: flex-end; justify-content: center; }
+.mduo .art svg { height: 100%; width: auto; max-width: 100%; }
+.mduo figcaption { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.mduo .keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; font-size: 12.5px; color: #cfd5de; }
+.mduo .keys span { display: inline-flex; align-items: center; gap: 5px; }
+@media (min-width: 900px) { .mduo .art { height: 340px; } .mduo { gap: 22px; } }
+.kc { display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding: 0 6px; border-radius: 6px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); box-shadow: 0 2px 0 var(--ink); font: 700 11px/1 var(--mono); white-space: nowrap; }
+.dk .kc { border-color: #fff; box-shadow: 0 2px 0 rgba(255,255,255,.5); }
+.kc.ko { background: var(--acc); }
+.kc.round { border-radius: 999px; }
+.minfo h3 { display: flex; align-items: center; gap: 10px; font-size: 28px; line-height: 1.05; }
+.minfo h3 i { width: 14px; height: 14px; border-radius: 50%; background: var(--h); flex: none; }
+@media (min-width: 900px) { .minfo h3 { font-size: 36px; } }
+.minfo > p { margin-top: 10px; font-size: 16px; line-height: 1.55; color: #cfd5de; max-width: 46ch; }
+.mrows { margin: 16px 0 0; display: grid; gap: 0; border-top: 1px solid rgba(255,255,255,.1); }
+.mrows div { display: grid; grid-template-columns: 112px minmax(0,1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 14.5px; line-height: 1.45; color: #e5e7eb; }
+.mrows dt { font: 600 11px/1.9 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #aeb6c2; }
+.mrows dd { margin: 0; }
+.mnote { margin-top: 14px; font-size: 13px; color: #aeb6c2; }
+
+/* ================================================================ 4. one spread per device */
+.spread { display: grid; gap: 18px; padding-top: 4px; }
+@media (min-width: 900px) { .spread { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 44px; align-items: center; } .spread.flip .media { order: 2; } }
+.spread .media { display: grid; gap: 10px; }
+.spread .media.two { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: stretch; }
+.ph { position: relative; margin: 0; border-radius: 16px; overflow: hidden; background: var(--stage); }
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+.ph figcaption { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); padding: 4px 8px; border-radius: 6px; background: rgba(10,10,10,.72); color: #fff; font: 500 11px/1.35 var(--mono); }
+.ph .play { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: rgba(10,10,10,.6); border: 2px solid #fff; color: #fff; }
+.ph .play svg { width: 22px; height: 22px; margin-left: 3px; }
+.ph .badge { position: absolute; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: 999px; background: rgba(10,10,10,.72); color: #fff; font: 600 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.ph .badge i { width: 7px; height: 7px; border-radius: 50%; background: #ef4444; }
+.r43 { aspect-ratio: 4/3; } .r34 { aspect-ratio: 3/4; } .r916 { aspect-ratio: 9/16; } .r169 { aspect-ratio: 16/9; }
+.spread .hd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.spread h2 { margin-top: 10px; font-size: 28px; line-height: 1.05; }
+@media (min-width: 768px) { .spread h2 { font-size: 36px; } }
+.spread .lead { margin-top: 10px; }
+.specs { margin: 16px 0 0; border-top: 1px solid var(--line); }
+.specs div { display: grid; grid-template-columns: 92px minmax(0,1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.45; color: var(--g7); }
+.specs dt { font: 600 11px/1.95 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--g6); }
+.specs dd { margin: 0; }
+.specs b { color: var(--g9); font-weight: 600; }
+.spread .more { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.spread .more a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; }
+.mini-art { display: flex; align-items: flex-end; justify-content: center; gap: 12px; padding: 18px 12px 8px; background: var(--stage); border-radius: 16px; }
+.menu-shot { display: grid; place-items: center; padding: 18px; background: linear-gradient(135deg, #25305e, #0e1014 70%); }
+.menu-shot { aspect-ratio: 5/4; }
+.menu-shot img { width: auto; height: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+.placeholder { display: grid; place-items: center; align-content: center; gap: 6px; padding: 16px; text-align: center; border: 1.5px dashed var(--acc-line); border-radius: 16px; background: repeating-linear-gradient(135deg, var(--acc-tint) 0 12px, #F5F7FF 12px 24px); color: var(--acc-ink); font-size: 13.5px; }
+.placeholder b { font: 400 16px var(--display); }
+
+/* story callout: the mini was a game console */
+.story { margin-top: 16px; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: #f5f3ff; border: 1.5px solid #ddd6fe; text-decoration: none; color: var(--ink); }
+.story .tf { width: 38px; flex: none; }
+.story b { display: block; font-size: 15px; }
+.story span { display: block; margin-top: 2px; font-size: 13.5px; color: #4c1d95; }
+.story .arr { margin-left: auto; width: 18px; height: 18px; color: #4c1d95; flex: none; }
+.padmap { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+@media (min-width: 640px) { .padmap { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+.padmap div { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--wash); border: 1px solid var(--line); font-size: 13.5px; color: var(--g7); }
+.padmap .kc { background: #ede9fe; }
+
+/* ================================================================ 5. video band */
+.vband { padding: 18px 12px 14px; display: grid; gap: 16px; }
+@media (min-width: 900px) { .vband { padding: 34px 40px; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 36px; align-items: center; } }
+.vband h2 { font-size: 28px; line-height: 1.05; }
+@media (min-width: 768px) { .vband h2 { font-size: 36px; } }
+.vband .lead { margin-top: 10px; }
+.vband .ph { border: 1.5px solid rgba(255,255,255,.14); }
+
+/* ================================================================ 6. updates band + more links */
+.uband { display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 16px; border: 1.5px solid var(--ink); background: var(--acc); }
+@media (min-width: 768px) { .uband { flex-direction: row; align-items: center; justify-content: space-between; padding: 22px 28px; } }
+.uband b { display: block; font: 400 22px/1.1 var(--display); }
+@media (min-width: 768px) { .uband b { font-size: 26px; } }
+.uband p { margin-top: 6px; font-size: 15px; line-height: 1.5; color: #0b1430; max-width: 62ch; }
+.uband .btn { flex: none; }
+.more-links { display: grid; gap: 10px; margin-top: 12px; }
+@media (min-width: 768px) { .more-links { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (min-width: 1024px) { .more-links { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+.more-links a { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: #fff; text-decoration: none; }
+.more-links a:hover { border-color: #d1d5db; background: var(--wash); }
+.more-links .ic { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--acc-tint); color: var(--acc-ink); }
+.more-links .ic svg { width: 24px; height: 24px; }
+.more-links b { display: block; font-size: 15px; color: var(--g9); }
+.more-links span span { display: block; margin-top: 2px; font-size: 13.5px; color: var(--g6); }
+.kicker { font: 500 11.5px var(--mono); letter-spacing: .13em; text-transform: uppercase; color: var(--g6); }
+.site-ft { background: #000; color: #9ca3af; text-align: center; font-size: 13px; padding: 28px 16px; }
+</style>
+</head>
+<body>
+<header class="site-hd"><div class="in">
+  <div class="logo"><span class="skull"><img src="img/skull-white.svg" alt="" /></span>kpow</div>
+  <span class="burger" aria-hidden="true"><i></i></span>
+</div></header>
+
+<main class="site-main bg-pattern"><div class="site-card"><div class="vizmac">
+
+  <!-- ============================================== sub-nav (VizMacShell) -->
+  <div class="subnav">
+    <div class="row">
+      <a class="brand" href="#"><span class="mk"><img src="img/skull-white.svg" alt="" /></span><b>vizMac</b></a>
+      <nav class="tabs" aria-label="vizMac">
+        <a href="#" aria-current="page">overview</a>
+        <a href="#">guide</a>
+        <a href="#">controller</a>
+        <a class="ext" href="#">build log ↗</a>
+      </nav>
+      <a class="chip-fw" href="#updates"><i></i><span class="ext-i">firmware · </span>Dec 12</a>
+    </div>
+  </div>
+
+  <!-- ============================================== 1. hero: the whole fleet -->
+  <section class="stage dk hero" id="fleet" aria-labelledby="h1">
+    <div class="glow" style="width:420px;height:340px;left:-120px;top:-60px;background:#7AA2FF;opacity:.30"></div>
+    <div class="glow" style="width:380px;height:300px;right:-110px;top:120px;background:#7646e8;opacity:.42"></div>
+    <div class="glow" style="width:420px;height:200px;left:30%;bottom:-120px;background:#FF9A3C;opacity:.16"></div>
+    <div class="hero-hd">
+      <p class="eyebrow dk">a Mac app · a lit keyboard · two desk remotes</p>
+      <h1 id="h1">The whole desk, run from one Mac.<span class="tbc dk">headline: content pass</span></h1>
+      <p class="lead">vizMac lights every key of the keyboard. Two little controllers run it from the desk: one with a knob, one that used to be a game console.</p>
+      <div class="hero-cta">
+        <a class="btn btn-acc" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+          Read the guide</a>
+        <a class="btn btn-ghost-dk" href="#modes">See the five modes</a>
+      </div>
+    </div>
+
+    <ul class="fleet" id="fleet-cards"></ul>
+    <div class="fleet-also" id="fleet-also"></div>
+  </section>
+
+  <!-- ============================================== jump bar -->
+  <nav class="jump" aria-label="On this page"><ol id="jump"></ol></nav>
+
+  <!-- ============================================== 2. how it fits together -->
+  <section class="sec" id="connects" aria-labelledby="h-connects">
+    <div class="sec-hd">
+      <p class="eyebrow">how it fits together</p>
+      <h2 class="h-sec" id="h-connects" style="margin-top:6px">The Mac does the thinking.</h2>
+      <p class="lead">Everything hangs off the vizMac app. The keyboard is on USB. The controllers and the lights are on Wi-Fi.</p>
+    </div>
+    <div class="hub">
+      <div class="hub-svg" id="hub-svg"></div>
+      <ul class="hub-tree" id="hub-tree"></ul>
+      <div class="wires">
+        <article class="wire-card">
+          <p class="hd"><span class="k">1</span>Mac → keyboard · USB</p>
+          <h3>Every key, 30 times a second</h3>
+          <p>vizMac redraws each key over USB. Quit it and the keyboard goes back to its own lighting.</p>
+        </article>
+        <article class="wire-card">
+          <p class="hd"><span class="k">2</span>Mac → controllers · Wi-Fi</p>
+          <h3>A tiny packet, never pixels</h3>
+          <p>They find vizMac by name and pair once with a 6-letter code. vizMac sends the clock, the audio and your keypresses. Each controller draws the effect itself.</p>
+        </article>
+        <article class="wire-card">
+          <p class="hd"><span class="k">3</span>controllers → lights · Wi-Fi</p>
+          <h3>Straight to the lights</h3>
+          <p>The controllers talk to your WLED lights directly, so they still work while the Mac sleeps. You pick which lights show up.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== 3. five modes, both controllers -->
+  <section class="sec stage dk modes" id="modes" aria-labelledby="h-modes">
+    <div class="glow" style="width:360px;height:300px;right:-80px;top:-80px;background:var(--mh, #FF9A3C);opacity:.22" id="mglow"></div>
+    <p class="eyebrow dk">same five modes · two controllers</p>
+    <h2 class="h-sec" id="h-modes" style="margin-top:6px">Pick a mode. Both remotes have it.</h2>
+    <p class="lead" style="margin-top:8px">One firmware runs both. The desk controller turns a knob, the mini presses a cross.</p>
+    <div class="mtabs" role="group" aria-label="Modes" id="mtabs"></div>
+    <div class="mpanel" id="mpanel" aria-live="polite"></div>
+  </section>
+
+  <!-- ============================================== 4a. the Mac app -->
+  <section class="sec" id="mac" aria-labelledby="h-mac">
+    <div class="spread">
+      <div class="media">
+        <figure class="ph r43 menu-shot"><img src="img/scr/menubar.png" alt="The vizMac skull menu: keyboard status, effect groups, palette, brightness, reactions, start at login, Wi-Fi access and the web UI" /><figcaption>the skull menu · real screenshot</figcaption></figure>
+        <div class="placeholder r169" style="aspect-ratio:auto;min-height:120px"><b>The web UI</b>Needed: a screenshot of the web UI, pairing code and addresses blurred.<span class="tbc">media to shoot</span></div>
+      </div>
+      <div>
+        <p class="hd"><span class="dchip"><span id="g-mac"></span>the Mac app</span><span class="eyebrow">01 · the brain</span></p>
+        <h2 id="h-mac">vizMac, in the menu bar</h2>
+        <p class="lead">A skull in the menu bar for quick switches, a web UI for the rest. It draws the effects and keeps every device in step.</p>
+        <dl class="specs">
+          <div><dt>Effects</dt><dd><b>25</b> in four groups: keys, audio, ambient and 17 from Noodle 2K</dd></div>
+          <div><dt>Palettes</dt><dd><b>23</b>, plus Live: a new one rolled on demand</dd></div>
+          <div><dt>Reacts to</dt><dd>your typing and whatever the Mac plays</dd></div>
+          <div><dt>Runs</dt><dd>Spotify or Music, the Mac's volume and media keys, your WLED lights</dd></div>
+          <div><dt>Looks after</dt><dd>pairing, sync and firmware updates for each controller</dd></div>
+        </dl>
+        <p class="more"><a class="link" href="#">The user guide →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== 4b. the keyboard -->
+  <section class="sec" id="keyboard" aria-labelledby="h-kbd">
+    <div class="spread flip">
+      <div class="media">
+        <figure class="ph r169"><img src="img/keyboard-vortex.jpg" alt="The Vulcan Pro TKL running a Noodle effect, every key a different colour" /><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><figcaption>a Noodle effect · 12 s clip</figcaption></figure>
+      </div>
+      <div>
+        <p class="hd"><span class="dchip"><span id="g-kbd"></span>the keyboard</span><span class="eyebrow">02 · the canvas</span></p>
+        <h2 id="h-kbd">One key at a time</h2>
+        <p class="lead">A ROCCAT Vulcan Pro TKL. vizMac takes over its lighting and paints every key on its own.</p>
+        <dl class="specs">
+          <div><dt>Keyboard</dt><dd>ROCCAT Vulcan Pro TKL, US layout</dd></div>
+          <div><dt>Link</dt><dd>USB, every key redrawn <b>30×</b> a second</dd></div>
+          <div><dt>Keeps going</dt><dd>waits for the keyboard, comes back after an unplug or sleep</dd></div>
+          <div><dt>On quit</dt><dd>the keyboard's own lighting comes back, as it was</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== 4c. the desk controller -->
+  <section class="sec" id="controller" aria-labelledby="h-ctl">
+    <div class="spread">
+      <div class="media two">
+        <figure class="ph r34"><img src="img/controller-sine.jpg" alt="The second desk controller: Keys mode on the screen, a rainbow on the 16 by 8 LEDs, the knob and KO below, four key switches down the right" /><figcaption>second build · mode keys</figcaption></figure>
+        <figure class="ph" style="aspect-ratio:auto"><img src="img/key-switches-modes.jpg" alt="A key press switching the controller between modes" /><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><figcaption>clip · keys</figcaption></figure>
+      </div>
+      <div>
+        <p class="hd"><span class="dchip"><span id="g-ctl"></span>desk controller</span><span class="eyebrow">03 · the desk remote</span></p>
+        <h2 id="h-ctl">A knob for the whole desk</h2>
+        <p class="lead">It sits next to the keyboard. Turn to move, press KO to choose. The LEDs on top show what the mode is doing.</p>
+        <dl class="specs">
+          <div><dt>Board</dt><dd>Waveshare ESP32-S3-Tiny, in a printed case</dd></div>
+          <div><dt>Screen</dt><dd>2.4", 240 × 320</dd></div>
+          <div><dt>Controls</dt><dd>a knob with a push, the KO button</dd></div>
+          <div><dt>LEDs</dt><dd>16 × 8 from two 8 × 8 panels, drawn on the controller at 40 fps</dd></div>
+          <div><dt>Two built</dt><dd>the second adds <b>four mode keys</b>. Keys 3 + 4 together open Mac</dd></div>
+        </dl>
+        <p class="more"><a class="link" href="#">Every button and mode →</a><a class="link" href="#">Wi-Fi setup →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== 4d. vizMac mini -->
+  <section class="sec" id="mini" aria-labelledby="h-mini">
+    <div class="spread flip">
+      <div class="media two">
+        <figure class="ph r34"><img src="img/mini-xorcery.jpg" alt="vizMac mini on the desk: a clear case with a purple screen frame showing Keys mode and the Xorcery effect's live preview, a purple cross and OK button" /><span class="badge"><i></i>new · Dec 12</span><figcaption>Keys · live preview</figcaption></figure>
+        <figure class="ph" style="aspect-ratio:auto"><img src="img/mini-in-hand.jpg" alt="The mini in a hand, a thumb on the cross" /><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><figcaption>in hand · clip</figcaption></figure>
+      </div>
+      <div>
+        <p class="hd"><span class="dchip"><span id="g-mini"></span>vizMac mini</span><span class="eyebrow">04 · the pocket remote</span></p>
+        <h2 id="h-mini">It used to be a game console</h2>
+        <p class="lead">A tinyfun 2.0 runs the controller's firmware now, built from the same code with one switch. All five modes made it.</p>
+        <dl class="specs">
+          <div><dt>Screen</dt><dd>240 × 240, every page redrawn for the square</dd></div>
+          <div><dt>Controls</dt><dd>a cross and OK. <b>Up means more</b> on any value</dd></div>
+          <div><dt>Light</dt><dd>one LED glows the mode's average colour. The effect preview is on screen</dd></div>
+          <div><dt>Sound</dt><dd>tinyfun's menu sounds, and a chime when a focus timer ends</dd></div>
+          <div><dt>Updates</dt><dd>its own, from the web UI. It only takes firmware made for the mini</dd></div>
+        </dl>
+        <div class="padmap" aria-label="The mini's buttons">
+          <div><span class="kc">▲▼</span>turn</div>
+          <div><span class="kc round">OK</span>choose</div>
+          <div><span class="kc">▶</span>choose</div>
+          <div><span class="kc">◀</span>back</div>
+          <div><span class="kc">hold ◀</span>modes</div>
+          <div><span class="kc">hold OK</span>shortcut</div>
+        </div>
+        <a class="story" href="#">
+          <span class="tf" id="g-tf"></span>
+          <span><b>Meet it as a game console</b><span>tinyfun 2.0: nine games and a speaker</span></span>
+          <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== 5. both remotes, one desk -->
+  <section class="sec stage dk vband" aria-labelledby="h-both">
+    <div class="glow" style="width:360px;height:280px;left:-90px;bottom:-120px;background:#7646e8;opacity:.4"></div>
+    <div>
+      <p class="eyebrow dk">see it run</p>
+      <h2 id="h-both" style="margin-top:6px">Two remotes, one desk.</h2>
+      <p class="lead">Both controllers drive the same keyboard and the same lights. Use whichever one is closer.</p>
+    </div>
+    <figure class="ph r169"><img src="img/mini-and-controller.jpg" alt="The desk controller and the mini side by side, both on Keys, the keyboard lit purple behind them" /><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><figcaption>both controllers driving the keyboard, then the WLED lights</figcaption></figure>
+  </section>
+
+  <!-- ============================================== 6. updates + more -->
+  <section class="sec" id="updates" aria-labelledby="h-up">
+    <div class="uband">
+      <div>
+        <b id="h-up">Updates come from the Mac</b>
+        <p>vizMac carries the firmware for each controller. One click in the web UI, about a minute over Wi-Fi.</p>
+      </div>
+      <a class="btn btn-dark" href="#">How updates work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="sec" style="margin-top:40px" aria-label="More">
+    <p class="kicker">keep going</p>
+    <div class="more-links">
+      <a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></span><span><b>User guide</b><span>The menu bar app, the web UI, fixes.</span></span></a>
+      <a href="#"><span class="ic" id="ml-ctl"></span><span><b>The controller</b><span>Every button and mode, Wi-Fi setup.</span></span></a>
+      <a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12l-8.5 8.5a2.1 2.1 0 0 1-3-3L12 9M17.6 15L22 10.6M20.9 11.7l-1.3-1.3a2.4 2.4 0 0 1-.7-1.7V7.3l-2.3-2.3A6 6 0 0 0 12.4 3H9l.9.8A6.2 6.2 0 0 1 12 8.4V10l2 2h1.2a2.4 2.4 0 0 1 1.7.7l1.3 1.3"/></svg></span><span><b>Build log</b><span>Day by day, with photos, up to the mini.</span></span></a>
+      <a href="#"><span class="ic" id="ml-mini"></span><span><b>tinyfun 2.0</b><span>The mini's first life, as a game console.</span></span></a>
+    </div>
+  </section>
+
+</div></div></main>
+<footer class="site-ft">kpow.xyz · footer as the site</footer>
+
+<script>
+/* ---------------------------------------------------------------- data (port: content/vizmac.ts) */
+const HUE = { keys: "#FF9A3C", np: "#B18CFF", clock: "#5EEAD4", wled: "#FFD166", mac: "#5AA9FF" };
+const ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>`;
+
+const FLEET = [
+  { id: "mac", cls: "d-mac", full: true, num: "01 · the brain", name: "vizMac", role: "the Mac app",
+    line: "Lives in the menu bar. Draws the effects and runs everything else.", tags: ["macOS", "menu bar + web UI"],
+    art: () => VM.mac({ label: "", hl: [] }) },
+  { id: "keyboard", cls: "d-kbd", full: true, wide: true, num: "02 · the canvas", name: "The keyboard", role: "Vulcan Pro TKL",
+    line: "Every key lit on its own, from the Mac.", tags: ["USB", "30 fps"],
+    art: () => VM.kbd({ label: "" }) },
+  { id: "controller", cls: "d-ctl", num: "03 · desk remote", name: "Controller", role: "knob + 16×8 LEDs",
+    line: "A knob, a KO button and LEDs on top. The second has mode keys.", tags: ["Wi-Fi", "5 modes"],
+    art: () => VM.ctl({ screen: "img/scr/ctl-keys.jpg", leds: "img/leds/np.png", label: "" }) },
+  { id: "mini", cls: "d-mini", num: "04 · pocket remote", name: "vizMac mini", role: "was a tinyfun 2.0",
+    line: "A game console turned remote. A cross, a glow and sounds.", tags: ["Wi-Fi", "5 modes"],
+    art: () => VM.mini({ screen: "img/scr/mini-top-np.png", hue: "#B18CFF", label: "" }) },
+];
+
+// controller screens: three real device captures (build log), two design mocks to replace with captures
+const MODES = [
+  { id: "keys", name: "Keys", body: "The keyboard's effect. Pick one, tune it, change the palette.",
+    ctl: { screen: "img/scr/ctl-keys.jpg", leds: "img/leds/keys.png", real: true },
+    mini: { screen: "img/scr/mini-top-keys.png", real: true },
+    ck: [["Turn", "effect"], ["KO", "menu"]], mk: [["▲▼", "effect"], ["OK", "menu"]],
+    rows: [["On the LEDs", "the keyboard, live"], ["On the mini", "a live 16×8 preview on screen"], ["Hold KO / OK", "Tune the effect"]] },
+  { id: "np", name: "Now Playing", body: "Spotify or Music: album art, the song and how far in.",
+    ctl: { screen: "img/scr/ctl-np-MOCK.png", leds: "img/leds/np.png", real: false },
+    mini: { screen: "img/scr/mini-np.png", real: true },
+    ck: [["Turn", "skip"], ["KO", "pause"]], mk: [["▲▼", "skip"], ["OK", "pause"]],
+    rows: [["On the LEDs", "an EQ of the Mac's audio, in a palette you pick"], ["Hold KO / OK", "back to the start of the song"]] },
+  { id: "clock", name: "Clock", body: "An analog face and a focus timer. When it ends, the keyboard flashes.",
+    ctl: { screen: "img/scr/ctl-clock-MOCK.png", leds: "img/leds/clock.png", real: false },
+    mini: { screen: "img/scr/mini-clock.png", real: true },
+    ck: [["Turn", "length"], ["KO", "start"]], mk: [["▲▼", "length"], ["OK", "start"]],
+    rows: [["On the LEDs", "the time, as digits"], ["On the mini", "a soft chime when the timer ends"], ["Hold KO / OK", "stop the timer"]] },
+  { id: "wled", name: "WLED", body: "Your lights: on, off, brightness, presets, effects and palettes, with a live peek.",
+    ctl: { screen: "img/scr/ctl-wled.jpg", leds: "img/leds/wled.png", real: true },
+    mini: { screen: "img/scr/mini-wled.png", real: true },
+    ck: [["Turn", "move"], ["KO", "open"]], mk: [["▲▼", "move"], ["OK", "open"]],
+    rows: [["On the LEDs", "the light you're on, live"], ["Hold KO / OK", "that light on or off"]] },
+  { id: "mac", name: "Mac", body: "A remote for the Mac running vizMac: volume, play and pause, the F-keys.",
+    ctl: { screen: "img/scr/ctl-mac.jpg", leds: "img/leds/mac.png", real: true },
+    mini: { screen: "img/scr/mini-mac.png", real: true },
+    ck: [["Turn", "volume"], ["KO", "play"]], mk: [["▲▼", "volume"], ["OK", "play"]],
+    rows: [["Opens with", "keys 3 + 4 together, on the keyed controller"], ["Hold KO / OK", "the F-key row"]] },
+];
+
+/* ---------------------------------------------------------------- hero: fleet cards */
+document.getElementById("fleet-cards").innerHTML = FLEET.map((d) => `
+  <li${d.full ? ' class="full"' : ""}><a class="fcard ${d.cls}${d.full ? " full" : ""}" href="#${d.id}">
+    <span class="num">${d.num}</span>
+    <span class="art${d.wide ? " wide" : ""}">${d.art()}</span>
+    <span class="txt">
+      <h2>${d.name}</h2>
+      <span class="role">${d.role}</span>
+      <p>${d.line}</p>
+      <span class="tags">${d.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</span>
+      <span class="go">Meet it ${ARROW}</span>
+    </span>
+  </a></li>`).join("");
+document.getElementById("fleet-also").innerHTML = `<span class="art">${VM.wled({ label: "" })}</span><span><b>And your WLED lights.</b> Not something we build: the controllers and the Mac run the ones already on your Wi-Fi.</span>`;
+
+/* ---------------------------------------------------------------- jump bar */
+const JUMP = [["connects", "How it fits", "hub"], ["modes", "Modes", "modes"], ["mac", "Mac app", "mac"], ["keyboard", "Keyboard", "kbd"], ["controller", "Controller", "ctl"], ["mini", "mini", "mini"], ["updates", "Updates", "up"]];
+const JICON = {
+  hub: `<svg class="vm-glyph" viewBox="0 0 20 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="8" r="2.6"/><circle cx="3" cy="3" r="1.6"/><circle cx="17" cy="3" r="1.6"/><circle cx="10" cy="14.4" r="1.4"/><path d="M4.3 4l3.6 2.4M15.7 4l-3.6 2.4M10 10.6v2.4"/></svg>`,
+  modes: `<svg class="vm-glyph" viewBox="0 0 20 16" aria-hidden="true"><circle cx="3" cy="8" r="2.2" fill="#FF9A3C"/><circle cx="6.5" cy="8" r="0" /><circle cx="7.2" cy="8" r="2.2" fill="#B18CFF"/><circle cx="11.4" cy="8" r="2.2" fill="#5EEAD4"/><circle cx="15.6" cy="8" r="2.2" fill="#FFD166"/></svg>`,
+  up: `<svg class="vm-glyph" viewBox="0 0 20 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 1.5v8.5M6.3 6.6L10 10.3l3.7-3.7M3.5 11.5v2.5h13v-2.5"/></svg>`,
+};
+document.getElementById("jump").innerHTML = JUMP.map(([id, t, g], i) =>
+  `<li><a href="#${id}" ${i === 0 ? 'aria-current="true"' : ""}><i>${JICON[g] || VM.glyph(g)}</i>${t}</a></li>`).join("");
+
+/* ---------------------------------------------------------------- hub: desktop svg */
+(function hub() {
+  const place = (svg, x, y, w, h) => svg.replace('<svg class="vm-dev"', `<svg class="vm-dev" x="${x}" y="${y}" width="${w}" height="${h}"`);
+  const pill = (x, y, t, dark) => {
+    const w = t.length * 7.4 + 22;
+    return `<g><rect x="${x - w / 2}" y="${y - 13}" width="${w}" height="26" rx="13" fill="${dark ? "#0a0a0a" : "#fff"}" stroke="#0a0a0a" stroke-width="1.5"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="600" font-size="12" fill="${dark ? "#fff" : "#0a0a0a"}">${t}</text></g>`;
+  };
+  const num = (x, y, n) => `<g><circle cx="${x}" cy="${y}" r="11" fill="#0a0a0a"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="700" font-size="11.5" fill="#fff">${n}</text></g>`;
+  const label = (x, y, t, s) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Slackey, sans-serif" font-size="${s || 17}" fill="#0a0a0a">${t}</text>`;
+  const sub = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="500" font-size="11.5" fill="#4b5563">${t}</text>`;
+  const svg = `<svg viewBox="0 0 1040 440" role="img" aria-label="The vizMac app on the Mac in the middle. The keyboard on its left over USB. The desk controller and the mini on its right over Wi-Fi. WLED lights below, reached over Wi-Fi from the controllers and the Mac.">
+    <path d="M300 128H392" stroke="#0a0a0a" stroke-width="3"/>
+    <path d="M652 128H736" stroke="#0a0a0a" stroke-width="3" stroke-dasharray="9 7"/>
+    <path d="M520 248V330" stroke="#0a0a0a" stroke-width="3" stroke-dasharray="9 7"/>
+    <path d="M958 222C958 340 820 380 650 380" fill="none" stroke="#0a0a0a" stroke-width="3" stroke-dasharray="9 7"/>
+    ${place(VM.kbd({ label: "" }), 20, 66, 270, 112)}
+    ${place(VM.mac({ label: "", hl: ["menubar"] }), 398, 34, 244, 168)}
+    ${place(VM.ctl({ screen: "img/scr/ctl-keys.jpg", leds: "img/leds/np.png", label: "" }), 742, 20, 132, 188)}
+    ${place(VM.mini({ screen: "img/scr/mini-top-np.png", hue: "#B18CFF", label: "" }), 884, 50, 86, 160)}
+    ${place(VM.wled({ label: "" }), 410, 340, 220, 78)}
+    ${label(155, 214, "keyboard")}${sub(155, 233, "Vulcan Pro TKL")}
+    ${label(520, 228, "vizMac", 20)}
+    ${label(860, 238, "controllers")}${sub(860, 257, "desk + mini")}
+    ${label(520, 434, "WLED lights", 16)}
+    ${pill(346, 128, "USB", true)}${num(346, 96, 1)}
+    ${pill(694, 128, "Wi-Fi")}${num(694, 96, 2)}
+    ${pill(520, 290, "Wi-Fi")}${pill(860, 364, "Wi-Fi")}${num(910, 330, 3)}
+  </svg>`;
+  document.getElementById("hub-svg").innerHTML = svg;
+  // phones: a tree from the Mac
+  document.getElementById("hub-tree").innerHTML = `
+    <li class="root"><span class="art">${VM.mac({ label: "" })}</span><span><b>vizMac</b><span>the app on your Mac</span></span></li>
+    <li class="br"><span></span><span class="art wide">${VM.kbd({ label: "" })}</span><span><b>Keyboard</b><span class="via">1 · USB</span></span></li>
+    <li class="br"><span></span><span class="art">${VM.ctl({ screen: "img/scr/ctl-keys.jpg", leds: "img/leds/np.png", label: "" })}${VM.mini({ screen: "img/scr/mini-top-np.png", hue: "#B18CFF", label: "" })}</span><span><b>Controllers</b><span class="via">2 · Wi-Fi</span></span></li>
+    <li class="br"><span></span><span class="art wide">${VM.wled({ label: "" })}</span><span><b>WLED lights</b><span class="via">3 · Wi-Fi</span></span></li>`;
+})();
+
+/* ---------------------------------------------------------------- modes switcher */
+function keyCap(k) {
+  if (k === "KO") return `<span class="kc ko">KO</span>`;
+  if (k === "OK") return `<span class="kc round" style="background:#ede9fe">OK</span>`;
+  if (k === "Turn") return `<span class="kc">⟳</span>`;
+  return `<span class="kc">${k}</span>`;
+}
+function showMode(id) {
+  const m = MODES.find((x) => x.id === id);
+  document.querySelectorAll("#mtabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
+  document.getElementById("mglow").style.setProperty("--mh", HUE[id]);
+  document.getElementById("mpanel").innerHTML = `
+    <div class="mduo">
+      <figure>
+        <span class="art">${VM.ctl({ screen: m.ctl.screen, leds: m.ctl.leds, label: "", hl: [] })}</span>
+        <figcaption><span class="dchip"><span>${VM.glyph("ctl")}</span>desk controller</span>
+          <span class="keys">${m.ck.map(([k, t]) => `<span>${keyCap(k)}${t}</span>`).join("")}</span>
+          ${m.ctl.real ? "" : `<span class="tbc dk">mock: capture from device</span>`}</figcaption>
+      </figure>
+      <figure>
+        <span class="art">${VM.mini({ screen: m.mini.screen, hue: HUE[id], label: "" })}</span>
+        <figcaption><span class="dchip"><span>${VM.glyph("mini")}</span>mini</span>
+          <span class="keys">${m.mk.map(([k, t]) => `<span>${keyCap(k)}${t}</span>`).join("")}</span></figcaption>
+      </figure>
+    </div>
+    <div class="minfo" style="--h:${HUE[id]}">
+      <h3><i></i>${m.name}</h3>
+      <p>${m.body}</p>
+      <dl class="mrows">${m.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+      <p class="mnote">Every mode keeps running when you switch. The bottom line of each screen says what the buttons do right now.</p>
+      <a class="link-dk" href="#">${m.name} on the controller page →</a>
+    </div>`;
+}
+document.getElementById("mtabs").innerHTML = MODES.map((m) =>
+  `<button type="button" data-id="${m.id}" aria-pressed="false" style="--h:${HUE[m.id]}"><i></i>${m.name}</button>`).join("");
+document.querySelectorAll("#mtabs button").forEach((b) => b.addEventListener("click", () => showMode(b.dataset.id)));
+showMode(new URLSearchParams(location.search).get("mode") || "keys");
+
+/* ---------------------------------------------------------------- small marks */
+for (const g of ["mac", "kbd", "ctl", "mini"]) document.getElementById("g-" + g).innerHTML = VM.glyph(g);
+document.getElementById("ml-ctl").innerHTML = VM.glyph("ctl").replace('class="vm-glyph"', 'class="vm-glyph" style="width:26px;height:22px"');
+document.getElementById("ml-mini").innerHTML = VM.glyph("mini").replace('class="vm-glyph"', 'class="vm-glyph" style="width:26px;height:22px"');
+// tinyfun 2.0 as the tinyfun pages draw it (DeviceArt Art2; same SVG the og cards use)
+document.getElementById("g-tf").innerHTML = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"200\" height=\"356\" class=\"vm-dev\" viewBox=\"0 0 200 356\" aria-hidden=\"true\" aria-label=\"tinyfun 2.0 from the front: a square screen in a lime top, a cross of four arrow buttons with a round OK button beside it, a switch on the right side and a USB-C port between its two feet\"><style>.ring{fill:none;stroke:none}.hit{fill:transparent}</style><defs><clipPath id=\"tfstc\"><rect x=\"61\" y=\"55\" width=\"78\" height=\"78\" rx=\"3\"></rect></clipPath><linearGradient id=\"tfstb\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8b5cf6\"></stop><stop offset=\".55\" stop-color=\"#6d3fe0\"></stop><stop offset=\"1\" stop-color=\"#4c25b0\"></stop></linearGradient><linearGradient id=\"tfstf\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d6f55a\"></stop><stop offset=\"1\" stop-color=\"#bfe32a\"></stop></linearGradient></defs><ellipse cx=\"100\" cy=\"350\" rx=\"70\" ry=\"5\" fill=\"#000\" opacity=\".18\"></ellipse><g data-part=\"switch\" class=\"part\"><rect class=\"ring\" x=\"163\" y=\"220\" width=\"26\" height=\"40\" rx=\"10\"></rect><rect x=\"166\" y=\"228\" width=\"13\" height=\"22\" rx=\"3\" fill=\"#1b1d21\" stroke=\"#0a0a0a\" stroke-width=\"2\"></rect><rect class=\"hit\" x=\"160\" y=\"212\" width=\"40\" height=\"56\"></rect></g><path d=\"M44 22H156Q172 22 172 38V252C172 268 180 290 180 314C180 334 170 346 154 346C140 346 134 336 134 322V300Q134 290 124 290H76Q66 290 66 300V322C66 336 60 346 46 346C30 346 20 334 20 314C20 290 28 268 28 252V38Q28 22 44 22Z\" fill=\"url(#tfstb)\" stroke=\"#0a0a0a\" stroke-width=\"3\" stroke-linejoin=\"round\"></path><path fill-rule=\"evenodd\" d=\"M86 32V16Q86 5 97 5H103Q114 5 114 16V32ZM94 15a6 3 0 1 0 12 0a6 3 0 1 0-12 0Z\" fill=\"url(#tfstf)\" stroke=\"#0a0a0a\" stroke-width=\"2.5\"></path><path d=\"M48 28H152Q166 28 166 42V184C166 195 152 195 152 184V178C152 173 147 172 141 172H133C127 172 124 175 124 181V189C124 200 110 200 110 189V178C110 174 106 172 101 172H75C69 172 66 175 66 181V195C66 206 52 206 52 195V181C52 175 49 172 44 172Q34 172 34 161V42Q34 28 48 28Z\" fill=\"url(#tfstf)\" stroke=\"#0a0a0a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"></path><g data-part=\"screen\" class=\"part\"><rect class=\"ring\" x=\"48\" y=\"42\" width=\"104\" height=\"104\" rx=\"12\"></rect><rect x=\"55\" y=\"49\" width=\"90\" height=\"90\" rx=\"6\" fill=\"#0b0b14\" stroke=\"#0a0a0a\" stroke-width=\"2\"></rect><g clip-path=\"url(#tfstc)\"><rect x=\"61\" y=\"55\" width=\"78\" height=\"78\" fill=\"#06070a\"></rect><path d=\"M61 103.36L139 69.03999999999999V55H61Z\" fill=\"#fff\" opacity=\".05\"></path></g></g><g data-part=\"up\" class=\"part\"><g transform=\"rotate(0 80 247)\"><circle class=\"ring\" cx=\"80\" cy=\"226\" r=\"16\"></circle><path d=\"M71 214.5h18q2.5 0 2.5 2.5v12.5l-11.5 9-11.5-9V217q0-2.5 2.5-2.5z\" transform=\"translate(0 2)\" fill=\"#2a1a63\"></path><path class=\"cap\" d=\"M71 214.5h18q2.5 0 2.5 2.5v12.5l-11.5 9-11.5-9V217q0-2.5 2.5-2.5z\" fill=\"#c8f02c\" stroke=\"#0a0a0a\" stroke-width=\"2\" stroke-linejoin=\"round\"></path><rect class=\"hit\" x=\"66\" y=\"207\" width=\"28\" height=\"30\"></rect></g></g><g data-part=\"right\" class=\"part\"><g transform=\"rotate(90 80 247)\"><circle class=\"ring\" cx=\"80\" cy=\"226\" r=\"16\"></circle><path d=\"M71 214.5h18q2.5 0 2.5 2.5v12.5l-11.5 9-11.5-9V217q0-2.5 2.5-2.5z\" transform=\"translate(0 2)\" fill=\"#2a1a63\"></path><path class=\"cap\" d=\"M71 214.5h18q2.5 0 2.5 2.5v12.5l-11.5 9-11.5-9V217q0-2.5 2.5-2.5z\" fill=\"#c8f02c\" stroke=\"#0a0a0a\" stroke-width=\"2\" stroke-linejoin=\"round\"></path><rect class=\"hit\" x=\"66\" y=\"207\" width=\"28\" height=\"30\"></rect></g></g><g data-part=\"down\" class=\"part\"><g transform=\"rotate(180 80 247)\"><circle class=\"ring\" cx=\"80\" cy=\"226\" r=\"16\"></circle><path d=\"M71 214.5h18q2.5 0 2.5 2.5v12.5l-11.5 9-11.5-9V217q0-2.5 2.5-2.5z\" transform=\"translate(0 2)\" fill=\"#2a1a63\"></path><path class=\"cap\" d=\"M71 214.5h18q2.5 0 2.5 2.5v12.5l-11.5 9-11.5-9V217q0-2.5 2.5-2.5z\" fill=\"#c8f02c\" stroke=\"#0a0a0a\" stroke-width=\"2\" stroke-linejoin=\"round\"></path><rect class=\"hit\" x=\"66\" y=\"207\" width=\"28\" height=\"30\"></rect></g></g><g data-part=\"left\" class=\"part\"><g transform=\"rotate(270 80 247)\"><circle class=\"ring\" cx=\"80\" cy=\"226\" r=\"16\"></circle><path d=\"M71 214.5h18q2.5 0 2.5 2.5v12.5l-11.5 9-11.5-9V217q0-2.5 2.5-2.5z\" transform=\"translate(0 2)\" fill=\"#2a1a63\"></path><path class=\"cap\" d=\"M71 214.5h18q2.5 0 2.5 2.5v12.5l-11.5 9-11.5-9V217q0-2.5 2.5-2.5z\" fill=\"#c8f02c\" stroke=\"#0a0a0a\" stroke-width=\"2\" stroke-linejoin=\"round\"></path><rect class=\"hit\" x=\"66\" y=\"207\" width=\"28\" height=\"30\"></rect></g></g><g data-part=\"ok\" class=\"part\"><circle class=\"ring\" cx=\"141\" cy=\"245\" r=\"20\"></circle><circle cx=\"141\" cy=\"247\" r=\"13\" fill=\"#2a1a63\"></circle><circle class=\"cap\" cx=\"141\" cy=\"245\" r=\"13\" fill=\"#c8f02c\" stroke=\"#0a0a0a\" stroke-width=\"2\"></circle><rect class=\"hit\" x=\"120\" y=\"224\" width=\"42\" height=\"42\"></rect></g><g data-part=\"usb\" class=\"part\"><rect class=\"ring\" x=\"78\" y=\"280\" width=\"44\" height=\"22\" rx=\"9\"></rect><rect x=\"86\" y=\"286\" width=\"28\" height=\"8\" rx=\"4\" fill=\"#111\" stroke=\"#0a0a0a\" stroke-width=\"1.5\"></rect><rect class=\"hit\" x=\"70\" y=\"276\" width=\"60\" height=\"30\"></rect></g></svg>";
+</script>
+</body>
+</html>

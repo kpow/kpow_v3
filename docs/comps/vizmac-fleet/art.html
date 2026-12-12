@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>vizMac fleet · device drawings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600;700&family=Slackey&display=block" rel="stylesheet" />
+<!-- The fleet drawings (art.js) on their own: every device, every part ringed once.
+     Port target: client/src/components/vizmac/FleetArt.tsx. -->
+<style>
+  body { margin: 0; padding: 32px; font: 14px Roboto, sans-serif; background: #fff; color: #0a0a0a; }
+  h1 { font: 400 28px Slackey, sans-serif; margin: 0 0 4px; }
+  p { margin: 0 0 24px; color: #4b5563; }
+  .row { display: flex; gap: 28px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 28px; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .cell b { font: 600 12px "Roboto Mono", monospace; color: #4b5563; }
+  .stage { background: #0e1014; border-radius: 20px; padding: 28px; --ring: #7AA2FF; }
+  .stage .cell b { color: #aeb6c2; }
+  .vm-dev { display: block; height: 100%; width: auto; overflow: visible; --ring: #0a0a0a; }
+  .stage .vm-dev { --ring: #7AA2FF; }
+  .vm-dev .ring { fill: none; stroke: transparent; stroke-width: 3; }
+  .vm-dev .part.hl .ring { stroke: var(--ring); stroke-dasharray: 5 4; }
+  .vm-glyph { width: 40px; height: 32px; }
+</style>
+<script src="art.js"></script>
+</head>
+<body>
+<h1>vizMac fleet · drawings</h1>
+<p>Comp art for FleetArt.tsx. Same language as tinyfun's DeviceArt: flat fills, one ink outline, floor shadow, every part addressable. Real screens go in as images.</p>
+<div class="stage">
+  <div class="row" id="a"></div>
+  <div class="row" id="b"></div>
+</div>
+<div class="row" id="c" style="margin-top:28px"></div>
+<script>
+  const cell = (svg, label, h) => `<div class="cell"><div style="height:${h}px">${svg}</div><b>${label}</b></div>`;
+  document.getElementById("a").innerHTML =
+    cell(VM.mac({ label: "" }), "VM.mac", 220) +
+    cell(VM.kbd({ label: "" }), "VM.kbd", 170) +
+    cell(VM.ctl({ screen: "img/scr/ctl-keys.jpg", leds: "img/leds/np.png", label: "" }), "VM.ctl", 300) +
+    cell(VM.mini({ screen: "img/scr/mini-top-np.png", hue: "#B18CFF", label: "" }), "VM.mini", 300);
+  document.getElementById("b").innerHTML =
+    cell(VM.mac({ hl: ["menubar", "menu"], label: "" }), "hl: menubar, menu", 180) +
+    cell(VM.ctl({ keys: false, screen: "img/scr/ctl-mac.jpg", leds: "img/leds/mac.png", hl: ["knob"], label: "" }), "keys:false · hl: knob", 240) +
+    cell(VM.ctl({ screen: "img/scr/ctl-wled.jpg", leds: "img/leds/wled.png", hl: ["key3", "key4"], label: "" }), "hl: key3, key4", 240) +
+    cell(VM.mini({ screen: "img/scr/mini-mac.png", hue: "#5AA9FF", hl: ["up", "down", "ok"], label: "" }), "hl: up, down, ok", 240) +
+    cell(VM.wled({ label: "" }), "VM.wled", 70);
+  document.getElementById("c").innerHTML = ["mac", "kbd", "ctl", "mini", "wled"].map((g) => cell(VM.glyph(g), g, 34)).join("");
+</script>
+</body>
+</html>

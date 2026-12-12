@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>vizMac · og card · comp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600;700&family=Slackey&display=block" rel="stylesheet" />
+<script src="art.js"></script>
+<!-- The /vizmac share card (1200x630), drawn like og/tinyfun.jpg: the fleet
+     drawings on the dark dot field. Port: a "drawn" entry in
+     scripts/og-cards/cards.html, SVGs exported by a vizmac-svgs.tsx like
+     tinyfun-svgs.tsx. Accent moves from rose #f43f5e to the vizMac periwinkle. -->
+<style>
+  html, body { margin: 0; background: #222; }
+  .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #0e1014; color: #fff; font-family: Roboto, sans-serif; isolation: isolate; }
+  .card::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.09) 1.3px, transparent 1.6px); background-size: 22px 22px; }
+  .glow { position: absolute; z-index: -1; border-radius: 50%; filter: blur(90px); }
+  .logo { position: absolute; left: 60px; top: 50px; display: flex; align-items: center; gap: 16px; font: 400 40px Slackey, sans-serif; }
+  .logo span { width: 72px; height: 72px; border-radius: 50%; background: #000; display: grid; place-items: center; box-shadow: 0 0 0 2px #1f2229; }
+  .logo img { width: 46px; }
+  .txt { position: absolute; left: 60px; bottom: 74px; width: 470px; }
+  .chip { display: inline-block; padding: 7px 12px; border-radius: 6px; background: #7AA2FF; color: #0a0a0a; font: 700 20px "Roboto Mono", monospace; letter-spacing: .04em; text-transform: uppercase; }
+  h1 { margin: 18px 0 0; font: 400 104px/0.95 Slackey, sans-serif; letter-spacing: -1px; }
+  p { margin: 22px 0 0; font: 500 30px/1.32 Roboto, sans-serif; color: #e5e7eb; }
+  .devs { position: absolute; right: 44px; bottom: 70px; width: 640px; height: 470px; }
+  .devs > div { position: absolute; }
+  .devs svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .devs .ring { fill: none; stroke: none; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="glow" style="width:520px;height:420px;right:80px;top:40px;background:#7AA2FF;opacity:.28"></div>
+  <div class="glow" style="width:420px;height:360px;right:-60px;bottom:-40px;background:#7646e8;opacity:.45"></div>
+  <div class="logo"><span><img src="img/skull-white.svg" alt="" /></span>kpow</div>
+  <div class="txt">
+    <span class="chip">kpow.xyz/vizmac</span>
+    <h1>vizMac</h1>
+    <p>A Mac app, a lit keyboard and two desk remotes.</p>
+  </div>
+  <div class="devs">
+    <div id="d-mac" style="left:40px;top:0;width:330px"></div>
+    <div id="d-kbd" style="left:0;top:262px;width:430px"></div>
+    <div id="d-ctl" style="left:418px;top:58px;width:150px"></div>
+    <div id="d-mini" style="left:540px;top:178px;width:102px"></div>
+  </div>
+</div>
+<script>
+  document.getElementById("d-mac").innerHTML = VM.mac({ label: "" });
+  document.getElementById("d-kbd").innerHTML = VM.kbd({ label: "" });
+  document.getElementById("d-ctl").innerHTML = VM.ctl({ screen: "img/scr/ctl-keys.jpg", leds: "img/leds/np.png", label: "" });
+  document.getElementById("d-mini").innerHTML = VM.mini({ screen: "img/scr/mini-top-np.png", hue: "#B18CFF", label: "" });
+</script>
+</body>
+</html>
