@@ -15,7 +15,7 @@ import "./vizmac.css";
 const TABS = [
   { name: "overview", short: "overview", href: "/vizmac" },
   { name: "user guide", short: "guide", href: "/vizmac/guide" },
-  { name: "controller", short: "controller", href: "/vizmac/controller" },
+  { name: "remotes", short: "remotes", href: "/vizmac/controller" }, // the desk controllers and the mini
 ];
 
 function VersionChip() {

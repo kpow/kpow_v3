@@ -2,7 +2,7 @@
    The shared building blocks come from ../vizbot/vizbot.css, scoped to
    :is(.vizbot, .vizmac). This file sets the same --vb-* variables to vizMac's
    accent, the controller's own ACCENT periwinkle (firmware ui_gfx.h 0x7AA2FF),
-   and adds the controller frame. Everything stays under .vizmac, so the rest of
+   and adds the fleet's pieces. Everything stays under .vizmac, so the rest of
    kpow.xyz keeps its blue. */
 
 .vizmac {
@@ -16,108 +16,6 @@
   --vb-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   color: var(--vb-ink);
-}
-
-/* ---------- device frame: the vizMac controller in its printed case ----------
-   Sized from --sw, the on-page width of the 240×320 screen. Silver shell on a
-   black base plate like the real case: the skull, the 16×8 LED window, the
-   screen, then the raised block with the KO button and the knob. */
-:where(.vizmac .vm-ctl) { --sw: 180px; }
-.vizmac .vm-ctl {
-  position: relative;
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--sw) * .07);
-  width: calc(var(--sw) * 1.2);
-  padding: calc(var(--sw) * .17) calc(var(--sw) * .1) calc(var(--sw) * .1);
-  border-radius: calc(var(--sw) * .09);
-  background: linear-gradient(160deg, #E4E6EA 0%, #C8CCD2 55%, #B9BEC5 100%);
-  box-shadow:
-    0 0 0 calc(var(--sw) * .035) #16181B,
-    0 0 0 calc(var(--sw) * .035 + 1px) #2A2D32,
-    0 22px 34px -18px rgba(0, 0, 0, .6);
-}
-.vizmac .vm-ctl-skull {
-  position: absolute;
-  left: calc(var(--sw) * .08);
-  top: calc(var(--sw) * .035);
-  width: calc(var(--sw) * .1);
-  height: calc(var(--sw) * .1);
-  color: #1D1F23;
-}
-.vizmac .vm-ctl-leds {
-  display: block;
-  overflow: hidden;
-  border-radius: calc(var(--sw) * .025);
-  background: #08090B;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .5), 0 0 calc(var(--sw) * .08) rgba(255, 255, 255, .18);
-}
-.vizmac .vm-ctl-leds img { display: block; width: var(--sw); height: calc(var(--sw) * 248 / 480); }
-.vizmac .vm-ctl-bezel { padding: calc(var(--sw) * .025); background: #0B0C0E; border-radius: calc(var(--sw) * .035); }
-.vizmac .vm-ctl-bezel img {
-  display: block;
-  width: calc(var(--sw) * .95);
-  height: calc(var(--sw) * .95 * 4 / 3);
-  border-radius: 2px;
-}
-.vizmac .vm-ctl-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: calc(var(--sw) * .06) calc(var(--sw) * .09);
-  border-radius: calc(var(--sw) * .05);
-  background: linear-gradient(180deg, #EEF0F3, #CBCFD5);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 2px 0 #A9AEB6;
-}
-.vizmac .vm-ctl-ko {
-  width: calc(var(--sw) * .17);
-  height: calc(var(--sw) * .17);
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #3A3D42, #0E0F11 70%);
-  box-shadow: 0 0 0 calc(var(--sw) * .02) #B4B9C0;
-}
-.vizmac .vm-ctl-knob {
-  position: relative;
-  width: calc(var(--sw) * .3);
-  height: calc(var(--sw) * .3);
-  border-radius: 50%;
-  background: repeating-conic-gradient(#1A1B1E 0 6deg, #2B2D31 6deg 12deg);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, .45);
-}
-.vizmac .vm-ctl-knob::after {
-  content: "";
-  position: absolute;
-  inset: 14%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #5B5F66, #15161A 70%);
-}
-.vizmac .vm-ctl-knob::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  top: 18%;
-  width: 2px;
-  height: 22%;
-  border-radius: 1px;
-  background: #fff;
-  transform: translateX(-50%) rotate(35deg);
-  transform-origin: 50% 145%;
-}
-
-/* where a screenshot still has to go */
-.vizmac .vm-placeholder {
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 6px;
-  padding: 18px;
-  text-align: center;
-  border: 1.5px dashed var(--vb-tint-border);
-  border-radius: 12px;
-  background: repeating-linear-gradient(135deg, var(--vb-tint) 0 12px, #F5F7FF 12px 24px);
-  color: var(--vb-yellow-ink);
 }
 
 /* ======================================================================
@@ -399,3 +297,106 @@
 @media (prefers-reduced-motion: reduce) { .vizmac .vm-mcard { transition: none; } .vizmac .vm-mcard:hover { transform: none; } }
 /* the hero's bottom glow overflows it: clip (not just hide) so focus/scrollIntoView can never scroll the hero itself */
 .vizmac .vm-hero { overflow: clip; }
+
+/* ======================================================================
+   The guide and the remotes page (/vizmac/guide, /vizmac/controller): the
+   desk controller and the mini side by side, on vizBot's doc frame.
+   Components: Remotes.tsx. Audit: docs/comps/vizmac-fleet/guide-controller-audit.md.
+   ====================================================================== */
+
+/* "On the mini": one line per section, in the mini's grape */
+.vizmac .vm-mininote { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 12px; margin-top: 14px; padding: 11px 14px; border-radius: 12px; background: var(--vm-grape-tint); border: 1.5px solid var(--vm-grape-line); }
+.vizmac .vm-mininote .lb { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px 0 7px; border-radius: 999px; background: #fff; border: 1.5px solid #0a0a0a; font: 600 11px var(--vb-mono); letter-spacing: .02em; color: #0a0a0a; white-space: nowrap; }
+.vizmac .vm-mininote .lb .vm-glyph { width: 16px; height: 13px; }
+.vizmac .vm-mininote p { flex: 1 1 260px; margin: 2px 0 0; font-size: 14.5px; line-height: 1.5; color: #374151; }
+
+/* the dark stage beside a mode: both remotes, real screens */
+.vizmac .vm-duo { margin: 0; padding: 18px 14px 14px; display: flex; flex-direction: column; align-items: center; border-radius: 16px; }
+.vizmac .vm-duo .vm-glow { width: 240px; height: 200px; right: -70px; top: -60px; background: var(--h); opacity: .28; }
+.vizmac .vm-duo .pair { display: flex; align-items: flex-end; justify-content: center; gap: 14px; }
+.vizmac .vm-duo .art { height: 236px; display: flex; align-items: flex-end; }
+.vizmac .vm-duo .art.mini { height: 180px; }
+.vizmac .vm-duo .art > svg { height: 100%; width: auto; }
+.vizmac .vm-duo figcaption { margin-top: 12px; font: 500 11px/1.4 var(--vb-mono); letter-spacing: .03em; color: #aeb6c2; text-align: center; }
+@media (min-width: 1024px) { .vizmac .vm-duo .art { height: 256px; } .vizmac .vm-duo .art.mini { height: 196px; } }
+
+/* a strip of real screens (and earlier mocks), one height */
+.vizmac .vm-shots { display: flex; gap: 14px; overflow-x: auto; margin: 16px -16px 0; padding: 2px 16px 8px; scrollbar-width: thin; }
+.vizmac .vm-shots figure { margin: 0; flex: none; display: flex; flex-direction: column; gap: 8px; }
+.vizmac .vm-shots img { display: block; height: 176px; width: auto; border-radius: 10px; background: #000; border: 2px solid #0a0a0a; }
+.vizmac .vm-shots .mini img { border-radius: 14px; border-color: #5b2fc9; box-shadow: 0 0 0 3px var(--vm-grape-line); }
+.vizmac .vm-shots .old img { opacity: .9; filter: saturate(.85); }
+.vizmac .vm-shots figcaption { display: flex; align-items: flex-start; gap: 6px; max-width: 176px; font: 500 11px/1.35 var(--vb-mono); color: #4b5563; }
+.vizmac .vm-shots figcaption .vm-glyph { width: 15px; height: 12px; margin-top: 1px; }
+.vizmac .vm-shots figcaption em { display: block; font-style: normal; color: #6b7280; }
+@media (min-width: 768px) { .vizmac .vm-shots img { height: 196px; } .vizmac .vm-shots figcaption { max-width: 196px; } }
+
+/* the two kinds of remote */
+.vizmac .vm-rcards { display: grid; gap: 14px; }
+@media (min-width: 768px) { .vizmac .vm-rcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vizmac .vm-rcard { overflow: hidden; border-radius: 16px; border: 1px solid #e5e7eb; background: #fff; }
+.vizmac .vm-rcard .plate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 12px; padding: 16px 16px 0; background: radial-gradient(90% 80% at 30% 0%, #25305e, #0e1014 70%); }
+.vizmac .vm-rcard .art { height: 200px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; }
+.vizmac .vm-rcard .art.mini { height: 172px; }
+.vizmac .vm-rcard .art > svg { height: 100%; width: auto; max-width: 100%; }
+.vizmac .vm-rcard .ph { align-self: stretch; aspect-ratio: 3 / 4; border-radius: 12px 12px 0 0; max-height: 220px; justify-self: center; width: 100%; max-width: 165px; }
+.vizmac .vm-rcard .body { padding: 14px 16px 6px; }
+.vizmac .vm-rcard .vm-specs { margin-top: 10px; }
+.vizmac .vm-rcard .vm-specs div:last-child { border-bottom: 0; }
+
+/* desk | mini comparison table */
+.vizmac .vm-cmp { overflow: hidden; border-radius: 12px; border: 1px solid #e5e7eb; background: #fff; }
+.vizmac .vm-cmp .hd, .vizmac .vm-cmp .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 14px; padding: 10px 14px; }
+.vizmac .vm-cmp .hd { background: #f9fafb; border-bottom: 1px solid #e5e7eb; }
+.vizmac .vm-cmp .hd .k { display: none; }
+.vizmac .vm-cmp .row + .row { border-top: 1px solid #e5e7eb; }
+.vizmac .vm-cmp .row .k { grid-column: 1 / -1; font: 600 11px/1.6 var(--vb-mono); letter-spacing: .08em; text-transform: uppercase; color: #4b5563; }
+.vizmac .vm-cmp .row > span { font-size: 14px; line-height: 1.6; color: #111827; }
+.vizmac .vm-cmp .row .vm-kc { margin: 0 2px; vertical-align: 1px; }
+@media (min-width: 640px) {
+  .vizmac .vm-cmp .hd, .vizmac .vm-cmp .row { grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr); padding: 11px 18px; align-items: baseline; }
+  .vizmac .vm-cmp .hd { align-items: center; }
+  .vizmac .vm-cmp .hd .k { display: block; }
+  .vizmac .vm-cmp .row .k { grid-column: auto; }
+}
+
+/* the TOC's cheat sheet: desk | mini */
+.vizmac .vm-cheat { margin-top: 18px; padding: 10px 12px 12px; border-radius: 10px; border: 1px solid #e5e7eb; font-size: 12.5px; color: #374151; }
+.vizmac .vm-cheat .hd, .vizmac .vm-cheat .row { display: grid; grid-template-columns: minmax(0, 1fr) 58px 58px; align-items: center; gap: 4px; }
+.vizmac .vm-cheat .hd { padding-bottom: 6px; margin-bottom: 4px; border-bottom: 1px solid #e5e7eb; font-size: 12px; font-weight: 500; color: #374151; }
+.vizmac .vm-cheat .hd > span + span { display: grid; place-items: center; }
+.vizmac .vm-cheat .row { padding: 3px 0; }
+.vizmac .vm-cheat .row small { display: block; font: 500 10px/1.1 var(--vb-mono); color: #6b7280; }
+.vizmac .vm-cheat .caps { display: flex; justify-content: center; gap: 3px; }
+.vizmac .vm-cheat .vm-kc { min-width: 22px; height: 20px; padding: 0 4px; font-size: 10px; box-shadow: 0 1.5px 0 #0a0a0a; }
+
+/* the mode keys, top to bottom, and the Mac chord on the bottom two */
+.vizmac .vm-mkeys { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 10px; row-gap: 6px; padding: 14px; border-radius: 14px; background: #0e1014; color: #e5e7eb; }
+.vizmac .vm-mkeys .key { grid-column: 1; display: flex; align-items: center; gap: 12px; }
+.vizmac .vm-mkeys .cap { display: grid; place-items: center; width: 44px; height: 40px; border-radius: 7px; background: #1e2024; border: 1.5px solid #000; box-shadow: inset 0 -6px 0 #121316, 0 0 0 1px #2a2d32; font: 400 17px/1 Georgia, serif; color: #f3f4f6; }
+.vizmac .vm-mkeys .name { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+.vizmac .vm-mkeys .name i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.vizmac .vm-mkeys .chord { grid-column: 2; grid-row: 3 / span 2; display: flex; align-items: center; gap: 10px; padding-left: 4px; }
+.vizmac .vm-mkeys .chord .br { align-self: stretch; width: 10px; margin: 8px 0; border: 2px solid #5AA9FF; border-left: 0; border-radius: 0 8px 8px 0; }
+.vizmac .vm-mkeys .chord b { color: #fff; }
+
+/* Mac mode's F-row */
+.vizmac .vm-frow { margin: 0; padding: 12px; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; border-radius: 14px; background: #0e1014; }
+@media (min-width: 640px) { .vizmac .vm-frow { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.vizmac .vm-frow li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 4px 8px; border-radius: 9px; background: #1a1d23; border: 1px solid #2a2f38; box-shadow: inset 0 -3px 0 #121316; }
+.vizmac .vm-frow b { font: 700 13px var(--vb-mono); color: #5AA9FF; }
+.vizmac .vm-frow span { font-size: 12px; color: #cfd5de; text-align: center; }
+
+/* "Only on the mini": its grape panel */
+.vizmac .vm-onlymini { display: grid; gap: 16px; padding: 16px; border-radius: 16px; background: var(--vm-grape-tint); border: 1.5px solid var(--vm-grape-line); }
+@media (min-width: 900px) { .vizmac .vm-onlymini { grid-template-columns: minmax(0, 1fr) 210px; gap: 24px; padding: 22px 24px; align-items: start; } }
+.vizmac .vm-onlymini .vm-ph { aspect-ratio: 9 / 16; max-width: 210px; }
+
+/* the guide's pointer card: both remotes on the plate */
+.vizmac .vm-pointer-art { display: flex; align-items: flex-end; justify-content: center; gap: 10px; height: 150px; }
+.vizmac .vm-pointer-art > svg { height: 100%; width: auto; }
+.vizmac .vm-pointer-art > svg + svg { height: 76%; }
+
+/* the guide's fixes: a small group label over each set */
+.vizmac .vm-fixgroup { display: flex; align-items: center; gap: 10px; margin: 26px 0 0; font: 600 11px var(--vb-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--vb-yellow-ink); }
+.vizmac .vm-fixgroup::after { content: ""; flex: 1; height: 1px; background: #e5e7eb; }

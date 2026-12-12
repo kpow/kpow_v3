@@ -2,30 +2,40 @@ import { ChevronDown } from "lucide-react";
 import { SEO } from "@/components/global/SEO";
 import { useHashScroll } from "@/components/vizbot/VizBotShell";
 import { VizMacShell } from "@/components/vizmac/VizMacShell";
-import { ControllerFrame } from "@/components/vizmac/frames";
-import { Bullets, ButtonCard, Pointer, Rows, ShotPlaceholder, TocFooter } from "@/components/vizmac/bits";
+import { ControllerArt, MiniArt } from "@/components/vizmac/FleetArt";
+import { CheatCards } from "@/components/vizmac/Remotes";
+import { Bullets, Pointer, Rows, TocFooter } from "@/components/vizmac/bits";
 import { Callout, Chip, Code, Lead, Rich, SectionHeading, Step, SubHead } from "@/components/vizbot/bits";
 import { DocHero, JumpBar, Toc, sectionCls, useActiveSection } from "@/components/vizbot/docs";
 import {
   EFFECT_GROUPS,
-  FIXES,
+  FIXES_MAC,
+  FIXES_REMOTE,
+  GUIDE_POINTER,
   GUIDE_TOC,
+  HUE,
   MENUBAR_SHOT,
   MENU_GROUPS,
   PAIRING_STEPS,
-  WEB_CONTROLLER,
+  PERMISSIONS,
+  WEB_CONTROLLERS,
   WEB_EFFECTS,
   WEB_KEYBOARD,
   WEB_LIGHTS,
+  WEB_LIGHTS_LEAD,
+  WEB_MAC,
+  type Fix,
 } from "@/content/vizmac";
 import { cn } from "@/lib/utils";
 
-// vizMac user guide: the Mac side (menu bar app, web UI) and the fixes. The
-// controller has its own page, /vizmac/controller; here it's a pointer card that
-// keeps the #controller anchor alive. Layout from the comps (docs/site/guide.html
-// in the vizMac repo), on vizBot's doc frame: DocHero, sticky Toc, JumpBar.
+// vizMac user guide: the Mac side (menu bar app, web UI), permissions and the
+// fixes. The remotes (desk controller and mini) have their own page,
+// /vizmac/controller; here it's a pointer card that keeps the #controller anchor
+// alive. On vizBot's doc frame: DocHero, sticky Toc, JumpBar. Copy and sources:
+// content/vizmac.ts (audit: docs/comps/vizmac-fleet/guide-controller-audit.md).
 
 const MacOnly = () => <Chip>Mac only</Chip>;
+const B = "font-bold text-gray-900";
 
 function MenuBar() {
   return (
@@ -43,7 +53,7 @@ function MenuBar() {
             loading="lazy"
             className="block h-auto w-full rounded-xl border border-gray-200 shadow-sm"
           />
-          <figcaption className="vb-mono mt-2 text-center text-xs text-muted-foreground">the skull menu</figcaption>
+          <figcaption className="vb-mono mt-2 text-center text-xs text-muted-foreground">the skull menu · real screenshot</figcaption>
         </figure>
       </div>
     </section>
@@ -55,14 +65,9 @@ function WebUI() {
     <section id="web" className={cn("mt-14 md:mt-16", sectionCls)}>
       <SectionHeading num={2}>the web UI</SectionHeading>
       <Lead>
-        Skull menu › <b className="font-bold text-gray-900">Open Web UI…</b> On the Mac it's{" "}
-        <Code>http://127.0.0.1:4049</Code>. Cards marked <MacOnly /> don't show on a phone.
+        Skull menu › <b className={B}>Open Web UI…</b> On the Mac it's <Code>http://127.0.0.1:4049</Code>. Cards marked{" "}
+        <MacOnly /> don't show on a phone.
       </Lead>
-      <ShotPlaceholder
-        className="aspect-[16/7] w-full"
-        title="screenshot coming"
-        body="The web UI on the Mac: the effect list, a live copy of the keyboard, and the cards below."
-      />
 
       <SubHead>Effects and palettes</SubHead>
       <Bullets items={WEB_EFFECTS} />
@@ -82,7 +87,7 @@ function WebUI() {
 
       <SubHead id="pairing">Wi-Fi access and the pairing code</SubHead>
       <p className="mb-3.5 max-w-[68ch] text-[15px] leading-relaxed text-gray-700">
-        Off by default: only this Mac can use vizMac. To let the controller or a phone in:
+        Off by default: only this Mac can use vizMac. To let the remotes or a phone in:
       </p>
       <div className="grid gap-2.5">
         {PAIRING_STEPS.map((s, i) => (
@@ -92,60 +97,60 @@ function WebUI() {
         ))}
       </div>
       <Callout className="mt-3.5">
-        <b className="font-bold text-gray-900">The Mac stays in charge.</b> Only the Mac can switch Wi-Fi access, see the
-        code or make a new one.
+        <b className={B}>The Mac stays in charge.</b> Only the Mac can switch Wi-Fi access, see the code or make a new one.
       </Callout>
 
-      <SubHead>
-        The Controller card <MacOnly />
-      </SubHead>
-      <Bullets items={WEB_CONTROLLER} />
+      <SubHead id="mac-card">The Mac card</SubHead>
+      <p className="mb-3.5 flex max-w-[68ch] items-center gap-2.5 text-[15px] leading-relaxed text-gray-700">
+        <span className="h-3 w-3 flex-none rounded-full" style={{ background: HUE.mac }} aria-hidden="true" />
+        {WEB_MAC.lead}
+      </p>
+      <Bullets items={WEB_MAC.items} />
+      <Callout kind="warn" className="mt-3.5">
+        <b className={B}>Keys need Accessibility.</b> <Rich text={WEB_MAC.warn} />
+      </Callout>
 
       <SubHead id="lights">
         The Lights card <MacOnly />
       </SubHead>
-      <p className="mb-3.5 max-w-[68ch] text-[15px] leading-relaxed text-gray-700">
-        vizMac finds the WLED lights on your Wi-Fi by itself. This card picks which ones the controller's WLED mode lists,
-        and in which order.
-      </p>
-      <Rows rows={WEB_LIGHTS} cols="sm:grid-cols-[120px_1fr]" />
+      <p className="mb-3.5 max-w-[68ch] text-[15px] leading-relaxed text-gray-700">{WEB_LIGHTS_LEAD}</p>
+      <Rows rows={WEB_LIGHTS} cols="sm:grid-cols-[150px_1fr]" />
+
+      <SubHead id="controllers">
+        The Controllers card <MacOnly />
+      </SubHead>
+      <Bullets items={WEB_CONTROLLERS} />
     </section>
   );
 }
 
-function Controller() {
+function Remotes() {
   return (
     <section id="controller" className={cn("mt-14 md:mt-16", sectionCls)}>
-      <SectionHeading num={3}>the controller</SectionHeading>
+      <SectionHeading num={3}>the remotes</SectionHeading>
       <Pointer
         className="mt-5"
         href="/vizmac/controller"
-        title="It has its own page."
-        body="Buttons and shortcuts, the four modes, sleep, Wi-Fi setup and updates."
-        cta="Open the controller page"
+        title={GUIDE_POINTER.title}
+        body={GUIDE_POINTER.body}
+        cta={GUIDE_POINTER.cta}
         art={
-          <ControllerFrame
-            screen="m-top-keys"
-            leds="m-top-keys-leds"
-            alt="The mode picker on the Keys card"
-            className="[--sw:104px]"
-          />
+          <span className="vm-pointer-art">
+            <ControllerArt screen="/images/vizmac/fleet/ctl-modes-keys.jpg" leds="/images/vizmac/fleet/leds/keys.png" label="" />
+            <MiniArt screen="/images/vizmac/fleet/mini-top-np.png" hue={HUE.np} label="" />
+          </span>
         }
       />
     </section>
   );
 }
 
-function Help() {
+function FixGrid({ items }: { items: Fix[] }) {
   return (
-    <section id="help" className={cn("mt-14 md:mt-16", sectionCls)}>
-      <SectionHeading num={4}>if something's off</SectionHeading>
-      <Lead>
-        Logs: <Code>~/Library/Logs/vizMac/vizmac.log</Code>
-      </Lead>
+    <>
       {/* phones: disclosures; wider: cards */}
-      <div className="mt-[18px] grid gap-2 md:hidden">
-        {FIXES.map((f, i) => (
+      <div className="mt-3 grid gap-2 md:hidden">
+        {items.map((f, i) => (
           <details key={f.title} open={i === 0} className="rounded-[10px] border border-gray-200 bg-white">
             <summary className="flex cursor-pointer items-center justify-between gap-2.5 px-3.5 py-[13px] text-[15px] font-bold text-gray-900">
               {f.title}
@@ -157,16 +162,38 @@ function Help() {
           </details>
         ))}
       </div>
-      <div className="mt-5 hidden gap-3.5 md:grid md:grid-cols-2">
-        {FIXES.map((f) => (
+      <div className="mt-3.5 hidden gap-3.5 md:grid md:grid-cols-2">
+        {items.map((f) => (
           <div key={f.title} className="rounded-xl border border-gray-200 bg-white p-[18px]">
-            <h3 className="vb-plain mb-1.5 text-[15px] font-bold text-gray-900">{f.title}</h3>
+            <h4 className="vb-plain mb-1.5 text-[15px] font-bold text-gray-900">{f.title}</h4>
             <p className="text-sm leading-relaxed text-muted-foreground">
               <Rich text={f.body} />
             </p>
           </div>
         ))}
       </div>
+    </>
+  );
+}
+
+function Help() {
+  return (
+    <section id="help" className={cn("mt-14 md:mt-16", sectionCls)}>
+      <SectionHeading num={4}>if something's off</SectionHeading>
+      <Lead>
+        Logs: <Code>~/Library/Logs/vizMac/vizmac.log</Code>
+      </Lead>
+
+      <SubHead id="permissions">Permissions</SubHead>
+      <p className="mb-3.5 max-w-[68ch] text-[15px] leading-relaxed text-gray-700">{PERMISSIONS.lead}</p>
+      <Rows rows={PERMISSIONS.rows} cols="sm:grid-cols-[210px_1fr]" />
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{PERMISSIONS.note}</p>
+
+      <SubHead>Fixes</SubHead>
+      <h3 className="vm-fixgroup !mt-0">on the Mac</h3>
+      <FixGrid items={FIXES_MAC} />
+      <h3 className="vm-fixgroup">on a remote</h3>
+      <FixGrid items={FIXES_REMOTE} />
     </section>
   );
 }
@@ -182,16 +209,11 @@ export default function VizMacGuide() {
         <DocHero
           eyebrow="user guide · the Mac side"
           title="Getting going with vizMac."
-          lead={
-            <>
-              The menu bar app, the web UI and fixes. The controller has its own page. To set it up from source, see{" "}
-              <span className="vb-mono text-[.92em]">docs/getting-started.md</span> in the repo.
-            </>
-          }
+          lead="The menu bar app, the web UI and fixes. The remotes have their own page."
           quick={[
             { t: "The skull menu", d: "Quick switches on the Mac.", href: "menubar", n: 1 },
             { t: "The web UI", d: "Effects, pairing, lights, updates.", href: "web", n: 2 },
-            { t: "Stuck?", d: "Common problems and fixes.", href: "help", n: 4 },
+            { t: "Stuck?", d: "Permissions and fixes.", href: "help", n: 4 },
           ]}
         />
         <JumpBar items={GUIDE_TOC} active={active} />
@@ -200,14 +222,14 @@ export default function VizMacGuide() {
             items={GUIDE_TOC}
             active={active}
             label="Guide sections"
-            footer={<TocFooter other={{ href: "/vizmac/controller", label: "The controller page" }} />}
+            footer={<TocFooter other={{ href: "/vizmac/controller", label: "The remotes page" }} />}
           >
-            <ButtonCard />
+            <CheatCards />
           </Toc>
           <div className="min-w-0">
             <MenuBar />
             <WebUI />
-            <Controller />
+            <Remotes />
             <Help />
           </div>
         </div>

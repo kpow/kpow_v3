@@ -1,6 +1,12 @@
 # /vizmac/guide + /vizmac/controller: content audit and copy
 
-Status: **copy ready, nothing built.** Content specialist, 2026-12-12. Builder reads §0, then §3 (guide) and §4 (remotes page), then §5 (screens).
+Status: **built Dec 12** (pages, `content/vizmac.ts`, `components/vizmac/Remotes.tsx`); was: copy ready. Content specialist, 2026-12-12. Builder reads §0, then §3 (guide) and §4 (remotes page), then §5 (screens).
+
+Build notes (Dec 12):
+- Mode key order, top to bottom, checked frame by frame in `key-switches-modes.mp4`: skull cap = Keys, "1" = Now Playing, "2" = Clock, "X" = WLED. So "keys 3 + 4" are the bottom two caps; the page says "the bottom two" and rings them on the Mac drawing.
+- `w-phone.png` left out of the Wi-Fi strip: it prints the setup IP (§0.4).
+- TOC hue dots not added: the TOC is vizBot's shared component.
+- Still to shoot: §5.5 unchanged.
 Same family as `/vizmac`: reuse `FleetArt`, `KeyCap`, `Specs`, `DeviceChip`, the hue tokens and `images/vizmac/fleet/`. Quality bar: the tinyfun pages.
 
 ---

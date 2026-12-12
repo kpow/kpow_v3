@@ -41,14 +41,16 @@ export function DeviceChip({ id, label }: { id: DeviceId; label: string }) {
   );
 }
 
-/** A key cap: "turn" is the knob, KO the controller's button, OK the mini's. */
+const KNOB_LABEL = { turn: "turn the knob", push: "push the knob", sleep: "hold the knob" };
+
+/** A key cap: "turn" / "push" / "sleep" are the knob, KO the controller's button, OK the mini's. */
 export function KeyCap({ k }: { k: string }) {
   if (k === "KO") return <span className="vm-kc ko">KO</span>;
   if (k === "OK") return <span className="vm-kc ok">OK</span>;
-  if (k === "turn")
+  if (k === "turn" || k === "push" || k === "sleep")
     return (
-      <span className="vm-kc" role="img" aria-label="turn the knob">
-        <ControlGlyph name="turn" size={15} />
+      <span className="vm-kc" role="img" aria-label={KNOB_LABEL[k]}>
+        <ControlGlyph name={k} size={15} />
       </span>
     );
   return <span className="vm-kc">{k}</span>;
@@ -428,7 +430,7 @@ export function ModeSwitcher() {
           </dl>
           <p className="vm-mnote">{MODES_COPY.note}</p>
           <VbLink href={`/vizmac/controller${m.more ? `#${m.more}` : "#modes"}`} className="vm-link-dk">
-            {m.more ? `${m.name} on the controller page` : "Every mode on the controller page"} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            {m.more ? `${m.name} on the remotes page` : "Every mode on the remotes page"} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </VbLink>
         </div>
       </div>

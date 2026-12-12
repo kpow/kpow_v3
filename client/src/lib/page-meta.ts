@@ -148,12 +148,12 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
   ),
   "/vizmac/guide": page(
     "vizMac user guide",
-    "The vizMac menu bar app and web UI: effects and palettes, the keyboard, Wi-Fi access and pairing, controller updates, WLED lights, and fixes for common problems.",
+    "The vizMac menu bar app and web UI: effects and palettes, Wi-Fi access and pairing, the Mac card, WLED lights, updates for every remote, and fixes for common problems.",
     CARDS.vizmac,
   ),
   "/vizmac/controller": page(
-    "vizMac controller",
-    "The vizMac desk controller: the knob and KO button, the mode picker, Keys, Now Playing, the Clock and focus timer, WLED, Wi-Fi setup from your phone, and updates.",
+    "vizMac remotes: desk controller and mini",
+    "Every button on the vizMac desk controller and vizMac mini, the five modes (Keys, Now Playing, Clock, WLED, Mac), Wi-Fi setup from your phone, and updates.",
     CARDS.vizmac,
   ),
   "/8x8": page(

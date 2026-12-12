@@ -2,10 +2,9 @@
 
 import type { ReactNode } from "react";
 import { ArrowRight, Hammer } from "lucide-react";
-import { Caption, Rich, VbLink } from "@/components/vizbot/bits";
-import { BUILDLOG_URL, shot, type GlyphRow, type Row } from "@/content/vizmac";
+import { Rich, VbLink } from "@/components/vizbot/bits";
+import { BUILDLOG_URL, type GlyphRow, type Row } from "@/content/vizmac";
 import { cn } from "@/lib/utils";
-import { ControllerFrame } from "./frames";
 import { ControlGlyph } from "./icons";
 
 /** A bordered key/value table. `cols` is the key column width from `sm` up. */
@@ -95,99 +94,9 @@ export function Bullets({ items, dots, className }: { items: string[]; dots?: st
   );
 }
 
-/** A sideways row of bare 2x controller screens with captions. */
-export function ScreenRow({
-  shots,
-  children,
-  className,
-}: {
-  shots: { id: string; caption: string; alt: string }[];
-  /** Extra tiles after the screens (a photo, a placeholder) */
-  children?: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div className={cn("-mx-4 flex gap-3.5 overflow-x-auto px-4 pb-2", className)}>
-      {shots.map((s) => (
-        <figure key={s.id} className="m-0 flex-none">
-          <img
-            src={shot(s.id)}
-            alt={s.alt}
-            width={240}
-            height={320}
-            loading="lazy"
-            decoding="async"
-            className="vb-shot w-[150px] rounded-md"
-          />
-          <figcaption className="vb-mono mt-2 text-center text-[11px] text-muted-foreground">{s.caption}</figcaption>
-        </figure>
-      ))}
-      {children}
-    </div>
-  );
-}
-
-/** The dark stage beside a mode section: the controller showing that page. */
-export function ModeAside({
-  screen,
-  leds,
-  alt,
-  caption,
-  className,
-}: {
-  screen: string;
-  leds: string;
-  alt: string;
-  caption: string;
-  className?: string;
-}) {
-  return (
-    <div className={cn("flex flex-col items-center rounded-xl bg-[#0e1014] py-6", className)}>
-      <ControllerFrame screen={screen} leds={leds} alt={alt} className="[--sw:140px] sm:[--sw:150px]" />
-      <Caption className="mt-5">{caption}</Caption>
-    </div>
-  );
-}
-
 /** A small hue dot after a mode's heading. */
 export function HueDot({ color, className }: { color: string; className?: string }) {
   return <span className={cn("h-3 w-3 flex-none rounded-full", className)} style={{ background: color }} aria-hidden="true" />;
-}
-
-/** Where a screenshot still has to go. */
-export function ShotPlaceholder({ title, body, className }: { title: string; body: string; className?: string }) {
-  return (
-    <div className={cn("vm-placeholder", className)} role="img" aria-label={`${title}: ${body}`}>
-      <b className="vb-mono text-[11px] font-medium uppercase tracking-[1.4px]">{title}</b>
-      <span className="max-w-[36ch] text-[13px] leading-snug">{body}</span>
-    </div>
-  );
-}
-
-/** The "The buttons" cheat sheet under the TOC. */
-export function ButtonCard() {
-  const rows: { glyph: GlyphRow["glyph"]; k: string; v: string }[] = [
-    { glyph: "turn", k: "Turn", v: "move, change" },
-    { glyph: "push", k: "Push", v: "back" },
-    { glyph: "ko", k: "KO", v: "choose" },
-    { glyph: "ko", k: "Hold KO", v: "shortcut" },
-    { glyph: "sleep", k: "Hold knob 2 s", v: "sleep" },
-  ];
-  return (
-    <div className="mt-[22px] rounded-[10px] border border-gray-200 p-3.5">
-      <p className="mb-2 text-xs font-medium text-gray-700">The buttons</p>
-      <ul className="grid gap-1.5 text-[12.5px] leading-snug text-gray-700">
-        {rows.map((r) => (
-          <li key={r.k} className="flex items-center gap-2">
-            <ControlGlyph name={r.glyph} size={16} className="flex-none text-indigo-800" />
-            <span>
-              <b className="text-gray-900">{r.k}</b> {r.v}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
 }
 
 /** A card pointing at the other doc page (like the vizBot guide's pointer cards). */
