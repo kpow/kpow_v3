@@ -322,6 +322,8 @@
 
 /* a strip of real screens (and earlier mocks), one height */
 .vizmac .vm-shots { display: flex; gap: 14px; overflow-x: auto; margin: 16px -16px 0; padding: 2px 16px 8px; scrollbar-width: thin; }
+.vizmac .vm-shots:focus { outline: none; }
+.vizmac .vm-shots:focus-visible { outline: 2px solid #5b2fc9; outline-offset: -2px; border-radius: 12px; }
 .vizmac .vm-shots figure { margin: 0; flex: none; display: flex; flex-direction: column; gap: 8px; }
 .vizmac .vm-shots img { display: block; height: 176px; width: auto; border-radius: 10px; background: #000; border: 2px solid #0a0a0a; }
 .vizmac .vm-shots .mini img { border-radius: 14px; border-color: #5b2fc9; box-shadow: 0 0 0 3px var(--vm-grape-line); }
@@ -353,6 +355,10 @@
 .vizmac .vm-cmp .row .k { grid-column: 1 / -1; font: 600 11px/1.6 var(--vb-mono); letter-spacing: .08em; text-transform: uppercase; color: #4b5563; }
 .vizmac .vm-cmp .row > span { font-size: 14px; line-height: 1.6; color: #111827; }
 .vizmac .vm-cmp .row .vm-kc { margin: 0 2px; vertical-align: 1px; }
+/* phones: the two header pills must fit their columns (gap stays visible) */
+@media (max-width: 639px) {
+  .vizmac .vm-cmp .hd .vm-chip { max-width: 100%; height: auto; min-height: 28px; padding: 4px 7px 4px 5px; gap: 4px; font-size: 10.5px; line-height: 1.2; white-space: normal; }
+}
 @media (min-width: 640px) {
   .vizmac .vm-cmp .hd, .vizmac .vm-cmp .row { grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr); padding: 11px 18px; align-items: baseline; }
   .vizmac .vm-cmp .hd { align-items: center; }

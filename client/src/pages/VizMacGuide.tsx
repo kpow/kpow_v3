@@ -165,7 +165,7 @@ function FixGrid({ items }: { items: Fix[] }) {
       <div className="mt-3.5 hidden gap-3.5 md:grid md:grid-cols-2">
         {items.map((f) => (
           <div key={f.title} className="rounded-xl border border-gray-200 bg-white p-[18px]">
-            <h4 className="vb-plain mb-1.5 text-[15px] font-bold text-gray-900">{f.title}</h4>
+            <h5 className="vb-plain mb-1.5 text-[15px] font-bold text-gray-900">{f.title}</h5>
             <p className="text-sm leading-relaxed text-muted-foreground">
               <Rich text={f.body} />
             </p>
@@ -190,9 +190,9 @@ function Help() {
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{PERMISSIONS.note}</p>
 
       <SubHead>Fixes</SubHead>
-      <h3 className="vm-fixgroup !mt-0">on the Mac</h3>
+      <h4 className="vm-fixgroup !mt-0">on the Mac</h4>
       <FixGrid items={FIXES_MAC} />
-      <h3 className="vm-fixgroup">on a remote</h3>
+      <h4 className="vm-fixgroup">on a remote</h4>
       <FixGrid items={FIXES_REMOTE} />
     </section>
   );

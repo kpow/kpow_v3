@@ -89,7 +89,7 @@ export function DuoAside({
 /** A sideways strip of screens: desk 3:4, mini square, all one height. */
 export function Shots({ items, children, className }: { items: Screen[]; children?: ReactNode; className?: string }) {
   return (
-    <div className={cn("vm-shots", className)}>
+    <div className={cn("vm-shots", className)} tabIndex={0} role="region" aria-label="screens, scroll sideways">
       {items.map((s) => (
         <figure key={s.src} className={cn(s.dev === "mini" ? "mini" : "desk", s.old && "old")}>
           <img src={s.src} alt={s.alt} width={480} height={s.dev === "mini" ? 480 : 640} loading="lazy" decoding="async" />

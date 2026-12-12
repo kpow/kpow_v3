@@ -277,7 +277,7 @@ export const FLEET_MODES: FleetMode[] = [
     mk: [["▲▼", "volume"], ["OK", "play"]],
     rows: [
       ["On the LEDs", "a volume bar"], // [V2 step 2]
-      ["Shortcut", "keys 3 + 4 together, on the keyed controller"], // [APP KEY_CHORD]
+      ["Shortcut", "the bottom two mode keys together, on the second controller"], // [APP KEY_CHORD] [IN CHORD_MS] [CLIP]
       ["Hold KO / OK", "the F-key row"],
     ],
     more: "mac", // C24: the remotes page's #mac section
@@ -340,7 +340,7 @@ export const SPREADS: Record<DeviceId, { chip: string; eyebrow: string; title: s
       ["Screen", "2.4\", 240 × 320"], // [CFG SCREEN_W/H]
       ["Controls", "a knob with a push, and the KO button"], // [BL 09-25]
       ["LEDs", "16 × 8 from two 8 × 8 panels, drawn on the controller at 40 fps"], // [BL 09-25] [CFG RENDER_MS 25]
-      ["Two built", "the second adds **four mode keys**. Keys 3 + 4 together open Mac"], // [BL 10-18] [BL 10-28]
+      ["Two built", "the second adds **four mode keys**. The bottom two together open Mac"], // [BL 10-18] [BL 10-28] [CLIP]
     ],
   },
   mini: {
