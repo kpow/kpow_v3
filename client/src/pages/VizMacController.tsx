@@ -170,7 +170,7 @@ function Modes() {
       <Lead>{MODES_LEAD}</Lead>
       <Bullets items={MODES_TOP} />
       <MiniNote text={MODES_MINI} />
-      <Shots items={MODES_SHOTS} />
+      <Shots items={MODES_SHOTS} label="Modes" />
     </Sec>
   );
 }
@@ -183,7 +183,7 @@ function KeyboardLeds() {
       <Steps items={KBLED_STEPS} />
       <MiniNote text={KBLED_MINI} />
       <Small>The focus-timer alert still flashes either way.</Small>
-      <Shots items={KBLED_SHOTS} />
+      <Shots items={KBLED_SHOTS} label="Keyboard LEDs" />
     </Sec>
   );
 }
@@ -229,7 +229,7 @@ function Keys() {
         <b className={B}>Desk only. LEDs upside down?</b> Status › <b className={B}>LED panels</b>. Turn each panel until
         the test pattern is the right way up. The same page sets which panel the data enters and the LED brightness.
       </Callout>
-      <Shots items={KEYS_SHOTS} />
+      <Shots items={KEYS_SHOTS} label="Keys" />
     </Sec>
   );
 }
@@ -257,7 +257,7 @@ function NowPlaying() {
       <SubHead>Pick the EQ palette</SubHead>
       <Steps items={NP_PALETTE_STEPS} />
       <SubHead>Other screens</SubHead>
-      <Shots items={NP_SHOTS} className="!mt-0">
+      <Shots items={NP_SHOTS} label="Now Playing" className="!mt-0">
         <figure className="photo">
           <img src={PHOTOS.npPaused.src} alt={PHOTOS.npPaused.alt} width={PHOTOS.npPaused.w} height={PHOTOS.npPaused.h} loading="lazy" />
           <figcaption>
@@ -303,7 +303,7 @@ function Clock() {
       <Small>Push leaves the Clock. The timer keeps running, and the Clock card in Modes shows the time left.</Small>
       <SubHead>When it ends</SubHead>
       <Bullets items={TIMER_DONE} />
-      <Shots items={CLOCK_SHOTS} />
+      <Shots items={CLOCK_SHOTS} label="Clock" />
     </Sec>
   );
 }
@@ -419,7 +419,7 @@ function Wifi() {
         <b className={B}>2.4 GHz only.</b> The ESP32-S3 has no 5 GHz radio. If your router splits the bands into two names,
         pick the 2.4 one.
       </Callout>
-      <Shots items={WIFI_SHOTS} />
+      <Shots items={WIFI_SHOTS} label="Wi-Fi setup" />
 
       <SubHead>If it can't join</SubHead>
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_auto]">
@@ -428,7 +428,7 @@ function Wifi() {
           <Rows rows={WIFI_ERRORS} cols="sm:grid-cols-[170px_1fr]" />
           <Small>{WIFI_RETRY}</Small>
         </div>
-        <Shots items={[WIFI_FAIL_SHOT]} className="!mt-0" />
+        <Shots items={[WIFI_FAIL_SHOT]} label="Wi-Fi problem" className="!mt-0" />
       </div>
 
       <SubHead>Set it up again later</SubHead>
@@ -443,7 +443,7 @@ function Wifi() {
         on.
       </P>
       <Rows rows={PAIR_SCREENS} cols="sm:grid-cols-[170px_1fr]" />
-      <Shots items={PAIR_SHOTS} />
+      <Shots items={PAIR_SHOTS} label="Pairing" />
     </Sec>
   );
 }

@@ -707,7 +707,8 @@ export const REMOTES_TOC: TocItem[] = [
 
 export const REMOTES_HERO = {
   // C2 [BUNDLE]
-  eyebrow: `the remotes · desk ${REMOTES_PAGE_FW.controller} · mini ${REMOTES_PAGE_FW.mini}`,
+  // non-breaking spaces inside each item, so a date never splits across lines on phones
+  eyebrow: `the remotes · desk\u00a0${REMOTES_PAGE_FW.controller.replace(" ", "\u00a0")} · mini\u00a0${REMOTES_PAGE_FW.mini.replace(" ", "\u00a0")}`,
   title: "A knob or a cross. Same five modes.", // C1 [APP enum Mode … M_MAC, MODE_COUNT] [BL 12-12]
   // [BL 10-18] [BL 12-12 "switched by a VIZMAC_MINI build flag"]
   lead: "Two desk controllers and vizMac mini run the same code. Every button, every mode, Wi-Fi setup and updates. The Mac side is in the user guide.",

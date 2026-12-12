@@ -3,7 +3,7 @@
 // drawings (FleetArt), key caps, device chips and real device screens.
 // Audit and copy: docs/comps/vizmac-fleet/guide-controller-audit.md.
 
-import { Fragment, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Rich } from "@/components/vizbot/bits";
 import { cn } from "@/lib/utils";
 import {
@@ -87,9 +87,26 @@ export function DuoAside({
 }
 
 /** A sideways strip of screens: desk 3:4, mini square, all one height. */
-export function Shots({ items, children, className }: { items: Screen[]; children?: ReactNode; className?: string }) {
+/** A strip of real screens. Only when it overflows (phones) does it become a labelled,
+ *  keyboard-scrollable region; otherwise it adds no tab stop. */
+export function Shots({ items, label, children, className }: { items: Screen[]; label: string; children?: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => setScrolls(el.scrollWidth > el.clientWidth + 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   return (
-    <div className={cn("vm-shots", className)} tabIndex={0} role="region" aria-label="screens, scroll sideways">
+    <div
+      ref={ref}
+      className={cn("vm-shots", className)}
+      {...(scrolls ? { tabIndex: 0, role: "region", "aria-label": `${label} screens, scroll sideways` } : {})}
+    >
       {items.map((s) => (
         <figure key={s.src} className={cn(s.dev === "mini" ? "mini" : "desk", s.old && "old")}>
           <img src={s.src} alt={s.alt} width={480} height={s.dev === "mini" ? 480 : 640} loading="lazy" decoding="async" />
