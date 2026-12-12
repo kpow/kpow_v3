@@ -367,3 +367,35 @@
 /* the mini stands shorter than the desk controller, as on the desk */
 .vizmac .vm-mduo .art.mini { height: 196px; }
 @media (min-width: 900px) { .vizmac .vm-mduo .art.mini { height: 262px; } }
+
+/* hero callout: the five modes as cards, under the device cards. Phones: a snap scroller; 900+: five across */
+.vizmac .vm-mcards { margin-top: 22px; }
+.vizmac .vm-mcards-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 0 2px 10px; }
+.vizmac .vm-mcards-h span { font: 600 11px var(--vb-mono); letter-spacing: .14em; text-transform: uppercase; color: #9fb7ff; }
+.vizmac .vm-mcards-h small { font-size: 12.5px; color: #aeb6c2; }
+.vizmac .vm-mcards ul { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 10px; margin: 0 -2px; scrollbar-width: thin; }
+.vizmac .vm-mcards li { scroll-snap-align: start; }
+.vizmac .vm-mcard { --h: #fff; position: relative; height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 12px 12px 10px; border-radius: 18px; text-decoration: none; color: #fff; overflow: hidden;
+  background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--h) 26%, transparent), transparent 70%), linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  border: 1.5px solid color-mix(in srgb, var(--h) 35%, rgba(255,255,255,.1)); transition: transform .18s cubic-bezier(.2,.8,.2,1), border-color .18s, box-shadow .18s; }
+.vizmac .vm-mcard:hover { transform: translateY(-4px); border-color: var(--h); box-shadow: 0 14px 34px -14px color-mix(in srgb, var(--h) 70%, transparent); }
+.vizmac .vm-mcard:focus-visible { outline: 3px solid var(--h); outline-offset: 3px; }
+.vizmac .vm-mcard .num { font: 600 11px var(--vb-mono); letter-spacing: .12em; color: var(--h); }
+.vizmac .vm-mcard .scr { display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #000; border: 2px solid #0a0a0a;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--h) 55%, transparent), 0 10px 24px -12px color-mix(in srgb, var(--h) 80%, transparent); }
+.vizmac .vm-mcard .scr img { width: 100%; height: 100%; display: block; image-rendering: auto; }
+.vizmac .vm-mcard .name { margin-top: 4px; font-family: Slackey, system-ui, sans-serif; font-size: 19px; line-height: 1.05; white-space: nowrap; }
+.vizmac .vm-mcard .name::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--h); margin: 0 8px 3px 1px; box-shadow: 0 0 10px var(--h); }
+.vizmac .vm-mcard .line { font-size: 13px; line-height: 1.4; color: #cfd5de; }
+.vizmac .vm-mcard .leds { margin-top: auto; padding-top: 6px; display: block; }
+.vizmac .vm-mcard .leds img { width: 100%; height: auto; display: block; border-radius: 6px; opacity: .92; }
+@media (min-width: 640px) { .vizmac .vm-mcards ul { grid-auto-columns: 38%; } }
+@media (min-width: 900px) {
+  .vizmac .vm-mcards { margin-top: 30px; }
+  .vizmac .vm-mcards ul { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; gap: 14px; padding: 4px 0 0; margin: 0; }
+  .vizmac .vm-mcard { padding: 14px 14px 12px; border-radius: 20px; }
+  .vizmac .vm-mcard .name { font-size: clamp(15px, 1.35vw, 19px); }
+}
+@media (prefers-reduced-motion: reduce) { .vizmac .vm-mcard { transition: none; } .vizmac .vm-mcard:hover { transform: none; } }
+/* the hero's bottom glow overflows it: clip (not just hide) so focus/scrollIntoView can never scroll the hero itself */
+.vizmac .vm-hero { overflow: clip; }

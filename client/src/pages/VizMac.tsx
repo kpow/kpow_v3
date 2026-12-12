@@ -7,7 +7,7 @@ import { Art2 } from "@/components/tinyfun/DeviceArt";
 import { JumpBar, MoreLinks, UpdateBand } from "@/components/tinyfun/PageBits";
 import { VizMacShell } from "@/components/vizmac/VizMacShell";
 import { FleetGlyph } from "@/components/vizmac/FleetArt";
-import { DeviceSpread, FleetCards, FleetHub, KeyCap, ModeSwitcher, Photo, Video } from "@/components/vizmac/Fleet";
+import { DeviceSpread, FleetCards, FleetHub, KeyCap, ModeCards, ModeSwitcher, Photo, Video } from "@/components/vizmac/Fleet";
 import {
   BAND,
   BUILDLOG_URL,
@@ -65,6 +65,7 @@ function Hero() {
         </p>
       </div>
       <FleetCards />
+      <ModeCards />
     </section>
   );
 }

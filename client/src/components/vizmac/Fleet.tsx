@@ -2,7 +2,7 @@
 // switcher, a device spread, media with click-to-play clips and the device chip.
 // Design: docs/comps/vizmac-fleet/ (spec.md §4). Copy: content/vizmac.ts.
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowRight, Play } from "lucide-react";
 import { Rich, VbLink } from "@/components/vizbot/bits";
 import { cn } from "@/lib/utils";
@@ -11,6 +11,7 @@ import {
   FLEET_MODES,
   FLEET_WLED,
   HUE,
+  MODE_CARDS_COPY,
   MODES_COPY,
   WIRES,
   type DeviceId,
@@ -185,6 +186,39 @@ export function FleetCards() {
   );
 }
 
+// ------------------------------------------------------------------ the five modes, as cards (hero callout)
+
+/** Ask the mode switcher below to show this mode (it listens for "vm-mode"). */
+const pickMode = (id: ModeId) => window.dispatchEvent(new CustomEvent<ModeId>("vm-mode", { detail: id }));
+
+export function ModeCards() {
+  return (
+    <div className="vm-mcards" aria-labelledby="vm-mcards-h">
+      <p id="vm-mcards-h" className="vm-mcards-h">
+        <span>{MODE_CARDS_COPY.eyebrow}</span>
+        <small>{MODE_CARDS_COPY.hint}</small>
+      </p>
+      <ul>
+        {FLEET_MODES.map((m, i) => (
+          <li key={m.id}>
+            <a href="#modes" className="vm-mcard" style={{ ["--h" as string]: HUE[m.id] }} onClick={() => pickMode(m.id)}>
+              <span className="num">{String(i + 1).padStart(2, "0")}</span>
+              <span className="scr">
+                <img src={m.mini.screen} width={240} height={240} alt="" loading="lazy" />
+              </span>
+              <span className="name">{m.name}</span>
+              <span className="line">{m.tag}</span>
+              <span className="leds" aria-hidden="true">
+                <img src={m.ctl.leds} width={240} height={124} alt="" loading="lazy" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 // ------------------------------------------------------------------ how it fits together
 
 const MONO = "Roboto Mono, ui-monospace, monospace";
@@ -318,6 +352,11 @@ export function FleetHub() {
 
 export function ModeSwitcher() {
   const [id, setId] = useState<ModeId>("keys");
+  useEffect(() => {
+    const on = (e: Event) => setId((e as CustomEvent<ModeId>).detail);
+    window.addEventListener("vm-mode", on);
+    return () => window.removeEventListener("vm-mode", on);
+  }, []);
   const m = FLEET_MODES.find((x) => x.id === id) ?? FLEET_MODES[0];
   return (
     <section id="modes" className="vm-sec vm-stage vm-dark vm-modes" aria-labelledby="vm-h-modes">

@@ -186,6 +186,8 @@ export interface FleetMode {
   id: ModeId;
   name: string;
   body: string;
+  /** one line for the hero's mode cards (same sources as body) */
+  tag: string;
   ctl: { screen: string; leds: string };
   mini: { screen: string };
   /** [key, what it does] under each drawing. Keys: "turn" | "KO" | "OK" | "▲▼" */
@@ -205,6 +207,7 @@ export const FLEET_MODES: FleetMode[] = [
     id: "keys",
     name: "Keys",
     body: "The keyboard's effect. Pick one, tune it, change the palette.",
+    tag: "Pick, tune and colour the keyboard's effect.",
     ctl: { screen: F + "ctl-home.png", leds: L + "keys.png" },
     mini: { screen: F + "mini-home.png" },
     ck: [["turn", "effect"], ["KO", "menu"]],
@@ -221,6 +224,7 @@ export const FLEET_MODES: FleetMode[] = [
     name: "Now Playing",
     // [BL 09-27-now-playing]
     body: "Spotify or Music: album art, the song and how far in. Skip and pause from the desk.",
+    tag: "Album art, skip and pause from the desk.",
     ctl: { screen: F + "ctl-np.png", leds: L + "np.png" },
     mini: { screen: F + "mini-np.png" },
     ck: [["turn", "skip"], ["KO", "pause"]],
@@ -236,6 +240,7 @@ export const FLEET_MODES: FleetMode[] = [
     name: "Clock",
     // [BL 09-27-now-playing] focus timer, keyboard flashes green (TIMER_DONE)
     body: "An analog face and a focus timer. When it ends, the keyboard flashes green.",
+    tag: "An analog face and a focus timer.",
     ctl: { screen: F + "ctl-clock.png", leds: L + "clock.png" },
     mini: { screen: F + "mini-clock.png" },
     ck: [["turn", "length"], ["KO", "start"]],
@@ -252,6 +257,7 @@ export const FLEET_MODES: FleetMode[] = [
     name: "WLED",
     // [BL 12-03] [BL 10-28-wled] palettes, live peek [V2 step 4]
     body: "Your lights: on, off, brightness, presets, effects and palettes, with a live peek.",
+    tag: "Your lights: on, off, presets, palettes.",
     ctl: { screen: F + "ctl-wled.jpg", leds: L + "wled.png" },
     mini: { screen: F + "mini-wled.png" },
     ck: [["turn", "move"], ["KO", "on/off"]],
@@ -267,6 +273,7 @@ export const FLEET_MODES: FleetMode[] = [
     name: "Mac",
     // [BL 10-28] variant A: knob = volume, KO = play/pause, hold KO = six F-row keys
     body: "A remote for the Mac itself: volume, play and pause, and six F-row keys.",
+    tag: "Volume, play and pause, F-row keys.",
     ctl: { screen: F + "ctl-mac.png", leds: L + "mac.png" },
     mini: { screen: F + "mini-mac.png" },
     ck: [["turn", "volume"], ["KO", "play"]],
@@ -278,6 +285,12 @@ export const FLEET_MODES: FleetMode[] = [
     ],
   },
 ];
+
+/** The hero's mode-card callout, under the device cards. */
+export const MODE_CARDS_COPY = {
+  eyebrow: "five modes · on every remote",
+  hint: "Tap one to see it on both remotes",
+};
 
 export const MODES_COPY = {
   eyebrow: "same five modes · every remote",
