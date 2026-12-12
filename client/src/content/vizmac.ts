@@ -1,9 +1,12 @@
-// Every vizMac fact the three pages share: the modes, the buttons, the menu bar
-// app, the web UI, each controller mode, Wi-Fi setup, updates and the fixes.
+// Every vizMac fact the three pages share: the fleet (overview), the modes, the
+// buttons, the menu bar app, the web UI, each controller mode, Wi-Fi setup,
+// updates and the fixes.
 // Keep it in step with the vizMac repo (private, kpow/vizMac): README.md, the docs/
 // plans and specs, the Mac app in vizmac/ (menubar.py, web/index.html, media.py)
 // and the controller firmware in firmware/controller/src/ (app*.cpp, input.h).
-// Checked against controller firmware 9ce756f (Sep 27, 2026).
+// Guide and controller pages checked against controller firmware 9ce756f (Sep 27,
+// 2026). The overview's fleet block checked Dec 12, 2026 against controller
+// 6ea2612 and mini dcb1f09 (bundles in vizmac/firmware/).
 //
 // No secrets on these pages: no Wi-Fi names, pairing codes, IP or MAC addresses.
 // Examples use obvious placeholders (ABC234, vizMac-XXXX).
@@ -13,12 +16,18 @@
 
 import type { TocItem } from "@/content/vizbot";
 
-/** The controller firmware these pages describe (vizmac/firmware/controller.json). */
-export const FW_LABEL = "Sep 27";
+/**
+ * The newest firmware vizMac carries (vizmac/firmware/{controller,mini}.json):
+ * desk controller 6ea2612 "Dec 04", mini dcb1f09 "Dec 12". The sub-nav chip.
+ */
+export const FW_LABEL = "Dec 12";
+
+/** The desk controller firmware /vizmac/controller was checked against. */
+export const CONTROLLER_PAGE_FW = "Sep 27";
 
 export const BUILDLOG_URL = "/builds/vizmac";
 
-export type ModeId = "keys" | "np" | "clock" | "wled";
+export type ModeId = "keys" | "np" | "clock" | "wled" | "mac";
 
 /** Mode hues from the firmware (ui_gfx.h). */
 export const HUE: Record<ModeId, string> = {
@@ -26,6 +35,7 @@ export const HUE: Record<ModeId, string> = {
   np: "#B18CFF",
   clock: "#5EEAD4",
   wled: "#FFD166",
+  mac: "#5AA9FF",
 };
 
 // ------------------------------------------------------------------ images
@@ -38,23 +48,7 @@ const M = "/images/vizmac/media/";
 export const shot = (id: string) => `${S}${id}.png`;
 
 export const PHOTOS = {
-  hero: {
-    src: M + "desk-now-playing.jpg",
-    w: 1400,
-    h: 1050,
-    alt: "A ROCCAT Vulcan Pro TKL lit key by key, with the vizMac controller beside it showing Now Playing and a rainbow EQ on its LEDs",
-  },
-  keyboard: {
-    src: M + "keyboard-vortex.jpg",
-    w: 960,
-    h: 540,
-    alt: "The Vulcan Pro TKL running a Noodle effect, every key a different color",
-  },
-  keys: { src: M + "mode-keys.jpg", w: 960, h: 720, alt: "Keys mode: the Distrt effect on screen, the keyboard's colors on the LEDs" },
-  np: { src: M + "now-playing-eq.jpg", w: 960, h: 720, alt: "Now Playing: album art, title and progress, with a rainbow EQ on the LEDs" },
   npPaused: { src: M + "now-playing-paused.jpg", w: 960, h: 720, alt: "The controller paused on a song from Music" },
-  clock: { src: M + "clock-face.jpg", w: 960, h: 720, alt: "Clock: the analog Instrument face, with the time as digits on the LEDs" },
-  wled: { src: M + "wled-list.jpg", w: 960, h: 720, alt: "WLED: a list of lights with their brightness, and one bar per light on the LEDs" },
 } as const;
 
 export type PhotoKey = keyof typeof PHOTOS;
@@ -66,90 +60,380 @@ export const MENUBAR_SHOT = {
   alt: "The vizMac skull menu: keyboard status, effect groups, palette, brightness, reactions, start at login, Wi-Fi access and pairing code, web UI and quit",
 };
 
-// ------------------------------------------------------------------ landing
+// ------------------------------------------------------------------ overview (/vizmac): the fleet
+// Facts cite their source in [brackets]. Codes:
+//   README  vizMac/README.md              GS    vizMac/docs/getting-started.md
+//   MINI    vizMac/docs/mini-plan.md (§ section, D decision)
+//   V2      vizMac/docs/controller-v2-plan.md
+//   CFG     firmware/controller/src/config.h   UIGFX ui_gfx.h   APP app.cpp
+//   SVC     vizmac/service.py              BUNDLE vizmac/firmware/{controller,mini}.json
+//   BUILD   kpow-buildlog builds/vizmac/build.md
+//   BL mm-dd  kpow-buildlog builds/vizmac/log/2026-mm-dd*.md
+//   TF2     content/tinyfun.ts + tinyfun2.ts (the console the mini started as)
+// Copy deck: docs/comps/vizmac-fleet/copy.md. Design: docs/comps/vizmac-fleet/spec.md.
+// On these pages the mini's console is "tinyfun 2.0", never "M1" (site CLAUDE.md).
 
-export interface Mode {
-  id: ModeId;
+/** The fleet's screens: real device captures (devtool.py shot), 480×640 desk controller, 480×480 mini. */
+const F = "/images/vizmac/fleet/";
+/** The 16×8 LED panel, rendered 480×248 (docs/design PNGs). */
+const L = "/images/vizmac/fleet/leds/";
+
+export type DeviceId = "mac" | "keyboard" | "controller" | "mini";
+
+export interface FleetDevice {
+  id: DeviceId;
+  /** the card's eyebrow */
+  num: string;
   name: string;
-  photo: PhotoKey;
-  photoSub: string;
-  screen: string;
-  leds: string;
-  caption: string;
-  body: string;
+  role: string;
+  line: string;
+  tags: string[];
 }
 
-export const MODES: Mode[] = [
+export const HERO = {
+  // [BUILD] [BL 10-18] second controller [BL 12-12] the mini
+  eyebrow: "a Mac app · a lit keyboard · three remotes",
+  title: "The whole desk, run from one Mac.",
+  lead: "vizMac lights every key of the keyboard from the menu bar. Three little remotes run it from the desk: two with a knob, one that used to be a game console.",
+  // 25 effects [README Effects: 3 keys + 2 audio + 3 ambient + 17 Noodle] · 23 palettes + Live [README]
+  // 5 modes [APP enum Mode, MODE_COUNT] · 3 remotes = 2 desk controllers + the mini [BL 10-18] [BL 12-12]
+  stats: "25 effects · 23 palettes + Live · 5 modes · 3 remotes",
+};
+
+export const FLEET: FleetDevice[] = [
+  {
+    id: "mac",
+    num: "01 · the brain",
+    name: "vizMac",
+    role: "the Mac app",
+    // [README "Mac app"] [SVC fps: 30]
+    line: "Lives in the menu bar. Draws every key, 30 times a second.",
+    tags: ["menu bar", "web UI"],
+  },
+  {
+    id: "keyboard",
+    num: "02 · the canvas",
+    name: "The keyboard",
+    role: "ROCCAT Vulcan Pro TKL",
+    // [README l.3-5] [BUILD "The keyboard side"]
+    line: "Every key lit on its own, from the Mac.",
+    tags: ["per-key RGB", "USB"],
+  },
+  {
+    id: "controller",
+    num: "03 · desk remote",
+    name: "Controller",
+    role: "knob + 16×8 LEDs",
+    // [BUILD "The desk controller"] [BL 10-18] four key switches on the second
+    line: "A knob, a screen and 128 LEDs. The second one has mode keys.",
+    tags: ["two built", "5 modes"],
+  },
+  {
+    id: "mini",
+    num: "04 · pocket remote",
+    name: "vizMac mini",
+    role: "was a tinyfun 2.0",
+    // [GS "vizMac mini"] [BL 12-12] [BL 12-12-sound]
+    line: "A game console turned remote: a cross, a glow and sounds.",
+    tags: ["240×240", "5 modes"],
+  },
+];
+
+/** The dashed strip under the cards. [BL 09-27-wled] [BL 12-03] */
+export const FLEET_WLED = {
+  title: "And your WLED lights.",
+  text: "Not something we build: vizMac and the remotes run the ones already on your Wi-Fi.",
+};
+
+export interface Wire {
+  n: number;
+  path: string;
+  title: string;
+  text: string;
+}
+
+export const TOGETHER = {
+  title: "The Mac does the thinking.",
+  lead: "Everything hangs off the vizMac app. The keyboard is on USB. The remotes and the lights are on Wi-Fi.",
+};
+
+export const WIRES: Wire[] = [
+  {
+    n: 1,
+    path: "Mac → keyboard · USB",
+    title: "Every key, 30 times a second",
+    // [SVC fps: 30] [README "When vizMac quits"]
+    text: "vizMac redraws each key over USB. Quit it and the keyboard's own lighting comes back.",
+  },
+  {
+    n: 2,
+    path: "Mac → remotes · Wi-Fi",
+    title: "The beat, never pixels",
+    // [BUILD] Bonjour + 6-character code; [BL 09-25-controller] render on the device; [CFG RENDER_MS 25] = 40 fps
+    text: "They find vizMac by name and pair once with a 6-character code. vizMac sends the clock, the audio and your keypresses. Each remote draws the effect itself.",
+  },
+  {
+    n: 3,
+    path: "remotes → lights · Wi-Fi",
+    title: "Straight to the lights",
+    // [BL 09-27-wled] "talks to the lights directly, so it works with the Mac asleep"; Lights card picks the list
+    text: "The remotes talk to your WLED lights directly, so they still work while the Mac sleeps. The web UI picks which lights they list.",
+  },
+];
+
+/** Mode hue tokens (ui_gfx.h) for the five modes, keyed like FleetMode.id. */
+export interface FleetMode {
+  id: ModeId;
+  name: string;
+  body: string;
+  ctl: { screen: string; leds: string };
+  mini: { screen: string };
+  /** [key, what it does] under each drawing. Keys: "turn" | "KO" | "OK" | "▲▼" */
+  ck: [string, string][];
+  mk: [string, string][];
+  rows: [string, string][];
+  /** anchor on /vizmac/controller (no Mac section there yet) */
+  more?: string;
+}
+
+// Screens: devtool.py captures from the second desk controller and the mini
+// (Dec 12, 2026; mini review round). WLED and the Modes card are the build log's
+// v2 captures (wled-peek.jpg, v2-mode-card.jpg). Bottom rows of each screen are
+// the controls below. Holds: [MINI §2 table] and SHORTCUTS below.
+export const FLEET_MODES: FleetMode[] = [
   {
     id: "keys",
     name: "Keys",
-    photo: "keys",
-    photoSub: "the keyboard's effect, live on the LEDs",
-    screen: "m-keys-main",
-    leds: "m-keys-main-leds",
-    caption: "keys · noodle plasma",
-    body: "The keyboard's effect. Turn to change it. The menu has every effect, its settings, the palettes and the keyboard. The LEDs show the keyboard, live.",
+    body: "The keyboard's effect. Pick one, tune it, change the palette.",
+    ctl: { screen: F + "ctl-home.png", leds: L + "keys.png" },
+    mini: { screen: F + "mini-home.png" },
+    ck: [["turn", "effect"], ["KO", "menu"]],
+    mk: [["▲▼", "effect"], ["OK", "menu"]],
+    rows: [
+      ["On the LEDs", "the keyboard's effect, live"],
+      ["On the mini", "a live 16×8 preview on the screen"], // [BL 12-12]
+      ["Hold KO / OK", "tune the effect"],
+    ],
+    more: "keys",
   },
   {
     id: "np",
     name: "Now Playing",
-    photo: "np",
-    photoSub: "Spotify or Music, with an EQ on top",
-    screen: "m-np-main",
-    leds: "np-eq-leds",
-    caption: "now playing · rainbow eq",
-    body: "Spotify or Music: album art, song and progress. Turn to skip, KO to pause. The LEDs are an EQ of the Mac's audio, in a palette you pick.",
+    // [BL 09-27-now-playing]
+    body: "Spotify or Music: album art, the song and how far in. Skip and pause from the desk.",
+    ctl: { screen: F + "ctl-np.png", leds: L + "np.png" },
+    mini: { screen: F + "mini-np.png" },
+    ck: [["turn", "skip"], ["KO", "pause"]],
+    mk: [["▲▼", "skip"], ["OK", "pause"]],
+    rows: [
+      ["On the LEDs", "an EQ of the Mac's audio, in a palette you pick"],
+      ["Hold KO / OK", "back to the start of the song"],
+    ],
+    more: "np",
   },
   {
     id: "clock",
     name: "Clock",
-    photo: "clock",
-    photoSub: "analog face and a focus timer",
-    screen: "f-instrument-run",
-    leds: "f-instrument-run-leds",
-    caption: "clock · focus timer running",
-    body: "An analog \"Instrument\" face, with the time as digits on the LEDs. Set a focus timer with the knob. When it ends, the LEDs flash and so does the keyboard.",
+    // [BL 09-27-now-playing] focus timer, keyboard flashes green (TIMER_DONE)
+    body: "An analog face and a focus timer. When it ends, the keyboard flashes green.",
+    ctl: { screen: F + "ctl-clock.png", leds: L + "clock.png" },
+    mini: { screen: F + "mini-clock.png" },
+    ck: [["turn", "length"], ["KO", "start"]],
+    mk: [["▲▼", "length"], ["OK", "start"]],
+    rows: [
+      ["On the LEDs", "the time, as digits"],
+      ["On the mini", "a soft chime when the timer ends"], // [BL 12-12]
+      ["Hold KO / OK", "stop the timer"],
+    ],
+    more: "clock",
   },
   {
     id: "wled",
     name: "WLED",
-    photo: "wled",
-    photoSub: "13 lights, one knob",
-    screen: "m-wled-list",
-    leds: "m-wled-list-leds",
-    caption: "wled · the light list",
-    body: "Your WLED lights, the ones you pick in the web UI. On, off, brightness, presets and effects.",
+    // [BL 12-03] [BL 10-28-wled] palettes, live peek [V2 step 4]
+    body: "Your lights: on, off, brightness, presets, effects and palettes, with a live peek.",
+    ctl: { screen: F + "ctl-wled.jpg", leds: L + "wled.png" },
+    mini: { screen: F + "mini-wled.png" },
+    ck: [["turn", "move"], ["KO", "open"]],
+    mk: [["▲▼", "move"], ["OK", "open"]],
+    rows: [
+      ["On the LEDs", "the light you're on, live"], // [V2 step 4]
+      ["Hold KO / OK", "that light on or off"],
+    ],
+    more: "wled",
+  },
+  {
+    id: "mac",
+    name: "Mac",
+    // [BL 10-28] variant A: knob = volume, KO = play/pause, hold KO = six F-row keys
+    body: "A remote for the Mac itself: volume, play and pause, and six F-row keys.",
+    ctl: { screen: F + "ctl-mac.png", leds: L + "mac.png" },
+    mini: { screen: F + "mini-mac.png" },
+    ck: [["turn", "volume"], ["KO", "play"]],
+    mk: [["▲▼", "volume"], ["OK", "play"]],
+    rows: [
+      ["On the LEDs", "a volume bar"], // [V2 step 2]
+      ["Shortcut", "keys 3 + 4 together, on the keyed controller"], // [APP KEY_CHORD]
+      ["Hold KO / OK", "the F-key row"],
+    ],
   },
 ];
 
-export interface Part {
-  eyebrow: string;
-  title: string;
-  bullets: { k: string; v: string }[];
-}
-
-export const APP_PART: Part = {
-  eyebrow: "part 1",
-  title: "The macOS app",
-  bullets: [
-    { k: "Keyboard", v: "drives every key of the Vulcan Pro TKL over USB, 30 times a second." },
-    { k: "Effects", v: "25 of them (keys, audio, ambient, Noodle 2K) and 23 palettes." },
-    { k: "Talks to", v: "Spotify, Music, the Mac's audio and your WLED lights." },
-    { k: "Controller hub", v: "pairing, effect sync, the clock and its firmware updates." },
-    { k: "Menu bar + web UI", v: "a skull for quick switches, a web UI for the rest." },
-  ],
+export const MODES_COPY = {
+  eyebrow: "same five modes · every remote",
+  title: "Pick a mode. Every remote has it.",
+  lead: "The same code runs them all. The desk controller turns a knob, the mini presses a cross.",
+  // [BL 09-27] modes keep running; the bottom row of every screen is its controls
+  note: "Every mode keeps running when you switch. The bottom row of each screen says what the buttons do right now.",
 };
 
-export const CONTROLLER_PART: Part = {
-  eyebrow: "part 2",
-  title: "The controller",
-  bullets: [
-    { k: "Hardware", v: "an ESP32-S3 with a 2.4\" screen, a knob, a KO button and a 16 × 8 LED matrix, in a printed case." },
-    { k: "Four modes", v: "Keys, Now Playing, Clock with a focus timer, and WLED." },
-    { k: "LEDs that change with the mode", v: "the keyboard's effect, a palette EQ of the music, the time, your lights' colours." },
-    { k: "WLED direct", v: "talks to your lights itself, so they still work while the Mac sleeps." },
-  ],
+/** One row of a device's spec list. `v` may use **bold**. */
+export type Spec = [string, string];
+
+export const SPREADS: Record<DeviceId, { chip: string; eyebrow: string; title: string; lead: string; specs: Spec[] }> = {
+  mac: {
+    chip: "the Mac app",
+    eyebrow: "01 · the brain",
+    title: "vizMac, in the menu bar",
+    // [README "Mac app"] [BUILD "The keyboard side"]
+    lead: "A skull in the menu bar for quick switches, a web UI for the rest. It draws the effects and keeps every remote in step.",
+    specs: [
+      ["Effects", "**25** in four groups: Keys, Audio, Ambient and 17 from Noodle 2K"], // [README Effects]
+      ["Palettes", "**23**, plus Live: a new one rolled on demand"], // [README]
+      ["Reacts to", "your typing and whatever the Mac plays"], // [README] [BL 09-24]
+      ["Runs", "Spotify or Music, the Mac's volume and media keys, your WLED lights"], // [BL 09-27-*] [BL 10-28]
+      ["Looks after", "pairing, sync and firmware updates for each remote"], // [README "Wi-Fi access"] [GS "Updates"]
+    ],
+  },
+  keyboard: {
+    chip: "the keyboard",
+    eyebrow: "02 · the canvas",
+    title: "One key at a time",
+    // [README l.3-5] [BUILD]
+    lead: "A ROCCAT Vulcan Pro TKL. vizMac takes over its lighting and paints every key on its own.",
+    specs: [
+      ["Keyboard", "ROCCAT Vulcan Pro TKL"],
+      ["Link", "USB, every key redrawn **30×** a second"], // [SVC fps: 30]
+      ["Keeps going", "waits for the keyboard, and comes back after an unplug or sleep"], // [README "Mac app"]
+      ["On quit", "the keyboard's own lighting comes back, as it was"], // [README "When vizMac quits"]
+    ],
+  },
+  controller: {
+    chip: "desk controller",
+    eyebrow: "03 · the desk remote",
+    title: "A knob next to the keyboard",
+    // [BUILD "The desk controller"]
+    lead: "Turn to move, press KO to choose. The LEDs on top show what the mode is doing.",
+    specs: [
+      ["Board", "Waveshare ESP32-S3-Tiny, in a printed case"], // [BL 09-25]
+      ["Screen", "2.4\", 240 × 320"], // [CFG SCREEN_W/H]
+      ["Controls", "a knob with a push, and the KO button"], // [BL 09-25]
+      ["LEDs", "16 × 8 from two 8 × 8 panels, drawn on the controller at 40 fps"], // [BL 09-25] [CFG RENDER_MS 25]
+      ["Two built", "the second adds **four mode keys**. Keys 3 + 4 together open Mac"], // [BL 10-18] [BL 10-28]
+    ],
+  },
+  mini: {
+    chip: "vizMac mini",
+    eyebrow: "04 · the pocket remote",
+    title: "It used to be a game console",
+    // [GS "vizMac mini"] [BL 12-12] VIZMAC_MINI build flag
+    lead: "A tinyfun 2.0 now runs the desk controller's code, switched by one build flag. All five modes made it.",
+    specs: [
+      ["Screen", "240 × 240, every page redrawn for the square"], // [CFG mini block] [BL 12-12]
+      ["Controls", "a cross and OK. **Up means more** on any value"], // [GS "Buttons"]
+      ["Light", "one LED glows the mode's colour. The effect preview is on the screen"], // [BL 12-12]
+      ["Sound", "tinyfun's menu sounds, a note per mode, a chime when a timer ends"], // [BL 12-12-sound] [MINI D78-81]
+      ["Updates", "its own, from the web UI. It only takes firmware made for the mini"], // [GS "Updates"]
+    ],
+  },
 };
+
+/** The mini's buttons. [GS "Buttons"] [MINI §2] */
+export const MINI_PAD: [string, string][] = [
+  ["▲▼", "move"],
+  ["OK", "choose"],
+  ["▶", "choose"],
+  ["◀", "back"],
+  ["hold ◀", "modes"],
+  ["hold OK", "shortcut"],
+];
+
+/** How the mini became a remote. [BL 12-12] [BL 12-12-sound] [MINI D1] */
+export const MINI_STORY = {
+  title: "From game console to remote",
+  steps: [
+    { t: "It started as tinyfun 2.0.", d: "A cross, an OK button, a square screen and a speaker." }, // [TF2]
+    { t: "Same code as the desk controller.", d: "One build flag switches it, so a fix lands on both." }, // [BL 12-12]
+    { t: "A few swaps for a smaller box.", d: "The cross replaces the knob. The LED panel becomes a preview on the screen." }, // [BL 12-12]
+    { t: "Built overnight.", d: "An agent team planned it, drew every screen and checked each step on the real board." }, // [BL 12-12]
+  ],
+  // [BL 12-12-sound] trap: the ST7789 tune written twice, ~400 ms apart, backlight last
+  fix: "The first morning the screen looked washed out. The fix was timing: send the panel's tune twice, about 400 ms apart, backlight last.",
+  // [BL 12-12-sound] each Modes card its own note on a pentatonic ladder; level not published (MINI D80)
+  sound: "It kept tinyfun's sounds. Each mode card plays its own note on a pentatonic ladder, so you hear where you are.",
+};
+
+export const BAND = {
+  eyebrow: "see it run",
+  title: "Two remotes, one desk.",
+  // [BL 12-12-sound] media caption "Both controllers driving the keyboard, then the WLED lights."
+  lead: "The desk controller and the mini drive the same keyboard and the same lights. Use whichever one is closer.",
+  caption: "both remotes driving the keyboard, then the WLED lights",
+};
+
+export const UPDATES = {
+  title: "Updates come from the Mac",
+  // [GS "Updates"] per-board bundles; ~1 min over Wi-Fi (UPDATE_STEPS)
+  text: "vizMac carries the firmware for each board. One click in the web UI, about a minute over Wi-Fi.",
+};
+
+// ------------------------------------------------------------------ media
+
+/** Real photos and clips from the build log, resized (stills ≤ 1200 px, clips 540-960 px, no audio). */
+export const MEDIA = {
+  controllerSine: {
+    src: M + "controller-sine.jpg",
+    w: 900,
+    h: 1200,
+    alt: "The second desk controller: Keys mode on the screen, a rainbow on its 16 by 8 LEDs, the knob and KO below, four key switches down the right",
+  },
+  keySwitches: {
+    src: M + "key-switches-modes.mp4",
+    poster: M + "key-switches-modes.jpg",
+    w: 540,
+    h: 960,
+    alt: "A finger pressing the controller's mode keys, switching between modes",
+  },
+  miniXorcery: {
+    src: M + "mini-xorcery.jpg",
+    w: 900,
+    h: 1200,
+    alt: "vizMac mini on the desk: a clear case with a purple screen frame showing Keys mode and the effect's live preview, a purple cross and OK button",
+  },
+  miniModes: {
+    src: M + "mini-modes.mp4",
+    poster: M + "mini-modes.jpg",
+    w: 540,
+    h: 960,
+    alt: "A thumb on the mini's cross, browsing the keyboard's effects",
+  },
+  keyboard: {
+    src: M + "keyboard-vortex.mp4",
+    poster: M + "keyboard-vortex.jpg",
+    w: 960,
+    h: 540,
+    alt: "The Vulcan Pro TKL running a Noodle effect, every key a different colour",
+  },
+  both: {
+    src: M + "mini-and-controller.mp4",
+    poster: M + "mini-and-controller.jpg",
+    w: 1280,
+    h: 720,
+    alt: "The desk controller and the mini side by side, both on Keys, the keyboard lit behind them",
+  },
+} as const;
+
+// ------------------------------------------------------------------ buttons (desk controller)
 
 export type Glyph = "turn" | "push" | "ko" | "sleep";
 
@@ -160,40 +444,6 @@ export const CONTROLS: { glyph: Glyph; k: string; short?: string; long: string }
   { glyph: "sleep", k: "Hold the knob 2 s", short: "sleep", long: "Sleep." },
   { glyph: "ko", k: "KO", short: "choose. Hold it for the page's shortcut.", long: "Choose: open, confirm, toggle." },
   { glyph: "ko", k: "Hold KO", long: "The page's shortcut. See the table below." },
-];
-
-export const HIGHLIGHTS: { icon: "keyboard" | "sparkles" | "timer" | "moon" | "qr" | "download"; title: string; body: string; chips: string[] }[] = [
-  {
-    icon: "keyboard",
-    title: "Reacts to keys and audio",
-    body: "Reactive, ripple and heatmap follow your typing. Spectrum and pulse follow whatever the Mac plays.",
-    chips: ["Keys", "Audio"],
-  },
-  {
-    icon: "sparkles",
-    title: "Noodle 2K effects",
-    body: "17 effects from the Noodle LED project, compiled unchanged, with its 23 palettes.",
-    chips: ["17 effects", "23 palettes"],
-  },
-  { icon: "timer", title: "A focus timer", body: "1 to 120 minutes on the knob. When it ends, the keyboard flashes green.", chips: ["Clock"] },
-  {
-    icon: "moon",
-    title: "Sleeps with the Mac",
-    body: "Screen off, locked or screen saver: the controller goes dark too. It wakes when the Mac does.",
-    chips: ["Controller"],
-  },
-  {
-    icon: "qr",
-    title: "Wi-Fi setup from your phone",
-    body: "Scan the QR code on its screen. Pick your Wi-Fi on the phone. No Wi-Fi passwords in the firmware.",
-    chips: ["Controller"],
-  },
-  {
-    icon: "download",
-    title: "Updates from the web UI",
-    body: "vizMac carries the controller's firmware. One click installs it over Wi-Fi in about a minute.",
-    chips: ["Web UI", "Controller"],
-  },
 ];
 
 // ------------------------------------------------------------------ guide (/vizmac/guide)

@@ -46,7 +46,8 @@ export const CARDS = {
   builds: card("builds", "kpow build log: LED instruments, handheld consoles and robots"),
   vizbot: card("vizbot", "vizBot: a tiny desk robot with a face"),
   vizspot: card("vizspot", "vizSpot: a 64×64 LED board showing what Spotify is playing"),
-  vizmac: card("vizmac", "vizMac: a lit keyboard and the desk controller showing Now Playing"),
+  // drawn: the fleet (scripts/og-cards/vizmac-svgs.tsx), from the site's FleetArt drawings
+  vizmac: card("vizmac", "vizMac, drawn: a MacBook running vizMac, a keyboard lit key by key, the desk controller and vizMac mini"),
   labz: card("8x8", "8x8 labz: a handheld for drawing 8×8 pixel icons, with its LED matrix lit"),
   tinyradar: card("tinyradar", "tinyradar: a small black cabinet with a round radar screen showing planes, and a green range button"),
   // tinyfun 1.0: a build-log photo (scripts/og-cards can make a proper 1200x630 one).
@@ -141,8 +142,8 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
     CARDS.vizspot,
   ),
   "/vizmac": page(
-    "vizMac: one knob for the whole desk",
-    "A desk macropad for the Mac. One knob and one button run per-key lighting on a ROCCAT Vulcan Pro TKL, Spotify and Music, a focus timer and your WLED lights.",
+    "vizMac: one Mac app, a fleet of desk remotes",
+    "A Mac menu bar app that lights a keyboard key by key, plus two desk controllers and a repurposed handheld that run it: effects, Now Playing, a focus clock, WLED lights and the Mac's volume.",
     CARDS.vizmac,
   ),
   "/vizmac/guide": page(

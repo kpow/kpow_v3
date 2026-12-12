@@ -25,7 +25,7 @@ function VersionChip() {
       className="vb-mono vb-focus inline-flex items-center gap-[7px] whitespace-nowrap rounded-full border border-indigo-200 bg-indigo-50 px-[11px] py-1 text-xs font-medium text-indigo-800 no-underline hover:bg-indigo-100"
     >
       <span className="h-2 w-2 rounded-full bg-[#7AA2FF] shadow-[0_0_0_1.5px_#0a0a0a]" aria-hidden="true" />
-      <span className="hidden sm:inline">controller fw · </span>
+      <span className="hidden sm:inline">firmware · </span>
       {FW_LABEL}
     </Link>
   );

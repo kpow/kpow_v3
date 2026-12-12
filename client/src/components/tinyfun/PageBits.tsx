@@ -9,7 +9,7 @@ import { NumBadge, Rich, VbLink } from "@/components/vizbot/bits";
 // ------------------------------------------------------------------ jump bar
 
 /** Sticky under the site header. Marks the section you're reading. */
-export function JumpBar({ items }: { items: { id: string; label: string }[] }) {
+export function JumpBar({ items }: { items: { id: string; label: string; icon?: ReactNode }[] }) {
   const [on, setOn] = useState(items[0]?.id);
   useEffect(() => {
     // the last section whose top has passed just under the sticky bars
@@ -47,7 +47,9 @@ export function JumpBar({ items }: { items: { id: string; label: string }[] }) {
               aria-current={on === it.id ? "true" : undefined}
               className="vb-focus inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white py-1 pl-1 pr-3 text-[13px] font-semibold text-gray-700 no-underline hover:border-gray-400"
             >
-              <i className="grid h-5 w-5 place-items-center rounded-full border border-gray-300 text-[11px] not-italic">{i + 1}</i>
+              <i className="grid h-5 w-5 place-items-center rounded-full border border-gray-300 text-[11px] not-italic" aria-hidden={it.icon ? true : undefined}>
+                {it.icon ?? i + 1}
+              </i>
               {it.label}
             </a>
           </li>
@@ -76,12 +78,15 @@ export function Steps({ steps, slots, className }: { steps: string[]; slots?: Re
 
 // ------------------------------------------------------------------ update band
 
-export function UpdateBand({ title, text, href, cta }: { title: string; text: string; href: string; cta: string }) {
+/** `ink` is the body text colour on the accent fill (tinyfun's lime wants a green ink, vizMac's periwinkle a navy). */
+export function UpdateBand({ title, text, href, cta, ink = "#1a2e05" }: { title: string; text: string; href: string; cta: string; ink?: string }) {
   return (
     <div className="flex flex-col gap-4 rounded-2xl border-[1.5px] border-[#0a0a0a] bg-[var(--vb-yellow)] p-5 sm:flex-row sm:items-center sm:justify-between md:px-7">
       <div>
         <p className="m-0 font-slackey text-[22px] leading-tight md:text-[26px]">{title}</p>
-        <p className="m-0 mt-1 text-[15px] text-[#1a2e05]">{text}</p>
+        <p className="m-0 mt-1 text-[15px]" style={{ color: ink }}>
+          {text}
+        </p>
       </div>
       <VbLink href={href} className="vb-btn vb-btn-dark flex-none">
         <span>{cta}</span>
@@ -118,7 +123,7 @@ export function MoreLinks({ links, title = "For the curious" }: { links: MoreLin
   return (
     <section className="mt-12 md:mt-14">
       <p className="vb-mono mb-3 text-[11.5px] font-medium uppercase tracking-[1.3px] text-gray-500">{title}</p>
-      <div className={cn("grid gap-3", links.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
+      <div className={cn("grid gap-3", links.length >= 4 ? "md:grid-cols-2 lg:grid-cols-4" : links.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
         {links.map((c) =>
           c.plain ? (
             <a key={c.href} href={c.href} className={cls}>

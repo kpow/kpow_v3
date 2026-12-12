@@ -21,7 +21,7 @@ import {
   CLOCK_SHOTS,
   CONTROLLER_TOC,
   CONTROLS,
-  FW_LABEL,
+  CONTROLLER_PAGE_FW,
   HUE,
   KBLED_STEPS,
   KEYS_CONTROLS,
@@ -411,7 +411,7 @@ export default function VizMacController() {
       <SEO />
       <VizMacShell>
         <DocHero
-          eyebrow={`the controller · firmware ${FW_LABEL}`}
+          eyebrow={`the controller · firmware ${CONTROLLER_PAGE_FW}`}
           title="One knob, four modes."
           lead="Buttons, modes, Wi-Fi setup and updates. The Mac side is in the user guide."
           quick={[

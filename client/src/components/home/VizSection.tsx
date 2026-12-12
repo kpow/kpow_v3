@@ -58,11 +58,11 @@ const VIZ_APPS: VizApp[] = [
   {
     id: "vizmac",
     name: "vizMac",
-    eyebrow: "desk macropad · macOS",
-    line: "One knob for the whole desk: key lighting, music, a focus timer and WLED.",
+    eyebrow: "per-key RGB · macOS",
+    line: "A Mac app that lights the keyboard, and three little remotes that run it.",
     pitch:
-      "One knob next to the keyboard runs the per-key lighting, Spotify or Music, a focus timer and your WLED lights.",
-    facts: ["25 effects", "23 palettes", "4 modes"],
+      "A menu bar app lights the keyboard key by key. Two knob controllers and a game console turned remote run it: effects, music, a focus timer, WLED lights and the Mac's volume.",
+    facts: ["25 effects", "5 modes", "3 remotes"],
     cta: "SPIN IT",
     href: "/vizmac",
     buildHref: "/builds/vizmac",
@@ -72,6 +72,12 @@ const VIZ_APPS: VizApp[] = [
       alt: "The vizMac controller beside a lit keyboard, showing Now Playing with an EQ on its LEDs",
       width: 1200,
       height: 900,
+    },
+    // for when vizMac is the big tile again: the desk controller and the mini side by side
+    video: {
+      src: "/images/vizmac/media/mini-and-controller.mp4",
+      poster: "/images/vizmac/media/mini-and-controller.jpg",
+      label: "The vizMac desk controller and vizMac mini side by side, driving the keyboard, then the WLED lights",
     },
     pos: {
       feature: "object-[74%_50%] sm:object-center",
