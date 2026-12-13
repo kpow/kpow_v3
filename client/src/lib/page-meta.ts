@@ -92,6 +92,12 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
     CARDS.about,
     { type: "profile" },
   ),
+  "/resume": page(
+    "Kevin Power, résumé",
+    "Forward-deployed engineer who runs teams of AI agents at Buddy. Read it here or download the PDF.",
+    CARDS.about,
+    { type: "profile" },
+  ),
   "/privacy": page(
     "privacy",
     "Privacy policy for kpow-dash, Kevin's personal dashboard: what it reads from Google, where that data stays, and how to revoke access.",

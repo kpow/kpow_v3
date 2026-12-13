@@ -31,6 +31,7 @@ import {
   Video,
   Radar,
   Flower2,
+  FileText,
 } from "lucide-react";
 import { ContactDialog } from "@/components/ContactDialog";
 
@@ -60,6 +61,7 @@ interface NavGroup {
 const TOP: NavLink[] = [
   { icon: <Home className="w-4 h-4" />, label: "home", href: "/" },
   { icon: <Info className="w-4 h-4" />, label: "about kpow", href: "/about" },
+  { icon: <FileText className="w-4 h-4" />, label: "résumé", href: "/resume" },
 ];
 
 // Sections with their own sub-nav (build log, vizBot, vizSpot, vizMac) link to their

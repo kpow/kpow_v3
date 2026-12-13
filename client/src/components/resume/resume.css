@@ -1,0 +1,109 @@
+/* /resume: the old VisualCV look (Raleway, black text, one blue). Everything is
+   scoped under .resume so the rest of the site is untouched. The same page prints
+   to the PDF; see the @media print block at the bottom. */
+
+.resume {
+  --r-blue: #3a8edb;
+  --r-ink: #111;
+  --r-body: #2b2b2b;
+  --r-muted: #666;
+  font-family: "Raleway", system-ui, sans-serif;
+  color: var(--r-body);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 980px;
+  margin: 0 auto;
+}
+.resume h1, .resume h2, .resume h3, .resume h4, .resume h5, .resume h6 { font-family: "Raleway", system-ui, sans-serif; }
+.resume a { color: var(--r-blue); }
+.resume a:hover { text-decoration: underline; }
+
+.resume .r-actions { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 18px; }
+.resume .r-btn {
+  display: inline-flex; align-items: center; font-weight: 600; font-size: 13px;
+  padding: 7px 16px; border-radius: 6px; background: var(--r-ink); color: #fff;
+  border: 1px solid var(--r-ink); cursor: pointer;
+}
+.resume .r-btn:hover { text-decoration: none; background: #333; }
+.resume .r-btn-ghost { background: #fff; color: var(--r-ink); }
+.resume .r-btn-ghost:hover { background: #f3f3f3; }
+
+.resume .r-grid { display: grid; grid-template-columns: 250px 1fr; gap: 44px; }
+
+/* sidebar */
+.resume .r-side { text-align: center; }
+.resume .r-photo {
+  width: 128px; height: 128px; border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--r-ink); margin: 0 auto 22px;
+}
+.resume .r-side h1 { font-size: 26px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; color: var(--r-ink); line-height: 1.2; }
+.resume .r-side hr { width: 22px; border: 0; border-top: 2px solid var(--r-ink); margin: 20px auto; }
+.resume .r-side h2 { font-size: 15px; font-weight: 500; text-transform: uppercase; color: var(--r-ink); line-height: 1.45; }
+.resume .r-contact { margin-top: 14px; font-size: 13px; line-height: 1.95; }
+.resume .r-side h3 { font-size: 15px; font-weight: 500; text-transform: uppercase; color: var(--r-ink); margin: 30px 0 10px; }
+.resume .r-side ul { text-align: left; list-style: disc; padding-left: 18px; font-size: 13px; }
+.resume .r-skills li { font-weight: 500; color: var(--r-ink); }
+.resume .r-tech li { margin-bottom: 4px; }
+.resume .r-tech b { font-weight: 600; color: var(--r-ink); }
+.resume .r-interests { font-size: 13px; }
+
+/* main column */
+.resume .r-main section { margin-bottom: 26px; }
+.resume .r-main h2 { font-size: 15px; font-weight: 600; text-transform: uppercase; color: var(--r-ink); margin-bottom: 10px; }
+.resume .r-main p { margin-bottom: 9px; }
+.resume .r-job { margin: 6px 0 20px; }
+.resume .r-role + .r-role { margin-top: 14px; }
+.resume .r-jobhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.resume .r-jobhead h3 { font-size: 16px; font-weight: 500; color: var(--r-blue); }
+.resume .r-dates { font-weight: 600; color: var(--r-ink); white-space: nowrap; font-size: 15px; }
+.resume .r-role h4 { font-size: 15px; font-weight: 500; color: var(--r-ink); margin: 2px 0 6px; }
+.resume .r-about { font-style: italic; }
+.resume .r-block { margin-bottom: 8px; }
+.resume .r-block h5, .resume .r-project h5 { font-size: 13.5px; font-weight: 600; color: var(--r-ink); margin: 10px 0 2px; }
+.resume .r-lede { margin-bottom: 4px !important; }
+.resume .r-main ul { list-style: disc; padding-left: 20px; margin-bottom: 6px; }
+.resume .r-main ul ul { list-style: circle; }
+.resume .r-main li { margin-bottom: 3px; }
+.resume .r-project p { margin-bottom: 4px; }
+.resume .r-work { width: 100%; height: 240px; object-fit: cover; object-position: center 30%; border-radius: 8px; margin: 4px 0 26px; }
+.resume .r-more { margin-top: 8px; }
+.resume .r-more section { margin-top: 24px; }
+.resume .r-conf { margin-bottom: 4px !important; }
+
+@media screen and (max-width: 760px) {
+  .resume .r-grid { grid-template-columns: 1fr; gap: 28px; }
+  .resume .r-jobhead { flex-direction: column; gap: 0; }
+}
+
+/* ---- paper ---- */
+/* Not a named page: switching page names forces a break, which left a blank last page. */
+@page { size: Letter; margin: 0.5in 0.55in; }
+
+@media print {
+  /* drop the site around the page (header, footer, white card padding) */
+  body:has(.resume) header,
+  body:has(.resume) footer { display: none !important; }
+  body:has(.resume) main { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  body:has(.resume) main > div { box-shadow: none !important; padding: 0 !important; min-height: 0 !important; border-radius: 0 !important; }
+  body:has(.resume) .bg-pattern { background: #fff !important; }
+  body:has(.resume) .min-h-screen { min-height: 0 !important; }
+
+  .resume { max-width: none; font-size: 10px; line-height: 1.45; color: #222; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .resume .r-web { display: none !important; }
+  .resume a { text-decoration: none; }
+  .resume .r-grid { grid-template-columns: 190px 1fr; gap: 30px; }
+  .resume .r-photo { width: 104px; height: 104px; margin-bottom: 16px; }
+  .resume .r-side h1 { font-size: 21px; }
+  .resume .r-side h2, .resume .r-side h3, .resume .r-main h2 { font-size: 12px; }
+  .resume .r-side hr { margin: 14px auto; }
+  .resume .r-side h3 { margin: 22px 0 8px; }
+  .resume .r-side ul, .resume .r-contact, .resume .r-interests { font-size: 10px; }
+  .resume .r-jobhead h3 { font-size: 12.5px; }
+  .resume .r-dates, .resume .r-role h4 { font-size: 11.5px; }
+  .resume .r-block h5, .resume .r-project h5 { font-size: 10.5px; margin-top: 7px; }
+  .resume .r-main section { margin-bottom: 16px; }
+  .resume .r-main p { margin-bottom: 6px; }
+  .resume .r-job { margin-bottom: 12px; }
+  .resume .r-project, .resume .r-main li, .resume .r-lede { break-inside: avoid; }
+  .resume .r-jobhead, .resume .r-role h4, .resume .r-block h5, .resume .r-main h2 { break-after: avoid; }
+}

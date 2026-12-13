@@ -11,6 +11,7 @@ import { Layout } from "@/components/Layout";
 import { HelmetProvider } from "react-helmet-async";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
+import Resume from "@/pages/Resume";
 import Privacy from "@/pages/Privacy";
 import Phashboard from "@/pages/Phashboard";
 import Books from "@/pages/Books";
@@ -58,6 +59,7 @@ function Router() {
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/about" component={About} />
+        <Route path="/resume" component={Resume} />
         <Route path="/privacy" component={Privacy} />
         <Route path="/phashboard/:tab?" component={Phashboard} />
         <Route path="/books/page/:page" component={Books} />
