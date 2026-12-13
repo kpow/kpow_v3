@@ -405,7 +405,7 @@
 .vizbot .vb-kicker { font: 500 11.5px var(--vb-mono); letter-spacing: .13em; text-transform: uppercase; color: var(--vb-g6); }
 
 /* ---------- the dark stage ---------- */
-.vizbot .vb-stage { position: relative; isolation: isolate; overflow: hidden; background: var(--vb-stage); color: #fff; border-radius: 20px; }
+.vizbot .vb-stage { position: relative; isolation: isolate; overflow: hidden; overflow: clip; background: var(--vb-stage); color: #fff; border-radius: 20px; }
 .vizbot .vb-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 14px 14px; }
 .vizbot .vb-glow { position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); pointer-events: none; }
 
@@ -615,7 +615,7 @@
 .vizbot .vb-ptile svg { height: 100%; width: auto; }
 
 /* ---------- how it fits ---------- */
-.vizbot .vb-hub { border: 1px solid var(--vb-line); border-radius: 16px; background: #fff; overflow: hidden; }
+.vizbot .vb-hub { border: 1px solid var(--vb-line); border-radius: 16px; background: #fff; overflow: hidden; overflow: clip; }
 .vizbot .vb-hub .hub-svg { display: none; }
 @media (min-width: 900px) {
   .vizbot .vb-hub .hub-svg { display: block; padding: 18px 24px 4px; background: radial-gradient(circle at 50% 44%, var(--vb-tint), transparent 40%), radial-gradient(#E5E7EB 1px, transparent 1.2px) 0 0 / 16px 16px; }
@@ -782,7 +782,7 @@
 .vizbot .vb-need b { display: block; color: var(--vb-g9); font-size: 15px; }
 .vizbot .vb-need .ic { width: 40px; height: 40px; border-radius: 10px; background: var(--vb-tint); border: 1px solid var(--vb-tint-border); display: grid; place-items: center; color: var(--vb-yellow-ink); }
 .vizbot .vb-need .ic svg { width: 22px; height: 20px; }
-.vizbot .vb-talkbox { margin-top: 18px; display: grid; border-radius: 20px; overflow: hidden; background: var(--vb-stage); color: #E5E7EB; }
+.vizbot .vb-talkbox { margin-top: 18px; display: grid; border-radius: 20px; overflow: hidden; overflow: clip; background: var(--vb-stage); color: #E5E7EB; }
 @media (min-width: 900px) { .vizbot .vb-talkbox { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .vizbot .vb-talkbox .bot { position: relative; display: flex; align-items: flex-end; justify-content: center; padding: 26px 20px 14px; min-height: 280px; isolation: isolate; }
 .vizbot .vb-talkbox .bot::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 14px 14px; }
