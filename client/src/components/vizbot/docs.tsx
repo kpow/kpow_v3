@@ -124,7 +124,7 @@ export function Toc({
         on this page
       </p>
       <nav aria-label={label}>
-        <ol className="grid gap-0.5">
+        <ol className="grid">
           {items.map((t, i) => {
             const on = t.id === active;
             return (
@@ -137,7 +137,7 @@ export function Toc({
                   }}
                   aria-current={on ? "location" : undefined}
                   className={cn(
-                    "vb-focus flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm no-underline",
+                    "vb-focus flex min-h-11 items-center gap-2.5 rounded-lg px-2 py-1 text-sm no-underline",
                     on ? "bg-[var(--vb-tint)] font-medium text-[#0a0a0a]" : "text-gray-600 hover:bg-gray-50 hover:text-gray-900",
                   )}
                 >
@@ -170,7 +170,7 @@ export function Toc({
             href={ISSUES_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2.5 flex items-center gap-2 px-2 py-1 text-[13px] text-gray-600 no-underline hover:text-gray-900"
+            className="vb-focus mt-1 flex min-h-11 items-center gap-2 rounded-lg px-2 text-[13px] text-gray-600 no-underline hover:text-gray-900"
           >
             <Code2 className="h-[15px] w-[15px]" /> Report a problem
           </a>

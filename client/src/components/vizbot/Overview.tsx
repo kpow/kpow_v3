@@ -40,7 +40,7 @@ import {
   type BodyId,
   type MoodId,
 } from "@/content/vizbot-overview";
-import { SLOTS, type Slot, type SlotId } from "@/content/vizbot";
+import { DOC_RELEASE, SLOTS, type Slot, type SlotId } from "@/content/vizbot";
 
 // ------------------------------------------------------------------ motion
 
@@ -192,7 +192,8 @@ function FamilyCard({ d, m, still }: { d: Body; m: MoodId; still: boolean }) {
         </span>
         <span className="txt">
           <h3 id={`vb-fc-${d.id}`}>{d.name}</h3>
-          <span className="hw">{d.hw}</span>
+          {/* non-breaking hyphens: board names wrap at spaces, never mid-name */}
+          <span className="hw">{d.hw.replace(/-/g, "\u2011")}</span>
           <p>{d.line}</p>
           <span className="tags">
             {d.tags.map((t) => (
@@ -437,7 +438,7 @@ export function BedtimeToy() {
         >
           <span className="fill" aria-hidden="true" />
           <span className="relative">
-            Hold to wake<small>press and hold 1 s</small>
+            Hold to wake<small>press and hold</small>
           </span>
         </button>
       </div>
@@ -583,16 +584,17 @@ function firstLine(body: string) {
 export function LatestBand() {
   const { data } = useVizbotReleases();
   const { latest } = splitReleases(data);
-  if (!latest) return null;
-  const title = releaseTitle(latest) || `v${versionOf(latest)}`;
-  const line = firstLine(latest.body);
+  // GitHub unreachable: the same static 3.13.1 the updates page falls back to
+  const version = latest ? versionOf(latest) : DOC_RELEASE.version;
+  const title = latest ? releaseTitle(latest) || `v${version}` : DOC_RELEASE.name;
+  const line = latest ? firstLine(latest.body) : DOC_RELEASE.line;
   return (
     <section className="vb-sec" id="latest" aria-labelledby="vb-h-latest">
       <div className="vb-latest">
         <div>
           <p className="eb">
-            latest · v{versionOf(latest)}
-            {latest.publishedAt ? ` · ${shortDate(latest.publishedAt)}` : ""}
+            latest · v{version}
+            {latest?.publishedAt ? ` · ${shortDate(latest.publishedAt)}` : ""}
           </p>
           <h2 id="vb-h-latest">{title}</h2>
           {line ? <p>{line}</p> : null}

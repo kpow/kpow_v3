@@ -24,7 +24,7 @@ const TABS = [
 function VersionChip() {
   const { data, isLoading } = useVizbotReleases();
   const { latest } = splitReleases(data);
-  const label = latest ? `v${versionOf(latest)} · latest` : isLoading ? "firmware" : `v${DOC_VERSION} · soon`;
+  const label = latest ? `v${versionOf(latest)} · latest` : isLoading ? "firmware" : `v${DOC_VERSION}`;
   return (
     <Link
       href="/vizbot/releases"
@@ -62,7 +62,7 @@ function SubNav() {
                 href={t.href}
                 aria-current={t.on ? "page" : undefined}
                 className={cn(
-                  "vb-focus rounded-md px-3 py-1.5 text-sm font-medium no-underline",
+                  "vb-focus relative rounded-md px-3 py-1.5 text-sm font-medium no-underline after:absolute after:inset-x-[-2px] after:inset-y-[-6px] after:content-['']",
                   t.on ? "bg-[#0a0a0a] text-white" : "text-gray-600 hover:bg-gray-100 hover:text-gray-900",
                 )}
               >

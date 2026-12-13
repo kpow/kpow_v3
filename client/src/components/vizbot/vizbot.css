@@ -825,3 +825,35 @@
 .vizbot .vb-side-bot { margin-top: 18px; border-radius: 14px; background: var(--vb-stage); display: flex; justify-content: center; padding: 14px 10px 6px; }
 .vizbot .vb-side-bot svg { width: 120px; height: auto; }
 @media (prefers-reduced-motion: reduce) { .vizbot .vb-zone.holding .fill { transition: none; } }
+
+/* ---------- review fixes (2026-12-12) ---------- */
+/* family on phones: one column, drawing left, words right (like vizMac's fleet cards) */
+.vizbot .vb-bcard h3, .vizbot .vb-bcard .hw, .vizbot .vb-tag { overflow-wrap: normal; word-break: normal; hyphens: none; }
+.vizbot .vb-tag { white-space: nowrap; }
+@media (max-width: 559px) {
+  .vizbot .vb-family { grid-template-columns: minmax(0,1fr); }
+  .vizbot .vb-bcard { display: grid; grid-template-columns: 40% minmax(0,1fr); grid-template-areas: "n n" "art txt"; column-gap: 14px; padding: 12px 12px 4px; }
+  .vizbot .vb-bcard .n { grid-area: n; }
+  .vizbot .vb-bcard .art { grid-area: art; height: 150px; margin: 8px 0 10px; align-self: start; }
+  .vizbot .vb-bcard .txt { grid-area: txt; padding-top: 8px; }
+  .vizbot .vb-bcard .na { top: 0; right: auto; left: 0; }
+}
+/* guide pointer cards on phones: the drawing on top, full width */
+@media (max-width: 599px) {
+  .vizbot .vb-pointer { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .vizbot .vb-pointer .art { height: 120px; }
+}
+/* the face picker's buttons: the section's yellow focus ring */
+.vizbot .vb-faceboard .xgrid button:focus-visible { outline: 2px solid #FFD23F; outline-offset: 2px; }
+/* headings break evenly */
+.vizbot h2 { text-wrap: balance; }
+/* hub tree on phones: short, wide drawings (WLED sign, Mac, VizCloud) sit on the elbow's line */
+.vizbot .vb-hub li.br .art.wide { align-items: center; }
+/* guide picker: three bots, so three across; a row each on phones */
+@media (min-width: 560px) { .vizbot .vb-which { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width: 559px) {
+  .vizbot .vb-which { grid-template-columns: minmax(0,1fr); }
+  .vizbot .vb-pick { flex-direction: row; }
+  .vizbot .vb-pick .art { width: 40%; flex: none; height: 116px; }
+  .vizbot .vb-pick .t { align-self: center; }
+}
