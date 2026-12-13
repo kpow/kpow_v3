@@ -110,6 +110,12 @@ export function Header() {
                 logged in
               </span>
             )}
+            <Link
+              href="/resume"
+              className="text-xs font-bold py-2 px-3 rounded border border-white/40 hover:bg-white/10"
+            >
+              résumé
+            </Link>
             <div className="hidden md:block">
               <ContactDialog />
             </div>
