@@ -228,7 +228,7 @@ function LatestHead({ release }: { release: VizbotRelease | null }) {
     <div className="flex flex-col items-start gap-2.5 bg-[#0e1014] p-[18px] text-white md:flex-row md:items-center md:justify-between md:gap-4 md:px-[26px] md:py-5">
       <div className="flex flex-wrap items-center gap-3.5">
         <span className="vb-mono rounded-full bg-[#FFD23F] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[1.2px] text-[#0a0a0a]">
-          {release ? "latest" : "coming soon"}
+          latest
         </span>
         <span className="font-slackey text-[28px] leading-none md:text-[32px]">v{release ? versionOf(release) : DOC_VERSION}</span>
         {title && <span className="text-[15px] text-gray-300 md:text-[17px]">{title}</span>}
