@@ -3,8 +3,8 @@
 // select on phones, and the "Show notes for" board filter.
 
 import { useEffect, useState, type ReactNode } from "react";
-import { ChevronRight, Code2, Download } from "lucide-react";
-import { BOARDS, GUIDE_BOARDS, ISSUES_URL, isBoardId, type BoardId, type TocItem } from "@/content/vizbot";
+import { ChevronRight, Download } from "lucide-react";
+import { BOARDS, GUIDE_BOARDS, isBoardId, type BoardId, type TocItem } from "@/content/vizbot";
 import { cn } from "@/lib/utils";
 import { Chip, Eyebrow, NumBadge, VbLink } from "./bits";
 
@@ -166,14 +166,6 @@ export function Toc({
             <span>Firmware downloads</span>
             <Download className="h-4 w-4 text-[#FFD23F]" />
           </VbLink>
-          <a
-            href={ISSUES_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="vb-focus mt-1 flex min-h-11 items-center gap-2 rounded-lg px-2 text-[13px] text-gray-600 no-underline hover:text-gray-900"
-          >
-            <Code2 className="h-[15px] w-[15px]" /> Report a problem
-          </a>
         </>
       )}
     </aside>

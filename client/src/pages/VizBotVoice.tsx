@@ -6,7 +6,6 @@ import { Rich, Step, VbLink } from "@/components/vizbot/bits";
 import { DocHero, JumpBar, Toc, sectionCls, useActiveSection } from "@/components/vizbot/docs";
 import { BotGlyph, StackChanArt, type FaceOpts, type StackChanPart } from "@/components/vizbot/BotArt";
 import { Shot, SlotMedia, useReducedMotion } from "@/components/vizbot/Overview";
-import { VIZBRAIN_PRIVACY, VIZBRAIN_README } from "@/content/vizbot";
 import {
   IFS,
   LIMITS,
@@ -307,7 +306,6 @@ export default function VizBotVoice() {
                   <b>It starts by itself</b> every time you log in. Nothing to launch.
                 </div>
               </div>
-              <More href={VIZBRAIN_README}>Every step, in detail</More>
             </Sec>
 
             <Sec id="talk" num={3} title="How to talk">
@@ -379,7 +377,6 @@ export default function VizBotVoice() {
 
             <Sec id="privacy" num={6} title="What leaves your house">
               <Bullets items={PRIVACY} />
-              <More href={VIZBRAIN_PRIVACY}>The full privacy page</More>
             </Sec>
 
             <Sec id="limits" num={7} title="Limits">

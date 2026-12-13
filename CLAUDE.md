@@ -263,3 +263,21 @@ a `client/public/tinyfun/` folder (see below).
   (uses your `gh` login, checks size and md5), then commit on a branch.
 - `/tinyfun-m1/index.html` is a separate static 3D page in `client/public/`; link
   it with a plain `<a>` and the `index.html` (no directory index is served).
+
+## vizBot (`/vizbot`, `/guide`, `/voice`, `/touch`, `/web`, `/releases`)
+
+Copy lives in `client/src/content/vizbot*.ts`, styles are scoped under `.vizbot`
+(`components/vizbot/vizbot.css`, yellow accent), the drawn bots are `BotArt`.
+Design source: `docs/comps/vizbot-section/` (copy deck, spec, comps).
+
+- The vizpow repo is **private**: never link visitors to GitHub (source, issues,
+  releases, READMEs) and never fetch from it at request time.
+- Updates are hosted here. After a vizpow release, run
+  `node scripts/publish-vizbot-firmware.mjs vX.Y.Z` (your `gh` login): it puts the
+  1.69, CoreS3 and StackChan `.bin` + `-factory.bin` in `firmware/vizbot/`
+  (replacing the last release's) and rewrites `firmware/vizbot/releases.json`
+  (every release's notes, files on the newest). Commit on a branch; merging to
+  main redeploys. `server/routes/vizbot-routes.ts` serves `/api/vizbot/releases`
+  and `/vizbot/firmware/*` from that folder.
+- Photos still to shoot are `SLOTS` in `content/vizbot.ts`: they show as FPO
+  boxes on the live site on purpose until `src` is set.

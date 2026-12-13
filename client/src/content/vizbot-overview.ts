@@ -18,10 +18,9 @@ import type { BotGlyphId, Spikes, Expr } from "@/components/vizbot/BotArt";
 const M = "/images/vizbot/media/";
 
 export const HERO = {
-  eyebrow: ["tiny robots ·", "open-source firmware ·"],
+  eyebrow: ["tiny robots ·", "home-made firmware ·"],
   title: "Hi. I'm vizBot.",
   lead: "A little robot face with moods. He lives on a desk, around your neck, on a little M5Stack cube, and on a robot head that turns, listens and talks back.",
-  licence: ["MIT licensed", "(the StackChan build is GPL-3.0) ·", "source on GitHub"],
   stats: [
     ["25", "faces"],
     ["3", "personalities"],

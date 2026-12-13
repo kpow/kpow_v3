@@ -14,7 +14,6 @@ import {
   FIXES,
   GUIDE_BOARDS,
   VIZMINI_NOTE,
-  ISSUES_URL,
   POWER,
   SCREENS,
   SETUP_STEPS,
@@ -457,9 +456,6 @@ function Help({ filter }: { filter: Filter }) {
         <p>
           <b>Still stuck?</b> Text Kevin a photo of the screen.
         </p>
-        <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer" className={cn(linkCls, "inline-flex min-h-11 items-center text-sm")}>
-          Found a bug in the code? GitHub issues <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
-        </a>
       </div>
     </Sec>
   );
