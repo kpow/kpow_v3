@@ -4,7 +4,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { ChevronRight, Code2, Download } from "lucide-react";
-import { BOARDS, ISSUES_URL, isBoardId, type BoardId, type TocItem } from "@/content/vizbot";
+import { BOARDS, GUIDE_BOARDS, ISSUES_URL, isBoardId, type BoardId, type TocItem } from "@/content/vizbot";
 import { cn } from "@/lib/utils";
 import { Chip, Eyebrow, NumBadge, VbLink } from "./bits";
 
@@ -53,7 +53,7 @@ export function BoardSelect({
   id,
   value,
   onChange,
-  boards = BOARDS.map((b) => b.id),
+  boards = GUIDE_BOARDS,
   className,
 }: {
   id: string;
@@ -147,7 +147,7 @@ export function Toc({
                       on ? "border-[1.5px] border-[#0a0a0a] bg-[var(--vb-yellow)] text-[#0a0a0a]" : "bg-gray-100 text-gray-600",
                     )}
                   >
-                    {i + 1}
+                    {t.num ?? i + 1}
                   </span>
                   {t.name}
                 </a>
@@ -190,11 +190,11 @@ export function JumpBar({ items, active }: { items: TocItem[]; active: string })
         id="vb-jump"
         value={active}
         onChange={(e) => goTo(e.target.value)}
-        className="vb-focus h-[38px] min-w-0 flex-1 rounded-lg border border-gray-200 bg-white px-2.5 text-[15px] font-medium text-[#0a0a0a]"
+        className="vb-focus h-11 min-w-0 flex-1 rounded-lg border border-gray-200 bg-white px-2.5 text-[15px] font-medium text-[#0a0a0a]"
       >
         {items.map((t, i) => (
           <option key={t.id} value={t.id}>
-            {i + 1} · {t.name}
+            {t.num ?? i + 1} · {t.name}
           </option>
         ))}
       </select>

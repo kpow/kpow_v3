@@ -670,3 +670,107 @@
 .vizbot .vb-deeper b { display: block; font-size: 15px; color: var(--vb-g9); }
 .vizbot .vb-deeper a > span > span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.4; color: var(--vb-g6); }
 @media (max-width: 420px) { .vizbot .vb-bcard h3 { font-size: 18px; } .vizbot .vb-bcard { padding: 12px 10px 4px; } }
+
+/* ---------- doc pages: guide + voice (comp-guide.html, comp-voice.html) ---------- */
+.vizbot .vb-dsec { padding-top: 8px; margin-top: 44px; }
+.vizbot .vb-dsec:first-child { margin-top: 28px; }
+@media (min-width: 1024px) { .vizbot .vb-dsec:first-child { margin-top: 36px; } }
+.vizbot .vb-dh2 { display: flex; align-items: center; gap: 12px; font-size: 25px; line-height: 1.12; }
+@media (min-width: 768px) { .vizbot .vb-dh2 { font-size: 30px; } }
+.vizbot .vb-dh2 .vb-badge { width: 30px; height: 30px; font-size: 14px; }
+.vizbot .vb-callout { display: flex; gap: 12px; margin-top: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--vb-line); background: var(--vb-wash); font-size: 14.5px; line-height: 1.5; color: var(--vb-g7); }
+.vizbot .vb-callout.acc { background: var(--vb-tint); border-color: var(--vb-tint-border); }
+.vizbot .vb-callout b { color: var(--vb-g9); }
+.vizbot .vb-callout .ic { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--vb-yellow-ink); }
+.vizbot .vb-callout .ic svg { width: 20px; height: 20px; }
+.vizbot .vb-applies { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 12.5px; color: var(--vb-g6); }
+.vizbot .vb-applies .vb-bchip { height: 26px; font-size: 11.5px; border-width: 1px; }
+.vizbot .vb-applies .vb-glyph { width: 16px; height: 13px; }
+.vizbot .vb-toc-side { margin-top: 18px; padding: 14px; border-radius: 12px; border: 1px solid var(--vb-line); }
+.vizbot .vb-toc-side b { display: block; font-size: 13px; color: var(--vb-g7); }
+.vizbot .vb-toc-side span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--vb-g6); }
+
+/* which one is yours */
+.vizbot .vb-which { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+@media (min-width: 760px) { .vizbot .vb-which { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+.vizbot .vb-pick { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: stretch; text-align: left; padding: 0; border-radius: 16px; border: 1.5px solid var(--vb-line); background: #fff; overflow: hidden; color: var(--vb-ink); cursor: pointer; }
+.vizbot .vb-pick:hover { border-color: #9CA3AF; }
+.vizbot .vb-pick:focus-visible { outline: 3px solid var(--vb-ink); outline-offset: 2px; }
+.vizbot .vb-pick .art { display: flex; align-items: flex-end; justify-content: center; height: 132px; padding: 12px 8px 6px; background: var(--vb-stage); position: relative; isolation: isolate; }
+.vizbot .vb-pick .art::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 12px 12px; }
+.vizbot .vb-pick .art > svg { height: 100%; width: auto; max-width: 100%; }
+.vizbot .vb-pick .art.short > svg { height: 82%; }
+.vizbot .vb-pick .t { padding: 10px 12px 12px; display: block; }
+.vizbot .vb-pick b { display: block; font: 400 17px/1.1 "Slackey", cursive; }
+.vizbot .vb-pick small { display: block; margin-top: 5px; font-size: 13px; line-height: 1.4; color: var(--vb-g6); }
+.vizbot .vb-pick .ck { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); background: rgba(10,10,10,.4); display: grid; place-items: center; color: var(--vb-ink); }
+.vizbot .vb-pick .ck svg { width: 15px; height: 15px; stroke-width: 3; opacity: 0; }
+.vizbot .vb-pick[aria-pressed="true"] { border-color: var(--vb-ink); box-shadow: 3px 3px 0 var(--vb-ink); }
+.vizbot .vb-pick[aria-pressed="true"] .ck { background: var(--vb-yellow); border-color: var(--vb-ink); }
+.vizbot .vb-pick[aria-pressed="true"] .ck svg { opacity: 1; }
+.vizbot .vb-fbar { margin-top: 14px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; padding: 8px 8px 8px 14px; border-radius: 12px; border: 1px solid var(--vb-tint-border); background: var(--vb-tint); font-size: 14px; color: var(--vb-g7); }
+.vizbot .vb-fbar b { color: var(--vb-g9); }
+.vizbot .vb-fbar button { min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--vb-yellow-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* power table: cards on phones, a table from 900 px */
+.vizbot .vb-power { margin-top: 16px; display: grid; gap: 8px; }
+.vizbot .vb-power .prow { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 4px 12px; padding: 12px; border-radius: 14px; border: 1px solid var(--vb-line); background: #fff; }
+.vizbot .vb-power .art { height: 74px; border-radius: 10px; background: var(--vb-stage); display: flex; align-items: flex-end; justify-content: center; padding: 6px 4px 3px; }
+.vizbot .vb-power .art svg { height: 100%; width: auto; max-width: 100%; }
+.vizbot .vb-power h3 { font-size: 17px; }
+.vizbot .vb-power dl { margin: 6px 0 0; display: grid; gap: 4px; }
+.vizbot .vb-power dl div { display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 8px; font-size: 14px; line-height: 1.45; color: var(--vb-g7); }
+.vizbot .vb-power dt { font: 600 10.5px/1.9 var(--vb-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--vb-g6); }
+.vizbot .vb-power dd { margin: 0; }
+.vizbot .vb-power .phead { display: none; }
+@media (max-width: 899px) { .vizbot .vb-power .who { display: contents; } .vizbot .vb-power .who h3 { grid-column: 2; align-self: end; } .vizbot .vb-power .who .art { grid-row: 1 / span 2; } .vizbot .vb-power dl { grid-column: 2; margin: 0; } }
+@media (min-width: 900px) {
+  .vizbot .vb-power { gap: 0; border: 1px solid var(--vb-line); border-radius: 14px; overflow: hidden; }
+  .vizbot .vb-power .phead { display: grid; grid-template-columns: 170px 1fr 1.25fr 1fr; gap: 16px; padding: 8px 14px; background: var(--vb-wash); font: 600 10.5px var(--vb-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--vb-g6); }
+  .vizbot .vb-power .prow { grid-template-columns: 170px 1fr 1.25fr 1fr; align-items: center; border: 0; border-radius: 0; border-top: 1px solid var(--vb-line); padding: 10px 14px; gap: 16px; }
+  .vizbot .vb-power .who { display: flex; align-items: center; gap: 12px; }
+  .vizbot .vb-power .art { width: 52px; height: 58px; flex: none; }
+  .vizbot .vb-power dl { display: contents; }
+  .vizbot .vb-power dl div { grid-template-columns: 1fr; gap: 0; }
+  .vizbot .vb-power dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* setup */
+.vizbot .vb-setup-grid { display: grid; gap: 20px; }
+@media (min-width: 1100px) { .vizbot .vb-setup-grid { grid-template-columns: minmax(0,1fr) 200px; gap: 32px; align-items: start; } }
+.vizbot .vb-connect { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.vizbot .vb-connect .dev { width: 160px; }
+@media (max-width: 1099px) { .vizbot .vb-connect .dev { width: 140px; } }
+
+/* pointer cards */
+.vizbot .vb-pointer { margin-top: 16px; display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 16px; align-items: center; padding: 14px; border-radius: 16px; border: 1px solid var(--vb-line); background: #fff; }
+.vizbot .vb-pointer .art { height: 112px; border-radius: 12px; background: var(--vb-stage); display: flex; align-items: flex-end; justify-content: center; padding: 8px 6px 4px; overflow: hidden; }
+.vizbot .vb-pointer .art > svg, .vizbot .vb-pointer .art > img { height: 100%; width: auto; max-width: 100%; }
+.vizbot .vb-pointer .art > img { object-fit: cover; object-position: top; height: auto; max-height: 100%; }
+.vizbot .vb-pointer h3 { font-size: 19px; line-height: 1.15; }
+.vizbot .vb-pointer p { margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: var(--vb-g7); }
+@media (max-width: 459px) { .vizbot .vb-pointer .vb-cta { white-space: normal; text-align: left; } }
+@media (min-width: 768px) { .vizbot .vb-pointer { grid-template-columns: 150px minmax(0,1fr); padding: 16px 20px; } .vizbot .vb-pointer .art { height: 132px; } }
+
+/* board notes */
+.vizbot .vb-bnote { border-radius: 14px; border: 1px solid var(--vb-line); background: #fff; padding: 16px 18px; }
+.vizbot .vb-bnote .hd { display: flex; align-items: center; gap: 12px; }
+.vizbot .vb-bnote .gl { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--vb-tint); border: 1px solid var(--vb-tint-border); color: var(--vb-yellow-ink); }
+.vizbot .vb-bnote .gl .vb-glyph { width: 24px; height: 20px; }
+.vizbot .vb-bnote h3 { font-size: 18px; line-height: 1.1; }
+.vizbot .vb-bnote .hd p { font: 500 11.5px var(--vb-mono); color: var(--vb-g6); margin-top: 2px; }
+.vizbot .vb-bnote .vb-bl { margin-top: 12px; }
+.vizbot .vb-bnote .vb-bl li { font-size: 14.5px; }
+.vizbot .vb-maker { margin-top: 12px; border-top: 1px solid var(--vb-line); }
+.vizbot .vb-maker summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; cursor: pointer; font-size: 14px; font-weight: 700; color: var(--vb-g9); }
+.vizbot .vb-maker p { font-size: 14px; line-height: 1.55; color: var(--vb-g7); padding-bottom: 4px; }
+
+/* fixes */
+.vizbot .vb-fix { border-radius: 12px; border: 1px solid var(--vb-line); background: #fff; }
+.vizbot .vb-fix summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 10px 14px; cursor: pointer; }
+.vizbot .vb-fix summary h3 { font: 700 15px/1.35 Roboto, system-ui, sans-serif; color: var(--vb-g9); }
+.vizbot .vb-fix p { padding: 0 14px 14px; font-size: 14px; line-height: 1.6; color: var(--vb-g7); }
+.vizbot .vb-stuck { margin-top: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 18px; border-radius: 14px; border: 1.5px solid var(--vb-ink); background: var(--vb-yellow); }
+.vizbot .vb-stuck p { font-size: 15.5px; color: var(--vb-ink); }
+.vizbot .vb-stuck a.text-blue-600 { color: var(--vb-ink); text-decoration-color: rgba(10,10,10,.4); }
+@media (min-width: 768px) { .vizbot .vb-stuck { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; } }
