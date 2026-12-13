@@ -774,3 +774,54 @@
 .vizbot .vb-stuck p { font-size: 15.5px; color: var(--vb-ink); }
 .vizbot .vb-stuck a.text-blue-600 { color: var(--vb-ink); text-decoration-color: rgba(10,10,10,.4); }
 @media (min-width: 768px) { .vizbot .vb-stuck { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; } }
+
+/* ---------- voice page ---------- */
+.vizbot .vb-need { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+@media (min-width: 700px) { .vizbot .vb-need { grid-template-columns: repeat(2, minmax(0,1fr)); } .vizbot .vb-need li:last-child { grid-column: 1 / -1; } }
+.vizbot .vb-need li { display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 12px; align-items: start; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--vb-line); background: #fff; font-size: 14.5px; line-height: 1.5; color: var(--vb-g7); }
+.vizbot .vb-need b { display: block; color: var(--vb-g9); font-size: 15px; }
+.vizbot .vb-need .ic { width: 40px; height: 40px; border-radius: 10px; background: var(--vb-tint); border: 1px solid var(--vb-tint-border); display: grid; place-items: center; color: var(--vb-yellow-ink); }
+.vizbot .vb-need .ic svg { width: 22px; height: 20px; }
+.vizbot .vb-talkbox { margin-top: 18px; display: grid; border-radius: 20px; overflow: hidden; background: var(--vb-stage); color: #E5E7EB; }
+@media (min-width: 900px) { .vizbot .vb-talkbox { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.vizbot .vb-talkbox .bot { position: relative; display: flex; align-items: flex-end; justify-content: center; padding: 26px 20px 14px; min-height: 280px; isolation: isolate; }
+.vizbot .vb-talkbox .bot::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 14px 14px; }
+.vizbot .vb-talkbox .bot svg { width: min(250px, 72%); height: auto; --ring: var(--vb-yellow); }
+.vizbot .vb-talkbox .ctl { padding: 18px 16px; display: grid; gap: 8px; align-content: start; border-top: 1px solid rgba(255,255,255,.08); }
+@media (min-width: 900px) { .vizbot .vb-talkbox .ctl { border-top: 0; border-left: 1px solid rgba(255,255,255,.08); padding: 26px; align-content: center; } }
+.vizbot .vb-talkbox .k { font: 600 11px var(--vb-mono); letter-spacing: .14em; text-transform: uppercase; color: #9AA3B0; margin-bottom: 2px; }
+.vizbot .vb-zone { position: relative; display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 12px; align-items: center; min-height: 64px; padding: 10px 14px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #fff; text-align: left; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; cursor: pointer; }
+.vizbot .vb-zone:hover, .vizbot .vb-zone:focus-visible { border-color: var(--vb-yellow); }
+.vizbot .vb-zone:focus-visible { outline: 2px solid var(--vb-yellow); outline-offset: 2px; }
+.vizbot .vb-zone .zi { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,210,63,.14); display: grid; place-items: center; color: var(--vb-yellow); }
+.vizbot .vb-zone .zi svg { width: 22px; height: 22px; }
+.vizbot .vb-zone b { display: block; font-size: 15.5px; }
+.vizbot .vb-zone small { display: block; font: 500 12px var(--vb-mono); color: #AEB6C2; margin-top: 2px; }
+.vizbot .vb-zone .fill { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--vb-yellow); }
+.vizbot .vb-zone.holding .fill { width: 100%; transition: width 2s linear; }
+.vizbot .vb-zone[aria-pressed="true"] { border-color: var(--vb-yellow); background: rgba(255,210,63,.1); }
+.vizbot .vb-talkbox .tstatus { min-height: 48px; margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: #CFD5DE; }
+.vizbot .vb-talkbox .tstatus b.text-gray-900 { color: #fff; }
+.vizbot .vb-tshots { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 14px; max-width: 560px; }
+.vizbot .vb-tshots img { aspect-ratio: 4/3; object-fit: cover; border: 1.5px solid var(--vb-ink); }
+.vizbot .vb-say { margin-top: 16px; border: 1px solid var(--vb-line); border-radius: 14px; overflow: hidden; }
+.vizbot .vb-say dl { margin: 0; }
+.vizbot .vb-say dl > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 12px 14px; border-top: 1px solid var(--vb-line); background: #fff; }
+.vizbot .vb-say > dl > div:first-child { border-top: 0; }
+@media (min-width: 600px) { .vizbot .vb-say dl > div { grid-template-columns: 170px minmax(0,1fr); gap: 16px; align-items: baseline; } }
+.vizbot .vb-say dt { font: 600 11px/1.8 var(--vb-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--vb-g6); }
+.vizbot .vb-say dd { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--vb-g9); }
+.vizbot .vb-say q { quotes: "\201C" "\201D"; }
+.vizbot .vb-say q + q { margin-left: 8px; }
+.vizbot .vb-say details { border-top: 1px solid var(--vb-line); background: var(--vb-wash); }
+.vizbot .vb-say summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px; font-weight: 700; font-size: 14.5px; cursor: pointer; }
+.vizbot .vb-say details[open] summary { border-bottom: 1px solid var(--vb-line); }
+.vizbot .vb-ifs { margin-top: 14px; display: grid; gap: 8px; }
+@media (min-width: 800px) { .vizbot .vb-ifs { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+.vizbot .vb-ifs > div { padding: 14px; border-radius: 14px; border: 1px solid var(--vb-line); background: #fff; font-size: 14px; line-height: 1.5; color: var(--vb-g7); }
+.vizbot .vb-ifs .k { font: 600 10.5px var(--vb-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--vb-yellow-ink); }
+.vizbot .vb-ifs h3 { margin: 4px 0 6px; font-size: 17px; line-height: 1.2; }
+.vizbot .vb-ifs .q { color: var(--vb-g9); font-weight: 500; margin-bottom: 4px; }
+.vizbot .vb-side-bot { margin-top: 18px; border-radius: 14px; background: var(--vb-stage); display: flex; justify-content: center; padding: 14px 10px 6px; }
+.vizbot .vb-side-bot svg { width: 120px; height: auto; }
+@media (prefers-reduced-motion: reduce) { .vizbot .vb-zone.holding .fill { transition: none; } }

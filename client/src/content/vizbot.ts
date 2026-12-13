@@ -841,6 +841,14 @@ export const SLOTS = {
     h: 560,
     alt: "Settings › Info on the 1.69 with the bedtime rows",
   },
+  webBrainVoice: {
+    kind: "screen",
+    what: "The Brain (voice) card on 3.13.1 with the brain host blank and the voice list open",
+    src: null,
+    w: 1070,
+    h: 640,
+    alt: "The Brain (voice) card on his web page, with the voice list open",
+  },
   webLeds: {
     kind: "screen",
     what: "The LED Matrix card on a 1.69's web page, on 3.13.1",
