@@ -134,12 +134,12 @@ export function Shot({ src, alt, caption, className }: { src: string; alt: strin
   );
 }
 
-/** True once SLOTS[id] has a file. In dev, empty slots show too, as FPO boxes. */
+/** Every slot shows: the media once SLOTS[id].src is set, an FPO box until then (live too, on purpose: a nudge to shoot it). */
 export function showSlot(id: SlotId): boolean {
-  return Boolean(SLOTS[id].src) || import.meta.env.DEV;
+  return Boolean(SLOTS[id]);
 }
 
-/** A photo, clip or screen still to come: an FPO box until SLOTS[id].src is set (dev only), then the media. */
+/** A photo, clip or screen still to come: an FPO box until SLOTS[id].src is set, then the media. */
 export function SlotMedia({ id, className, ratio, dark }: { id: SlotId; className?: string; ratio?: string | null; dark?: boolean }) {
   const s: Slot = SLOTS[id];
   if (!showSlot(id)) return null;
@@ -156,7 +156,7 @@ export function SlotMedia({ id, className, ratio, dark }: { id: SlotId; classNam
       <div>
         <b>FPO · {s.kind === "clip" ? "clip" : s.kind === "screen" ? "screen" : "photo"}</b>
         <span>{s.what}</span>
-        <code>SLOTS.{id}</code>
+        {import.meta.env.DEV ? <code>SLOTS.{id}</code> : null}
       </div>
     </div>
   );

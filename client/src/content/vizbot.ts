@@ -807,8 +807,8 @@ export const USB_STEPS: string[] = [
 
 // ------------------------------------------------------------------ media still to shoot
 // Photos, clips and screens only Kevin's camera or a bot on 3.13.1 can make.
-// `src: null` shows a marked FPO box (in dev builds; production leaves the
-// slot out). Set `src` (and `poster` for a clip) to swap one in.
+// `src: null` shows a marked FPO box, on the live site too (Kevin's call: a
+// nudge to shoot it). Set `src` (and `poster` for a clip) to swap one in.
 
 export interface Slot {
   kind: "photo" | "clip" | "screen";
