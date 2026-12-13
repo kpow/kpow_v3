@@ -281,3 +281,8 @@ Design source: `docs/comps/vizbot-section/` (copy deck, spec, comps).
   and `/vizbot/firmware/*` from that folder.
 - Photos still to shoot are `SLOTS` in `content/vizbot.ts`: they show as FPO
   boxes on the live site on purpose until `src` is set.
+- vizbrain install links (`/vb/<code>`, `server/routes/vizbrain-routes.ts`) serve
+  the installer, the source tarball and constraints from the private repo with
+  `VIZPOW_READ_TOKEN` (read-only on kpow/vizpow), each behind the invite code.
+  A friend's Mac never talks to GitHub. Without the token every link says
+  "can't be reached".
