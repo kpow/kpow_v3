@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Talk to StackChan: vizBot's voice · comp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600;700&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<script src="art.js"></script>
+<!--
+New page /vizbot/voice (copy.md §5). Same shell as the reference pages:
+DocHero, TOC, JumpBar, no board filter (StackChan only). The one toy is
+#talk: the drawn StackChan with his three touch zones as real buttons.
+-->
+<style>
+.need { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+@media (min-width: 700px) { .need { grid-template-columns: repeat(2, minmax(0,1fr)); } .need li:last-child { grid-column: 1 / -1; } }
+.need li { display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 12px; align-items: start; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 14.5px; line-height: 1.5; color: var(--g7); }
+.need b { display: block; color: var(--g9); font-size: 15px; }
+.need .ic { width: 40px; height: 40px; border-radius: 10px; background: var(--acc-tint); border: 1px solid var(--acc-line); display: grid; place-items: center; color: var(--acc-ink); }
+.need .ic svg { width: 22px; height: 22px; }
+
+.talk { margin-top: 18px; display: grid; gap: 0; border-radius: 20px; overflow: hidden; background: var(--stage); color: #e5e7eb; }
+@media (min-width: 900px) { .talk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.talk .bot { position: relative; display: flex; align-items: flex-end; justify-content: center; padding: 26px 20px 14px; min-height: 300px; isolation: isolate; }
+.talk .bot::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 14px 14px; }
+.talk .bot svg { width: min(250px, 72%); height: auto; }
+.talk .ctl { padding: 18px 16px 18px; display: grid; gap: 8px; align-content: start; border-top: 1px solid rgba(255,255,255,.08); }
+@media (min-width: 900px) { .talk .ctl { border-top: 0; border-left: 1px solid rgba(255,255,255,.08); padding: 26px 26px; align-content: center; } }
+.talk .ctl > p.k { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #9aa3b0; margin-bottom: 2px; }
+.zone { position: relative; display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 12px; align-items: center; min-height: 64px; padding: 10px 14px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #fff; text-align: left; overflow: hidden; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.zone:hover, .zone:focus-visible { border-color: var(--acc); }
+.zone .zi { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,210,63,.14); display: grid; place-items: center; color: var(--acc); }
+.zone .zi svg { width: 22px; height: 22px; }
+.zone b { display: block; font-size: 15.5px; }
+.zone small { display: block; font: 500 12px var(--mono); color: #aeb6c2; margin-top: 2px; }
+.zone .fill { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--acc); }
+.zone[aria-pressed="true"] { border-color: var(--acc); background: rgba(255,210,63,.1); }
+.tstatus { min-height: 48px; margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: #cfd5de; }
+.tstatus b { color: #fff; }
+.tshots { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 14px; max-width: 560px; }
+.tshots figure { margin: 0; }
+.tshots img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; border: 1.5px solid var(--ink); image-rendering: pixelated; display: block; }
+.tshots figcaption { margin-top: 6px; font: 500 12px var(--mono); color: var(--g6); }
+
+.say { margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.say div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 12px 14px; border-top: 1px solid var(--line); background: #fff; }
+.say div:first-child { border-top: 0; }
+@media (min-width: 600px) { .say div { grid-template-columns: 170px minmax(0,1fr); gap: 16px; align-items: baseline; } }
+.say dt { font: 600 11px/1.8 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--g6); }
+.say dd { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--g9); }
+.say q { quotes: "\201C" "\201D"; }
+.say details { border-top: 1px solid var(--line); background: var(--wash); }
+.say summary { min-height: 48px; display: flex; align-items: center; padding: 0 14px; font-weight: 700; font-size: 14.5px; cursor: pointer; }
+.say details[open] summary { border-bottom: 1px solid var(--line); }
+.ifs { margin-top: 14px; display: grid; gap: 8px; }
+@media (min-width: 800px) { .ifs { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+.ifs > div { padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: #fff; font-size: 14px; line-height: 1.5; color: var(--g7); }
+.ifs .k { font: 600 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--acc-ink); }
+.ifs b { display: block; margin: 4px 0 6px; font: 400 17px/1.2 var(--display); color: var(--ink); }
+.ifs q { display: block; color: var(--g9); font-weight: 500; margin-bottom: 4px; }
+
+.cov { display: grid; gap: 14px; margin-top: 14px; }
+@media (min-width: 800px) { .cov { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); align-items: start; } }
+.help { margin-top: 16px; display: grid; gap: 8px; }
+.help details { border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.help summary { min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-weight: 700; font-size: 15px; color: var(--g9); cursor: pointer; list-style: none; }
+.help summary::-webkit-details-marker { display: none; }
+.help summary::after { content: "+"; margin-left: auto; font: 400 20px var(--display); color: var(--acc-ink); }
+.help details[open] summary::after { content: "–"; }
+.help details p { padding: 0 16px 14px; margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--g7); }
+.stuck { margin-top: 16px; display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 14px; background: var(--acc); border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-size: 15.5px; color: var(--ink); }
+.stuck svg { width: 28px; height: 28px; flex: none; }
+.side-bot { margin-top: 14px; border-radius: 14px; background: var(--stage); display: flex; justify-content: center; padding: 14px 10px 6px; }
+.side-bot svg { width: 120px; height: auto; }
+</style>
+</head>
+<body>
+<header class="site-hd"><div class="in">
+  <div class="logo"><span class="skull"><img src="img/skull-white.svg" alt="" /></span>kpow</div>
+  <span class="burger" aria-hidden="true"><i></i></span>
+</div></header>
+
+<main class="site-main bg-pattern"><div class="site-card"><div class="vizbot">
+
+  <div class="subnav">
+    <div class="row">
+      <a class="brand" href="comp.html"><svg viewBox="0 -0.5 24 24.5" aria-hidden="true"><g fill="#7DB51F" stroke="#0A0A0A" stroke-width="1.2" stroke-linejoin="round"><path d="M10.2 3.6L12 0.5l1.8 3.1z"/><path d="M17.1 4.6l3.2-.6-1.1 3.1z"/><path d="M6.9 4.6L3.7 4l1.1 3.1z"/></g><path d="M4 20.5V11a8 8 0 0 1 16 0v9.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#A4D932" stroke="#0A0A0A" stroke-width="1.5"/><rect x="7" y="9" width="10" height="10" rx="2.6" fill="#0A0A0A"/><circle cx="10" cy="13.2" r="1.5" fill="#fff"/><circle cx="14" cy="13.2" r="1.5" fill="#fff"/><path d="M10.6 16.2h2.8" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg><b>vizBot</b></a>
+      <nav class="tabs" aria-label="vizBot">
+        <a class="wide-only" href="comp.html">overview</a>
+        <a href="comp-guide.html">guide</a>
+        <a href="#" aria-current="page">voice</a>
+        <a href="#">touch</a>
+        <a href="#">web</a>
+        <a href="#">updates</a>
+      </nav>
+      <a class="chip-fw" href="#"><i></i>v3.13.1 · latest</a>
+    </div>
+  </div>
+
+  <section class="doc-hero" aria-labelledby="h1">
+    <div>
+      <p class="eyebrow"><span style="white-space:nowrap">voice · StackChan ·</span> <span style="white-space:nowrap">vizbrain 1.4.0</span></p>
+      <h1 id="h1">Talk to StackChan.</h1>
+      <p class="lead">Tap the front of his head and ask. The thinking happens on a Mac on your Wi&#8209;Fi.</p>
+    </div>
+    <nav class="quick" aria-label="Start here">
+      <a href="#start"><span class="num">2</span><span><b>Setting up?</b><span>About 20 minutes, mostly downloads.</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a href="#say"><span class="num">4</span><span><b>What can I say?</b><span>Starters, his lights, your music.</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a href="#help"><span class="num">8</span><span><b>He didn't answer</b><span>What he said, and the fix.</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    </nav>
+  </section>
+
+  <div class="jumpsel"><label for="jump">Jump to</label><select id="jump"></select></div>
+
+  <div class="doc">
+    <aside class="toc">
+      <p>on this page</p>
+      <nav aria-label="Voice sections"><ol id="toc"></ol></nav>
+      <div class="side-bot" id="side-bot"></div>
+      <p style="margin:14px 8px 0;font:13px/1.5 var(--body);letter-spacing:0;text-transform:none;color:var(--g6)"><b style="color:var(--g9)">StackChan only.</b> The other bots have no mic or speaker for this.</p>
+    </aside>
+
+    <div>
+      <section class="dsec" id="need" aria-labelledby="h-need">
+        <h2 id="h-need"><span class="num">1</span>What you need</h2>
+        <ul class="need">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M1.5 20h21"/></svg></span><span><b>A Mac with Apple silicon</b>M1 or newer, macOS 14 or newer, about 4 GB free.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="12" rx="2.5"/><path d="M4 21h16l-2-6H6z"/></svg></span><span><b>Your StackChan on your Wi&#8209;Fi</b>On firmware 3.7.31 or newer. Anything current is fine.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0"/></svg></span><span><b>The same Wi&#8209;Fi for both</b>Not a guest network.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span><b>Your install link</b>From Kevin. It's yours, so don't pass it on.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></span><span><b>A Claude key</b>From Kevin. Sometimes with a workspace ID.</span></li>
+        </ul>
+      </section>
+
+      <section class="dsec" id="start" aria-labelledby="h-start">
+        <h2 id="h-start"><span class="num">2</span>Set it up</h2>
+        <p class="lead">About 20 minutes, mostly downloads (about 1.2 GB).</p>
+        <ol class="steps">
+          <li><span><b>Update him</b> if his web page shows a firmware older than 3.7.31. <a class="link" href="comp-guide.html#update">How</a>.</span></li>
+          <li><span><b>Open Terminal</b> on the Mac and paste the one line from Kevin's email. Press Return.</span></li>
+          <li><span><b>Answer three questions:</b> what he should call you, your city, and the key. Nothing shows as you paste the key; that's normal.</span></li>
+          <li><span><b>Click Allow</b> when macOS asks if vizbrain may find devices on your network. Without it he can't reach the bot.</span></li>
+          <li><span><b>Read the checkup.</b> Every line should start with <code>[ OK ]</code>. A <code>[FAIL]</code> line says how to fix it.</span></li>
+        </ol>
+        <p class="callout acc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/></svg><span><b>It starts by itself</b> every time you log in. Nothing to launch.</span></p>
+        <a class="more" href="#" style="margin-top:14px">Every step, in detail <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </section>
+
+      <section class="dsec" id="talk" aria-labelledby="h-talk">
+        <h2 id="h-talk"><span class="num">3</span>How to talk</h2>
+        <p class="lead">His head has three spots. Try them on the drawing.</p>
+        <div class="talk">
+          <div class="bot" id="tbot"></div>
+          <div class="ctl">
+            <p class="k">his head</p>
+            <button class="zone" type="button" id="z-front" data-zone="front"><span class="zi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span><span><b>Tap the front</b><small>he listens, up to 12 s</small></span></button>
+            <button class="zone" type="button" id="z-back" data-zone="back"><span class="zi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></span><span><b>Tap the back</b><small>he shakes his head</small></span></button>
+            <button class="zone" type="button" id="z-top" data-zone="top" aria-pressed="false"><span class="zi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></span><span><b>Hold the top 2 s</b><small>chill mode, no greetings</small></span><i class="fill" id="tfill"></i></button>
+            <p class="tstatus" id="tstatus" aria-live="polite">Tap the front, wait for <b>Listening...</b>, then talk.</p>
+          </div>
+        </div>
+        <ul class="bl">
+          <li><b>He answers</b> a second or two after you stop.</li>
+          <li><b>When he asks you something</b>, he beeps and listens. Just answer, up to 3 times in a row.</li>
+          <li><b>Tap the front again</b> to stop him mid-answer.</li>
+        </ul>
+        <div class="tshots">
+          <figure><img src="img/scr/voice-listen.jpg" alt="StackChan's screen: his face with a Listening... bubble" /><figcaption>1 · listening</figcaption></figure>
+          <figure><img src="img/scr/voice-speak.jpg" alt="StackChan's screen: his face with his mouth open as he answers" /><figcaption>2 · answering</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="dsec" id="say" aria-labelledby="h-say">
+        <h2 id="h-say"><span class="num">4</span>Things to say</h2>
+        <p class="lead">Say it your own way. These are starters.</p>
+        <dl class="say">
+          <div><dt>Questions</dt><dd><q>Why is the sky blue?</q></dd></div>
+          <div><dt>Look it up</dt><dd><q>Who won the game last night?</q></dd></div>
+          <div><dt>Weather</dt><dd><q>Do I need a jacket tomorrow?</q></dd></div>
+          <div><dt>See</dt><dd><q>What am I holding?</q></dd></div>
+          <div><dt>Remember</dt><dd><q>Remember that my dog's name is Biscuit.</q></dd></div>
+          <div><dt>Routines</dt><dd><q>Every weekday at 8:30, say good morning with the weather.</q></dd></div>
+          <div><dt>Head and lights</dt><dd><q>Look up at me.</q> <q>Make your ring purple.</q></dd></div>
+          <details><summary>More: forget, stop a routine, sounds</summary><div><dt>Forget</dt><dd><q>Forget my dog's name.</q></dd></div><div><dt>Stop a routine</dt><dd><q>Stop the morning weather.</q></dd></div></details>
+        </dl>
+        <div class="ifs">
+          <div><span class="k">if you have</span><b>WLED lights</b><q>"Turn the desk lamp blue."</q>He uses the names from your WLED app.</div>
+          <div><span class="k">if you have</span><b>Spotify</b><q>"Play some ska." "Like this one."</q>Each new song's cover shows on his screen for 8 s. Kevin sets up the connector.</div>
+          <div><span class="k">if you have</span><b>Code questions</b><q>"How do you blink?"</q>He reads his own code and explains. Needs the vizself connector.</div>
+        </div>
+      </section>
+
+      <section class="dsec" id="sound" aria-labelledby="h-sound">
+        <h2 id="h-sound"><span class="num">5</span>His voice and a bigger speaker</h2>
+        <p class="lead">Both live on the <b>Brain (voice)</b> card on his web page.</p>
+        <ul class="bl">
+          <li><b>Speaking voice:</b> pick from a list, American, British or a mix. He says a sample line in it.</li>
+          <li><b>Talk through the Mac's speaker:</b> his voice plays on the Mac's sound output, like a Bluetooth speaker paired to the Mac. His mouth still moves.</li>
+          <li><b>Why not Bluetooth on him?</b> His chip only has Bluetooth Low Energy, which can't play audio to a speaker.</li>
+        </ul>
+        <div class="slot" style="margin-top:16px;padding:14px"><b>Brain card screenshot</b>Recapture on 3.13.1 with the brain host <b>blank</b> (no IP), voice list open. <code>web-brain-voice</code><span class="tbc">media to shoot</span></div>
+        <a class="more" href="#" style="margin-top:14px">The Brain card <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </section>
+
+      <section class="dsec" id="privacy" aria-labelledby="h-privacy">
+        <h2 id="h-privacy"><span class="num">6</span>What leaves your house</h2>
+        <ul class="bl">
+          <li><b>Your voice stays home.</b> The Mac turns it into text and drops the audio.</li>
+          <li><b>The text goes to Claude</b>, with what he remembers about you, so he can answer.</li>
+          <li><b>His camera</b> takes a photo when you ask him to look, and when someone walks in. Those go to Claude too. Chill mode stops the walk-in photos.</li>
+          <li><b>Kevin pays,</b> about 1 to 3 cents an answer, with a daily cap.</li>
+        </ul>
+        <a class="more" href="#" style="margin-top:14px">The full privacy page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </section>
+
+      <section class="dsec" id="limits" aria-labelledby="h-limits">
+        <h2 id="h-limits"><span class="num">7</span>Limits</h2>
+        <ul class="bl">
+          <li><b>12 seconds</b> per question.</li>
+          <li><b>He forgets the conversation</b> after 5 quiet minutes. Things you asked him to remember stay.</li>
+          <li><b>The Mac must be awake.</b></li>
+          <li><b>A daily spending limit.</b> He says so when he hits it, and is back the next day.</li>
+        </ul>
+      </section>
+
+      <section class="dsec" id="help" aria-labelledby="h-help">
+        <h2 id="h-help"><span class="num">8</span>If he doesn't answer</h2>
+        <p class="lead">Start from what he said.</p>
+        <div class="help">
+          <details open><summary>"Can't find my brain."</summary><p>vizbrain isn't running on the Mac. Log out and in, or run <code class="code">vizbrain doctor</code> in Terminal.</p></details>
+          <details><summary>"Can't reach my brain."</summary><p>The Mac is asleep, off, or on other Wi&#8209;Fi. Wake it. He finds it again within a minute.</p></details>
+          <details><summary>"I didn't hear anything."</summary><p>Tap, wait for <b>Listening...</b>, then talk at a normal volume from arm's length.</p></details>
+          <details><summary>"Hey vizBot" does nothing.</summary><p>It isn't in your version. Tap his head.</p></details>
+          <details><summary>Anything else</summary><p>What he says comes from vizbrain and says what to do. <code class="code">vizbrain doctor</code> checks everything.</p></details>
+        </div>
+        <p class="stuck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span><b>Still stuck?</b> Text Kevin what he said.</span></p>
+      </section>
+    </div>
+  </div>
+
+</div></div></main>
+<footer class="site-ft">kpow.xyz · footer as the site</footer>
+
+<script>
+const Q = new URLSearchParams(location.search);
+const STILL = !!Q.get("still") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TOC = [["need", "What you need"], ["start", "Set it up"], ["talk", "How to talk"], ["say", "Things to say"], ["sound", "Voice and speaker"], ["privacy", "What leaves your house"], ["limits", "Limits"], ["help", "If he doesn't answer"]];
+document.getElementById("toc").innerHTML = TOC.map(([id, t], i) => `<li><a href="#${id}"${i === 0 ? ' aria-current="location"' : ""}><i>${i + 1}</i>${t}</a></li>`).join("");
+const jump = document.getElementById("jump");
+jump.innerHTML = TOC.map(([id, t], i) => `<option value="${id}">${i + 1} · ${t}</option>`).join("");
+jump.addEventListener("change", () => document.getElementById(jump.value)?.scrollIntoView());
+document.getElementById("side-bot").innerHTML = VB.stackchan({ label: "", anim: !STILL, mood: "talk" });
+
+// the talk toy: one state, one drawing
+const S = { mood: "idle", pan: 0, tilt: 0, hl: [], say: undefined, chill: false };
+const bot = document.getElementById("tbot"), st = document.getElementById("tstatus");
+const draw = () => { bot.innerHTML = VB.stackchan({ label: "Drawing: StackChan. His head reacts to the three buttons beside him", anim: !STILL, mood: S.chill ? "chill" : S.mood, pan: S.pan, tilt: S.tilt, hl: S.hl, say: S.say, leds: S.chill ? "#7AA2FF" : undefined }); };
+let timers = [];
+const later = (ms, fn) => timers.push(setTimeout(fn, STILL ? Math.min(ms, 1) : ms));
+const clear = () => { timers.forEach(clearTimeout); timers = []; };
+["front", "back", "top"].forEach((z) => {
+  const b = document.getElementById("z-" + z);
+  b.addEventListener("pointerenter", () => { S.hl = [z]; draw(); });
+  b.addEventListener("focus", () => { S.hl = [z]; draw(); });
+  b.addEventListener("pointerleave", () => { S.hl = []; draw(); });
+  b.addEventListener("blur", () => { S.hl = []; draw(); });
+});
+document.getElementById("z-front").addEventListener("click", () => {
+  clear();
+  if (S.mood === "talk") { S.mood = "idle"; S.say = undefined; S.tilt = 0; draw(); st.innerHTML = "<b>Stopped.</b> A tap on the front ends his answer."; return; }
+  S.mood = "listen"; S.say = undefined; S.tilt = -6; draw();
+  st.innerHTML = "<b>Listening...</b> Talk now. He stops listening when you do.";
+  if (STILL) return;
+  later(2600, () => { S.mood = "talk"; S.say = "The sky scatters blue light most."; S.tilt = 0; draw(); st.innerHTML = "<b>Answering</b> in his own voice, mouth moving. Tap the front to stop him."; });
+  later(6200, () => { S.mood = "idle"; S.say = undefined; draw(); st.innerHTML = "Done. Tap the front to ask again."; });
+});
+document.getElementById("z-back").addEventListener("click", () => {
+  clear(); S.mood = "idle"; S.say = undefined; S.tilt = 0;
+  st.innerHTML = "<b>No no no.</b> A tap on the back makes him shake his head.";
+  if (STILL) { draw(); return; }
+  [-1.6, 1.6, -1.2, 1.2, -0.6, 0].forEach((p, i) => later(i * 170, () => { S.pan = p; draw(); }));
+});
+// hold the top 2 s, pointer or keyboard
+const topZ = document.getElementById("z-top"), fill = document.getElementById("tfill");
+let hold = null;
+const startHold = () => {
+  if (hold) return;
+  fill.style.transition = STILL ? "none" : "width 2s linear"; fill.style.width = "100%";
+  hold = setTimeout(() => { hold = null; fill.style.transition = "none"; fill.style.width = "0";
+    S.chill = !S.chill; topZ.setAttribute("aria-pressed", S.chill);
+    S.mood = "idle"; S.say = undefined; draw();
+    st.innerHTML = S.chill ? "<b>Chill mode.</b> No greetings, no walk-in photos. Hold the top again to end it." : "<b>Chill mode off.</b> He'll say hello when you walk in."; }, 2000);
+};
+const endHold = () => { if (!hold) return; clearTimeout(hold); hold = null; fill.style.transition = "none"; fill.style.width = "0"; st.innerHTML = "Keep holding: chill mode takes <b>2 seconds</b>."; };
+topZ.addEventListener("pointerdown", startHold);
+["pointerup", "pointerleave", "pointercancel"].forEach((e) => topZ.addEventListener(e, endHold));
+topZ.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); startHold(); } });
+topZ.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") endHold(); });
+topZ.addEventListener("click", (e) => e.preventDefault());
+if (Q.get("talk") === "listen") { S.mood = "listen"; S.tilt = -6; st.innerHTML = "<b>Listening...</b> Talk now. He stops listening when you do."; }
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>vizBot guide: turn him on, get him online, fix what's off · comp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600;700&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<script src="art.js"></script>
+<!--
+vizBot /vizbot/guide redesign, top half: hero, "which one is yours" (the drawn
+family as the board filter), power, get online, bedtime, the voice pointer.
+The rest of the guide (#touch #web #update #boards #help) keeps today's layout
+with copy.md §4.4-4.9. ?bot=lcd169|lcd13|cores3|stackchan|mini opens picked.
+-->
+<style>
+.which { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.which li:last-child { grid-column: 1 / -1; }
+@media (min-width: 760px) { .which { grid-template-columns: repeat(5, minmax(0,1fr)); } .which li:last-child { grid-column: auto; } }
+.pick { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: stretch; text-align: left; padding: 0; border-radius: 16px; border: 1.5px solid var(--line); background: #fff; overflow: hidden; }
+.pick .art { display: flex; align-items: flex-end; justify-content: center; height: 132px; padding: 12px 8px 6px; background: var(--stage); position: relative; isolation: isolate; }
+.pick .art::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 12px 12px; }
+.pick .art svg { height: 100%; width: auto; max-width: 100%; }
+.pick .art.short svg { height: 82%; }
+.pick .t { padding: 10px 12px 12px; display: block; }
+.pick b { display: block; font: 400 17px/1.1 var(--display); }
+.pick small { display: block; margin-top: 5px; font-size: 13px; line-height: 1.4; color: var(--g6); }
+.pick .ck { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); background: rgba(10,10,10,.4); display: grid; place-items: center; color: var(--ink); }
+.pick .ck svg { width: 15px; height: 15px; opacity: 0; }
+.pick[aria-pressed="true"] { border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.pick[aria-pressed="true"] .ck { background: var(--acc); border-color: var(--ink); }
+.pick[aria-pressed="true"] .ck svg { opacity: 1; }
+@media (max-width: 759px) { .which li:last-child .pick { flex-direction: row; } .which li:last-child .pick .art { width: 44%; flex: none; height: 120px; } .which li:last-child .pick .t { align-self: center; } }
+.fbar { display: none; margin-top: 14px; align-items: center; flex-wrap: wrap; gap: 4px 10px; padding: 8px 8px 8px 14px; border-radius: 12px; border: 1px solid var(--acc-line); background: var(--acc-tint); font-size: 14px; color: var(--g7); }
+.fbar.on { display: flex; }
+.fbar b { color: var(--g9); }
+.fbar button { min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--acc-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+.power { margin-top: 16px; display: grid; gap: 8px; }
+.prow { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 12px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+.prow .art { height: 74px; border-radius: 10px; background: var(--stage); display: flex; align-items: flex-end; justify-content: center; padding: 6px 4px 3px; }
+.prow .art svg { height: 100%; width: auto; max-width: 100%; }
+.prow h3 { font-size: 17px; }
+.prow dl { margin: 6px 0 0; display: grid; gap: 4px; }
+.prow dl div { display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 8px; font-size: 14px; line-height: 1.45; color: var(--g7); }
+.prow dt { font: 600 10.5px/1.9 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--g6); }
+.prow dd { margin: 0; }
+.prow dd b { color: var(--g9); }
+@media (min-width: 900px) {
+  .power { gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .prow { grid-template-columns: 170px 1fr 1.25fr 1fr; align-items: center; border: 0; border-radius: 0; border-top: 1px solid var(--line); padding: 10px 14px; gap: 16px; }
+  .prow:first-of-type { border-top: 0; }
+  .prow .who { display: flex; align-items: center; gap: 12px; }
+  .prow .art { width: 52px; height: 58px; flex: none; }
+  .prow dl { display: contents; }
+  .prow dl div { grid-template-columns: 1fr; gap: 0; }
+  .prow dt { display: none; }
+  .phead { display: grid; grid-template-columns: 170px 1fr 1.25fr 1fr; gap: 16px; padding: 8px 14px; background: var(--wash); font: 600 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--g6); }
+}
+@media (max-width: 899px) { .phead { display: none; } .prow .who { display: contents; } .prow .who h3 { grid-column: 2; } .prow .who .art { grid-row: 1 / span 2; } }
+.prow.hide, .dsec.hide, .toc li.hide { display: none; }
+.prow .tbc { margin-left: 0; }
+
+.setup-grid { display: grid; gap: 20px; }
+@media (min-width: 1100px) { .setup-grid { grid-template-columns: minmax(0,1fr) 220px; gap: 32px; align-items: start; } }
+.connect-slot { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.connect-slot .dev { width: 170px; }
+.connect-slot .slot { width: 100%; padding: 12px; font-size: 12.5px; }
+
+.pointer { margin-top: 16px; display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 16px; align-items: center; padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
+.pointer .art { height: 112px; border-radius: 12px; background: var(--stage); display: flex; align-items: flex-end; justify-content: center; padding: 8px 6px 4px; }
+.pointer .art svg { height: 100%; width: auto; }
+.pointer h3 { font-size: 19px; line-height: 1.15; }
+.pointer p { margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: var(--g7); }
+.pointer .btn { margin-top: 10px; min-height: 44px; }
+@media (min-width: 768px) { .pointer { grid-template-columns: 150px minmax(0,1fr); padding: 16px 20px; } .pointer .art { height: 132px; } }
+.applies { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 12.5px; color: var(--g6); }
+.applies .bchip { height: 26px; font-size: 11.5px; border-width: 1px; }
+.later { margin-top: 44px; padding: 16px; border-radius: 14px; border: 1.5px dashed #fdba74; background: #fff7ed; font: 13px/1.6 var(--mono); color: #9a3412; }
+.later b { font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="site-hd"><div class="in">
+  <div class="logo"><span class="skull"><img src="img/skull-white.svg" alt="" /></span>kpow</div>
+  <span class="burger" aria-hidden="true"><i></i></span>
+</div></header>
+
+<main class="site-main bg-pattern"><div class="site-card"><div class="vizbot">
+
+  <div class="subnav">
+    <div class="row">
+      <a class="brand" href="comp.html"><svg viewBox="0 -0.5 24 24.5" aria-hidden="true"><g fill="#7DB51F" stroke="#0A0A0A" stroke-width="1.2" stroke-linejoin="round"><path d="M10.2 3.6L12 0.5l1.8 3.1z"/><path d="M17.1 4.6l3.2-.6-1.1 3.1z"/><path d="M6.9 4.6L3.7 4l1.1 3.1z"/></g><path d="M4 20.5V11a8 8 0 0 1 16 0v9.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#A4D932" stroke="#0A0A0A" stroke-width="1.5"/><rect x="7" y="9" width="10" height="10" rx="2.6" fill="#0A0A0A"/><circle cx="10" cy="13.2" r="1.5" fill="#fff"/><circle cx="14" cy="13.2" r="1.5" fill="#fff"/><path d="M10.6 16.2h2.8" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg><b>vizBot</b></a>
+      <nav class="tabs" aria-label="vizBot">
+        <a class="wide-only" href="comp.html">overview</a>
+        <a href="#" aria-current="page">guide</a>
+        <a href="comp-voice.html">voice</a>
+        <a href="#">touch</a>
+        <a href="#">web</a>
+        <a href="#">updates</a>
+      </nav>
+      <a class="chip-fw" href="#"><i></i>v3.13.1 · latest</a>
+    </div>
+  </div>
+
+  <section class="doc-hero" aria-labelledby="h1">
+    <div>
+      <p class="eyebrow">user guide · firmware 3.13.1</p>
+      <h1 id="h1">Getting along with vizBot.</h1>
+      <p class="lead">You got a vizBot. Here's how to turn him on, get him online and fix what's off.</p>
+    </div>
+    <nav class="quick" aria-label="Start here">
+      <a href="#which"><span class="num">1</span><span><b>New here?</b><span>Find yours, then get him online.</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a href="#update"><span class="num">8</span><span><b>Updating?</b><span>One file, two minutes.</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a href="#help"><span class="num">10</span><span><b>Stuck?</b><span>Common problems, plain fixes.</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    </nav>
+  </section>
+
+  <div class="jumpsel"><label for="jump">Jump to</label><select id="jump"></select></div>
+
+  <div class="doc">
+    <aside class="toc">
+      <p>on this page</p>
+      <nav aria-label="Guide sections"><ol id="toc"></ol></nav>
+      <div class="side" id="side"><b>Showing: every bot</b><span>Pick yours in step 1 and the guide hides what doesn't apply.</span></div>
+      <a class="btn btn-dark" href="#" style="width:100%;margin-top:12px;justify-content:space-between">Updates <svg viewBox="0 0 24 24" fill="none" stroke="#FFD23F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg></a>
+      <p style="margin:14px 8px 0;font:13px/1.5 var(--body);letter-spacing:0;text-transform:none;color:var(--g6)"><b style="color:var(--g9)">Still stuck?</b> Text Kevin a photo of the screen.</p>
+    </aside>
+
+    <div>
+      <!-- 1 which -->
+      <section class="dsec" id="which" aria-labelledby="h-which">
+        <h2 id="h-which"><span class="num">1</span>Which one is yours?</h2>
+        <p class="lead">Pick yours and the guide hides what doesn't apply.</p>
+        <ul class="which" id="picks"></ul>
+        <div class="fbar" id="fbar" aria-live="polite"></div>
+      </section>
+
+      <!-- 2 power -->
+      <section class="dsec" id="power" aria-labelledby="h-power">
+        <h2 id="h-power"><span class="num">2</span>Turn him on and charge him</h2>
+        <div class="power" id="ptable"><div class="phead" aria-hidden="true"><span>bot</span><span>on</span><span>off</span><span>charge</span></div></div>
+        <p class="callout"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span><b>First time?</b> He shows a short self-check, then his face.</span></p>
+      </section>
+
+      <!-- 3 setup -->
+      <section class="dsec" id="setup" aria-labelledby="h-setup">
+        <h2 id="h-setup"><span class="num">3</span>Get him online</h2>
+        <p class="lead">You need the bot, a phone and your Wi&#8209;Fi. Takes about 5 minutes.</p>
+        <p class="callout acc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><span><b>Got him from Kevin?</b> He was on Kevin's Wi&#8209;Fi, so at your place he starts his own network again. That's expected: do the steps below.</span></p>
+        <div class="setup-grid">
+          <div>
+            <ol class="steps">
+              <li><span><b>Plug him in.</b> He runs a self-check and shows his face. With no Wi&#8209;Fi saved he starts his own network, <b>vizBot-XXXX</b>. The four characters are his alone.</span></li>
+              <li><span>On your phone, join <b>vizBot-XXXX</b>. Password <code>12345678</code>. His setup page should pop up. If it doesn't, open any website.</span></li>
+              <li><span>Tap <b>Scan Networks</b>, pick your Wi&#8209;Fi, type the password, tap <b>Connect</b>.</span></li>
+              <li><span>Put your phone back on your home Wi&#8209;Fi. His own network stays on so he can talk to other bots. Ignore it.</span></li>
+              <li><span>Open <code>http://vizbot-xxxx.local</code> (same four characters). That's his <a class="link" href="#">web page</a>. Bookmark it.</span></li>
+            </ol>
+            <p class="callout"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0"/></svg><span><b>2.4 GHz only.</b> His chip has no 5 GHz radio. If your router splits the bands into two names, pick the 2.4 one.</span></p>
+            <p class="callout"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8zM7 7h.01"/></svg><span><b>Name him.</b> On his <a class="link" href="#">web page</a>, set a name like <code>vizbot-desk</code>. After a restart he's at <code>vizbot-desk.local</code>.</span></p>
+          </div>
+          <div class="connect-slot">
+            <div class="dev" id="setup-art"></div>
+            <div class="slot"><b>Settings › Connect</b>Recapture on 3.13.1 in the offline state (hotspot steps, no home network). Replaces <code>169-connect.png</code>, which prints a Wi&#8209;Fi name and an IP.<span class="tbc">media to shoot</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 bedtime (4 touch and 5 web stay as today's pointer cards) -->
+      <section class="dsec" id="sleep" aria-labelledby="h-sleep" data-bots="lcd169 stackchan mini">
+        <h2 id="h-sleep"><span class="num">6</span>Bedtime</h2>
+        <p class="lead">He sleeps from 23:00 to 08:00. Eyes shut, a Zzz, no chirps or sayings.</p>
+        <div class="applies" id="ap-sleep"></div>
+        <ul class="bl">
+          <li><b>Wake him:</b> press and hold the screen, the top of StackChan's head, or the mini's button. A tap gets a sleepy peek.</li>
+          <li><b>Change the hours</b> on his web page, <b>Sleep</b> card, or in Settings › Info on the 1.69 and StackChan.</li>
+          <li><b>Woken at night</b> he nods off after 10 quiet minutes. Set <b>Never</b> to keep him up.</li>
+          <li><b>No clock, no bedtime.</b> In low power, or before he's on Wi&#8209;Fi, he doesn't know the time and won't sleep on his own.</li>
+        </ul>
+      </section>
+
+      <!-- 7 voice pointer -->
+      <section class="dsec" id="voice" aria-labelledby="h-voice" data-bots="stackchan">
+        <h2 id="h-voice"><span class="num">7</span>Talk to StackChan</h2>
+        <div class="applies" id="ap-voice"></div>
+        <div class="pointer">
+          <div class="art" id="voice-art"></div>
+          <div>
+            <h3>He can talk. It takes a Mac.</h3>
+            <p>Tap the front of his head and ask anything. You need a Mac on the same Wi&#8209;Fi and an install link from Kevin.</p>
+            <a class="btn btn-acc" href="comp-voice.html">Set up voice <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <p class="later"><b>Below this point (not comped):</b> #touch and #web pointer cards (recaptured screens), #update (new lead + StackChan step 5 + "address changes" callout), #boards (max 5 bullets each), #help (4 new fixes, "Still stuck? Text Kevin" close). Same components as today, copy per copy.md §4.4-4.9. TOC order: 1 which · 2 power · 3 setup · 4 touch · 5 web · 6 bedtime · 7 voice · 8 update · 9 boards · 10 help.</p>
+    </div>
+  </div>
+
+</div></div></main>
+<footer class="site-ft">kpow.xyz · footer as the site</footer>
+
+<script>
+const Q = new URLSearchParams(location.search);
+const A = (o) => Object.assign({ label: "" }, Q.get("still") ? { anim: false } : {}, o);
+const CHECK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>`;
+const BOTS = [
+  { id: "lcd169", name: "The 1.69", hint: "Small touch screen, about the size of a watch face. Dino case or pendant.", draw: () => VB.lcd169(A({ plates: true })) },
+  { id: "lcd13", name: "The 1.3", hint: "Square screen, no touch. Often over a glass cube.", draw: () => VB.lcd13(A({ scene: "lime" })) },
+  { id: "cores3", name: "CoreS3", hint: "A white M5Stack cube with a touch screen.", short: true, draw: () => VB.cores3(A({ scene: "ocean" })) },
+  { id: "stackchan", name: "StackChan", hint: "A CoreS3 on a robot base. The head moves.", draw: () => VB.stackchan(A({})) },
+  { id: "mini", name: "vizMini", hint: "A small yeti with a black-and-white face and lights inside.", short: true, tbc: "own page? Q1", draw: () => VB.mini(A({})) },
+];
+const ASK = `<span class="tbc">ask Kevin · Q3</span>`;
+const POWER = {
+  lcd169: ["Press <b>PWR</b>", "Hold <b>PWR</b> 2 s, or hold <b>Power off</b> in Settings › System. On USB it restarts instead", "USB-C. Battery bars on the home screen, a bolt on USB"],
+  lcd13: [`Plug in ${ASK}`, ASK, "USB-C"],
+  cores3: [`The power button on the side ${ASK}`, ASK, `USB-C ${ASK}`],
+  stackchan: ["Press the bottom button", "Hold the bottom button about 6 s, or <b>Power off</b> on his web page", "USB-C. The base charges to 4.1 V"],
+  mini: ["Plug in USB-C", "Unplug", `USB ${ASK}`],
+};
+const TOC = [["which", "Which one is yours"], ["power", "Turn on and charge"], ["setup", "Get him online"], ["touch", "The touch screen"], ["web", "His web page"], ["sleep", "Bedtime", "lcd169 stackchan mini"], ["voice", "Talk to StackChan", "stackchan"], ["update", "Updating"], ["boards", "Board notes"], ["help", "Fixes"]];
+let bot = Q.get("bot") || "all";
+
+function render() {
+  const fits = (bots) => !bots || bot === "all" || bots.split(" ").includes(bot);
+  document.getElementById("picks").innerHTML = BOTS.map((b) => `<li><button class="pick" type="button" data-id="${b.id}" aria-pressed="${bot === b.id}">
+    <span class="art${b.short ? " short" : ""}">${b.draw()}<span class="ck">${CHECK}</span></span>
+    <span class="t"><b>${b.name}</b><small>${b.hint}</small>${b.tbc ? `<span class="tbc" style="margin:8px 0 0;white-space:normal">${b.tbc}</span>` : ""}</span></button></li>`).join("");
+  document.querySelectorAll(".pick").forEach((p) => p.addEventListener("click", () => { bot = bot === p.dataset.id ? "all" : p.dataset.id; render(); }));
+  const cur = BOTS.find((b) => b.id === bot);
+  const fb = document.getElementById("fbar");
+  fb.classList.toggle("on", !!cur);
+  fb.innerHTML = cur ? `<span>Showing notes for <b>${cur.name}</b>.</span><button type="button" id="fall">Show every bot</button>` : "";
+  if (cur) document.getElementById("fall").addEventListener("click", () => { bot = "all"; render(); });
+  document.getElementById("side").innerHTML = cur ? `<b>Showing: ${cur.name}</b><span>Notes for the other bots are hidden. <a class="link" href="#which">Change</a></span>` : `<b>Showing: every bot</b><span>Pick yours in step 1 and the guide hides what doesn't apply.</span>`;
+  // power
+  const pt = document.getElementById("ptable");
+  pt.querySelectorAll(".prow").forEach((r) => r.remove());
+  pt.insertAdjacentHTML("beforeend", BOTS.map((b) => `<div class="prow${fits(b.id) ? "" : " hide"}"><div class="who"><span class="art">${b.draw()}</span><h3>${b.name}</h3></div>
+    <dl><div><dt>On</dt><dd>${POWER[b.id][0]}</dd></div><div><dt>Off</dt><dd>${POWER[b.id][1]}</dd></div><div><dt>Charge</dt><dd>${POWER[b.id][2]}</dd></div></dl></div>`).join(""));
+  // sections that only apply to some bots
+  document.querySelectorAll(".dsec[data-bots]").forEach((s) => s.classList.toggle("hide", !fits(s.dataset.bots)));
+  // toc + jump
+  const n = (i) => i + 1;
+  document.getElementById("toc").innerHTML = TOC.map(([id, t, bots], i) => `<li class="${fits(bots) ? "" : "hide"}"><a href="#${id}"${i === 0 ? ' aria-current="location"' : ""}><i>${n(i)}</i>${t}</a></li>`).join("");
+  document.getElementById("jump").innerHTML = TOC.filter(([, , bots]) => fits(bots)).map(([id, t]) => `<option value="${id}">${n(TOC.findIndex((x) => x[0] === id))} · ${t}</option>`).join("");
+}
+document.getElementById("jump").addEventListener("change", (e) => document.getElementById(e.target.value)?.scrollIntoView());
+const chips = (ids) => `Applies to ${ids.map((i) => `<span class="bchip">${VB.glyph(i)}${BOTS.find((b) => b.id === i).name}</span>`).join("")}`;
+document.getElementById("ap-sleep").innerHTML = chips(["lcd169", "stackchan", "mini"]);
+document.getElementById("ap-voice").innerHTML = chips(["stackchan"]);
+document.getElementById("setup-art").innerHTML = VB.lcd169(A({ plates: true, mood: "idle", say: "vizBot-XXXX", label: "Drawing: a 1.69 showing his network name in a speech bubble" }));
+document.getElementById("voice-art").innerHTML = VB.stackchan(A({ mood: "listen", tilt: -5, hl: ["front"] }));
+render();
+</script>
+</body>
+</html>
