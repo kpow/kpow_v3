@@ -1,55 +1,64 @@
 [
   {
+    "tag": "v3.14.0",
+    "name": "v3.14.0 - Quiet Please",
+    "publishedAt": "2026-12-13T19:07:19Z",
+    "body": "Your music steps aside while StackChan listens.\n\n**Stackchan**\n- **Music pauses while he listens.** Tap his head, say \"Hey vizBot\", or answer his question, and whatever your Mac is playing pauses (Spotify, Music, a browser video). About two seconds after he's done talking it plays again. Needs **vizbrain 1.5.0** on the Mac (`vizbrain update`). With older firmware the wake word still pauses it; a head tap needs this version.\n- **Head touch on/off.** `http://<your-bot>.local/bot/touch/enable?on=0` turns head taps off (saved), `?on=1` turns them back on. On is the default. Holding his head to wake him from sleep needs touch on.\n\n**1.69, 1.3, CoreS3:** no changes; same version number so the whole fleet matches.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.14.0.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.14.0.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.14.0.bin` |\n| Stackchan | `vizbot-stackchan-v3.14.0.bin` |\n\nvizMini is unchanged.\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "vizbot-esp32s3-lcd169-v3.14.0-factory.bin",
+        "size": 1909184,
+        "url": "/vizbot/firmware/vizbot-esp32s3-lcd169-v3.14.0-factory.bin",
+        "board": "lcd169",
+        "kind": "factory"
+      },
+      {
+        "name": "vizbot-esp32s3-lcd169-v3.14.0.bin",
+        "size": 1843648,
+        "url": "/vizbot/firmware/vizbot-esp32s3-lcd169-v3.14.0.bin",
+        "board": "lcd169",
+        "kind": "ota"
+      },
+      {
+        "name": "vizbot-m5cores3-v3.14.0-factory.bin",
+        "size": 1979312,
+        "url": "/vizbot/firmware/vizbot-m5cores3-v3.14.0-factory.bin",
+        "board": "cores3",
+        "kind": "factory"
+      },
+      {
+        "name": "vizbot-m5cores3-v3.14.0.bin",
+        "size": 1913776,
+        "url": "/vizbot/firmware/vizbot-m5cores3-v3.14.0.bin",
+        "board": "cores3",
+        "kind": "ota"
+      },
+      {
+        "name": "vizbot-stackchan-v3.14.0-factory.bin",
+        "size": 2270304,
+        "url": "/vizbot/firmware/vizbot-stackchan-v3.14.0-factory.bin",
+        "board": "stackchan",
+        "kind": "factory"
+      },
+      {
+        "name": "vizbot-stackchan-v3.14.0.bin",
+        "size": 2204768,
+        "url": "/vizbot/firmware/vizbot-stackchan-v3.14.0.bin",
+        "board": "stackchan",
+        "kind": "ota"
+      }
+    ]
+  },
+  {
     "tag": "v3.13.1",
     "name": "v3.13.1 - Real Names",
     "publishedAt": "2026-12-12T16:12:50Z",
     "body": "Every bot now gets its own name. Until now they all called themselves **vizBot-1FB8** (`vizbot-1fb8.local`), and the network renamed the rest `-2`, `-3`, ... in whatever order they booted.\n\n**Every vizBot (1.69, 1.3, CoreS3, Stackchan)**\n- **Its own name.** The default name now comes from the end of the board's MAC address, so `AA:BB:CC:DD:12:34` is **vizBot-1234** at `vizbot-1234.local`. The setup Wi-Fi network uses the same name.\n- **Old shared name dropped.** A bot that had \"vizBot-1FB8\" saved (for example from vizCloud) moves to its own name too. A name you picked yourself is kept.\n- vizCloud already told bots apart by MAC address, so nothing needs re-adding. The names there update on the next sync.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`. After the update, the bot is at its new address.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.13.1.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.13.1.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.13.1.bin` |\n| Stackchan | `vizbot-stackchan-v3.13.1.bin` |\n\nvizMini is unchanged (still 0.9.0).\n\n",
     "htmlUrl": "",
     "prerelease": false,
-    "assets": [
-      {
-        "name": "vizbot-esp32s3-lcd169-v3.13.1-factory.bin",
-        "size": 1909184,
-        "url": "/vizbot/firmware/vizbot-esp32s3-lcd169-v3.13.1-factory.bin",
-        "board": "lcd169",
-        "kind": "factory"
-      },
-      {
-        "name": "vizbot-esp32s3-lcd169-v3.13.1.bin",
-        "size": 1843648,
-        "url": "/vizbot/firmware/vizbot-esp32s3-lcd169-v3.13.1.bin",
-        "board": "lcd169",
-        "kind": "ota"
-      },
-      {
-        "name": "vizbot-m5cores3-v3.13.1-factory.bin",
-        "size": 2029840,
-        "url": "/vizbot/firmware/vizbot-m5cores3-v3.13.1-factory.bin",
-        "board": "cores3",
-        "kind": "factory"
-      },
-      {
-        "name": "vizbot-m5cores3-v3.13.1.bin",
-        "size": 1964304,
-        "url": "/vizbot/firmware/vizbot-m5cores3-v3.13.1.bin",
-        "board": "cores3",
-        "kind": "ota"
-      },
-      {
-        "name": "vizbot-stackchan-v3.13.1-factory.bin",
-        "size": 2269200,
-        "url": "/vizbot/firmware/vizbot-stackchan-v3.13.1-factory.bin",
-        "board": "stackchan",
-        "kind": "factory"
-      },
-      {
-        "name": "vizbot-stackchan-v3.13.1.bin",
-        "size": 2203664,
-        "url": "/vizbot/firmware/vizbot-stackchan-v3.13.1.bin",
-        "board": "stackchan",
-        "kind": "ota"
-      }
-    ]
+    "assets": []
   },
   {
     "tag": "v3.13.0",
