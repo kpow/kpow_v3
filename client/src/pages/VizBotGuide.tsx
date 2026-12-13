@@ -1,299 +1,479 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, Code2, ChevronDown } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Download, Gift, Info, Tag, Wifi } from "lucide-react";
 import { SEO } from "@/components/global/SEO";
 import { VizBotShell, useHashScroll } from "@/components/vizbot/VizBotShell";
-import { DinoFrame, LandscapeFrame } from "@/components/vizbot/frames";
-import { BoardIcon } from "@/components/vizbot/icons";
+import { DinoFrame } from "@/components/vizbot/frames";
 import { FilenameAnatomy, TokenList } from "@/components/vizbot/files";
+import { Code, Rich, Step, VbLink, linkCls } from "@/components/vizbot/bits";
+import { DocHero, JumpBar, Toc, goTo, sectionCls, useActiveSection, visibleToc, type Filter } from "@/components/vizbot/docs";
+import { BotGlyph, Lcd169Art, StackChanArt, type BotGlyphId } from "@/components/vizbot/BotArt";
+import { BodyArt, SlotMedia, useReducedMotion } from "@/components/vizbot/Overview";
 import {
-  Btn,
-  Callout,
-  Code,
-  Lead,
-  Rich,
-  SectionHeading,
-  Step,
-  VbLink,
-  linkCls,
-} from "@/components/vizbot/bits";
-import {
-  BoardSelect,
-  DocHero,
-  FilterBanner,
-  FilterBox,
-  JumpBar,
-  Toc,
-  sectionCls,
-  useActiveSection,
-  type Filter,
-} from "@/components/vizbot/docs";
-import {
-  BOARDS,
   BOARD_BY_ID,
   DOC_VERSION,
   FIXES,
+  GUIDE_BOARDS,
+  VIZMINI_NOTE,
   ISSUES_URL,
+  POWER,
   SCREENS,
   SETUP_STEPS,
+  SLEEP_BOARDS,
+  SLEEP_NOTES,
   TOC,
   UPDATE_STEPS,
   WEB_FULL,
   otaFileName,
   type BoardId,
 } from "@/content/vizbot";
+import type { BodyId } from "@/content/vizbot-overview";
 import { cn } from "@/lib/utils";
 
-// vizBot user guide. Copy and layout from the comps (GuideDesktop / GuideMobile).
-// Desktop: sticky TOC with the section in view highlighted. Phones: a sticky
-// "Jump to" select under the site header. "Show notes for" hides what doesn't
-// apply to one board. The touch screen and the web panel have their own pages
-// (/vizbot/touch, /vizbot/web); here they are pointer cards that keep the old
+// vizBot owner guide. Design: docs/comps/vizbot-section/comp-guide.html
+// (spec.md §2.2), words: copy.md §4. Step 1 picks your bot and hides what
+// doesn't apply; the TOC keeps its numbers when sections hide. Touch, web page
+// and voice have their own pages; here they're pointer cards that keep the old
 // #touch and #web anchors alive.
 
-function Setup() {
+const BODY: Record<BoardId, BodyId> = { lcd169: "lcd169", lcd13: "lcd169", cores3: "cores3", stackchan: "stackchan", vizmini: "mini" };
+const GLYPH: Record<BoardId, BotGlyphId> = { lcd169: "lcd169", lcd13: "lcd13", cores3: "cores3", stackchan: "stackchan", vizmini: "mini" };
+const TOUCH_BOARDS: BoardId[] = ["lcd169", "cores3", "stackchan"];
+
+const fits = (filter: Filter, boards?: BoardId[]) => filter === "all" || !boards || boards.includes(filter);
+
+function Sec({ id, num, title, children, className }: { id: string; num: number; title: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section id="setup" className={cn("mt-9 lg:mt-10", sectionCls)}>
-      <SectionHeading num={1}>get it online</SectionHeading>
-      <Lead>You need the bot, a phone and your WiFi. Takes about 5 minutes.</Lead>
-      <div className="grid items-start gap-9 lg:grid-cols-[minmax(0,1fr)_250px]">
+    <section id={id} aria-labelledby={`vb-h-${id}`} className={cn("vb-dsec", sectionCls, className)}>
+      <h2 id={`vb-h-${id}`} className="vb-dh2">
+        <span className="vb-badge" aria-hidden="true">
+          {num}
+        </span>
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function Note({ icon, acc, children }: { icon: ReactNode; acc?: boolean; children: ReactNode }) {
+  return (
+    <div className={cn("vb-callout", acc && "acc")}>
+      <span className="ic" aria-hidden="true">
+        {icon}
+      </span>
+      <div>{children}</div>
+    </div>
+  );
+}
+
+function Applies({ boards }: { boards: BoardId[] }) {
+  return (
+    <p className="vb-applies">
+      Applies to
+      {boards.map((b) => (
+        <span key={b} className="vb-bchip">
+          <BotGlyph id={GLYPH[b]} />
+          {BOARD_BY_ID[b].short}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+// ------------------------------------------------------------------ 1 which
+
+function Which({ filter, setFilter, still }: { filter: Filter; setFilter: (f: Filter) => void; still: boolean }) {
+  const cur = filter === "all" ? null : BOARD_BY_ID[filter];
+  return (
+    <Sec id="which" num={1} title="Which one is yours?">
+      <p className="vb-lead mt-2">Pick yours and the guide hides what doesn't apply.</p>
+      <ul className="vb-which">
+        {GUIDE_BOARDS.map((id) => {
+          const b = BOARD_BY_ID[id];
+          const on = filter === id;
+          return (
+            <li key={id}>
+              <button type="button" className="vb-pick" aria-pressed={on} onClick={() => setFilter(on ? "all" : id)}>
+                <span className={cn("art", id === "cores3" && "short")}>
+                  <BodyArt id={BODY[id]} o={{ anim: still ? false : undefined }} />
+                  <span className="ck" aria-hidden="true">
+                    <Check />
+                  </span>
+                </span>
+                <span className="t">
+                  <b>{b.short}</b>
+                  <small>{b.hint}</small>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <div aria-live="polite">
+        {cur ? (
+          <div className="vb-fbar">
+            <span>
+              Showing notes for <b>{cur.short}</b>.
+            </span>
+            <button type="button" onClick={() => setFilter("all")}>
+              Show every bot
+            </button>
+          </div>
+        ) : null}
+      </div>
+    </Sec>
+  );
+}
+
+// ------------------------------------------------------------------ 2 power
+
+function Power({ filter, still }: { filter: Filter; still: boolean }) {
+  const rows = POWER.filter((p) => fits(filter, [p.id]));
+  return (
+    <Sec id="power" num={2} title="Turn him on and charge him">
+      <div className="vb-power">
+        <div className="phead" aria-hidden="true">
+          <span>bot</span>
+          <span>on</span>
+          <span>off</span>
+          <span>charge</span>
+        </div>
+        {rows.map((p) => (
+          <div key={p.id} className="prow">
+            <div className="who">
+              <span className="art">
+                <BodyArt id={BODY[p.id]} o={{ anim: still ? false : undefined }} />
+              </span>
+              <h3>{BOARD_BY_ID[p.id].short}</h3>
+            </div>
+            <dl>
+              <div>
+                <dt>On</dt>
+                <dd>
+                  <Rich text={p.on} />
+                </dd>
+              </div>
+              <div>
+                <dt>Off</dt>
+                <dd>
+                  <Rich text={p.off} />
+                </dd>
+              </div>
+              <div>
+                <dt>Charge</dt>
+                <dd>
+                  <Rich text={p.charge} />
+                </dd>
+              </div>
+            </dl>
+          </div>
+        ))}
+      </div>
+      <Note icon={<Info />}>
+        <b>First time?</b> He shows a short self-check, then his face.
+      </Note>
+    </Sec>
+  );
+}
+
+// ------------------------------------------------------------------ 3 setup
+
+function Setup({ filter, still }: { filter: Filter; still: boolean }) {
+  return (
+    <Sec id="setup" num={3} title="Get him online">
+      <p className="vb-lead mt-2">You need the bot, a phone and your Wi‑Fi. Takes about 5 minutes.</p>
+      <Note acc icon={<Gift />}>
+        <b>Got him from Kevin?</b> He was on Kevin's Wi‑Fi, so at your place he starts his own network again. That's
+        expected: do the steps below.
+      </Note>
+      <div className="vb-setup-grid">
         <div>
-          <div className="grid gap-2.5">
+          <div className="mt-4 grid gap-2.5">
             {SETUP_STEPS.map((s, i) => (
               <Step key={i} n={i + 1}>
-                <Rich text={s} />
+                <Rich text={s} slots={{ net: <b className="whitespace-nowrap font-bold text-gray-900">vizBot-XXXX</b> }} />
               </Step>
             ))}
           </div>
-          <Callout kind="warn" className="mt-4">
-            <b className="font-bold text-gray-900">2.4 GHz only.</b> The ESP32-S3 has no 5 GHz radio. If your router
-            splits the bands into two names, pick the 2.4 one.
-          </Callout>
-          <Callout className="mt-2.5">
-            <b className="font-bold text-gray-900">Name it.</b> In the{" "}
+          <Note icon={<Wifi />}>
+            <b>2.4 GHz only.</b> His chip has no 5 GHz radio. If your router splits the bands into two names, pick the
+            2.4 one.
+          </Note>
+          <Note icon={<Tag />}>
+            <b>Name him.</b> On his{" "}
             <VbLink href="/vizbot/web#wifi" className={linkCls}>
-              web panel
+              web page
             </VbLink>
-            , set the device name to something like <Code>vizbot-desk</Code>. After a restart it's at{" "}
-            <Code>vizbot-desk.local</Code>.
-          </Callout>
+            , set a name like <Code>vizbot-desk</Code>. After a restart he's at <Code>vizbot-desk.local</Code>.
+          </Note>
         </div>
-        <div className="hidden flex-col items-center lg:flex">
-          <DinoFrame src={SCREENS.connect} alt="Settings › Connect showing network, address and IP" className="[--sw:176px]" />
-          <p className="mt-3.5 max-w-[30ch] text-center text-[13px] leading-normal text-muted-foreground">
-            <b className="font-bold text-gray-900">Settings › Connect</b> shows the address and IP once it's online.
-            Offline it shows the hotspot steps.
-          </p>
+        <div className="vb-connect">
+          <div className="dev">
+            <Lcd169Art
+              plates
+              mood="idle"
+              say="vizBot-XXXX"
+              anim={still ? false : undefined}
+              label="Drawing: a 1.69 showing his network name, vizBot-XXXX, in a speech bubble"
+            />
+          </div>
+          <figure className="hidden flex-col items-center xl:flex">
+            <DinoFrame src={SCREENS.connect} alt="Settings › Connect on the 1.69: his network, address and IP" className="[--sw:150px]" />
+            <figcaption className="mt-3 max-w-[26ch] text-center text-[13px] leading-normal text-gray-600">
+              <b className="text-gray-900">Settings › Connect</b> shows his address once he's online.
+            </figcaption>
+          </figure>
         </div>
       </div>
-    </section>
+    </Sec>
   );
 }
 
+// ------------------------------------------------------------------ 4 touch, 5 web, 7 voice: pointer cards
+
 function Pointer({
-  href,
+  art,
   title,
   body,
   cta,
-  art,
+  href,
+  acc,
 }: {
-  href: string;
-  title: string;
-  body: string;
-  cta: string;
   art: ReactNode;
+  title: string;
+  body: ReactNode;
+  cta: string;
+  href: string;
+  acc?: boolean;
 }) {
   return (
-    <VbLink
-      href={href}
-      className="vb-focus group mt-5 flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white no-underline hover:border-gray-300 sm:flex-row"
-    >
-      <div className="flex flex-none items-center justify-center bg-[#0e1014] px-4 py-5 sm:w-[240px]">{art}</div>
-      <div className="flex flex-col justify-center gap-2 px-5 py-4">
-        <p className="text-[16px] font-bold text-gray-900">{title}</p>
-        <p className="text-sm leading-relaxed text-gray-700">{body}</p>
-        <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 group-hover:text-blue-700">
-          {cta} <ArrowRight className="h-4 w-4" />
-        </span>
+    <div className="vb-pointer">
+      <div className="art">{art}</div>
+      <div>
+        <h3>{title}</h3>
+        <p>{body}</p>
+        <VbLink href={href} className={cn("vb-cta mt-2.5", acc ? "vb-cta-acc" : "vb-cta-dark")}>
+          {cta} <ArrowRight aria-hidden="true" />
+        </VbLink>
       </div>
-    </VbLink>
+    </div>
   );
 }
 
-function Touch({ filter }: { filter: Filter }) {
+function Touch({ filter, still }: { filter: Filter; still: boolean }) {
+  const side = filter === "cores3" || filter === "stackchan";
   return (
-    <section id="touch" className={cn("mt-12 md:mt-14", sectionCls)}>
-      <SectionHeading num={2}>the touch screen</SectionHeading>
-      {filter === "lcd13" ? (
-        <Callout className="mt-5">
-          The 1.3 has no touch screen. Use the{" "}
-          <VbLink href="/vizbot/web" className={linkCls}>
-            web panel
-          </VbLink>
-          .
-        </Callout>
-      ) : (
-        <Pointer
-          href="/vizbot/touch"
-          title="It has its own page now."
-          body="Gestures, the quick dock, the scene, mood and light sheets, all six settings pages, and the sideways layout on CoreS3 and Stackchan."
-          cta="Open the touch screen page"
-          art={
-            filter === "cores3" || filter === "stackchan" ? (
-              <LandscapeFrame src={SCREENS.s3dock} alt="The quick dock on a Stackchan" className="[--sw:180px]" />
-            ) : (
-              <DinoFrame src={SCREENS.dock} alt="The quick dock on the 1.69" className="[--sw:104px]" />
-            )
-          }
-        />
-      )}
-    </section>
-  );
-}
-
-function WebPanel() {
-  return (
-    <section id="web" className={cn("mt-14 md:mt-16", sectionCls)}>
-      <SectionHeading num={3}>the web panel</SectionHeading>
-      <Lead>
-        Open <Code>http://vizbot-xxxx.local</Code> from anything on the same WiFi. It does everything the touch screen
-        does, plus the stuff that needs typing.
-      </Lead>
+    <Sec id="touch" num={4} title="The touch screen" className={cn(!fits(filter, TOUCH_BOARDS) && "hidden")}>
       <Pointer
-        href="/vizbot/web"
-        title="Every card, with screenshots."
-        body="Expressions, personality, appearance, WLED sprites, device, sounds, weather, WiFi, the WLED display and Stackchan head control. What each control does and which boards have it."
-        cta="Open the web panel page"
-        art={
-          <img
-            src={WEB_FULL.src}
-            width={170}
-            height={224}
-            alt="The vizBot web panel"
-            loading="lazy"
-            className="block h-auto w-[150px] rounded-md bg-[#e8e4dc] sm:w-[170px]"
-          />
-        }
+        art={side ? <StackChanArt anim={still ? false : undefined} label="" /> : <Lcd169Art plates anim={still ? false : undefined} label="" />}
+        title="It has its own page."
+        body="Gestures, the quick dock, the scene, mood and light sheets, the settings pages, and the sideways layout on CoreS3 and StackChan."
+        cta="Open the touch screen page"
+        href="/vizbot/touch"
       />
-    </section>
+    </Sec>
   );
 }
+
+function WebPage() {
+  return (
+    <Sec id="web" num={5} title="His web page">
+      <p className="vb-lead mt-2">
+        Open <Code>http://vizbot-xxxx.local</Code> from anything on the same Wi‑Fi. It does everything the touch screen
+        does, plus the things that need typing.
+      </p>
+      <Pointer
+        art={<img src={WEB_FULL.src} width={170} height={224} alt="" loading="lazy" className="h-full w-auto rounded-md bg-[#e8e4dc]" />}
+        title="Every card, with screenshots."
+        body="Every card on his web page: faces, personality, the light show, bedtime, sounds, weather, Wi‑Fi, a WLED sign, and StackChan's head and voice."
+        cta="Open the web page guide"
+        href="/vizbot/web"
+      />
+    </Sec>
+  );
+}
+
+function Sleep({ filter }: { filter: Filter }) {
+  return (
+    <Sec id="sleep" num={6} title="Bedtime" className={cn(!fits(filter, SLEEP_BOARDS) && "hidden")}>
+      <p className="vb-lead mt-2">He sleeps from 23:00 to 08:00. Eyes shut, a Zzz, no chirps or sayings.</p>
+      <Applies boards={SLEEP_BOARDS} />
+      <div className="grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_220px]">
+        <ul className="vb-bl">
+          {SLEEP_NOTES.map((n) => (
+            <li key={n}>
+              <Rich text={n} />
+            </li>
+          ))}
+        </ul>
+        <SlotMedia id="info169Sleep" className="mx-auto mt-4 w-full max-w-[260px]" />
+      </div>
+    </Sec>
+  );
+}
+
+function Voice({ filter, still }: { filter: Filter; still: boolean }) {
+  return (
+    <Sec id="voice" num={7} title="Talk to StackChan" className={cn(!fits(filter, ["stackchan"]) && "hidden")}>
+      <Applies boards={["stackchan"]} />
+      <Pointer
+        art={<StackChanArt mood="listen" tilt={-5} hl={["front"]} anim={still ? false : undefined} label="" />}
+        title="He can talk. It takes a Mac."
+        body="Tap the front of his head and ask anything. You need a Mac on the same Wi‑Fi and an install link from Kevin."
+        cta="Set up voice"
+        href="/vizbot/voice"
+        acc
+      />
+    </Sec>
+  );
+}
+
+// ------------------------------------------------------------------ 8 update
 
 function Update({ filter }: { filter: Filter }) {
-  const board: BoardId = filter === "all" ? "lcd169" : filter;
+  const board: BoardId = filter === "all" || filter === "vizmini" || filter === "lcd13" ? "lcd169" : filter;
   const ota = otaFileName(BOARD_BY_ID[board], DOC_VERSION);
+  const steps = UPDATE_STEPS.filter((s) => !s.startsWith("**StackChan:**") || fits(filter, ["stackchan"]));
   return (
-    <section id="update" className={cn("mt-14 md:mt-16", sectionCls)}>
-      <SectionHeading num={4}>updating firmware</SectionHeading>
-      <Lead>Over WiFi, about two minutes. Your WiFi and settings survive it.</Lead>
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_330px]">
+    <Sec id="update" num={8} title="Updating">
+      <p className="vb-lead mt-2">
+        Kevin sends updates for you to the bots he gave away. To do it yourself, it's one file and about two minutes.
+        Wi‑Fi and settings survive it.
+      </p>
+      <div className="mt-4 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div>
           <div className="grid gap-2.5">
-            {UPDATE_STEPS.map((s, i) => (
+            {steps.map((s, i) => (
               <Step key={i} n={i + 1}>
                 <Rich text={s} slots={{ ota: <Code>{ota}</Code> }} />
               </Step>
             ))}
           </div>
-          <Callout className="mt-3.5">
-            <b className="font-bold text-gray-900">First time on this board?</b> The first install is over USB with the{" "}
-            <Code>-factory.bin</Code>. See{" "}
+          <Note icon={<Info />}>
+            <b>After 3.13.1 his address changes</b> to his own name, like <Code>vizbot-73b8.local</Code>. Look it up in
+            Settings › Connect.
+          </Note>
+          <Note icon={<Download />}>
+            <b>First time on this board?</b> The first install is over USB with the <Code>-factory.bin</Code>. See{" "}
             <VbLink href="/vizbot/releases#usb" className={linkCls}>
               First install over USB
             </VbLink>{" "}
-            on the downloads page.
-          </Callout>
+            on the updates page.
+          </Note>
         </div>
-        <div className="grid gap-3.5">
+        <div className="grid min-w-0 gap-3.5">
           <FilenameAnatomy board={board} version={DOC_VERSION} />
           <TokenList highlight={filter === "all" ? undefined : filter} />
         </div>
       </div>
-    </section>
+    </Sec>
   );
 }
 
-function BoardNotes({ filter, setFilter }: { filter: Filter; setFilter: (f: Filter) => void }) {
-  const boards = BOARDS.filter((b) => filter === "all" || b.id === filter);
+// ------------------------------------------------------------------ 9 boards
+
+function BoardNotes({ filter }: { filter: Filter }) {
+  const boards = GUIDE_BOARDS.filter((id) => fits(filter, [id])).map((id) => BOARD_BY_ID[id]);
   return (
-    <section id="boards" className={cn("mt-14 md:mt-16", sectionCls)}>
-      <SectionHeading num={5}>board notes</SectionHeading>
-      <Lead>What's different on each board, and how to tell which one you've got.</Lead>
-      <div className="mb-3 flex items-center gap-2.5 lg:hidden">
-        <label htmlFor="vb-board-notes" className="flex-none text-[13px] font-medium text-gray-700">
-          Your board
-        </label>
-        <BoardSelect id="vb-board-notes" value={filter} onChange={setFilter} className="h-[38px] rounded-lg text-[15px]" />
-      </div>
-      <div className="grid gap-3.5 md:grid-cols-2">
+    <Sec id="boards" num={9} title="Board notes">
+      <p className="vb-lead mt-2">What's different on each one.</p>
+      <div className="mt-4 grid items-start gap-3.5 md:grid-cols-2">
         {boards.map((b) => (
-          <article key={b.id} className="rounded-xl border border-gray-200 bg-white px-5 py-[18px]">
-            <div className="mb-2.5 flex items-center gap-3">
-              <BoardIcon id={b.id} size={36} />
+          <article key={b.id} id={`board-${b.id}`} className={cn("vb-bnote", sectionCls)}>
+            <div className="hd">
+              <span className="gl" aria-hidden="true">
+                <BotGlyph id={GLYPH[b.id]} />
+              </span>
               <div>
-                <h3 className="font-slackey text-[17px] font-normal leading-tight md:text-lg">{b.short}</h3>
-                <p className="text-[13px] text-muted-foreground">{b.hint}</p>
+                <h3>{b.short}</h3>
+                <p>{b.sub}</p>
               </div>
             </div>
-            <ul className="list-disc pl-[18px] text-[14.5px] leading-normal text-gray-700 marker:text-yellow-800">
+            <ul className="vb-bl">
               {b.notes.map((n) => (
-                <li key={n} className="mb-1.5">
+                <li key={n}>
                   <Rich text={n} />
                 </li>
               ))}
-              <li className="mb-1.5">
-                Update file: the one with <Code>{b.token}</Code> in the name.
-              </li>
             </ul>
+            {b.maker ? (
+              <details className="vb-maker">
+                <summary>
+                  {b.maker.title}
+                  <ChevronDown className="vb-chev h-4 w-4 flex-none" aria-hidden="true" />
+                </summary>
+                <p>
+                  <Rich text={b.maker.body} />
+                </p>
+              </details>
+            ) : null}
           </article>
         ))}
+        {filter === "all" ? (
+          <article id="board-vizmini" className={cn("vb-bnote vb-mininote", sectionCls)}>
+            <div className="hd">
+              <span className="gl" aria-hidden="true">
+                <BotGlyph id="mini" />
+              </span>
+              <div>
+                <h3>Have a vizMini?</h3>
+                <p>The little yeti. Only three exist.</p>
+              </div>
+            </div>
+            <ul className="vb-bl">
+              {VIZMINI_NOTE.map((n) => (
+                <li key={n}>
+                  <Rich text={n} />
+                </li>
+              ))}
+            </ul>
+          </article>
+        ) : null}
       </div>
-    </section>
+    </Sec>
   );
 }
 
+// ------------------------------------------------------------------ 10 help
+
 function Help({ filter }: { filter: Filter }) {
-  const fixes = FIXES.filter((f) => filter === "all" || !f.boards || f.boards.includes(filter as BoardId));
+  const fixes = FIXES.filter((f) => fits(filter, f.boards));
   return (
-    <section id="help" className={cn("mt-14 md:mt-16", sectionCls)}>
-      <SectionHeading num={6}>if something's off</SectionHeading>
-      {/* phones: disclosures; wider: cards */}
-      <div className="mt-[18px] grid gap-2 md:hidden">
+    <Sec id="help" num={10} title="Fixes">
+      <div className="mt-[18px] grid items-start gap-2 md:grid-cols-2 md:gap-3">
         {fixes.map((f, i) => (
-          <details key={f.title} open={i === 0} className="rounded-[10px] border border-gray-200 bg-white">
-            <summary className="flex cursor-pointer items-center justify-between gap-2.5 px-3.5 py-[13px] text-[15px] font-bold text-gray-900">
-              {f.title}
-              <ChevronDown className="vb-chev h-4 w-4 flex-none text-gray-600" />
+          <details key={f.title} open={i === 0} className="vb-fix">
+            <summary>
+              <h3>{f.title}</h3>
+              <ChevronDown className="vb-chev h-4 w-4 flex-none text-gray-600" aria-hidden="true" />
             </summary>
-            <p className="px-3.5 pb-3.5 text-sm leading-relaxed text-gray-700">
+            <p>
               <Rich text={f.body} />
             </p>
           </details>
         ))}
       </div>
-      <div className="mt-5 hidden gap-3.5 md:grid md:grid-cols-2">
-        {fixes.map((f) => (
-          <div key={f.title} className="rounded-xl border border-gray-200 bg-white p-[18px]">
-            <h3 className="vb-plain mb-1.5 text-[15px] font-bold text-gray-900">{f.title}</h3>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              <Rich text={f.body} />
-            </p>
-          </div>
-        ))}
+      <div className="vb-stuck">
+        <p>
+          <b>Still stuck?</b> Text Kevin a photo of the screen.
+        </p>
+        <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer" className={cn(linkCls, "inline-flex min-h-11 items-center text-sm")}>
+          Found a bug in the code? GitHub issues <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+        </a>
       </div>
-      <div className="mt-5 flex flex-col items-start gap-3 rounded-xl border border-gray-200 p-4 md:flex-row md:items-center md:justify-between md:px-[22px] md:py-[18px]">
-        <p className="text-[15px] text-gray-700">Still stuck, or found a bug?</p>
-        <Btn href={ISSUES_URL} kind="dark" icon={<Code2 className="h-4 w-4" />} className="px-3.5 py-2 text-sm">
-          Open an issue on GitHub
-        </Btn>
-      </div>
-    </section>
+    </Sec>
   );
 }
 
+// ------------------------------------------------------------------ page
+
 export default function VizBotGuide() {
   const [filter, setFilter] = useState<Filter>("all");
-  const active = useActiveSection(TOC, filter);
+  const still = useReducedMotion();
+  const items = visibleToc(TOC, filter);
+  const active = useActiveSection(items, filter);
   useHashScroll();
+  const cur = filter === "all" ? null : BOARD_BY_ID[filter];
 
   return (
     <>
@@ -302,25 +482,62 @@ export default function VizBotGuide() {
         <DocHero
           eyebrow={`user guide · firmware ${DOC_VERSION}`}
           title="Getting along with vizBot."
-          lead="How to get it online, keep it updated, and fix it when something's off. The touch screen and the web panel have their own pages."
+          lead="You got a vizBot. Here's how to turn him on, get him online and fix what's off."
           quick={[
-            { t: "New bot?", d: "Get it on your WiFi.", href: "setup", n: 1 },
-            { t: "Updating?", d: "Four steps, two minutes.", href: "update", n: 4 },
-            { t: "Stuck?", d: "Common problems and fixes.", href: "help", n: 6 },
+            { t: "New here?", d: "Find yours, then get him online.", href: "which", n: 1 },
+            { t: "Updating?", d: "One file, two minutes.", href: "update", n: 8 },
+            { t: "Stuck?", d: "Common problems, plain fixes.", href: "help", n: 10 },
           ]}
         />
-        <JumpBar items={TOC} active={active} />
-        <div className="mt-2 grid gap-14 lg:grid-cols-[220px_minmax(0,1fr)]">
-          <Toc items={TOC} active={active} label="Guide sections">
-            <FilterBox value={filter} onChange={setFilter} />
-          </Toc>
+        <JumpBar items={items} active={active} />
+        <div className="mt-2 grid gap-12 lg:grid-cols-[220px_minmax(0,1fr)]">
+          <Toc
+            items={items}
+            active={active}
+            label="Guide sections"
+            footer={
+              <>
+                <div className="vb-toc-side" aria-live="polite">
+                  <b>Showing: {cur ? cur.short : "every bot"}</b>
+                  <span>
+                    {cur ? (
+                      <>
+                        Notes for the other bots are hidden.{" "}
+                        <a
+                          href="#which"
+                          className={linkCls}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            goTo("which");
+                          }}
+                        >
+                          Change
+                        </a>
+                      </>
+                    ) : (
+                      "Pick yours in step 1 and the guide hides what doesn't apply."
+                    )}
+                  </span>
+                </div>
+                <VbLink href="/vizbot/releases" className="vb-cta vb-cta-dark mt-3 w-full justify-between">
+                  Updates <Download className="text-[#FFD23F]" aria-hidden="true" />
+                </VbLink>
+                <p className="mx-2 mt-3.5 text-[13px] leading-normal text-gray-600">
+                  <b className="text-gray-900">Still stuck?</b> Text Kevin a photo of the screen.
+                </p>
+              </>
+            }
+          />
           <div className="min-w-0">
-            <FilterBanner filter={filter} setFilter={setFilter} name={filter === "all" ? "" : BOARD_BY_ID[filter].short} />
-            <Setup />
-            <Touch filter={filter} />
-            <WebPanel />
+            <Which filter={filter} setFilter={setFilter} still={still} />
+            <Power filter={filter} still={still} />
+            <Setup filter={filter} still={still} />
+            <Touch filter={filter} still={still} />
+            <WebPage />
+            <Sleep filter={filter} />
+            <Voice filter={filter} still={still} />
             <Update filter={filter} />
-            <BoardNotes filter={filter} setFilter={setFilter} />
+            <BoardNotes filter={filter} />
             <Help filter={filter} />
           </div>
         </div>
@@ -328,4 +545,3 @@ export default function VizBotGuide() {
     </>
   );
 }
-

@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>vizBot: one robot face, five bodies · comp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600;700&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<script src="art.js"></script>
+<script src="../vizmac-fleet/art.js"></script>
+<!--
+vizBot /vizbot redesign: "One face, five bodies".
+Comp only. Copy: copy.md (same folder). Spec: spec.md.
+
+The face is the product and the drawing is the system: one face function
+(art.js) draws the new eyes into every body, so a mood picked anywhere lands
+on all five bots at once. Real photos and real screens carry the proof.
+
+?mood=awake|listen|talk|party|sleep opens the family on a mood.
+?still=1 stops the blinks for renders.
+Orange dashed TBC tags are comp-only: owner decisions or media to shoot.
+-->
+<style>
+/* ================================================================ 1. hero + the family (one stage) */
+.hero { padding: 24px 14px 16px; }
+@media (min-width: 768px) { .hero { padding: 40px 36px 30px; } }
+.hero-top { display: grid; gap: 22px; }
+@media (min-width: 960px) { .hero-top { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 40px; align-items: center; } }
+.hero h1 { margin-top: 12px; font-size: 42px; line-height: 1; }
+@media (min-width: 768px) { .hero h1 { font-size: 64px; } }
+.hero .lead { margin-top: 14px; font-size: 16.5px; max-width: 44ch; }
+@media (min-width: 768px) { .hero .lead { font-size: 18px; } }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.hero-cta .btn { flex: 1 1 160px; }
+@media (min-width: 600px) { .hero-cta .btn { flex: none; } }
+.hero-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; margin-top: 8px; }
+.hero-sub small { font: 500 12px/1.5 var(--mono); color: #aeb6c2; }
+.hero .hstats { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 18px; padding: 12px 0 0; border-top: 1px solid rgba(255,255,255,.1); font: 500 12.5px var(--mono); color: #aeb6c2; }
+.hstats span { white-space: nowrap; }
+.hstats b { font: 400 16px var(--display); color: #fff; }
+.nw { white-space: nowrap; }
+@media (max-width: 599px) { .nw.wide { display: none; } }
+.hero-vid { position: relative; }
+.hero-vid .ph { border: 1.5px solid rgba(255,255,255,.14); }
+.vctl { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(10,10,10,.62); color: #fff; font: 600 12.5px var(--body); }
+.vctl svg { width: 14px; height: 14px; }
+
+.fam { margin-top: 30px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.1); scroll-margin-top: 132px; }
+@media (min-width: 768px) { .fam { margin-top: 40px; padding-top: 34px; } }
+.fam-hd { display: grid; gap: 14px; grid-template-columns: minmax(0,1fr); }
+@media (min-width: 960px) { .fam-hd { grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 28px; } }
+.fam-hd .lead { margin-top: 8px; }
+.moods { display: flex; flex-direction: column; gap: 8px; }
+.moods > span { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #aeb6c2; }
+.mtabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px 2px; }
+.mtabs::-webkit-scrollbar { display: none; }
+@media (max-width: 959px) { .mtabs { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 40px; } }
+@media (min-width: 960px) { .mtabs { margin: 0; padding: 0; } }
+.mtabs button { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px 0 11px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: #e5e7eb; font-size: 14.5px; font-weight: 600; }
+.mtabs button .vb-glyph { width: 18px; height: 15px; }
+.mtabs button[aria-pressed="true"] { background: var(--acc); color: var(--ink); border-color: var(--acc); }
+.mstatus { margin-top: 12px; min-height: 22px; font-size: 14px; line-height: 1.5; color: #cfd5de; }
+.mstatus b { color: #fff; }
+
+.family { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.family > li.wide { grid-column: 1 / -1; }
+@media (min-width: 1000px) { .family { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; } .family > li.wide { grid-column: auto; } }
+.bcard { --c: var(--acc); position: relative; height: 100%; display: flex; flex-direction: column; border-radius: 18px; padding: 12px 12px 4px; background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.02)); border: 1.5px solid rgba(255,255,255,.12); transition: border-color .18s, transform .18s cubic-bezier(.2,.8,.2,1); }
+.bcard:hover { border-color: var(--c); }
+.bcard .n { font: 600 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+.bcard .art { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 150px; margin: 8px 0 12px; }
+.bcard .art > svg { height: 100%; width: auto; max-width: 100%; transition: opacity .2s; }
+.bcard .art.short > svg { height: 82%; }
+.bcard .na { position: absolute; top: 2px; right: 0; display: none; height: 24px; align-items: center; padding: 0 8px; border-radius: 999px; background: rgba(10,10,10,.82); border: 1px solid rgba(255,255,255,.25); font: 600 10.5px var(--mono); letter-spacing: .04em; color: #e5e7eb; z-index: 2; }
+.bcard.off .art > svg { opacity: .42; }
+.bcard.off .na { display: inline-flex; }
+.bcard h3 { font-size: 20px; line-height: 1.05; }
+.bcard .hw { margin-top: 4px; font: 500 11px/1.4 var(--mono); color: #aeb6c2; }
+.bcard p { margin-top: 8px; font-size: 13.5px; line-height: 1.45; color: #cfd5de; }
+.bcard .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+.bcard .tag { height: auto; min-height: 22px; padding: 3px 7px; white-space: normal; line-height: 1.3; }
+.bcard .go { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; font-weight: 700; color: var(--c); text-decoration: none; }
+.bcard .go:hover { text-decoration: underline; text-underline-offset: 3px; }
+.bcard .go svg { width: 15px; height: 15px; }
+.bcard.b169 { --c: var(--b-169); } .bcard.b13 { --c: var(--b-13); } .bcard.bs3 { --c: var(--b-s3); } .bcard.bsc { --c: var(--b-sc); } .bcard.bmini { --c: var(--b-mini); }
+/* phones: vizMini takes the last row, drawing beside the words */
+.bcard.row { display: grid; grid-template-columns: 40% minmax(0,1fr); grid-template-areas: "n n" "art txt"; column-gap: 14px; }
+.bcard.row .n { grid-area: n; }
+.bcard.row .art { grid-area: art; height: 150px; align-self: center; }
+.bcard.row .txt { grid-area: txt; align-self: center; }
+.bcard .txt { display: flex; flex-direction: column; flex: 1; }
+@media (min-width: 1000px) {
+  .bcard { padding: 16px 14px 6px; border-radius: 20px; }
+  .bcard .art { height: 178px; }
+  .bcard.row { display: flex; flex-direction: column; }
+  .bcard.row .art { height: 178px; }
+  .bcard h3 { font-size: 21px; }
+}
+.oneoff { margin-top: 10px; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; border: 1.5px dashed rgba(255,255,255,.2); color: #cfd5de; font-size: 13.5px; line-height: 1.45; text-decoration: none; }
+.oneoff img { width: 46px; height: 62px; object-fit: cover; border-radius: 8px; flex: none; }
+.oneoff b { color: #fff; }
+.oneoff .arr { margin-left: auto; width: 18px; height: 18px; flex: none; color: var(--acc); }
+@media (min-width: 768px) { .oneoff { padding: 10px 18px; font-size: 14.5px; } }
+
+/* ================================================================ jump bar */
+.jump { position: sticky; top: 64px; z-index: 20; margin: 16px -8px 0; padding: 8px; background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-block: 1px solid var(--line); }
+.jump ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.jump ol::-webkit-scrollbar { display: none; }
+.jump a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 13px 0 6px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 13.5px; font-weight: 600; color: var(--g7); text-decoration: none; white-space: nowrap; }
+.jump a i { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #d1d5db; font-style: normal; color: var(--g6); }
+.jump a i .vb-glyph { width: 16px; height: 13px; }
+.jump a[aria-current="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.jump a[aria-current="true"] i { background: var(--acc); border-color: var(--acc); color: var(--ink); }
+@media (min-width: 768px) { .jump { margin: 20px -16px 0; padding: 8px 16px; } }
+
+/* ================================================================ 2. the face */
+.faceboard { border-radius: 18px; background: var(--stage); padding: 18px 14px 14px; display: grid; gap: 16px; justify-items: center; }
+@media (min-width: 600px) { .faceboard { grid-template-columns: auto minmax(0,1fr); align-items: center; padding: 22px; } }
+.faceboard .bez { width: 168px; padding: 7px; border-radius: 34px; background: #050506; border: 2px solid #2a2d33; box-shadow: 0 0 0 4px var(--b-169), 0 0 0 6.5px var(--ink); margin: 6px; }
+@media (min-width: 768px) { .faceboard .bez { width: 196px; } }
+.faceboard .bez .vb-face { border-radius: 27px; }
+.xp { width: 100%; }
+.xp > span { display: block; margin-bottom: 8px; font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #aeb6c2; }
+.xgrid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.xgrid button { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 72px; padding: 8px 4px 6px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: #e5e7eb; font-size: 13px; font-weight: 600; }
+.xgrid button .vb-face { width: 44px; border-radius: 6px; }
+.xgrid button[aria-pressed="true"] { border-color: var(--acc); background: rgba(255,210,63,.12); color: #fff; }
+.xp small { display: block; margin-top: 10px; font-size: 12.5px; color: #aeb6c2; }
+@media (max-width: 899px) { .spread.txt-first > .media { order: 2; } }
+.eyes-ph { margin-top: 20px; }
+.eyes-ph img { aspect-ratio: 1600/646; object-fit: contain; background: #0e1014; }
+.eyes-ph figcaption { position: static; max-width: none; border-radius: 0; padding: 8px 12px; background: #0e1014; color: #cfd5de; }
+
+/* ================================================================ 3. party */
+.party { padding: 22px 14px 16px; }
+@media (min-width: 900px) { .party { padding: 40px 40px 34px; } }
+.party-grid { display: grid; gap: 22px; }
+@media (min-width: 900px) { .party-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: center; } }
+.party h3 { margin-top: 22px; font-size: 22px; }
+.party h3 + p { margin-top: 6px; font-size: 15.5px; line-height: 1.55; color: #cfd5de; max-width: 56ch; }
+.party .stats { margin-top: 16px; }
+.play-area { border-radius: 18px; border: 1.5px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); padding: 16px 14px 14px; }
+.play-dev { display: flex; justify-content: center; align-items: flex-end; height: 260px; }
+.play-dev svg { height: 100%; width: auto; }
+@media (min-width: 900px) { .play-dev { height: 320px; } }
+.ctrls { margin-top: 14px; display: grid; gap: 10px; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 6px 0 14px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #fff; font-size: 15px; font-weight: 700; width: 100%; }
+.switch i { position: relative; width: 52px; height: 32px; border-radius: 999px; background: #3a3f48; flex: none; transition: background .2s; }
+.switch i::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.switch[aria-checked="true"] i { background: var(--acc); }
+.switch[aria-checked="true"] i::after { transform: translateX(20px); background: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips > span { font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #aeb6c2; margin-right: 4px; }
+.chips button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #e5e7eb; font-size: 13.5px; font-weight: 600; }
+.chips button[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #fff; }
+@media (max-width: 599px) { .chips#spk { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); } .chips#spk > span { grid-column: 1 / -1; } .chips#spk button { padding: 0 6px; } }
+.chips button:disabled { opacity: .4; cursor: not-allowed; }
+.act { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.3); background: transparent; color: #fff; font-size: 14px; font-weight: 700; }
+.act:disabled { opacity: .4; cursor: not-allowed; }
+.pstrip { margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+@media (min-width: 700px) { .pstrip { grid-template-columns: repeat(5, minmax(0,1fr)); } }
+.pstrip .shot img { aspect-ratio: 480/560; object-fit: cover; }
+.pstrip .shot.land img { aspect-ratio: 480/560; object-fit: cover; }
+.pstrip .slot { min-height: 100%; aspect-ratio: auto; padding: 12px; font-size: 12.5px; }
+@media (max-width: 699px) { .pstrip .slot { grid-column: 1 / -1; } }
+
+/* ================================================================ 4. voice */
+.vmedia { display: grid; gap: 10px; }
+.vstrip { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.vstrip .shot img { aspect-ratio: 4/3; border-color: var(--line); }
+.vbody .stats { margin-top: 16px; }
+.vbody .cta { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 18px; }
+
+/* ================================================================ 5. sleep */
+.nightst { background: var(--night); padding: 22px 14px 16px; }
+@media (min-width: 900px) { .nightst { padding: 40px 40px 34px; } }
+.nightst::before { background-image: radial-gradient(rgba(199,210,254,.18) 1px, transparent 1.3px); background-size: 22px 22px; }
+.sleep-grid { display: grid; gap: 22px; }
+.sleep-slot { padding: 12px; }
+@media (min-width: 900px) { .sleep-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px 44px; align-items: start; } .sleep-grid > .bed { grid-column: 2; grid-row: 1 / span 2; } .sleep-slot { grid-column: 1; grid-row: 2; } }
+.bed { border-radius: 18px; border: 1.5px solid rgba(199,210,254,.18); background: rgba(255,255,255,.03); padding: 14px 12px 14px; transition: background .4s; }
+.bed.day { background: rgba(255,210,63,.07); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(255,255,255,.07); }
+.seg button { min-height: 44px; border-radius: 10px; border: 0; background: transparent; color: #cfd5de; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.seg button span { font: 500 12px var(--mono); color: inherit; opacity: .8; }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.bed-row { display: grid; grid-template-columns: 1fr 1.08fr .9fr; gap: 6px; align-items: end; height: 190px; margin: 18px 4px 6px; }
+@media (min-width: 600px) { .bed-row { height: 230px; gap: 14px; } }
+.bed-row > div { height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.bed-row svg { height: 100%; width: auto; max-width: 100%; }
+.bed-row > div:nth-child(1) svg { height: 92%; } .bed-row > div:nth-child(3) svg { height: 80%; }
+.bed-names { display: grid; grid-template-columns: 1fr 1.08fr .9fr; gap: 6px; text-align: center; font: 600 11px var(--mono); color: #aeb6c2; }
+.wake { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wake button { position: relative; overflow: hidden; min-height: 52px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.3); background: rgba(255,255,255,.04); color: #fff; font-size: 14.5px; font-weight: 700; }
+.wake button small { display: block; font: 500 11px var(--mono); color: #aeb6c2; font-weight: 500; }
+.wake button .fill { position: absolute; inset: 0; background: rgba(255,210,63,.25); transform: scaleX(0); transform-origin: left; }
+.wake button.holding .fill { transition: transform 1s linear; transform: scaleX(1); }
+.wake button:disabled { opacity: .4; cursor: not-allowed; }
+.bstatus { margin-top: 12px; min-height: 44px; font-size: 14px; line-height: 1.5; color: #cfd5de; }
+.bstatus b { color: #fff; }
+
+/* ================================================================ 6. pendant */
+.pmedia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.pmedia .span2 { grid-column: 1 / -1; }
+.ptile { aspect-ratio: 4/3; border-radius: 16px; background: var(--stage); display: flex; align-items: flex-end; justify-content: center; padding: 10px 0 8px; position: relative; overflow: hidden; }
+.ptile svg { height: 100%; width: auto; }
+
+/* ================================================================ 7. how it fits */
+.hub { border: 1px solid var(--line); border-radius: 16px; background: #fff; overflow: hidden; }
+.hub-svg { display: none; }
+@media (min-width: 900px) {
+  .hub-svg { display: block; padding: 18px 24px 4px; background: radial-gradient(circle at 50% 44%, var(--acc-tint), transparent 40%), radial-gradient(#e5e7eb 1px, transparent 1.2px) 0 0 / 16px 16px; }
+  .hub-svg svg { display: block; width: 100%; height: auto; }
+}
+.hub-tree { list-style: none; margin: 0; padding: 16px 14px 8px; }
+.hub-tree .root { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.hub-tree .root .art { width: 74px; flex: none; }
+.hub-tree .root b { font: 400 21px var(--display); }
+.hub-tree .root span span { display: block; font-size: 13.5px; color: var(--g6); margin-top: 2px; }
+.hub-tree li.br { position: relative; display: grid; grid-template-columns: 36px 78px minmax(0,1fr); align-items: center; gap: 10px; padding: 9px 0; }
+.hub-tree li.br::before { content: ""; position: absolute; left: 36px; top: -9px; bottom: 50%; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); width: 18px; border-bottom-left-radius: 8px; }
+.hub-tree li.br:not(:last-child)::after { content: ""; position: absolute; left: 36px; top: 50%; bottom: -9px; border-left: 2px solid var(--ink); }
+.hub-tree li.br .art { grid-column: 2; display: flex; justify-content: center; align-items: flex-end; height: 56px; gap: 3px; }
+.hub-tree li.br .art svg { height: 100%; width: auto; max-width: 100%; min-width: 0; flex: 0 1 auto; }
+.hub-tree li.br .art.two svg { max-width: 48%; height: auto; }
+.hub-tree li.br .art.wide svg { width: 100%; height: auto; }
+.hub-tree li.br .t { grid-column: 3; }
+.hub-tree li.br b { display: block; font-size: 15px; }
+.hub-tree li.br small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.4; color: var(--g6); }
+.hub-tree li.br .via { display: inline-block; margin-top: 4px; font: 600 11px var(--mono); color: var(--acc-ink); background: var(--acc-tint); border: 1px solid var(--acc-line); border-radius: 5px; padding: 2px 6px; }
+@media (min-width: 900px) { .hub-tree { display: none; } }
+.facts { display: grid; gap: 10px; padding: 12px 14px 14px; border-top: 1px solid var(--line); background: var(--wash); }
+@media (min-width: 768px) { .facts { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; padding: 18px 24px 22px; } }
+.fact { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.fact .k { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: #fff; font: 700 12px var(--mono); }
+.fact h3 { font-size: 17px; line-height: 1.15; margin-top: 4px; }
+.fact p { font-size: 14.5px; line-height: 1.5; color: var(--g7); }
+.vband { margin-top: 14px; padding: 18px 14px 14px; display: grid; gap: 16px; }
+@media (min-width: 900px) { .vband { padding: 30px 36px; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 36px; align-items: center; } }
+.vband h3 { margin-top: 6px; font-size: 24px; line-height: 1.1; }
+@media (min-width: 768px) { .vband h3 { font-size: 30px; } }
+.vband .lead { margin-top: 8px; }
+.vband .ph { border: 1.5px solid rgba(255,255,255,.14); }
+
+/* ================================================================ 8. latest + go deeper */
+.latest { display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 16px; border: 1.5px solid var(--ink); background: var(--acc); }
+@media (min-width: 768px) { .latest { flex-direction: row; align-items: center; justify-content: space-between; padding: 22px 28px; } }
+.latest .eb { font: 600 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #3b2a00; }
+.latest b { display: block; margin-top: 6px; font: 400 24px/1.1 var(--display); }
+.latest p { margin-top: 6px; font-size: 15px; line-height: 1.5; color: #3b2a00; max-width: 62ch; }
+.latest .btn { flex: none; }
+</style>
+</head>
+<body>
+<header class="site-hd"><div class="in">
+  <div class="logo"><span class="skull"><img src="img/skull-white.svg" alt="" /></span>kpow</div>
+  <span class="burger" aria-hidden="true"><i></i></span>
+</div></header>
+
+<main class="site-main bg-pattern"><div class="site-card"><div class="vizbot">
+
+  <!-- ============================================== sub-nav (VizBotShell) -->
+  <div class="subnav">
+    <div class="row">
+      <a class="brand" href="#"><svg viewBox="0 -0.5 24 24.5" aria-hidden="true"><g fill="#7DB51F" stroke="#0A0A0A" stroke-width="1.2" stroke-linejoin="round"><path d="M10.2 3.6L12 0.5l1.8 3.1z"/><path d="M17.1 4.6l3.2-.6-1.1 3.1z"/><path d="M6.9 4.6L3.7 4l1.1 3.1z"/></g><path d="M4 20.5V11a8 8 0 0 1 16 0v9.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#A4D932" stroke="#0A0A0A" stroke-width="1.5"/><rect x="7" y="9" width="10" height="10" rx="2.6" fill="#0A0A0A"/><circle cx="10" cy="13.2" r="1.5" fill="#fff"/><circle cx="14" cy="13.2" r="1.5" fill="#fff"/><path d="M10.6 16.2h2.8" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg><b>vizBot</b></a>
+      <nav class="tabs" aria-label="vizBot">
+        <a class="wide-only" href="#" aria-current="page">overview</a>
+        <a href="comp-guide.html">guide</a>
+        <a href="comp-voice.html">voice</a>
+        <a href="#">touch</a>
+        <a href="#">web</a>
+        <a href="#">updates</a>
+      </nav>
+      <a class="chip-fw" href="#latest"><i></i>v3.13.1 · latest</a>
+    </div>
+  </div>
+
+  <!-- ============================================== 1. hero + the family -->
+  <section class="stage dk hero" id="top" aria-labelledby="h1">
+    <div class="glow" style="width:440px;height:340px;left:-140px;top:-80px;background:#FFD23F;opacity:.16"></div>
+    <div class="glow" style="width:420px;height:320px;right:-120px;top:60px;background:#7646e8;opacity:.36"></div>
+    <div class="glow" style="width:520px;height:260px;left:20%;bottom:-160px;background:#3DDC84;opacity:.12"></div>
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow dk"><span class="nw">tiny robots ·</span> <span class="nw wide">open-source firmware ·</span> <span class="nw">v3.13.1</span></p>
+        <h1 id="h1">Hi. I'm vizBot.</h1>
+        <p class="lead">A little robot face with moods. He lives on a desk, around your neck, in a hologram cube, and on a robot head that turns, listens and talks back.</p>
+        <div class="hero-cta">
+          <a class="btn btn-acc" href="#family"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Meet the family</a>
+          <a class="btn btn-ghost-dk" href="comp-guide.html">Got one? Start here</a>
+        </div>
+        <div class="hero-sub">
+          <a class="link-dk" href="#">How it got built →</a>
+          <small><span class="nw">MIT licensed</span> <span class="nw">(the StackChan build is GPL-3.0) ·</span> <span class="nw">source on GitHub</span></small>
+        </div>
+        <p class="hstats" aria-label="In numbers"><span><b>25</b> faces</span><span><b>3</b> personalities</span><span><b>16</b> scenes</span><span><b>23</b> palettes</span><span><b>5</b> bodies</span></p>
+      </div>
+      <div class="hero-vid">
+        <figure class="ph r169">
+          <video id="hvid" src="img/bots-matrix-hero.mp4" poster="img/bots-matrix-hero.jpg" muted loop playsinline aria-label="Two vizBots in clear glowing cases make faces while a long LED sign between them shows pixel sprites."></video>
+          <figcaption>two vizBots and the WLED sign they share</figcaption>
+        </figure>
+        <button class="vctl" id="vctl" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg><span>Play</span></button>
+      </div>
+    </div>
+
+    <!-- the family: one face, five bodies -->
+    <div class="fam" id="family" aria-labelledby="h-family">
+      <div class="fam-hd">
+        <div>
+          <p class="eyebrow dk">the family</p>
+          <h2 class="h-sec" id="h-family" style="margin-top:6px">One face, five bodies.</h2>
+          <p class="lead">What changes is the screen, the sensors and what's bolted on.</p>
+        </div>
+        <div class="moods">
+          <span id="ml">Try a mood on all five</span>
+          <div class="mtabs" role="group" aria-labelledby="ml" id="mtabs"></div>
+        </div>
+      </div>
+      <p class="mstatus" id="mstatus" aria-live="polite"></p>
+      <ul class="family" id="family-cards"></ul>
+      <a class="oneoff" href="#"><img src="img/glizzy-vizzy-dichroic.jpg" alt="" /><span><b>And one-offs.</b> Glizzy Vizzy is a vizMini whose face draws on transparent glass, with 37 lights behind it.</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============================================== jump bar -->
+  <nav class="jump" aria-label="On this page"><ol id="jump"></ol></nav>
+
+  <!-- ============================================== 2. the face -->
+  <section class="sec" id="face" aria-labelledby="h-face">
+    <div class="spread txt-first">
+      <div class="media">
+        <div class="faceboard dk">
+          <div class="bez"><div id="bigface"></div></div>
+          <div class="xp">
+            <span id="xl">Pick a face</span>
+            <div class="xgrid" role="group" aria-labelledby="xl" id="xgrid"></div>
+            <small>Six of the 25. Left alone he blinks and looks around.</small>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">the face · new eyes since Oct 25</p>
+        <h2 id="h-face">25 faces, drawn live</h2>
+        <p class="lead">Every face is drawn from shapes, not pictures. So the same face runs on a color touch screen and on a one-color OLED.</p>
+        <ul class="bl">
+          <li><b>Real eyelids.</b> Upper and lower lids, so he can squint, droop, glare or go soft.</li>
+          <li><b>Hearts and spirals.</b> His pupils turn to hearts when he's smitten and spirals when he's dizzy.</li>
+          <li><b>Three personalities:</b> Chill, Hyper and Grumpy. Each has its own favourite faces and sayings, and picks the scenes he cycles.</li>
+          <li><b>Never quite still.</b> Left alone he blinks, glances around and mutters in speech bubbles. Poke him and he reacts.</li>
+        </ul>
+        <p class="note"><span class="k">how</span><span>The new eyes were tuned in an eye lab, old renderer beside new model, one slider at a time.</span></p>
+      </div>
+    </div>
+    <figure class="ph eyes-ph"><img src="img/eyes-before-after.jpg" alt="Six faces drawn twice: the old eyes on top, the new eyes with lids below." /><figcaption>top: the old eyes · bottom: the new ones</figcaption></figure>
+  </section>
+
+  <!-- ============================================== 3. light shows + party -->
+  <section class="sec stage dk party" id="party" aria-labelledby="h-party">
+    <div class="glow" style="width:380px;height:320px;right:-80px;top:-90px;background:#ff5a2a;opacity:.26"></div>
+    <div class="glow" style="width:360px;height:260px;left:-90px;bottom:-110px;background:#7646e8;opacity:.34"></div>
+    <div class="party-grid">
+      <div>
+        <p class="eyebrow dk">behind the face</p>
+        <h2 class="h-sec" id="h-party" style="margin-top:6px">Light shows, then a party</h2>
+        <p class="lead" style="margin-top:10px">Behind his face run 16 animated scenes in 23 palettes, with a kaleidoscope on top. On a CoreS3 or StackChan they move to the music in the room.</p>
+        <h3>Party mode</h3>
+        <p>The show gets the whole screen. He shrinks into a ferrofluid blob in a corner that reaches in with tentacles and grows magnet-style spikes.</p>
+        <ul class="bl">
+          <li><b>Tap the show</b> and a tentacle reaches for your finger. <b>Tap him</b> and he slingshots to another corner.</li>
+          <li><b>Shake him</b> and he splashes.</li>
+          <li><b>Spike patterns stack:</b> a crown, a ring, a wave, petals, sometimes two at once.</li>
+          <li><b>On StackChan he still talks.</b> He perks up to listen, swirls while he thinks and swells as he speaks.</li>
+        </ul>
+        <div class="stats"><span class="stat"><b>16</b>scenes</span><span class="stat"><b>23</b>palettes</span><span class="stat"><b>5</b>kaleidoscope folds</span><span class="stat"><b>~30</b>fps on the 1.69</span></div>
+      </div>
+      <div class="play-area">
+        <div class="play-dev" id="pdev"></div>
+        <div class="ctrls">
+          <button class="switch" id="psw" type="button" role="switch" aria-checked="true">Party mode<i aria-hidden="true"></i></button>
+          <div class="chips" role="group" aria-labelledby="sl" id="spk"><span id="sl">Spikes</span></div>
+          <button class="act" id="ptap" type="button">Tap the show</button>
+        </div>
+      </div>
+    </div>
+    <div class="pstrip">
+      <figure class="shot"><img src="img/scr/party2-crown.jpg" alt="Party mode on a 1.69: a black blob with a crown of spikes in a red light show" /><figcaption>1.69 · crown</figcaption></figure>
+      <figure class="shot"><img src="img/scr/party2-feeler.jpg" alt="The blob reaching out with a tentacle" /><figcaption>1.69 · tentacle</figcaption></figure>
+      <figure class="shot"><img src="img/scr/party2-stack.jpg" alt="Two spike patterns stacked on the blob" /><figcaption>1.69 · two patterns</figcaption></figure>
+      <figure class="shot land"><img src="img/scr/party2-stackchan-stack.jpg" alt="Party mode on StackChan: the blob reaching across a warm light show" /><figcaption>StackChan</figcaption></figure>
+      <div class="slot"><b>Party clip</b>10 to 15 s of party mode on a real 1.69 or StackChan. <code>party-clip</code><span class="tbc dk">media to shoot</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================== 4. he talks back -->
+  <section class="sec" id="voice" aria-labelledby="h-voice">
+    <div class="spread flip">
+      <div class="media vmedia">
+        <figure class="ph r169"><img src="img/mac-speaker-reply.jpg" alt="StackChan on his base says, in a speech bubble, that he's talking through the Mac now." /><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><figcaption>StackChan answering through the Mac · 16 s</figcaption></figure>
+        <div class="vstrip">
+          <figure class="shot"><img src="img/scr/voice-listen.jpg" alt="His screen while he listens: Listening..." /><figcaption>listening</figcaption></figure>
+          <figure class="shot"><img src="img/scr/code-reading.jpg" alt="An ink drop over scrolling code while he reads his own code" /><figcaption>reading his code</figcaption></figure>
+          <figure class="shot"><img src="img/scr/code-found-it.jpg" alt="The ink drop, eyes wide: he found the answer" /><figcaption>found it</figcaption></figure>
+        </div>
+      </div>
+      <div class="vbody">
+        <p class="eyebrow"><span class="bchip" style="margin-right:8px;vertical-align:middle" id="g-sc"></span>StackChan + a Mac</p>
+        <h2 id="h-voice">He talks back</h2>
+        <p class="lead">Tap the front of StackChan's head and ask anything. A small app on a Mac on the same Wi&#8209;Fi hears you, thinks with Claude and answers in his own voice, mouth moving.</p>
+        <ul class="bl">
+          <li><b>He sees.</b> Ask "what am I holding?" and he takes a photo with the camera in his head.</li>
+          <li><b>He notices you.</b> Walk in after a quiet spell and he says hello.</li>
+          <li><b>He remembers</b> what you tell him, and runs routines like "every weekday at 8:30, good morning with the weather."</li>
+          <li><b>He runs the room:</b> WLED lights, and Spotify, with the album cover on his screen for each new song.</li>
+          <li><b>He explains himself.</b> Ask how he blinks and he reads his own code, as a big ink drop cracking jokes until he finds it.</li>
+        </ul>
+        <div class="stats"><span class="stat"><b>~2</b>s to his first word</span><span class="stat">your voice stays on the Mac</span><span class="stat">pick his voice</span><span class="stat">louder through the Mac's speaker</span></div>
+        <p class="note"><span class="k">in the lab</span><span>He also wakes to "Hey vizBot", trained on his own mic. It's still on the bench, so other StackChans get a tap.</span></p>
+        <div class="cta"><a class="btn btn-dark" href="comp-voice.html">Set up voice <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== 5. bedtime -->
+  <section class="sec stage dk nightst" id="sleep" aria-labelledby="h-sleep">
+    <div class="glow" style="width:360px;height:300px;right:-60px;top:-100px;background:#6366f1;opacity:.3"></div>
+    <div class="sleep-grid">
+      <div>
+        <p class="eyebrow dk"><span class="nw">new in 3.13 ·</span> <span class="nw">1.69, StackChan, vizMini</span></p>
+        <h2 class="h-sec" id="h-sleep" style="margin-top:6px">He goes to bed at 11</h2>
+        <p class="lead" style="margin-top:10px">From 23:00 to 08:00 his eyes shut and he goes quiet. Hold him to wake him: a quick tap only gets a sleepy peek.</p>
+        <ul class="bl">
+          <li><b>Bedtime waits</b> if you're playing with him.</li>
+          <li><b>StackChan rests deep:</b> head parked, servos off, lights dark, not listening.</li>
+          <li><b>Woken at night,</b> he nods off again after 10 quiet minutes.</li>
+          <li><b>Your hours:</b> set bedtime and wake-up on his web page.</li>
+        </ul>
+      </div>
+      <div class="bed" id="bed">
+        <div class="seg" role="group" aria-label="Time of day">
+          <button type="button" data-t="day" aria-pressed="false">Day <span>14:00</span></button>
+          <button type="button" data-t="night" aria-pressed="true">Night <span>23:00</span></button>
+        </div>
+        <div class="bed-row" id="bedrow"></div>
+        <div class="bed-names" aria-hidden="true"><span>the 1.69</span><span>StackChan</span><span>vizMini</span></div>
+        <div class="wake">
+          <button type="button" id="btap">Tap him<small>a sleepy peek</small></button>
+          <button type="button" id="bhold"><span class="fill" aria-hidden="true"></span><span style="position:relative">Hold to wake<small>press and hold 1 s</small></span></button>
+        </div>
+        <p class="bstatus" id="bstatus" aria-live="polite"></p>
+      </div>
+      <div class="slot sleep-slot"><b>Photo slot</b>A 1.69 asleep (eyes shut, Zzz, dimmed) beside a StackChan with his head parked. <code>sleep-face</code><span class="tbc dk">media to shoot</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================== 6. the pendant -->
+  <section class="sec" id="pendant" aria-labelledby="h-pendant">
+    <div class="spread">
+      <div class="media pmedia">
+        <figure class="ph r169 span2"><img src="img/pendant-striped-case.jpg" alt="The 1.69 pendant held in a hand: his face, the low power pill and the six-tile dock" /><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><figcaption>in hand · low power · clip</figcaption></figure>
+        <figure class="ph r43"><img src="img/lcd169-matrix-5x5.jpg" alt="A clear dome glowing pink from the LED panel inside" style="object-position:50% 48%" /><figcaption>the glow inside</figcaption></figure>
+        <div class="ptile" id="ptile"></div>
+      </div>
+      <div>
+        <p class="eyebrow"><span class="bchip" style="margin-right:8px;vertical-align:middle" id="g-pd"></span>the 1.69, out and about</p>
+        <h2 id="h-pendant">Wear him</h2>
+        <p class="lead">The 1.69 runs on a battery and hangs on a lanyard. In low power mode Wi&#8209;Fi stays off, and he ran about 12 hours with the Kaleido HD background.</p>
+        <ul class="bl">
+          <li><b>Shake him</b> for a reaction: dizzy, a fortune or a new palette.</li>
+          <li><b>Starts in about a second</b> in low power.</li>
+          <li><b>Battery bars,</b> and he switches off before the cell runs flat.</li>
+          <li><b>A glow inside:</b> a 5×5 LED panel copies the screen's colours.</li>
+        </ul>
+        <p class="more"><a class="link" href="comp-guide.html#boards">The 1.69 in the guide →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== 7. how it fits together -->
+  <section class="sec" id="together" aria-labelledby="h-together">
+    <div class="sec-hd">
+      <p class="eyebrow">optional extras</p>
+      <h2 class="h-sec" id="h-together" style="margin-top:6px">How it fits together</h2>
+      <p class="lead">Each bot works on his own. Everything else is optional, and he finds it on your Wi&#8209;Fi.</p>
+    </div>
+    <div class="hub">
+      <div class="hub-svg" id="hub-svg"></div>
+      <ul class="hub-tree" id="hub-tree"></ul>
+      <div class="facts">
+        <article class="fact"><span class="k">1</span><h3>One face engine</h3><p>vizMini uses the face files unchanged, so a new face lands on every bot.</p></article>
+        <article class="fact"><span class="k">2</span><h3>Bots with manners</h3><p>Two bots near one sign agree over ESP&#8209;NOW who speaks first.</p></article>
+        <article class="fact"><span class="k">3</span><h3>Rebuilt for calm</h3><p>StackChan's parts each got one owner, and a 17-check suite passes from a cold boot.</p></article>
+      </div>
+    </div>
+    <div class="stage dk vband">
+      <div class="glow" style="width:340px;height:260px;left:-90px;bottom:-120px;background:#7646e8;opacity:.4"></div>
+      <div>
+        <p class="eyebrow dk">see it run</p>
+        <h3>Taking turns on the sign</h3>
+        <p class="lead">A desk of vizBots. Their words scroll across the one sign, one bot at a time.<span class="tbc dk">copy: content pass</span></p>
+      </div>
+      <figure class="ph r169"><img src="img/vizbot-fleet.jpg" alt="A desk of vizBots; their words scroll across the shared LED sign in turn" /><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><figcaption>fleet-wled-sign · 16 s · home page's copy</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============================================== 8. latest + go deeper -->
+  <section class="sec" id="latest" aria-labelledby="h-latest">
+    <div class="latest">
+      <div>
+        <p class="eb">latest · v3.13.1 · Dec 12</p>
+        <b id="h-latest">Real Names</b>
+        <p>Every bot now gets its own name.</p>
+      </div>
+      <a class="btn btn-dark" href="#">Release notes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="sec" style="margin-top:40px" aria-label="Go deeper">
+    <p class="kicker">go deeper</p>
+    <div class="more-links">
+      <a href="comp-guide.html"><span class="ic" id="ml-g"></span><span><b>Got a vizBot?</b><span>Turn him on, get him on Wi&#8209;Fi, and fix what's off.</span></span></a>
+      <a href="comp-voice.html"><span class="ic" id="ml-v"></span><span><b>Talk to StackChan</b><span>What you need on the Mac, how to talk to him, and what he can do.</span></span></a>
+      <a href="#"><span class="ic" id="ml-u"></span><span><b>Updates</b><span>The newest firmware for every bot, and how to put it on.</span></span></a>
+      <a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12l-8.5 8.5a2.1 2.1 0 0 1-3-3L12 9M17.6 15L22 10.6M20.9 11.7l-1.3-1.3a2.4 2.4 0 0 1-.7-1.7V7.3l-2.3-2.3A6 6 0 0 0 12.4 3H9l.9.8A6.2 6.2 0 0 1 12 8.4V10l2 2h1.2a2.4 2.4 0 0 1 1.7.7l1.3 1.3"/></svg></span><span><b>Build log</b><span>63 entries since January, from an LED matrix to a talking head.</span></span></a>
+    </div>
+  </section>
+
+</div></div></main>
+<footer class="site-ft">kpow.xyz · footer as the site</footer>
+
+<script>
+const Q = new URLSearchParams(location.search);
+const STILL = !!Q.get("still");
+const RM = STILL || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const A = (o) => Object.assign({ label: "" }, STILL ? { anim: false } : {}, o);
+const ARROW_D = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>`;
+const ARROW_R = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+
+/* ---------------------------------------------------------------- hero video: never autoplays under reduced motion; always has a pause */
+const vid = document.getElementById("hvid"), vctl = document.getElementById("vctl");
+function setVid(play) {
+  if (play) vid.play().catch(() => {}); else vid.pause();
+  vctl.setAttribute("aria-pressed", String(play));
+  vctl.innerHTML = play ? `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Pause</span>` : `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg><span>Play</span>`;
+}
+vctl.addEventListener("click", () => setVid(vid.paused));
+setVid(!RM);
+
+/* ---------------------------------------------------------------- the family (port: content/vizbot.ts FAMILY) */
+// can: which moods each body really does (copy.md §3.2-3.6). party on vizMini = ferro mode.
+const FAMILY = [
+  { id: "lcd169", cls: "b169", n: "01 · desk", name: "The 1.69", hw: "Waveshare ESP32-S3-Touch-LCD-1.69",
+    line: "A small touch screen. He sits on the desk in a dino case, or hangs on a lanyard as a pendant.", tags: ["touch", "battery", "buzzer + inside glow"],
+    go: ["More", "#pendant", "down"], can: ["awake", "party", "sleep"], draw: (o) => VB.lcd169(A({ plates: true, ...o })) },
+  { id: "lcd13", cls: "b13", n: "02 · glass", name: "The 1.3 hologram", hw: "Waveshare ESP32-S3-LCD-1.3",
+    line: "A square screen over a beamsplitter cube, so his face floats in the glass.", tags: ["no touch", "hologram", "battery"],
+    go: ["Guide", "comp-guide.html#boards"], can: ["awake", "party"], draw: (o) => VB.lcd13(A({ scene: "lime", ...o })) },
+  { id: "cores3", cls: "bs3", n: "03 · cube", name: "CoreS3", hw: "M5Stack CoreS3", short: true,
+    line: "The M5Stack cube. Its mics make the scenes move to music in the room.", tags: ["touch", "speaker + mics", "music-reactive"],
+    go: ["Guide", "comp-guide.html#boards"], can: ["awake", "party"], draw: (o) => VB.cores3(A({ scene: "ocean", ...o })) },
+  { id: "stackchan", cls: "bsc", n: "04 · robot", name: "StackChan", hw: "CoreS3 on the StackChan base",
+    line: "A CoreS3 on a robot base. His head turns, nods and listens. With a Mac nearby, he talks.", tags: ["moving head", "camera", "voice"],
+    go: ["More", "#voice", "down"], can: ["awake", "listen", "talk", "party", "sleep"], draw: (o) => VB.stackchan(A(o)) },
+  { id: "mini", cls: "bmini", n: "05 · pocket", name: "vizMini", hw: "ESP32-C3 · 128×64 OLED", row: true, short: true,
+    line: "A pocket yeti with a one-color face and lights glowing through his see-through body.", tags: ["ESP32-C3", "128×64 OLED", "12 lights"],
+    go: ["Build log", "#"], tbc: "mini guide: Q1", can: ["awake", "party", "sleep"], draw: (o) => VB.mini(A(o)) },
+];
+const MOODS = [
+  { id: "awake", name: "Awake", g: "face" },
+  { id: "listen", name: "Listening", g: "voice" },
+  { id: "talk", name: "Talking", g: "voice" },
+  { id: "party", name: "Party", g: "party" },
+  { id: "sleep", name: "Asleep", g: "sleep" },
+];
+const NA = { listen: "no voice", talk: "no voice", sleep: "no bedtime" };
+const STATUS = {
+  awake: "<b>Awake</b> on all five: blinking, glancing, muttering in speech bubbles.",
+  listen: "<b>Listening</b> is StackChan's: tap the front of his head. The others have no voice.",
+  talk: "<b>Talking</b> takes a StackChan and a Mac on the same Wi&#8209;Fi.",
+  party: "<b>Party</b> on all five. On vizMini it's ferro mode: the screen turns white and he becomes a black drop.",
+  sleep: "<b>Asleep</b> from 23:00 on the 1.69, StackChan and vizMini. The 1.3 and CoreS3 have no bedtime.",
+};
+const moodOpts = (m, d) => {
+  if (!d.can.includes(m)) return { mood: "idle" };
+  if (m === "awake") return { mood: "idle" };
+  if (m === "listen") return { mood: "listen", tilt: -5 };
+  if (m === "talk") return { mood: "talk", say: "Hi! I'm vizBot!" };
+  if (m === "party") return { mood: "party", spikes: "crown", tentacle: -25 };
+  if (m === "sleep") return { mood: "sleep", tilt: 9 };
+};
+function renderFamily(m) {
+  document.querySelectorAll("#mtabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === m)));
+  document.getElementById("mstatus").innerHTML = STATUS[m];
+  document.getElementById("family-cards").innerHTML = FAMILY.map((d) => {
+    const off = !d.can.includes(m);
+    const [gt, gh, gd] = d.go;
+    return `<li${d.row ? ' class="wide"' : ""}><article class="bcard ${d.cls}${d.row ? " row" : ""}${off ? " off" : ""}" aria-labelledby="fc-${d.id}">
+      <span class="n">${d.n}</span>
+      <span class="art${d.short ? " short" : ""}"><span class="na">${NA[m] || ""}</span>${d.draw(moodOpts(m, d))}</span>
+      <span class="txt">
+        <h3 id="fc-${d.id}">${d.name}</h3>
+        <span class="hw">${d.hw}</span>
+        <p>${d.line}</p>
+        <span class="tags">${d.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</span>
+        ${d.tbc ? `<span class="tbc dk" style="margin:10px 0 0;align-self:flex-start">${d.tbc}</span>` : ""}
+        <a class="go" href="${gh}">${gt} ${gd ? ARROW_D : ARROW_R}</a>
+      </span>
+    </article></li>`;
+  }).join("");
+}
+document.getElementById("mtabs").innerHTML = MOODS.map((m) => `<button type="button" data-id="${m.id}" aria-pressed="false">${VB.glyph(m.g)}${m.name}</button>`).join("");
+document.querySelectorAll("#mtabs button").forEach((b) => b.addEventListener("click", () => renderFamily(b.dataset.id)));
+renderFamily(Q.get("mood") || "awake");
+
+/* ---------------------------------------------------------------- jump bar */
+const JUMP = [["family", "Family", "family"], ["face", "Face", "face"], ["party", "Party", "party"], ["voice", "Voice", "voice"], ["sleep", "Bedtime", "sleep"], ["pendant", "Pendant", "pendant"], ["together", "How it fits", "hub"]];
+document.getElementById("jump").innerHTML = JUMP.map(([id, t, g], i) => `<li><a href="#${id}"${i === 0 ? ' aria-current="true"' : ""}><i>${VB.glyph(g)}</i>${t}</a></li>`).join("");
+
+/* ---------------------------------------------------------------- the face picker */
+const EXPRS = [["happy", "Happy"], ["wink", "Winking"], ["love", "Love"], ["shocked", "Shocked"], ["sad", "Sad"], ["dizzy", "Dizzy"]];
+function showFace(x) {
+  document.getElementById("bigface").innerHTML = VB.face(A({ expr: x, scene: "lime", w: 240, h: 280, label: `vizBot's face: ${EXPRS.find((e) => e[0] === x)[1].toLowerCase()}` }));
+  document.querySelectorAll("#xgrid button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.x === x)));
+}
+document.getElementById("xgrid").innerHTML = EXPRS.map(([x, t]) => `<button type="button" data-x="${x}" aria-pressed="false">${VB.face(A({ expr: x, scene: "black", w: 120, h: 100, anim: false }))}${t}</button>`).join("");
+document.querySelectorAll("#xgrid button").forEach((b) => b.addEventListener("click", () => showFace(b.dataset.x)));
+showFace("happy");
+
+/* ---------------------------------------------------------------- party */
+const P = { on: true, spikes: "crown", tentacle: null };
+const SPIKES = [["crown", "Crown"], ["ring", "Ring"], ["wave", "Wave"], ["petals", "Petals"]];
+function drawParty() {
+  const o = P.on ? { mood: "party", spikes: P.spikes, tentacle: P.tentacle, scene: "fire" } : { mood: "idle", scene: "fire" };
+  document.getElementById("pdev").innerHTML = VB.lcd169(A({ case: "clear", glow: P.on ? "#ff7a2e" : "#ffb02e", label: P.on ? `The 1.69 in party mode: the light show fills the screen, a black blob with ${P.spikes} spikes in the corner` : "The 1.69 with his face over the light show", ...o }));
+  const sw = document.getElementById("psw");
+  sw.setAttribute("aria-checked", String(P.on));
+  document.querySelectorAll("#spk button").forEach((b) => { b.setAttribute("aria-pressed", String(b.dataset.s === P.spikes)); b.disabled = !P.on; });
+  document.getElementById("ptap").disabled = !P.on;
+}
+document.getElementById("spk").insertAdjacentHTML("beforeend", SPIKES.map(([s, t]) => `<button type="button" data-s="${s}" aria-pressed="false">${t}</button>`).join(""));
+document.querySelectorAll("#spk button").forEach((b) => b.addEventListener("click", () => { P.spikes = b.dataset.s; drawParty(); }));
+document.getElementById("psw").addEventListener("click", () => { P.on = !P.on; P.tentacle = null; drawParty(); });
+document.getElementById("ptap").addEventListener("click", () => { P.tentacle = -40 + Math.round(Math.random() * 50); drawParty(); setTimeout(() => { P.tentacle = null; drawParty(); }, RM ? 2400 : 1400); });
+drawParty();
+
+/* ---------------------------------------------------------------- bedtime */
+const B = { t: "night", state: "asleep" };
+let peekT;
+function drawBed() {
+  const asleep = B.t === "night" && B.state === "asleep";
+  const peek = B.t === "night" && B.state === "peek";
+  const mood = asleep ? { mood: "sleep", tilt: 9 } : peek ? { mood: "idle", expr: "peek", scene: "night", tilt: 6 } : { mood: "idle" };
+  const miniMood = asleep ? { mood: "sleep" } : peek ? { mood: "idle", expr: "peek" } : { mood: "idle" };
+  document.getElementById("bedrow").innerHTML = `<div>${VB.lcd169(A({ plates: true, ...mood }))}</div><div>${VB.stackchan(A({ ...mood, leds: asleep ? "off" : undefined }))}</div><div>${VB.mini(A({ ...miniMood, lights: asleep ? "#3a3d5c" : undefined }))}</div>`;
+  document.getElementById("bed").classList.toggle("day", B.t === "day");
+  document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === B.t)));
+  document.getElementById("btap").disabled = !asleep;
+  document.getElementById("bhold").disabled = !(asleep || peek);
+  document.getElementById("bstatus").innerHTML = B.t === "day" ? "<b>14:00.</b> Awake and up to something." :
+    asleep ? "<b>23:00.</b> Eyes shut, a Zzz, no chirps. StackChan's head is parked and his lights are off." :
+    peek ? "<b>A sleepy peek.</b> One eye, then back to sleep. Hold to really wake him." :
+    "<b>Awake.</b> If nobody plays with him he nods off again after 10 quiet minutes.";
+}
+document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => { B.t = b.dataset.t; B.state = "asleep"; drawBed(); }));
+document.getElementById("btap").addEventListener("click", () => { clearTimeout(peekT); B.state = "peek"; drawBed(); peekT = setTimeout(() => { if (B.state === "peek") { B.state = "asleep"; drawBed(); } }, 1800); });
+(function hold() {
+  const btn = document.getElementById("bhold");
+  let t;
+  const start = (e) => { if (btn.disabled) return; if (e.type === "keydown" && e.key !== " " && e.key !== "Enter") return; if (e.repeat) return; e.preventDefault(); btn.classList.add("holding"); t = setTimeout(() => { clearTimeout(peekT); B.state = "awake"; btn.classList.remove("holding"); drawBed(); }, 1000); };
+  const stop = () => { clearTimeout(t); btn.classList.remove("holding"); };
+  btn.addEventListener("pointerdown", start); btn.addEventListener("keydown", start);
+  ["pointerup", "pointerleave", "keyup", "blur"].forEach((ev) => btn.addEventListener(ev, stop));
+})();
+drawBed();
+
+/* ---------------------------------------------------------------- how it fits: hub (desktop svg) + tree (phones) */
+(function hub() {
+  const place = (svg, x, y, w, h) => svg.replace(/<svg class="(vb|vm)-dev"/, `<svg class="$1-dev" x="${x}" y="${y}" width="${w}" height="${h}"`);
+  const pill = (x, y, t, dark) => { const w = t.replace(/&#8209;/g, "-").length * 7.3 + 22; return `<g><rect x="${x - w / 2}" y="${y - 13}" width="${w}" height="26" rx="13" fill="${dark ? "#0a0a0a" : "#fff"}" stroke="#0a0a0a" stroke-width="1.5"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-family="Roboto Mono, monospace" font-weight="600" font-size="12" fill="${dark ? "#fff" : "#0a0a0a"}">${t}</text></g>`; };
+  const label = (x, y, t, sub, anchor = "middle") => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Slackey, sans-serif" font-size="17" fill="#0a0a0a">${t}</text>` + (sub ? sub.map((s, i) => `<text x="${x}" y="${y + 19 + i * 16}" text-anchor="${anchor}" font-family="Roboto, sans-serif" font-size="13" fill="#4b5563">${s}</text>`).join("") : "");
+  const svg = `<svg viewBox="0 0 1060 470" role="img" aria-label="vizBot in the middle. On his left: your phone or laptop opens his own web page over Wi&#8209;Fi, and other vizBots talk to him over ESP&#8209;NOW. Below: the WLED sign, which shows his words and the weather. On his right: a Mac running vizbrain for voice, and VizCloud, Kevin's server for faces, sayings and updates.">
+    <path d="M238 108C330 108 380 150 452 170" fill="none" stroke="#0a0a0a" stroke-width="3" stroke-dasharray="9 7"/>
+    <path d="M238 330C330 330 380 280 452 262" fill="none" stroke="#0a0a0a" stroke-width="3" stroke-dasharray="9 7"/>
+    <path d="M530 318V372" stroke="#0a0a0a" stroke-width="3"/>
+    <path d="M608 170C680 150 730 108 812 108" fill="none" stroke="#0a0a0a" stroke-width="3" stroke-dasharray="9 7"/>
+    <path d="M608 262C680 280 730 330 812 330" fill="none" stroke="#0a0a0a" stroke-width="3" stroke-dasharray="9 7"/>
+    ${place(VB.lcd169({ case: "clear", glow: "#FFD23F", label: "", anim: false }), 452, 70, 156, 196)}
+    ${place(VB.phone({ label: "" }), 150, 40, 60, 108)}
+    ${place(VB.lcd169({ plates: true, label: "", anim: false, scene: "ocean" }), 120, 252, 64, 82)}
+    ${place(VB.mini({ label: "", anim: false }), 186, 268, 58, 68)}
+    ${place(VB.sign({ label: "" }), 440, 372, 180, 64)}
+    ${place(VM.mac({ label: "" }), 812, 46, 160, 110)}
+    ${place(VB.cloud({ label: "" }), 834, 284, 118, 80)}
+    <text x="530" y="300" text-anchor="middle" font-family="Slackey, sans-serif" font-size="22" fill="#0a0a0a">vizBot</text>
+    ${label(130, 172, "Your phone or laptop", ["his own web page, no app"])}
+    ${label(160, 366, "Other vizBots", ["they take turns on a shared sign"])}
+    ${label(530, 456, "", null)}
+    <text x="424" y="396" text-anchor="end" font-family="Slackey, sans-serif" font-size="17" fill="#0a0a0a">WLED sign</text>
+    <text x="424" y="415" text-anchor="end" font-family="Roboto, sans-serif" font-size="13" fill="#4b5563">his words and the weather,</text>
+    <text x="424" y="431" text-anchor="end" font-family="Roboto, sans-serif" font-size="13" fill="#4b5563">drawn pixel by pixel</text>
+    ${label(892, 182, "A Mac · StackChan", ["vizbrain: listening, Claude,", "his voice, Spotify"])}
+    ${label(892, 390, "VizCloud", ["Kevin's server: faces, sayings and", "updates for the bots he gives away"])}
+    ${pill(340, 126, "Wi&#8209;Fi")}${pill(340, 316, "ESP&#8209;NOW", true)}${pill(530, 346, "Wi&#8209;Fi")}${pill(714, 126, "Wi&#8209;Fi")}${pill(714, 316, "internet")}
+  </svg>`;
+  document.getElementById("hub-svg").innerHTML = svg;
+  const tree = [
+    ["Your phone or laptop", "his own web page, no app", "Wi&#8209;Fi", VB.phone({ label: "" }), false],
+    ["Other vizBots", "ESP&#8209;NOW: they take turns on a shared sign", "ESP&#8209;NOW", VB.lcd169({ plates: true, label: "", anim: false, scene: "ocean" }) + VB.mini({ label: "", anim: false }), false],
+    ["WLED sign", "his words and the weather, drawn pixel by pixel", "Wi&#8209;Fi", VB.sign({ label: "" }), true],
+    ["A Mac (StackChan)", "vizbrain: listening, Claude, his voice, Spotify", "Wi&#8209;Fi", VM.mac({ label: "" }), true],
+    ["VizCloud", "Kevin's server: faces, sayings and updates for the bots he gives away", "internet", VB.cloud({ label: "" }), true],
+  ];
+  document.getElementById("hub-tree").innerHTML = `<li class="root"><span class="art">${VB.lcd169({ case: "clear", glow: "#FFD23F", label: "", anim: false })}</span><span><b>vizBot</b><span>works on his own. The rest is optional.</span></span></li>` +
+    tree.map(([t, s, via, art, wide]) => `<li class="br"><span class="art${wide ? " wide" : art.split("<svg").length > 2 ? " two" : ""}">${art}</span><span class="t"><b>${t}</b><small>${s}</small><span class="via">${via}</span></span></li>`).join("");
+})();
+
+/* ---------------------------------------------------------------- small marks */
+document.getElementById("g-sc").innerHTML = VB.glyph("stackchan") + "StackChan";
+document.getElementById("g-pd").innerHTML = VB.glyph("pendant") + "the 1.69";
+document.getElementById("ptile").innerHTML = VB.lcd169(A({ case: "pendant", glow: "#B967FF", scene: "lime", label: "Drawing: the 1.69 pendant in its black bumper on a lanyard" }));
+document.getElementById("ml-g").innerHTML = VB.glyph("lcd169");
+document.getElementById("ml-v").innerHTML = VB.glyph("voice");
+document.getElementById("ml-u").innerHTML = VB.glyph("up");
+</script>
+</body>
+</html>

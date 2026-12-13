@@ -315,3 +315,545 @@
 :is(.vizbot, .vizmac, .labz, .tinyradar, .tinyfun) .md table { border-collapse: collapse; width: 100%; font-size: .92em; }
 :is(.vizbot, .vizmac, .labz, .tinyradar, .tinyfun) .md th { text-align: left; padding: 7px 11px; background: var(--vb-tint); border-bottom: 1px solid var(--vb-tint-border); }
 :is(.vizbot, .vizmac, .labz, .tinyradar, .tinyfun) .md td { padding: 7px 11px; border-top: 1px solid #E5E7EB; vertical-align: top; }
+
+/* ======================================================================
+   The redesign (Dec 2026): docs/comps/vizbot-section/ (spec.md, kit.css,
+   comp*.html). Everything below is .vizbot only and prefixed vb-.
+   ====================================================================== */
+.vizbot {
+  --vb-night: #0A0F2A;
+  --vb-moon: #C7D2FE;
+  --vb-g9: #111827; --vb-g7: #374151; --vb-g6: #4B5563; --vb-line: #E5E7EB; --vb-wash: #F9FAFB;
+  /* body colours: eyebrows, card borders and links on the dark stage only */
+  --vb-169: #B5E853; --vb-13: #B9A2FF; --vb-s3: #D7DBE0; --vb-sc: #7CC8FF; --vb-mini: #F5A8E0;
+}
+.vizbot h1, .vizbot h2, .vizbot h3 { text-wrap: balance; }
+.vizbot .vb-dk :focus-visible { outline: 2px solid var(--vb-yellow); outline-offset: 2px; }
+.vizbot .vb-dk b.text-gray-900 { color: #fff; }
+.vizbot a.text-blue-600 { color: var(--vb-yellow-ink); font-weight: 600; text-decoration-color: #E7C97A; text-underline-offset: 3px; }
+.vizbot a.text-blue-600:hover { color: var(--vb-yellow-ink); text-decoration-color: var(--vb-yellow-ink); }
+.vizbot .vb-dk a.text-blue-600 { color: var(--vb-yellow); text-decoration-color: rgba(255,210,63,.5); }
+.vizbot .vb-nw { white-space: nowrap; }
+
+/* ---------- drawings (BotArt.tsx) ---------- */
+.vizbot .vb-dev { display: block; width: 100%; height: auto; overflow: visible; --ring: var(--vb-ink); }
+.vizbot .vb-dk .vb-dev { --ring: var(--vb-yellow); }
+.vizbot .vb-dev .ring { fill: none; stroke: transparent; stroke-width: 3; }
+.vizbot .vb-dev .part.hl .ring { stroke: var(--ring); stroke-dasharray: 5 4; animation: vb-ring 1.6s linear infinite; }
+@keyframes vb-ring { to { stroke-dashoffset: -18; } }
+.vizbot .vb-face { display: block; width: 100%; height: auto; }
+.vizbot .vb-glyph { width: 20px; height: 16px; flex: none; }
+.vizbot .vb-blink { animation: vb-blink 5.2s infinite; }
+@keyframes vb-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.08); } }
+.vizbot .vb-talk { animation: vb-talk .42s ease-in-out infinite alternate; }
+@keyframes vb-talk { from { transform: scaleY(.25); } to { transform: scaleY(1.15); } }
+.vizbot .vb-perk { animation: vb-perk 1.8s ease-in-out infinite; }
+@keyframes vb-perk { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px) scale(1.02); } }
+.vizbot .vb-zzz { animation: vb-zzz 2.6s ease-in-out infinite; }
+@keyframes vb-zzz { 0%, 100% { transform: translateY(0); opacity: .9; } 50% { transform: translateY(-3px); opacity: .5; } }
+.vizbot .vb-blob { animation: vb-wob 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 80%; }
+@keyframes vb-wob { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.04, .96); } }
+.vizbot .vb-head { transition: transform .5s cubic-bezier(.3,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) {
+  .vizbot .vb-blink, .vizbot .vb-talk, .vizbot .vb-perk, .vizbot .vb-zzz, .vizbot .vb-blob,
+  .vizbot .vb-dev .part.hl .ring { animation: none !important; }
+  .vizbot .vb-head, .vizbot .vb-bcard, .vizbot .vb-bcard .art > svg, .vizbot .vb-switch i, .vizbot .vb-switch i::after,
+  .vizbot .vb-bed, .vizbot .vb-bed .wake button.holding .fill { transition: none !important; }
+}
+
+/* ---------- type + atoms ---------- */
+.vizbot .vb-eyebrow { font: 500 11.5px/1.35 var(--vb-mono); letter-spacing: .13em; text-transform: uppercase; color: var(--vb-yellow-ink); }
+.vizbot .vb-dk .vb-eyebrow { color: var(--vb-yellow); }
+.vizbot .vb-h-sec { font-size: 26px; line-height: 1.1; }
+@media (min-width: 768px) { .vizbot .vb-h-sec { font-size: 34px; } }
+.vizbot .vb-lead { font-size: 16px; line-height: 1.55; color: var(--vb-g7); max-width: 60ch; text-wrap: pretty; }
+.vizbot .vb-dk .vb-lead { color: #CFD5DE; }
+.vizbot .vb-sec { margin-top: 48px; scroll-margin-top: 132px; }
+@media (min-width: 768px) { .vizbot .vb-sec { margin-top: 72px; } }
+.vizbot .vb-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 10px; font: 700 15px Roboto, system-ui, sans-serif; text-decoration: none; border: 1.5px solid var(--vb-ink); white-space: nowrap; }
+.vizbot .vb-cta svg { width: 17px; height: 17px; flex: none; }
+.vizbot .vb-cta-acc { background: var(--vb-yellow); color: var(--vb-ink); box-shadow: 3px 3px 0 var(--vb-ink); }
+.vizbot .vb-cta-acc:hover { background: var(--vb-accent-hi); }
+.vizbot .vb-cta-acc:active { transform: translate(3px,3px); box-shadow: none; }
+.vizbot .vb-dk .vb-cta-acc { box-shadow: 3px 3px 0 #000; border-color: #000; }
+.vizbot .vb-cta-ghost { color: #fff; border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.06); }
+.vizbot .vb-cta-ghost:hover { border-color: #fff; }
+.vizbot .vb-cta-dark { background: var(--vb-ink); color: #fff; }
+.vizbot .vb-cta-dark:hover { background: #262626; }
+.vizbot .vb-cta-out { background: #fff; color: var(--vb-ink); border-color: #D1D5DB; }
+.vizbot .vb-cta-out:hover { background: var(--vb-wash); }
+.vizbot .vb-link-dk { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--vb-yellow); font-weight: 600; font-size: 15px; text-decoration: none; }
+.vizbot .vb-link-dk:hover { text-decoration: underline; text-underline-offset: 3px; }
+.vizbot .vb-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; font-size: 15px; color: var(--vb-yellow-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #E7C97A; }
+.vizbot .vb-link:hover { text-decoration-color: var(--vb-yellow-ink); }
+.vizbot .vb-link svg { width: 16px; height: 16px; flex: none; }
+.vizbot .vb-bchip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 8px; border-radius: 999px; border: 1.5px solid var(--vb-ink); background: #fff; font: 600 12px var(--vb-mono); letter-spacing: 0; text-transform: none; white-space: nowrap; color: var(--vb-ink); vertical-align: middle; }
+.vizbot .vb-tag { display: inline-flex; align-items: center; min-height: 22px; padding: 3px 7px; border-radius: 6px; font: 500 11px/1.3 var(--vb-mono); background: #F3F4F6; color: var(--vb-g6); }
+.vizbot .vb-dk .vb-tag { background: rgba(255,255,255,.08); color: #C3CAD5; }
+.vizbot .vb-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.vizbot .vb-stat { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border-radius: 8px; background: #F3F4F6; font: 500 12px var(--vb-mono); color: var(--vb-g7); }
+.vizbot .vb-stat b { font: 400 15px "Slackey", cursive; color: var(--vb-ink); }
+.vizbot .vb-dk .vb-stat { background: rgba(255,255,255,.07); color: #CFD5DE; }
+.vizbot .vb-dk .vb-stat b { color: #fff; }
+.vizbot .vb-bl { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.vizbot .vb-bl li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.5; color: var(--vb-g7); }
+.vizbot .vb-bl li::before { content: ""; position: absolute; left: 3px; top: .55em; width: 9px; height: 9px; border-radius: 3px; background: var(--vb-yellow); box-shadow: 0 0 0 1.5px var(--vb-ink); }
+.vizbot .vb-dk .vb-bl li { color: #CFD5DE; }
+.vizbot .vb-dk .vb-bl li::before { box-shadow: none; }
+.vizbot .vb-note { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--vb-tint); border: 1px solid var(--vb-tint-border); font-size: 14px; line-height: 1.5; color: var(--vb-g7); }
+.vizbot .vb-note .k { flex: none; font: 600 10.5px/1.9 var(--vb-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--vb-yellow-ink); }
+.vizbot .vb-kicker { font: 500 11.5px var(--vb-mono); letter-spacing: .13em; text-transform: uppercase; color: var(--vb-g6); }
+
+/* ---------- the dark stage ---------- */
+.vizbot .vb-stage { position: relative; isolation: isolate; overflow: hidden; overflow: clip; background: var(--vb-stage); color: #fff; border-radius: 20px; }
+.vizbot .vb-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 14px 14px; }
+.vizbot .vb-glow { position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); pointer-events: none; }
+
+/* ---------- media ---------- */
+.vizbot .vb-ph { position: relative; margin: 0; border-radius: 16px; overflow: hidden; background: var(--vb-stage); }
+.vizbot .vb-ph img, .vizbot .vb-ph video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vizbot .vb-ph figcaption { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); padding: 4px 8px; border-radius: 6px; background: rgba(10,10,10,.72); color: #fff; font: 500 11px/1.35 var(--vb-mono); pointer-events: none; }
+.vizbot .vb-ph.r169 { aspect-ratio: 16/9; } .vizbot .vb-ph.r43 { aspect-ratio: 4/3; }
+.vizbot .vb-play { position: absolute; inset: 0; display: grid; place-items: center; background: transparent; border: 0; cursor: pointer; }
+.vizbot .vb-play > span { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: rgba(10,10,10,.6); border: 2px solid #fff; color: #fff; }
+.vizbot .vb-play:hover > span { background: rgba(10,10,10,.8); }
+.vizbot .vb-play:focus-visible > span { outline: 3px solid var(--vb-yellow); outline-offset: 2px; }
+.vizbot .vb-shotfig { margin: 0; }
+.vizbot .vb-shotfig img { display: block; width: 100%; border-radius: 10px; image-rendering: pixelated; border: 1.5px solid rgba(255,255,255,.14); background: #000; }
+.vizbot .vb-shotfig figcaption { margin-top: 6px; font: 500 11px/1.35 var(--vb-mono); color: var(--vb-g6); }
+.vizbot .vb-dk .vb-shotfig figcaption { color: #AEB6C2; }
+.vizbot .vb-slot-img { display: block; width: 100%; border-radius: 12px; object-fit: cover; }
+/* FPO: a photo, clip or screen still to come (SLOTS in content/vizbot.ts). Dev builds only. */
+.vizbot .vb-fpo { display: grid; place-items: center; padding: 16px; text-align: center; border: 2px dashed #E7C97A; border-radius: 14px; background: repeating-linear-gradient(135deg, var(--vb-tint) 0 12px, #FFFBE0 12px 24px); color: var(--vb-yellow-ink); font-size: 13.5px; line-height: 1.45; }
+.vizbot .vb-fpo b { display: block; margin-bottom: 4px; font: 700 12px var(--vb-mono); letter-spacing: .12em; text-transform: uppercase; color: #9A3412; }
+.vizbot .vb-fpo span { display: block; max-width: 40ch; color: var(--vb-g7); }
+.vizbot .vb-fpo code { display: block; margin-top: 6px; font: 600 11.5px var(--vb-mono); overflow-wrap: anywhere; }
+.vizbot .vb-fpo.dk, .vizbot .vb-dk .vb-fpo { background: repeating-linear-gradient(135deg, rgba(255,210,63,.07) 0 12px, rgba(255,210,63,.02) 12px 24px); border-color: rgba(255,210,63,.45); color: #FDE68A; }
+.vizbot .vb-fpo.dk b, .vizbot .vb-dk .vb-fpo b { color: #FDBA74; }
+.vizbot .vb-fpo.dk span, .vizbot .vb-dk .vb-fpo span { color: #E5E7EB; }
+
+/* ---------- spreads ---------- */
+.vizbot .vb-spread { display: grid; gap: 20px; }
+@media (min-width: 900px) {
+  .vizbot .vb-spread { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .vizbot .vb-spread.flip > .media { order: 2; }
+}
+@media (max-width: 899px) { .vizbot .vb-spread.txt-first > .media { order: 2; } }
+.vizbot .vb-spread h2 { margin-top: 8px; font-size: 28px; line-height: 1.06; }
+@media (min-width: 768px) { .vizbot .vb-spread h2 { font-size: 38px; } }
+.vizbot .vb-spread .vb-lead { margin-top: 10px; }
+
+/* ---------- overview: hero + family ---------- */
+.vizbot .vb-hero { padding: 24px 14px 16px; scroll-margin-top: 132px; }
+@media (min-width: 768px) { .vizbot .vb-hero { padding: 40px 36px 30px; } }
+.vizbot .vb-hero-top { display: grid; gap: 22px; }
+@media (min-width: 960px) { .vizbot .vb-hero-top { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 40px; align-items: center; } }
+.vizbot .vb-hero h1 { margin-top: 12px; font-size: 42px; line-height: 1; }
+@media (min-width: 768px) { .vizbot .vb-hero h1 { font-size: 64px; } }
+.vizbot .vb-hero .vb-lead { margin-top: 14px; font-size: 16.5px; max-width: 44ch; }
+@media (min-width: 768px) { .vizbot .vb-hero .vb-lead { font-size: 18px; } }
+.vizbot .vb-hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.vizbot .vb-hero-cta .vb-cta { flex: 1 1 160px; }
+@media (min-width: 600px) { .vizbot .vb-hero-cta .vb-cta { flex: none; } }
+.vizbot .vb-hero-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; margin-top: 8px; }
+.vizbot .vb-hero-sub small { font: 500 12px/1.5 var(--vb-mono); color: #AEB6C2; }
+.vizbot .vb-hero-sub small a { color: #E5E7EB; text-decoration: underline; text-underline-offset: 3px; }
+.vizbot .vb-hstats { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.1); font: 500 12.5px var(--vb-mono); color: #AEB6C2; }
+.vizbot .vb-hstats span { white-space: nowrap; }
+.vizbot .vb-hstats b { font: 400 16px "Slackey", cursive; color: #fff; }
+@media (max-width: 599px) { .vizbot .vb-nw.wide { display: none; } }
+.vizbot .vb-hero-vid { position: relative; }
+.vizbot .vb-hero-vid .vb-ph { border: 1.5px solid rgba(255,255,255,.14); }
+.vizbot .vb-vctl { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(10,10,10,.62); color: #fff; font: 600 12.5px Roboto, system-ui, sans-serif; }
+
+.vizbot .vb-fam { margin-top: 30px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.1); scroll-margin-top: 132px; }
+@media (min-width: 768px) { .vizbot .vb-fam { margin-top: 40px; padding-top: 34px; } }
+.vizbot .vb-fam-hd { display: grid; gap: 14px; grid-template-columns: minmax(0,1fr); }
+@media (min-width: 960px) { .vizbot .vb-fam-hd { grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 28px; } }
+.vizbot .vb-fam-hd .vb-lead { margin-top: 8px; }
+.vizbot .vb-moods { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.vizbot .vb-moods > span { font: 500 11px var(--vb-mono); letter-spacing: .12em; text-transform: uppercase; color: #AEB6C2; }
+.vizbot .vb-mtabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 2px 14px; }
+.vizbot .vb-mtabs::-webkit-scrollbar { display: none; }
+@media (max-width: 959px) { .vizbot .vb-mtabs { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 40px; } }
+@media (min-width: 960px) { .vizbot .vb-mtabs { margin: 0; padding: 2px; } }
+.vizbot .vb-mtabs button { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px 0 11px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: #E5E7EB; font-size: 14.5px; font-weight: 600; }
+.vizbot .vb-mtabs button .vb-glyph { width: 18px; height: 15px; }
+.vizbot .vb-mtabs button[aria-pressed="true"] { background: var(--vb-yellow); color: var(--vb-ink); border-color: var(--vb-yellow); }
+.vizbot .vb-mstatus { margin-top: 12px; min-height: 44px; font-size: 14px; line-height: 1.5; color: #CFD5DE; }
+@media (min-width: 768px) { .vizbot .vb-mstatus { min-height: 22px; } }
+.vizbot .vb-mstatus b.text-gray-900 { color: #fff; }
+
+.vizbot .vb-family { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+@media (min-width: 1000px) { .vizbot .vb-family { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; } }
+.vizbot .vb-bcard { --c: var(--vb-yellow); position: relative; height: 100%; display: flex; flex-direction: column; border-radius: 18px; padding: 12px 12px 4px; background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.02)); border: 1.5px solid rgba(255,255,255,.12); transition: border-color .18s; }
+.vizbot .vb-bcard:hover { border-color: var(--c); }
+.vizbot .vb-bcard .n { font: 600 10.5px var(--vb-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+.vizbot .vb-bcard .art { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 150px; margin: 8px 0 12px; }
+.vizbot .vb-bcard .art > svg { height: 100%; width: auto; max-width: 100%; transition: opacity .2s; }
+.vizbot .vb-bcard .art.short > svg { height: 82%; }
+.vizbot .vb-bcard .na { position: absolute; top: 2px; right: 0; display: inline-flex; height: 24px; align-items: center; padding: 0 8px; border-radius: 999px; background: rgba(10,10,10,.82); border: 1px solid rgba(255,255,255,.25); font: 600 10.5px var(--vb-mono); letter-spacing: .04em; color: #E5E7EB; z-index: 2; }
+.vizbot .vb-bcard.off .art > svg { opacity: .42; }
+.vizbot .vb-bcard h3 { font-size: 20px; line-height: 1.05; }
+.vizbot .vb-bcard .hw { margin-top: 4px; font: 500 11px/1.4 var(--vb-mono); color: #AEB6C2; }
+.vizbot .vb-bcard p { margin-top: 8px; font-size: 13.5px; line-height: 1.45; color: #CFD5DE; }
+.vizbot .vb-bcard .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+.vizbot .vb-bcard .txt { display: flex; flex-direction: column; flex: 1; }
+.vizbot .vb-bcard .go { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; font-weight: 700; color: var(--c); text-decoration: none; }
+.vizbot .vb-bcard .go:hover { text-decoration: underline; text-underline-offset: 3px; }
+.vizbot .vb-bcard.b169 { --c: var(--vb-169); } .vizbot .vb-bcard.bs3 { --c: var(--vb-s3); } .vizbot .vb-bcard.bsc { --c: var(--vb-sc); } .vizbot .vb-bcard.bmini { --c: var(--vb-mini); }
+@media (min-width: 1000px) {
+  .vizbot .vb-bcard { padding: 16px 14px 6px; border-radius: 20px; }
+  .vizbot .vb-bcard .art { height: 178px; }
+  .vizbot .vb-bcard h3 { font-size: 21px; }
+}
+.vizbot .vb-oneoff { margin-top: 10px; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; border: 1.5px dashed rgba(255,255,255,.2); color: #CFD5DE; font-size: 13.5px; line-height: 1.45; text-decoration: none; }
+.vizbot .vb-oneoff:hover { border-color: rgba(255,255,255,.45); }
+.vizbot .vb-oneoff img { width: 46px; height: 62px; object-fit: cover; border-radius: 8px; flex: none; }
+.vizbot .vb-oneoff b { color: #fff; }
+.vizbot .vb-oneoff .arr { margin-left: auto; width: 18px; height: 18px; flex: none; color: var(--vb-yellow); }
+@media (min-width: 768px) { .vizbot .vb-oneoff { padding: 10px 18px; font-size: 14.5px; } }
+
+/* ---------- jump bar ---------- */
+.vizbot .vb-jump { position: sticky; top: 64px; z-index: 20; margin: 16px -8px 0; padding: 8px; background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-block: 1px solid var(--vb-line); }
+.vizbot .vb-jump ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.vizbot .vb-jump ol::-webkit-scrollbar { display: none; }
+.vizbot .vb-jump a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 13px 0 6px; border-radius: 999px; border: 1px solid var(--vb-line); background: #fff; font-size: 13.5px; font-weight: 600; color: var(--vb-g7); text-decoration: none; white-space: nowrap; }
+.vizbot .vb-jump a i { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #D1D5DB; font-style: normal; color: var(--vb-g6); }
+.vizbot .vb-jump a i .vb-glyph { width: 16px; height: 13px; }
+.vizbot .vb-jump a[aria-current="true"] { background: var(--vb-ink); color: #fff; border-color: var(--vb-ink); }
+.vizbot .vb-jump a[aria-current="true"] i { background: var(--vb-yellow); border-color: var(--vb-yellow); color: var(--vb-ink); }
+@media (min-width: 640px) { .vizbot .vb-jump { margin: 20px -16px 0; padding: 8px 16px; } }
+
+/* ---------- the face ---------- */
+.vizbot .vb-faceboard { border-radius: 18px; background: var(--vb-stage); padding: 18px 14px 14px; display: grid; gap: 16px; justify-items: center; color: #fff; }
+@media (min-width: 600px) { .vizbot .vb-faceboard { grid-template-columns: auto minmax(0,1fr); align-items: center; padding: 22px; } }
+.vizbot .vb-faceboard .bez { width: 168px; padding: 7px; border-radius: 34px; background: #050506; border: 2px solid #2A2D33; box-shadow: 0 0 0 4px var(--vb-169), 0 0 0 6.5px var(--vb-ink); margin: 6px; }
+@media (min-width: 768px) { .vizbot .vb-faceboard .bez { width: 196px; } }
+.vizbot .vb-faceboard .bez .vb-face { border-radius: 27px; }
+.vizbot .vb-faceboard .xp { width: 100%; }
+.vizbot .vb-faceboard .xp > span { display: block; margin-bottom: 8px; font: 500 11px var(--vb-mono); letter-spacing: .12em; text-transform: uppercase; color: #AEB6C2; }
+.vizbot .vb-faceboard .xgrid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.vizbot .vb-faceboard .xgrid button { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 72px; padding: 8px 4px 6px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: #E5E7EB; font-size: 13px; font-weight: 600; }
+.vizbot .vb-faceboard .xgrid button .vb-face { width: 44px; border-radius: 6px; }
+.vizbot .vb-faceboard .xgrid button[aria-pressed="true"] { border-color: var(--vb-yellow); background: rgba(255,210,63,.12); color: #fff; }
+.vizbot .vb-faceboard .xp small { display: block; margin-top: 10px; font-size: 12.5px; color: #AEB6C2; }
+.vizbot .vb-eyes-ph { margin-top: 20px; }
+.vizbot .vb-eyes-ph img { aspect-ratio: 1400/565; object-fit: contain; height: auto; }
+.vizbot .vb-eyes-ph figcaption { position: static; max-width: none; border-radius: 0; padding: 8px 12px; background: var(--vb-stage); color: #CFD5DE; }
+
+/* ---------- party ---------- */
+.vizbot .vb-party { padding: 22px 14px 16px; }
+@media (min-width: 900px) { .vizbot .vb-party { padding: 40px 40px 34px; } }
+.vizbot .vb-party-grid { display: grid; gap: 22px; }
+@media (min-width: 900px) { .vizbot .vb-party-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: center; } }
+.vizbot .vb-party h3 { margin-top: 22px; font-size: 22px; }
+.vizbot .vb-party h3 + p { margin-top: 6px; font-size: 15.5px; line-height: 1.55; color: #CFD5DE; max-width: 56ch; }
+.vizbot .vb-play-area { border-radius: 18px; border: 1.5px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); padding: 16px 14px 14px; }
+.vizbot .vb-play-dev { display: flex; justify-content: center; align-items: flex-end; height: 260px; }
+.vizbot .vb-play-dev svg { height: 100%; width: auto; }
+@media (min-width: 900px) { .vizbot .vb-play-dev { height: 320px; } }
+.vizbot .vb-ctrls { margin-top: 14px; display: grid; gap: 10px; }
+.vizbot .vb-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 6px 0 14px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #fff; font-size: 15px; font-weight: 700; width: 100%; }
+.vizbot .vb-switch i { position: relative; width: 52px; height: 32px; border-radius: 999px; background: #3A3F48; flex: none; transition: background .2s; }
+.vizbot .vb-switch i::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.vizbot .vb-switch[aria-checked="true"] i { background: var(--vb-yellow); }
+.vizbot .vb-switch[aria-checked="true"] i::after { transform: translateX(20px); background: var(--vb-ink); }
+.vizbot .vb-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.vizbot .vb-chips > span { font: 500 11px var(--vb-mono); letter-spacing: .1em; text-transform: uppercase; color: #AEB6C2; margin-right: 4px; }
+.vizbot .vb-chips button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #E5E7EB; font-size: 13.5px; font-weight: 600; }
+.vizbot .vb-chips button[aria-pressed="true"] { background: #fff; color: var(--vb-ink); border-color: #fff; }
+.vizbot .vb-chips button:disabled, .vizbot .vb-act:disabled { opacity: .4; cursor: not-allowed; }
+@media (max-width: 599px) { .vizbot .vb-spk { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); } .vizbot .vb-spk > span { grid-column: 1 / -1; } .vizbot .vb-spk button { padding: 0 6px; } }
+.vizbot .vb-act { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.3); background: transparent; color: #fff; font-size: 14px; font-weight: 700; }
+.vizbot .vb-pstrip { margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+@media (min-width: 700px) { .vizbot .vb-pstrip { grid-template-columns: repeat(5, minmax(0,1fr)); } }
+.vizbot .vb-pstrip .vb-shotfig img { aspect-ratio: 480/560; object-fit: cover; }
+.vizbot .vb-pstrip .vb-fpo { padding: 12px; font-size: 12.5px; }
+@media (max-width: 699px) { .vizbot .vb-pstrip .vb-fpo { grid-column: 1 / -1; aspect-ratio: auto !important; min-height: 140px; } }
+
+/* ---------- voice spread ---------- */
+.vizbot .vb-vmedia { display: grid; gap: 10px; }
+.vizbot .vb-vstrip { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.vizbot .vb-vstrip .vb-shotfig img { aspect-ratio: 4/3; border-color: var(--vb-line); }
+.vizbot .vb-vbody .vb-cta-row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 18px; }
+
+/* ---------- bedtime ---------- */
+.vizbot .vb-nightst { background: var(--vb-night); padding: 22px 14px 16px; }
+@media (min-width: 900px) { .vizbot .vb-nightst { padding: 40px 40px 34px; } }
+.vizbot .vb-nightst::before { background-image: radial-gradient(rgba(199,210,254,.18) 1px, transparent 1.3px); background-size: 22px 22px; }
+.vizbot .vb-sleep-grid { display: grid; gap: 22px; }
+@media (min-width: 900px) {
+  .vizbot .vb-sleep-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px 44px; align-items: start; }
+  .vizbot .vb-sleep-grid > .vb-bed { grid-column: 2; grid-row: 1 / span 2; }
+  .vizbot .vb-sleep-grid > .vb-fpo, .vizbot .vb-sleep-grid > .vb-slot-img { grid-column: 1; grid-row: 2; }
+}
+.vizbot .vb-bed { border-radius: 18px; border: 1.5px solid rgba(199,210,254,.18); background: rgba(255,255,255,.03); padding: 14px 12px; transition: background .4s; }
+.vizbot .vb-bed.day { background: rgba(255,210,63,.07); }
+.vizbot .vb-bed .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(255,255,255,.07); }
+.vizbot .vb-bed .seg button { min-height: 44px; border-radius: 10px; border: 0; background: transparent; color: #CFD5DE; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.vizbot .vb-bed .seg button span { font: 500 12px var(--vb-mono); opacity: .8; }
+.vizbot .vb-bed .seg button[aria-pressed="true"] { background: #fff; color: var(--vb-ink); }
+.vizbot .vb-bed .bed-row { display: grid; grid-template-columns: 1fr 1.08fr .9fr; gap: 6px; align-items: end; height: 190px; margin: 18px 4px 6px; }
+@media (min-width: 600px) { .vizbot .vb-bed .bed-row { height: 230px; gap: 14px; } }
+.vizbot .vb-bed .bed-row > div { height: 100%; display: flex; align-items: flex-end; justify-content: center; min-width: 0; }
+.vizbot .vb-bed .bed-row svg { height: 100%; width: auto; max-width: 100%; }
+.vizbot .vb-bed .bed-row > div:nth-child(1) svg { height: 92%; } .vizbot .vb-bed .bed-row > div:nth-child(3) svg { height: 80%; }
+.vizbot .vb-bed .bed-names { display: grid; grid-template-columns: 1fr 1.08fr .9fr; gap: 6px; text-align: center; font: 600 11px var(--vb-mono); color: #AEB6C2; }
+.vizbot .vb-bed .wake { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vizbot .vb-bed .wake button { position: relative; overflow: hidden; min-height: 52px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.3); background: rgba(255,255,255,.04); color: #fff; font-size: 14.5px; font-weight: 700; touch-action: none; user-select: none; -webkit-user-select: none; }
+.vizbot .vb-bed .wake button small { display: block; font: 500 11px var(--vb-mono); color: #AEB6C2; }
+.vizbot .vb-bed .wake button .fill { position: absolute; inset: 0; background: rgba(255,210,63,.25); transform: scaleX(0); transform-origin: left; }
+.vizbot .vb-bed .wake button.holding .fill { transition: transform 1s linear; transform: scaleX(1); }
+.vizbot .vb-bed .wake button:disabled { opacity: .4; cursor: not-allowed; }
+.vizbot .vb-bed .bstatus { margin-top: 12px; min-height: 44px; font-size: 14px; line-height: 1.5; color: #CFD5DE; }
+
+/* ---------- pendant ---------- */
+.vizbot .vb-pmedia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.vizbot .vb-pmedia .span2 { grid-column: 1 / -1; }
+.vizbot .vb-ptile { aspect-ratio: 4/3; border-radius: 16px; background: var(--vb-stage); display: flex; align-items: flex-end; justify-content: center; padding: 10px 0 8px; overflow: hidden; }
+.vizbot .vb-ptile svg { height: 100%; width: auto; }
+
+/* ---------- how it fits ---------- */
+.vizbot .vb-hub { border: 1px solid var(--vb-line); border-radius: 16px; background: #fff; overflow: hidden; overflow: clip; }
+.vizbot .vb-hub .hub-svg { display: none; }
+@media (min-width: 900px) {
+  .vizbot .vb-hub .hub-svg { display: block; padding: 18px 24px 4px; background: radial-gradient(circle at 50% 44%, var(--vb-tint), transparent 40%), radial-gradient(#E5E7EB 1px, transparent 1.2px) 0 0 / 16px 16px; }
+  .vizbot .vb-hub .hub-svg svg { display: block; width: 100%; height: auto; }
+  .vizbot .vb-hub .hub-tree { display: none; }
+}
+.vizbot .vb-hub .hub-tree { list-style: none; margin: 0; padding: 16px 14px 8px; }
+.vizbot .vb-hub .root { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.vizbot .vb-hub .root .art { width: 74px; flex: none; }
+.vizbot .vb-hub .root b { font: 400 21px "Slackey", cursive; }
+.vizbot .vb-hub .root span span { display: block; font-size: 13.5px; color: var(--vb-g6); margin-top: 2px; }
+.vizbot .vb-hub li.br { position: relative; display: grid; grid-template-columns: 36px 78px minmax(0,1fr); align-items: center; gap: 10px; padding: 9px 0; }
+.vizbot .vb-hub li.br::before { content: ""; position: absolute; left: 36px; top: -9px; bottom: 50%; border-left: 2px solid var(--vb-ink); border-bottom: 2px solid var(--vb-ink); width: 18px; border-bottom-left-radius: 8px; }
+.vizbot .vb-hub li.br:not(:last-child)::after { content: ""; position: absolute; left: 36px; top: 50%; bottom: -9px; border-left: 2px solid var(--vb-ink); }
+.vizbot .vb-hub li.br .art { grid-column: 2; display: flex; justify-content: center; align-items: flex-end; height: 56px; gap: 3px; }
+.vizbot .vb-hub li.br .art svg { height: 100%; width: auto; max-width: 100%; min-width: 0; flex: 0 1 auto; }
+.vizbot .vb-hub li.br .art.two svg { max-width: 48%; height: auto; }
+.vizbot .vb-hub li.br .art.wide svg { width: 100%; height: auto; }
+.vizbot .vb-hub li.br .t { grid-column: 3; }
+.vizbot .vb-hub li.br b { display: block; font-size: 15px; }
+.vizbot .vb-hub li.br small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.4; color: var(--vb-g6); }
+.vizbot .vb-hub li.br .via { display: inline-block; margin-top: 4px; font: 600 11px var(--vb-mono); color: var(--vb-yellow-ink); background: var(--vb-tint); border: 1px solid var(--vb-tint-border); border-radius: 5px; padding: 2px 6px; }
+.vizbot .vb-facts { display: grid; gap: 10px; padding: 12px 14px 14px; border-top: 1px solid var(--vb-line); background: var(--vb-wash); }
+@media (min-width: 768px) { .vizbot .vb-facts { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; padding: 18px 24px 22px; } }
+.vizbot .vb-fact { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid var(--vb-line); }
+.vizbot .vb-fact .k { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--vb-ink); color: #fff; font: 700 12px var(--vb-mono); }
+.vizbot .vb-fact h3 { font-size: 17px; line-height: 1.15; margin-top: 4px; }
+.vizbot .vb-fact p { font-size: 14.5px; line-height: 1.5; color: var(--vb-g7); }
+.vizbot .vb-vband { margin-top: 14px; padding: 18px 14px 14px; display: grid; gap: 16px; }
+@media (min-width: 900px) { .vizbot .vb-vband { padding: 30px 36px; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 36px; align-items: center; } }
+.vizbot .vb-vband h3 { margin-top: 6px; font-size: 24px; line-height: 1.1; }
+@media (min-width: 768px) { .vizbot .vb-vband h3 { font-size: 30px; } }
+.vizbot .vb-vband .vb-lead { margin-top: 8px; }
+.vizbot .vb-vband .vb-ph { border: 1.5px solid rgba(255,255,255,.14); }
+
+/* ---------- latest + go deeper ---------- */
+.vizbot .vb-latest { display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 16px; border: 1.5px solid var(--vb-ink); background: var(--vb-yellow); }
+@media (min-width: 768px) { .vizbot .vb-latest { flex-direction: row; align-items: center; justify-content: space-between; padding: 22px 28px; } }
+.vizbot .vb-latest .eb { font: 600 11.5px var(--vb-mono); letter-spacing: .1em; text-transform: uppercase; color: #3B2A00; }
+.vizbot .vb-latest h2 { margin-top: 6px; font-size: 24px; line-height: 1.1; }
+.vizbot .vb-latest p { margin-top: 6px; font-size: 15px; line-height: 1.5; color: #3B2A00; max-width: 62ch; }
+.vizbot .vb-latest .vb-btn { min-height: 46px; font-weight: 700; align-self: flex-start; }
+@media (min-width: 768px) { .vizbot .vb-latest .vb-btn { align-self: center; } }
+.vizbot .vb-deeper { margin-top: 40px; }
+.vizbot .vb-deeper .links { display: grid; gap: 10px; margin-top: 12px; }
+@media (min-width: 768px) { .vizbot .vb-deeper .links { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (min-width: 1024px) { .vizbot .vb-deeper .links { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+.vizbot .vb-deeper .links a { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--vb-line); background: #fff; text-decoration: none; color: var(--vb-ink); }
+.vizbot .vb-deeper .links a:hover { border-color: #D1D5DB; background: var(--vb-wash); }
+.vizbot .vb-deeper .ic { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--vb-tint); border: 1px solid var(--vb-tint-border); color: var(--vb-yellow-ink); }
+.vizbot .vb-deeper .ic .vb-glyph { width: 24px; height: 20px; }
+.vizbot .vb-deeper b { display: block; font-size: 15px; color: var(--vb-g9); }
+.vizbot .vb-deeper a > span > span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.4; color: var(--vb-g6); }
+@media (max-width: 420px) { .vizbot .vb-bcard h3 { font-size: 18px; } .vizbot .vb-bcard { padding: 12px 10px 4px; } }
+
+/* ---------- doc pages: guide + voice (comp-guide.html, comp-voice.html) ---------- */
+.vizbot .vb-dsec { padding-top: 8px; margin-top: 44px; }
+.vizbot .vb-dsec:first-child { margin-top: 28px; }
+@media (min-width: 1024px) { .vizbot .vb-dsec:first-child { margin-top: 36px; } }
+.vizbot .vb-dh2 { display: flex; align-items: center; gap: 12px; font-size: 25px; line-height: 1.12; }
+@media (min-width: 768px) { .vizbot .vb-dh2 { font-size: 30px; } }
+.vizbot .vb-dh2 .vb-badge { width: 30px; height: 30px; font-size: 14px; }
+.vizbot .vb-callout { display: flex; gap: 12px; margin-top: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--vb-line); background: var(--vb-wash); font-size: 14.5px; line-height: 1.5; color: var(--vb-g7); }
+.vizbot .vb-callout.acc { background: var(--vb-tint); border-color: var(--vb-tint-border); }
+.vizbot .vb-callout b { color: var(--vb-g9); }
+.vizbot .vb-callout .ic { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--vb-yellow-ink); }
+.vizbot .vb-callout .ic svg { width: 20px; height: 20px; }
+.vizbot .vb-applies { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 12.5px; color: var(--vb-g6); }
+.vizbot .vb-applies .vb-bchip { height: 26px; font-size: 11.5px; border-width: 1px; }
+.vizbot .vb-applies .vb-glyph { width: 16px; height: 13px; }
+.vizbot .vb-toc-side { margin-top: 18px; padding: 14px; border-radius: 12px; border: 1px solid var(--vb-line); }
+.vizbot .vb-toc-side b { display: block; font-size: 13px; color: var(--vb-g7); }
+.vizbot .vb-toc-side span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--vb-g6); }
+
+/* which one is yours */
+.vizbot .vb-which { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+@media (min-width: 760px) { .vizbot .vb-which { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+.vizbot .vb-pick { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: stretch; text-align: left; padding: 0; border-radius: 16px; border: 1.5px solid var(--vb-line); background: #fff; overflow: hidden; color: var(--vb-ink); cursor: pointer; }
+.vizbot .vb-pick:hover { border-color: #9CA3AF; }
+.vizbot .vb-pick:focus-visible { outline: 3px solid var(--vb-ink); outline-offset: 2px; }
+.vizbot .vb-pick .art { display: flex; align-items: flex-end; justify-content: center; height: 132px; padding: 12px 8px 6px; background: var(--vb-stage); position: relative; isolation: isolate; }
+.vizbot .vb-pick .art::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 12px 12px; }
+.vizbot .vb-pick .art > svg { height: 100%; width: auto; max-width: 100%; }
+.vizbot .vb-pick .art.short > svg { height: 82%; }
+.vizbot .vb-pick .t { padding: 10px 12px 12px; display: block; }
+.vizbot .vb-pick b { display: block; font: 400 17px/1.1 "Slackey", cursive; }
+.vizbot .vb-pick small { display: block; margin-top: 5px; font-size: 13px; line-height: 1.4; color: var(--vb-g6); }
+.vizbot .vb-pick .ck { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); background: rgba(10,10,10,.4); display: grid; place-items: center; color: var(--vb-ink); }
+.vizbot .vb-pick .ck svg { width: 15px; height: 15px; stroke-width: 3; opacity: 0; }
+.vizbot .vb-pick[aria-pressed="true"] { border-color: var(--vb-ink); box-shadow: 3px 3px 0 var(--vb-ink); }
+.vizbot .vb-pick[aria-pressed="true"] .ck { background: var(--vb-yellow); border-color: var(--vb-ink); }
+.vizbot .vb-pick[aria-pressed="true"] .ck svg { opacity: 1; }
+.vizbot .vb-fbar { margin-top: 14px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; padding: 8px 8px 8px 14px; border-radius: 12px; border: 1px solid var(--vb-tint-border); background: var(--vb-tint); font-size: 14px; color: var(--vb-g7); }
+.vizbot .vb-fbar b { color: var(--vb-g9); }
+.vizbot .vb-fbar button { min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--vb-yellow-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* power table: cards on phones, a table from 900 px */
+.vizbot .vb-power { margin-top: 16px; display: grid; gap: 8px; }
+.vizbot .vb-power .prow { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 4px 12px; padding: 12px; border-radius: 14px; border: 1px solid var(--vb-line); background: #fff; }
+.vizbot .vb-power .art { height: 74px; border-radius: 10px; background: var(--vb-stage); display: flex; align-items: flex-end; justify-content: center; padding: 6px 4px 3px; }
+.vizbot .vb-power .art svg { height: 100%; width: auto; max-width: 100%; }
+.vizbot .vb-power h3 { font-size: 17px; }
+.vizbot .vb-power dl { margin: 6px 0 0; display: grid; gap: 4px; }
+.vizbot .vb-power dl div { display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 8px; font-size: 14px; line-height: 1.45; color: var(--vb-g7); }
+.vizbot .vb-power dt { font: 600 10.5px/1.9 var(--vb-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--vb-g6); }
+.vizbot .vb-power dd { margin: 0; }
+.vizbot .vb-power .phead { display: none; }
+@media (max-width: 899px) { .vizbot .vb-power .who { display: contents; } .vizbot .vb-power .who h3 { grid-column: 2; align-self: end; } .vizbot .vb-power .who .art { grid-row: 1 / span 2; } .vizbot .vb-power dl { grid-column: 2; margin: 0; } }
+@media (min-width: 900px) {
+  .vizbot .vb-power { gap: 0; border: 1px solid var(--vb-line); border-radius: 14px; overflow: hidden; }
+  .vizbot .vb-power .phead { display: grid; grid-template-columns: 170px 1fr 1.25fr 1fr; gap: 16px; padding: 8px 14px; background: var(--vb-wash); font: 600 10.5px var(--vb-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--vb-g6); }
+  .vizbot .vb-power .prow { grid-template-columns: 170px 1fr 1.25fr 1fr; align-items: center; border: 0; border-radius: 0; border-top: 1px solid var(--vb-line); padding: 10px 14px; gap: 16px; }
+  .vizbot .vb-power .who { display: flex; align-items: center; gap: 12px; }
+  .vizbot .vb-power .art { width: 52px; height: 58px; flex: none; }
+  .vizbot .vb-power dl { display: contents; }
+  .vizbot .vb-power dl div { grid-template-columns: 1fr; gap: 0; }
+  .vizbot .vb-power dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* setup */
+.vizbot .vb-setup-grid { display: grid; gap: 20px; }
+@media (min-width: 1100px) { .vizbot .vb-setup-grid { grid-template-columns: minmax(0,1fr) 200px; gap: 32px; align-items: start; } }
+.vizbot .vb-connect { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.vizbot .vb-connect .dev { width: 160px; }
+@media (max-width: 1099px) { .vizbot .vb-connect .dev { width: 140px; } }
+
+/* pointer cards */
+.vizbot .vb-pointer { margin-top: 16px; display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 16px; align-items: center; padding: 14px; border-radius: 16px; border: 1px solid var(--vb-line); background: #fff; }
+.vizbot .vb-pointer .art { height: 112px; border-radius: 12px; background: var(--vb-stage); display: flex; align-items: flex-end; justify-content: center; padding: 8px 6px 4px; overflow: hidden; }
+.vizbot .vb-pointer .art > svg, .vizbot .vb-pointer .art > img { height: 100%; width: auto; max-width: 100%; }
+.vizbot .vb-pointer .art > img { object-fit: cover; object-position: top; height: auto; max-height: 100%; }
+.vizbot .vb-pointer h3 { font-size: 19px; line-height: 1.15; }
+.vizbot .vb-pointer p { margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: var(--vb-g7); }
+@media (max-width: 459px) { .vizbot .vb-pointer .vb-cta { white-space: normal; text-align: left; } }
+@media (min-width: 768px) { .vizbot .vb-pointer { grid-template-columns: 150px minmax(0,1fr); padding: 16px 20px; } .vizbot .vb-pointer .art { height: 132px; } }
+
+/* board notes */
+.vizbot .vb-bnote { border-radius: 14px; border: 1px solid var(--vb-line); background: #fff; padding: 16px 18px; }
+.vizbot .vb-bnote .hd { display: flex; align-items: center; gap: 12px; }
+.vizbot .vb-bnote .gl { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--vb-tint); border: 1px solid var(--vb-tint-border); color: var(--vb-yellow-ink); }
+.vizbot .vb-bnote .gl .vb-glyph { width: 24px; height: 20px; }
+.vizbot .vb-bnote h3 { font-size: 18px; line-height: 1.1; }
+.vizbot .vb-bnote .hd p { font: 500 11.5px var(--vb-mono); color: var(--vb-g6); margin-top: 2px; }
+.vizbot .vb-bnote .vb-bl { margin-top: 12px; }
+.vizbot .vb-bnote .vb-bl li { font-size: 14.5px; }
+.vizbot .vb-maker { margin-top: 12px; border-top: 1px solid var(--vb-line); }
+.vizbot .vb-maker summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; cursor: pointer; font-size: 14px; font-weight: 700; color: var(--vb-g9); }
+.vizbot .vb-maker p { font-size: 14px; line-height: 1.55; color: var(--vb-g7); padding-bottom: 4px; }
+
+/* fixes */
+.vizbot .vb-fix { border-radius: 12px; border: 1px solid var(--vb-line); background: #fff; }
+.vizbot .vb-fix summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 10px 14px; cursor: pointer; }
+.vizbot .vb-fix summary h3 { font: 700 15px/1.35 Roboto, system-ui, sans-serif; color: var(--vb-g9); }
+.vizbot .vb-fix p { padding: 0 14px 14px; font-size: 14px; line-height: 1.6; color: var(--vb-g7); }
+.vizbot .vb-stuck { margin-top: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 18px; border-radius: 14px; border: 1.5px solid var(--vb-ink); background: var(--vb-yellow); }
+.vizbot .vb-stuck p { font-size: 15.5px; color: var(--vb-ink); }
+.vizbot .vb-stuck a.text-blue-600 { color: var(--vb-ink); text-decoration-color: rgba(10,10,10,.4); }
+@media (min-width: 768px) { .vizbot .vb-stuck { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; } }
+
+/* ---------- voice page ---------- */
+.vizbot .vb-need { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+@media (min-width: 700px) { .vizbot .vb-need { grid-template-columns: repeat(2, minmax(0,1fr)); } .vizbot .vb-need li:last-child { grid-column: 1 / -1; } }
+.vizbot .vb-need li { display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 12px; align-items: start; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--vb-line); background: #fff; font-size: 14.5px; line-height: 1.5; color: var(--vb-g7); }
+.vizbot .vb-need b { display: block; color: var(--vb-g9); font-size: 15px; }
+.vizbot .vb-need .ic { width: 40px; height: 40px; border-radius: 10px; background: var(--vb-tint); border: 1px solid var(--vb-tint-border); display: grid; place-items: center; color: var(--vb-yellow-ink); }
+.vizbot .vb-need .ic svg { width: 22px; height: 20px; }
+.vizbot .vb-talkbox { margin-top: 18px; display: grid; border-radius: 20px; overflow: hidden; overflow: clip; background: var(--vb-stage); color: #E5E7EB; }
+@media (min-width: 900px) { .vizbot .vb-talkbox { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.vizbot .vb-talkbox .bot { position: relative; display: flex; align-items: flex-end; justify-content: center; padding: 26px 20px 14px; min-height: 280px; isolation: isolate; }
+.vizbot .vb-talkbox .bot::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 14px 14px; }
+.vizbot .vb-talkbox .bot svg { width: min(250px, 72%); height: auto; --ring: var(--vb-yellow); }
+.vizbot .vb-talkbox .ctl { padding: 18px 16px; display: grid; gap: 8px; align-content: start; border-top: 1px solid rgba(255,255,255,.08); }
+@media (min-width: 900px) { .vizbot .vb-talkbox .ctl { border-top: 0; border-left: 1px solid rgba(255,255,255,.08); padding: 26px; align-content: center; } }
+.vizbot .vb-talkbox .k { font: 600 11px var(--vb-mono); letter-spacing: .14em; text-transform: uppercase; color: #9AA3B0; margin-bottom: 2px; }
+.vizbot .vb-zone { position: relative; display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 12px; align-items: center; min-height: 64px; padding: 10px 14px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #fff; text-align: left; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; cursor: pointer; }
+.vizbot .vb-zone:hover, .vizbot .vb-zone:focus-visible { border-color: var(--vb-yellow); }
+.vizbot .vb-zone:focus-visible { outline: 2px solid var(--vb-yellow); outline-offset: 2px; }
+.vizbot .vb-zone .zi { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,210,63,.14); display: grid; place-items: center; color: var(--vb-yellow); }
+.vizbot .vb-zone .zi svg { width: 22px; height: 22px; }
+.vizbot .vb-zone b { display: block; font-size: 15.5px; }
+.vizbot .vb-zone small { display: block; font: 500 12px var(--vb-mono); color: #AEB6C2; margin-top: 2px; }
+.vizbot .vb-zone .fill { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--vb-yellow); }
+.vizbot .vb-zone.holding .fill { width: 100%; transition: width 2s linear; }
+.vizbot .vb-zone[aria-pressed="true"] { border-color: var(--vb-yellow); background: rgba(255,210,63,.1); }
+.vizbot .vb-talkbox .tstatus { min-height: 48px; margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: #CFD5DE; }
+.vizbot .vb-talkbox .tstatus b.text-gray-900 { color: #fff; }
+.vizbot .vb-tshots { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 14px; max-width: 560px; }
+.vizbot .vb-tshots img { aspect-ratio: 4/3; object-fit: cover; border: 1.5px solid var(--vb-ink); }
+.vizbot .vb-say { margin-top: 16px; border: 1px solid var(--vb-line); border-radius: 14px; overflow: hidden; }
+.vizbot .vb-say dl { margin: 0; }
+.vizbot .vb-say dl > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 12px 14px; border-top: 1px solid var(--vb-line); background: #fff; }
+.vizbot .vb-say > dl > div:first-child { border-top: 0; }
+@media (min-width: 600px) { .vizbot .vb-say dl > div { grid-template-columns: 170px minmax(0,1fr); gap: 16px; align-items: baseline; } }
+.vizbot .vb-say dt { font: 600 11px/1.8 var(--vb-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--vb-g6); }
+.vizbot .vb-say dd { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--vb-g9); }
+.vizbot .vb-say q { quotes: "\201C" "\201D"; }
+.vizbot .vb-say q + q { margin-left: 8px; }
+.vizbot .vb-say details { border-top: 1px solid var(--vb-line); background: var(--vb-wash); }
+.vizbot .vb-say summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px; font-weight: 700; font-size: 14.5px; cursor: pointer; }
+.vizbot .vb-say details[open] summary { border-bottom: 1px solid var(--vb-line); }
+.vizbot .vb-ifs { margin-top: 14px; display: grid; gap: 8px; }
+@media (min-width: 800px) { .vizbot .vb-ifs { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+.vizbot .vb-ifs > div { padding: 14px; border-radius: 14px; border: 1px solid var(--vb-line); background: #fff; font-size: 14px; line-height: 1.5; color: var(--vb-g7); }
+.vizbot .vb-ifs .k { font: 600 10.5px var(--vb-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--vb-yellow-ink); }
+.vizbot .vb-ifs h3 { margin: 4px 0 6px; font-size: 17px; line-height: 1.2; }
+.vizbot .vb-ifs .q { color: var(--vb-g9); font-weight: 500; margin-bottom: 4px; }
+.vizbot .vb-side-bot { margin-top: 18px; border-radius: 14px; background: var(--vb-stage); display: flex; justify-content: center; padding: 14px 10px 6px; }
+.vizbot .vb-side-bot svg { width: 120px; height: auto; }
+@media (prefers-reduced-motion: reduce) { .vizbot .vb-zone.holding .fill { transition: none; } }
+
+/* ---------- review fixes (2026-12-12) ---------- */
+/* family on phones: one column, drawing left, words right (like vizMac's fleet cards) */
+.vizbot .vb-bcard h3, .vizbot .vb-bcard .hw, .vizbot .vb-tag { overflow-wrap: normal; word-break: normal; hyphens: none; }
+.vizbot .vb-tag { white-space: nowrap; }
+@media (max-width: 559px) {
+  .vizbot .vb-family { grid-template-columns: minmax(0,1fr); }
+  .vizbot .vb-bcard { display: grid; grid-template-columns: 40% minmax(0,1fr); grid-template-areas: "n n" "art txt"; column-gap: 14px; padding: 12px 12px 4px; }
+  .vizbot .vb-bcard .n { grid-area: n; }
+  .vizbot .vb-bcard .art { grid-area: art; height: 150px; margin: 8px 0 10px; align-self: start; }
+  .vizbot .vb-bcard .txt { grid-area: txt; padding-top: 8px; }
+  .vizbot .vb-bcard .na { top: 0; right: auto; left: 0; }
+}
+/* guide pointer cards on phones: the drawing on top, full width */
+@media (max-width: 599px) {
+  .vizbot .vb-pointer { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .vizbot .vb-pointer .art { height: 120px; }
+}
+/* the face picker's buttons: the section's yellow focus ring */
+.vizbot .vb-faceboard .xgrid button:focus-visible { outline: 2px solid #FFD23F; outline-offset: 2px; }
+/* headings break evenly */
+.vizbot h2 { text-wrap: balance; }
+/* hub tree on phones: short, wide drawings (WLED sign, Mac, VizCloud) sit on the elbow's line */
+.vizbot .vb-hub li.br .art.wide { align-items: center; }
+/* guide picker: three bots, so three across; a row each on phones */
+@media (min-width: 560px) { .vizbot .vb-which { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width: 559px) {
+  .vizbot .vb-which { grid-template-columns: minmax(0,1fr); }
+  .vizbot .vb-pick { flex-direction: row; }
+  .vizbot .vb-pick .art { width: 40%; flex: none; height: 116px; }
+  .vizbot .vb-pick .t { align-self: center; }
+}

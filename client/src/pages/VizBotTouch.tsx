@@ -32,7 +32,7 @@ import {
 import { cn } from "@/lib/utils";
 
 // vizBot touch screen: gestures, the dock, the sheets, settings, and the
-// landscape layout on CoreS3 / Stackchan. Same frame as the guide.
+// landscape layout on CoreS3 / StackChan. Same frame as the guide.
 
 const TOUCH_BOARDS: BoardId[] = ["lcd169", "cores3", "stackchan"];
 
@@ -68,6 +68,9 @@ function Gestures() {
           ))}
         </div>
       </div>
+      <p className="mt-3 text-sm leading-normal text-gray-700 md:text-[14.5px]">
+        <b className="font-bold text-gray-900">Asleep?</b> A 1.69 or StackChan sleeps at bedtime. Press and hold to wake him. A tap gets a sleepy peek.
+      </p>
     </section>
   );
 }
@@ -79,8 +82,8 @@ function Dock() {
       <div className="mt-5 grid items-center gap-7 lg:grid-cols-[minmax(0,1fr)_250px]">
         <div>
           <p className="mb-3.5 text-[15px] leading-relaxed text-gray-700">
-            Swipe up or press and hold. The face shrinks to the top and six tiles come up. The pill at the top shows the
-            bot's address for when you forget it.
+            Swipe up or press and hold. The face shrinks to the top and six tiles come up. The pill at the top shows
+            his address for when you forget it.
           </p>
           <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-[#12171D] p-2.5">
             {DOCK_TILES.map((t) => (
@@ -160,12 +163,12 @@ function Landscape({ filter }: { filter: Filter }) {
   const shots = LANDSCAPE_SHOTS.filter((s) => filter === "all" || s.boards.includes(filter as BoardId));
   return (
     <section id="landscape" className={cn("mt-14 md:mt-16", sectionCls)}>
-      <SectionHeading num={5}>CoreS3 and Stackchan</SectionHeading>
-      <Applies boards={["CoreS3", "Stackchan"]} />
+      <SectionHeading num={5}>CoreS3 and StackChan</SectionHeading>
+      <Applies boards={["CoreS3", "StackChan"]} />
       <Lead className="mt-4">
         Same gestures, turned sideways. The face stays full size and the dock becomes two rails. It adds{" "}
         <b className="font-bold text-gray-900">Sound</b>, plus <b className="font-bold text-gray-900">Head</b> on a
-        Stackchan or <b className="font-bold text-gray-900">Connect</b> on a plain CoreS3. Settings get a category list
+        StackChan or <b className="font-bold text-gray-900">Connect</b> on a plain CoreS3. Settings get a category list
         on the left.
       </Lead>
       <div className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2.5 pt-1 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:p-0 xl:grid-cols-3">
@@ -195,7 +198,7 @@ export default function VizBotTouch() {
         <DocHero
           eyebrow={`touch screen · firmware ${DOC_VERSION}`}
           title="Swipe, tap, hold."
-          lead="The face gets the whole screen. Everything else is one gesture away, and every setting lives on the bot itself."
+          lead="The face gets the whole screen. Everything else is one gesture away, and every setting lives on him."
           quick={[
             { t: "Gestures", d: "Five moves to learn.", href: "gestures", n: 1 },
             { t: "The dock", d: "Swipe up for six tiles.", href: "dock", n: 2 },
@@ -209,11 +212,11 @@ export default function VizBotTouch() {
           </Toc>
           <div className="min-w-0">
             <FilterBanner filter={filter} setFilter={setFilter} name={filter === "all" ? "" : BOARD_BY_ID[filter].short} />
-            <Applies boards={["1.69", "CoreS3", "Stackchan"]} className="mt-6 lg:mt-9" />
+            <Applies boards={["1.69", "CoreS3", "StackChan"]} className="mt-6 lg:mt-9" />
             <Callout className="mt-3">
-              Got a 1.3? It has no touch screen. Everything here is in the{" "}
+              No touch screen on yours? Everything here is on{" "}
               <VbLink href="/vizbot/web" className={linkCls}>
-                web panel
+                his web page
               </VbLink>{" "}
               too.
             </Callout>

@@ -17,6 +17,7 @@ import {
 import {
   BOARD_BY_ID,
   DOC_VERSION,
+  UPDATE_BOARDS,
   WEB_FULL,
   WEB_LAYOUT,
   WEB_OPEN_STEPS,
@@ -25,6 +26,7 @@ import {
   type TocItem,
   type WebSection,
 } from "@/content/vizbot";
+import { SlotMedia } from "@/components/vizbot/Overview";
 import { cn } from "@/lib/utils";
 
 // vizBot web panel: how to open it, then one section per card in the panel's
@@ -65,7 +67,7 @@ function Open() {
   return (
     <section id="open" className={cn("mt-9 lg:mt-10", sectionCls)}>
       <SectionHeading num={1}>open it</SectionHeading>
-      <Lead>The bot serves its own web page. Anything on the same WiFi can open it.</Lead>
+      <Lead>He serves his own web page. Anything on the same Wi‑Fi can open it.</Lead>
       <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div>
           <div className="grid gap-2.5">
@@ -90,8 +92,8 @@ function Open() {
           </ul>
         </div>
         <figure className="mx-auto w-full max-w-[420px] lg:max-w-none">
-          <PanelShot src={WEB_FULL.src} w={WEB_FULL.w} h={WEB_FULL.h} alt="The whole web panel on a Stackchan" eager />
-          <Caption dark={false}>stackchan · tap for full size</Caption>
+          <PanelShot src={WEB_FULL.src} w={WEB_FULL.w} h={WEB_FULL.h} alt="His whole web page on a StackChan" eager />
+          <Caption dark={false}>StackChan · tap for full size</Caption>
         </figure>
       </div>
     </section>
@@ -126,7 +128,12 @@ function PanelCard({ s, num, filter }: { s: WebSection; num: number; filter: Fil
   // Short, wide cards (Expressions, Say, Personality) read best stacked at full
   // width. Taller ones sit beside their controls on desktop.
   const wide = s.h / s.w < 0.4;
-  const shot = <PanelShot src={s.shot} w={s.w} h={s.h} alt={`The ${s.card} card in the web panel`} />;
+  // a card still to shoot shows its FPO slot (dev only); in production it has no picture
+  const shot = s.shot ? (
+    <PanelShot src={s.shot} w={s.w} h={s.h} alt={`The ${s.card} card on his web page`} />
+  ) : s.slot ? (
+    <SlotMedia id={s.slot} />
+  ) : null;
   const body = (
     <div className="grid gap-3.5">
       <Controls s={s} filter={filter} />
@@ -171,21 +178,21 @@ export default function VizBotWeb() {
       <SEO />
       <VizBotShell>
         <DocHero
-          eyebrow={`web panel · firmware ${DOC_VERSION}`}
-          title="The web panel."
-          lead="The bot's own web page. It does everything the touch screen does, plus the stuff that needs typing. Here's every card and what each control does."
+          eyebrow={`web page · firmware ${DOC_VERSION}`}
+          title="His web page."
+          lead="His own web page. It does everything the touch screen does, plus the things that need typing. Here's every card and what it does."
           quick={[
             { t: "Can't find it?", d: "Open it by name or IP.", href: "open", n: 1 },
             { t: "Got a WLED matrix?", d: "Speech, sprites, scheduled weather.", href: "wled", n: numOf("wled") },
             filter === "all" || filter === "stackchan"
-              ? { t: "Got a Stackchan?", d: "Head, base LEDs, power off.", href: "stackchan", n: numOf("stackchan") }
-              : { t: "Changing WiFi?", d: "Rename, scan, forget.", href: "wifi", n: numOf("wifi") },
+              ? { t: "Got a StackChan?", d: "Head, voice, power off.", href: "stackchan", n: numOf("stackchan") }
+              : { t: "Changing Wi‑Fi?", d: "Rename, scan, forget.", href: "wifi", n: numOf("wifi") },
           ]}
         />
         <JumpBar items={items} active={active} />
         <div className="mt-2 grid gap-14 lg:grid-cols-[220px_minmax(0,1fr)]">
-          <Toc items={items} active={active} label="Web panel sections">
-            <FilterBox value={filter} onChange={setFilter} />
+          <Toc items={items} active={active} label="Web page sections">
+            <FilterBox value={filter} onChange={setFilter} boards={UPDATE_BOARDS} />
           </Toc>
           <div className="min-w-0">
             <FilterBanner filter={filter} setFilter={setFilter} name={filter === "all" ? "" : BOARD_BY_ID[filter].short} />

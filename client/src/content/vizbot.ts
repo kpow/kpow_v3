@@ -6,112 +6,146 @@
 // Rich strings use a tiny inline markup rendered by <Rich> in
 // components/vizbot/bits.tsx: **bold**, `code`, [text](href).
 
-export type BoardId = "lcd169" | "lcd13" | "cores3" | "stackchan";
+export type BoardId = "lcd169" | "lcd13" | "cores3" | "stackchan" | "vizmini";
 
 /** The firmware version these pages describe. The live latest version comes from /api/vizbot/releases. */
-export const DOC_VERSION = "3.12.2";
+export const DOC_VERSION = "3.13.1";
 
 export const REPO_URL = "https://github.com/kpow/vizpow";
 export const RELEASES_URL = "https://github.com/kpow/vizpow/releases";
 export const ISSUES_URL = "https://github.com/kpow/vizpow/issues";
+export const VIZBRAIN_README = "https://github.com/kpow/vizpow/blob/main/vizbrain/README.md";
+export const VIZBRAIN_PRIVACY = "https://github.com/kpow/vizpow/blob/main/vizbrain/docs/privacy-and-cost.md";
 
 export interface Board {
   id: BoardId;
   /** Full hardware name */
   name: string;
+  /** Plain name on owner pages ("The 1.69") */
   short: string;
   /** Second line under the short name on cards */
   sub: string;
   /** BOARD_TYPE: the token the bot's update page looks for in the file name */
   token: string;
-  /** Photo-free "is this mine?" description */
+  /** "Is this mine?" line for the guide's chooser */
   hint: string;
   feats: string[];
   touch: boolean;
+  /** Board notes: what to do, not when it shipped. Max 5. */
   notes: string[];
+  /** A maker fold under the notes */
+  maker?: { title: string; body: string };
 }
+
+// Decisions 2026-12-12 (docs/comps/vizbot-section/copy.md): the 1.3 hologram is off
+// the pages for now (none running), so it's kept here only for release files.
+// vizMini is in the guide's chooser but has no page of its own and no update picker.
 
 export const BOARDS: Board[] = [
   {
     id: "lcd169",
     name: "Waveshare ESP32-S3-Touch-LCD-1.69",
-    short: "Waveshare 1.69″",
+    short: "The 1.69",
     sub: "ESP32-S3-Touch-LCD-1.69",
     token: "esp32s3-lcd169",
-    hint: "Small portrait touch screen. Mine lives in a lime-green dino case.",
+    hint: "Small touch screen, about the size of a watch face. Dino case or pendant.",
     feats: ["Touch", "Portrait 240×280", "Motion sensor", "Buzzer", "Battery", "LED matrix (add-on)"],
     touch: true,
     notes: [
-      "Everything in the guide applies. Sheets come up from the bottom.",
-      "Shake it and it gets dizzy.",
-      "It has a small buzzer: a boop when you tap the face, and short sounds for swipes, toggles and buttons. **Sound** and **Volume** are in Settings › Light.",
-      "Leave it alone for 5 minutes and it chirps now and then with a matching face, every 4 to 12 minutes. Never between 10pm and 8am.",
-      "**Add an LED matrix** to light up the inside of the case: a 5×5 WS2812B panel (25 LEDs, zig-zag wired) on GPIO17, powered from 5V (not the board's 3.3V pin). Its **Screen** mode shows a tiny 5×5 copy of the scene behind the face, and tapping the face flashes it. **LEDs** and **LED mode** are in Settings › Light, and the web panel has an LED Matrix card. No matrix? Nothing changes.",
-      "Built the 8-LED ring from 3.7.11? It still lights up, but Screen mode is laid out for the 5×5 panel now. Stay on 3.7.11 or swap in a panel.",
-      "**Runs on a battery.** Press PWR to start it. To turn it off, hold PWR for 2 seconds or hold **Power off** in Settings › System. On USB it restarts instead. This is for the current board revision; the older one uses different power pins.",
-      "**Low power** is for battery use: hold **Low power** in Settings › System. The bot restarts with WiFi off, the CPU slowed down and the screen at 60% of your brightness, and boots in about a second. The control page, cloud, weather, clock sync and updates stay off until you hold **Full power** in the same place.",
-      "**Shake it in low power.** With WiFi off there's no weather to flip to, so a shake gets you a reaction instead: it winds up dizzy the longer you keep shaking (the LED matrix flashes along), or tells you a fortune, or rerolls the palette and LED effect — whichever it feels like. Four reactions in two minutes, then it ignores shakes for three minutes: worn on a lanyard it shakes all day, and it shouldn't perform the whole way down the block. Out of low power a shake still flips to weather, same as before (3.7.38).",
-      "**Kaleido HD** is a background made for wearing it as a pendant: a slowly turning kaleidoscope. Pick **Kaleido HD** as the background on the bot's page; it stays off until you do. Worn in low power mode it ran about 12 hours on a full battery (3.12.0).",
-      "**Battery level** shows as 0 to 4 bars at the top of the home screen and in Settings › System, or a bolt on USB. When the battery gets too low it shows \"Battery empty\" and turns itself off, instead of running the cell flat.",
+      "**Power:** press **PWR** to start. Hold PWR 2 s, or hold **Power off** in Settings › System.",
+      "**Battery:** 0 to 4 bars on the home screen. Near empty he says \"Battery empty\" and switches off.",
+      "**Low power (for wearing him):** hold **Low power** in Settings › System. Wi‑Fi off, starts in a second, lasts about 12 h with the Kaleido HD background. Hold **Full power** to go back.",
+      "**Shake him:** dizzy, or the weather. In low power, a reaction instead, up to 4 every 2 minutes.",
+      "**Sound and glow:** a buzzer for taps and the odd chirp, never 22:00 to 08:00. An LED panel inside if yours has one. Both in Settings › Light.",
     ],
+    maker: {
+      title: "Adding the LED panel",
+      body: "A 5×5 WS2812B panel, zig-zag wired, data on GPIO17 or GPIO3, powered from 5 V (not the 3.3 V pin). Its **Screen** mode copies the scene behind the face. The 8-LED ring from 3.7.11 still lights.",
+    },
   },
   {
     id: "lcd13",
     name: "Waveshare ESP32-S3-LCD-1.3",
-    short: "Waveshare 1.3″",
+    short: "The 1.3",
     sub: "ESP32-S3-LCD-1.3",
     token: "esp32s3-lcd13",
-    hint: "Square 240×240 screen, no touch. Fits a 20 mm beamsplitter cube, which makes it the hologram one.",
+    hint: "Square screen, no touch. Often over a glass cube.",
     feats: ["No touch", "Square 240×240", "Hologram", "Battery"],
     touch: false,
-    notes: [
-      "No touch, so you drive it from the [web panel](/vizbot/web).",
-      "It fits a 20 mm beamsplitter cube. Turn on **Hologram Mode** in the [web panel](/vizbot/web#wled) (WLED Display card) to flip the screen, and the face floats in the cube. Silly trick, looks great.",
-      "Shake it for a reaction. Shake for half a second to flip to weather. Do it again to flip back.",
-      "Runs on a battery and charges over USB-C.",
-    ],
+    notes: [],
   },
   {
     id: "cores3",
     name: "M5Stack CoreS3",
-    short: "M5Stack CoreS3",
+    short: "CoreS3",
     sub: "M5Stack CoreS3",
     token: "m5cores3",
-    hint: "The M5Stack cube with a 2″ landscape touch screen.",
+    hint: "A white M5Stack cube with a touch screen.",
     feats: ["Touch", "Landscape 320×240", "Speaker + mics"],
     touch: true,
     notes: [
-      "Landscape, so the dock is two side rails and settings get a category list on the left.",
-      "Has a speaker and mics. Turn on **Audio FX** in Settings › Light & sound and the scenes react to music. **Reactivity** sets how much.",
+      "**Power:** press the power button on the side. Hold it about 6 s to switch him off.",
+      "**Sideways screen:** the dock is two side rails, and settings get a category list on the left.",
+      "**He hears music.** Turn on **Audio FX** in Settings › Light & sound and the scenes move to the room. **Reactivity** sets how much.",
+      "**No bedtime on this one.** A plain CoreS3 stays up all night.",
     ],
   },
   {
     id: "stackchan",
-    name: "Stackchan (CoreS3 + robot base)",
-    short: "Stackchan",
+    name: "StackChan (CoreS3 + robot base)",
+    short: "StackChan",
     sub: "CoreS3 + robot base",
     token: "stackchan",
-    hint: "A CoreS3 on the robot base. The head moves.",
+    hint: "A CoreS3 on a robot base. The head moves.",
     feats: ["Moving head", "12-LED ring", "Head touch", "Battery", "Voice", "Camera"],
     touch: true,
     notes: [
-      "The head drifts around on its own and reacts when you touch the top of it. It holds still while your hand is on its head, so pats and holds always land (3.12.1).",
-      "**Head** in the dock: Chill mode, Chill time, nod, shake, look up, look down, center.",
-      "**Chill mode** parks the head and stops it moving. Hold the top of its head for 2 seconds, or use **Head › Chill mode**. **Chill time** sets how long: 10 min, 30 min, 1 hour or 2 hours. It remembers your pick.",
-      "Base LEDs and LED mode are in Settings › Light & sound. Battery is in System.",
-      "Use the `stackchan` file, not `m5cores3`. It's a CoreS3 inside, but the firmware is different.",
-      "Head stopped moving after an update? Power it fully off (hold the bottom button about 6 seconds) and back on.",
-      "**Talk to it.** Tap the **front** of its head, ask anything, and it answers out loud with a moving mouth. Tap the front again to stop it. The thinking runs in [vizbrain](https://github.com/kpow/vizpow/blob/main/vizbrain/README.md), a small app on a Mac on the same WiFi, using Claude. vizbrain 1.1 and newer need firmware 3.7.31 or newer. Without vizbrain, Stackchan works exactly as before.",
-      "**It answers back.** With vizbrain 1.2.0 and firmware 3.7.35, when it ends on a question it beeps and listens for your answer, no tap needed (up to 3 in a row; say nothing and it shows \"Okay.\"). Pick its voice from a list on the [web panel](/vizbot/web#brain), American, British or a mix.",
-      "**It sees, notices and remembers.** Ask \"what am I holding?\" and it takes a photo. Walk in after a few quiet minutes and it says hi; lean in close and it reacts. Tell it things to remember, or routines like \"every weekday at 9, good morning with the weather\". It can also work WLED lights and Spotify, if you have them. With the Spotify connector it plays, queues, adds to playlists and likes songs. Whenever a new song starts, the album cover shows on its screen for 8 seconds, with its face still on in a corner (firmware 3.7.36, vizbrain 1.2.1).",
-      "**Louder, through the Mac.** Its own speaker is small. With vizbrain 1.3.0 and firmware 3.7.37, turn on **Talk through the Mac's speaker** on the [web panel](/vizbot/web#brain) and its voice plays on the Mac's sound output, such as a Bluetooth speaker paired to the Mac, while it still moves its mouth. Stackchan can't play to a Bluetooth speaker itself: its chip has Bluetooth Low Energy only.",
-      "**It knows how it works.** With vizbrain 1.4.0, firmware 3.10.0 and the vizself connector, ask how it blinks, why its head gets stuck or what chip it has, and it looks it up in its own code. While it digs, its face turns into a big ink drop reading a scrolling wall of code, it cracks a corny joke every few seconds, then says \"found it\" and explains. Setup is in [the vizself README](https://github.com/kpow/vizpow/blob/main/vizself/README.md).",
-      "On firmware with voice, the front tap talks instead of nodding. The back tap still shakes and the 2-second hold still chills.",
-      "**Battery care.** The base battery charges to 4.1 V. When it runs low the head parks and the servos and LED ring turn off, and they come back once it recovers. Near empty and not charging, it switches off (3.12.0).",
-      "**Quiet start.** It starts its 5 V output the way M5's own firmware does, so there are no phantom head touches after you power it on, and it charges from USB from the first second (3.12.2).",
+      "**His head:** it drifts on its own. Tap the front to talk (or nod, without voice), the back to shake, hold the top 2 s to chill.",
+      "**Chill mode** parks his head for 10 min to 2 h. Head › Chill time.",
+      "**Voice:** see [Talk to StackChan](/vizbot/voice).",
+      "**Battery care:** charges to 4.1 V. Low, he parks his head and dims his lights until it recovers.",
+      "**After any update:** switch him fully off and on (hold the bottom button about 6 s). Use the `stackchan` file, not `m5cores3`.",
+    ],
+  },
+  {
+    id: "vizmini",
+    name: "vizMini (ESP32-C3 + 128×64 OLED)",
+    short: "vizMini",
+    sub: "ESP32-C3 · 128×64 OLED",
+    token: "vizmini-c3",
+    hint: "A small yeti with a black-and-white face and lights inside.",
+    feats: ["One button", "128×64 OLED", "12 lights"],
+    touch: false,
+    notes: [
+      "**The button:** press for a new face and new lights. Hold 1 s for the clock and weather; there, press flips between them and hold goes back to his face.",
+      "**Online:** with no Wi‑Fi saved he starts **vizMini-XXXX**, no password. Join it and pick your Wi‑Fi on the page that pops up. Then he's at `http://vizmini-xxxx.local`.",
+      "**His web page:** faces, lights, face moves, party mode, bedtime, his name.",
+      "**Party mode:** the screen turns white and he becomes a black drop.",
+      "**Updates:** on his page, **⬆ Firmware update**, then the `vizmini-c3-v…bin` file. Not the `-factory` one.",
     ],
   },
 ];
+
+/** The newest release, for when GitHub can't be reached (updates page, overview band). */
+export const DOC_RELEASE = {
+  version: DOC_VERSION,
+  name: "Real Names",
+  line: "Every bot starts with a name of his own, so two on one Wi‑Fi don't clash.",
+};
+
+/** Bots the guide's chooser and filter offer. */
+// vizMini is mentioned, not walked through (Decision 1): one note card in the guide.
+export const GUIDE_BOARDS: BoardId[] = ["lcd169", "cores3", "stackchan"];
+/** The guide's one vizMini card (Decision 1: mentioned, not walked through). */
+export const VIZMINI_NOTE: string[] = [
+  "**On and off:** plug him in to turn him on, unplug him to turn him off.",
+  "**Bedtime:** he has his own. Set it on his web page.",
+  "**Updates:** Kevin sends them for you.",
+];
+/** Bots the updates page offers a file for. */
+export const UPDATE_BOARDS: BoardId[] = ["lcd169", "cores3", "stackchan"];
+/** Bots whose files the release tables list (release data, so the 1.3 stays). */
+export const FILE_BOARDS: BoardId[] = ["lcd169", "lcd13", "cores3", "stackchan"];
 
 export const BOARD_BY_ID: Record<BoardId, Board> = Object.fromEntries(BOARDS.map((b) => [b.id, b])) as Record<
   BoardId,
@@ -150,55 +184,7 @@ export const SCREENS: Record<ScreenKey, string> = {
   s3head: S + "s3-head.png",
 };
 
-// ------------------------------------------------------------------ intro
-
-export interface Feature {
-  screen: ScreenKey;
-  frame: "dino" | "landscape";
-  title: string;
-  body: string;
-  caption: string;
-}
-
-export const FEATURES: Feature[] = [
-  {
-    screen: "mood",
-    frame: "dino",
-    title: "A face with moods",
-    body: "25 expressions and three personalities: Chill, Hyper and Grumpy. The eyes have real lids, so it can squint, droop, glare or go soft, and the pupils turn into hearts or stars when it's smitten. Left alone it looks around, blinks and mutters in speech bubbles. Poke it and it reacts.",
-    caption: "mood sheet · 1.69",
-  },
-  {
-    screen: "s3scene",
-    frame: "landscape",
-    title: "Light shows behind the eyes",
-    body: "16 animated scenes behind the face, with 23 palettes and a kaleidoscope. Swipe sideways to change it or let it cycle. On a CoreS3 they react to music. Party mode gives the show the whole screen and shrinks the face into a little ferrofluid blob in a corner that reaches out with tentacles and grows spike patterns.",
-    caption: "scene switcher · CoreS3",
-  },
-  {
-    screen: "dock",
-    frame: "dino",
-    title: "Clock and weather",
-    body: "On WiFi it keeps time and shows local weather with a 3-day forecast. Both are one swipe away in the dock.",
-    caption: "quick dock · 1.69",
-  },
-  {
-    screen: "connect",
-    frame: "dino",
-    title: "Friends and LEDs",
-    body: "It can push its speech bubbles and weather to a WLED matrix. It finds other vizBots nearby over ESP-NOW, so two of them don't fight over the same matrix.",
-    caption: "settings › connect · 1.69",
-  },
-];
-
 export type GestureIcon = "tap" | "long" | "up" | "down" | "side" | "wait";
-
-export const GESTURES_SHORT: { icon: GestureIcon; k: string; v: string }[] = [
-  { icon: "tap", k: "Tap", v: "poke it" },
-  { icon: "up", k: "Swipe up or long-press", v: "the quick dock" },
-  { icon: "side", k: "Swipe left or right", v: "change the scene" },
-  { icon: "down", k: "Swipe down", v: "close" },
-];
 
 // ------------------------------------------------------------------ guide
 
@@ -207,16 +193,53 @@ export interface TocItem {
   name: string;
   /** Only these boards. Hidden when the page's board filter excludes them. */
   boards?: BoardId[];
+  /** The number the TOC shows, when hidden items mustn't renumber the rest */
+  num?: number;
 }
 
-/** The guide. Touch and web panel are pointer cards to their own pages. */
+/** The guide. Touch, web page and voice are pointer cards to their own pages. */
 export const TOC: TocItem[] = [
-  { id: "setup", name: "get it online" },
-  { id: "touch", name: "the touch screen" },
-  { id: "web", name: "the web panel" },
-  { id: "update", name: "updating firmware" },
-  { id: "boards", name: "board notes" },
-  { id: "help", name: "if something's off" },
+  { id: "which", name: "Which one is yours", num: 1 },
+  { id: "power", name: "Turn on and charge", num: 2 },
+  { id: "setup", name: "Get him online", num: 3 },
+  { id: "touch", name: "The touch screen", num: 4, boards: ["lcd169", "cores3", "stackchan"] },
+  { id: "web", name: "His web page", num: 5 },
+  { id: "sleep", name: "Bedtime", num: 6, boards: ["lcd169", "stackchan"] },
+  { id: "voice", name: "Talk to StackChan", num: 7, boards: ["stackchan"] },
+  { id: "update", name: "Updating", num: 8 },
+  { id: "boards", name: "Board notes", num: 9 },
+  { id: "help", name: "Fixes", num: 10 },
+];
+
+/** How each bot turns on, off and charges (guide #power). Decisions 2026-12-12. */
+export const POWER: { id: BoardId; on: string; off: string; charge: string }[] = [
+  {
+    id: "lcd169",
+    on: "Press **PWR**",
+    off: "Hold **PWR** 2 s, or hold **Power off** in Settings › System. On USB he restarts instead",
+    charge: "USB-C. Battery bars on the home screen, a bolt on USB",
+  },
+  {
+    id: "cores3",
+    on: "Press the power button on the side",
+    off: "Hold the power button about 6 s",
+    charge: "Plug USB-C into the port on the side",
+  },
+  {
+    id: "stackchan",
+    on: "Press the bottom button",
+    off: "Hold the bottom button about 6 s, or **Power off** on his web page",
+    charge: "USB-C. The base charges to 4.1 V",
+  },
+];
+
+/** Guide #sleep: bots with a bedtime (vizbot/config.h HAS_SLEEP_SCHEDULE). vizMini has his own, in his note. */
+export const SLEEP_BOARDS: BoardId[] = ["lcd169", "stackchan"];
+export const SLEEP_NOTES: string[] = [
+  "**Wake him:** press and hold the screen, or the top of StackChan's head. A tap gets a sleepy peek.",
+  "**Change the hours** on his web page, [Sleep card](/vizbot/web#sleep), or in Settings › Info on the 1.69 and StackChan.",
+  "**Woken at night** he nods off after 10 quiet minutes. Set **Never** to keep him up.",
+  "**No clock, no bedtime.** In low power, or before he's on Wi‑Fi, he doesn't know the time and won't sleep on his own.",
 ];
 
 /** /vizbot/touch */
@@ -225,19 +248,20 @@ export const TOUCH_TOC: TocItem[] = [
   { id: "dock", name: "the quick dock" },
   { id: "sheets", name: "scene, mood, light" },
   { id: "settings", name: "settings" },
-  { id: "landscape", name: "CoreS3 and Stackchan", boards: ["cores3", "stackchan"] },
+  { id: "landscape", name: "CoreS3 and StackChan", boards: ["cores3", "stackchan"] },
 ];
 
+// {net} is the network name, kept on one line by the guide
 export const SETUP_STEPS: string[] = [
-  "**Plug it in.** It runs a self-check and shows its face. With no WiFi saved it starts its own hotspot, `vizBot-XXXX`. The four characters are unique to your bot.",
-  "On your phone, join `vizBot-XXXX`. Password `12345678`. The setup page should pop up. If it doesn't, go to `192.168.4.1`.",
-  "Tap **Scan Networks**, pick your WiFi, enter the password, tap **Connect**.",
-  "Put your phone back on your home WiFi. The bot's hotspot stays on so it can talk to other bots. Ignore it.",
-  "Open `http://vizbot-xxxx.local` (same four characters). That's the [web panel](/vizbot/web). Bookmark it.",
+  "**Plug him in.** He runs a self-check and shows his face. With no Wi‑Fi saved he starts his own network, {net}. The four characters are his alone.",
+  "On your phone, join {net}. Password `12345678`. His setup page should pop up. If it doesn't, open any website.",
+  "Tap **Scan Networks**, pick your Wi‑Fi, type the password, tap **Connect**.",
+  "Put your phone back on your home Wi‑Fi. His own network stays on so he can talk to other bots. Ignore it.",
+  "Open `http://vizbot-xxxx.local` (same four characters). That's his [web page](/vizbot/web). Bookmark it.",
 ];
 
 export const GESTURES: { icon: GestureIcon; k: string; v: string }[] = [
-  { icon: "tap", k: "Tap the face", v: "Poke it." },
+  { icon: "tap", k: "Tap the face", v: "Poke him." },
   { icon: "up", k: "Swipe up or long-press", v: "Open the dock." },
   { icon: "side", k: "Swipe left or right", v: "Previous or next scene." },
   { icon: "down", k: "Swipe down", v: "Close. Tapping the face works too." },
@@ -281,8 +305,8 @@ export const SHEETS: { screen: ScreenKey; name: string; body: string }[] = [
 export const SETTINGS: { name: string; cat: Cat; desc: string }[] = [
   { name: "Look", cat: "look", desc: "Scene, party mode and its size, palette, hi-res, kaleidoscope, face color, auto-cycle" },
   { name: "Mood", cat: "mood", desc: "Personality, rotation, expression" },
-  { name: "Info", cat: "info", desc: "Weather, clock, time zone" },
-  { name: "Light", cat: "light", desc: "Screen brightness. Sound, Volume, LEDs and LED mode on the 1.69. Volume and Audio FX on CoreS3. Base LEDs on Stackchan" },
+  { name: "Info", cat: "info", desc: "Weather, clock, time zone. Bedtime, Wake up and Sleep now on the 1.69 and StackChan" },
+  { name: "Light", cat: "light", desc: "Screen brightness. Sound, Volume, LEDs and LED mode on the 1.69. Volume and Audio FX on CoreS3. Base LEDs on StackChan" },
   { name: "Connect", cat: "connect", desc: "Network, .local address, IP, signal, nearby bots. Hotspot steps when offline" },
   { name: "System", cat: "system", desc: "Version, name, uptime, memory, battery. Hold 1.5 s to Restart or Power off. Low power on the 1.69" },
 ];
@@ -292,61 +316,66 @@ export const LANDSCAPE_SHOTS: { screen: ScreenKey; caption: string; boards: Boar
   { screen: "s3scene", caption: "scene", boards: ["cores3", "stackchan"] },
   { screen: "s3mood", caption: "mood", boards: ["cores3", "stackchan"] },
   { screen: "s3sound", caption: "settings › light & sound", boards: ["cores3", "stackchan"] },
-  { screen: "s3head", caption: "settings › head (stackchan)", boards: ["stackchan"] },
+  { screen: "s3head", caption: "settings › head (StackChan)", boards: ["stackchan"] },
 ];
 
 /** Update steps; `{ota}` becomes the example OTA file name. */
 export const UPDATE_STEPS: string[] = [
-  "Grab your board's file from [Downloads](/vizbot/releases). It looks like {ota}: board name in the middle, **no** `-factory` on the end.",
-  "Open `http://vizbot-xxxx.local/update`, or hit **Update** next to Firmware in the web panel.",
+  "Grab your bot's file from [Updates](/vizbot/releases). It looks like {ota}: board name in the middle, **no** `-factory` on the end.",
+  "Open `http://vizbot-xxxx.local/update`, or hit **Update** next to Firmware on his web page.",
   "Choose the `.bin` and tap **Upload**. Leave the page open until it's done.",
-  "It restarts on its own. The new version shows in **Settings › System** and in the web panel.",
+  "He restarts on his own. The new version shows in **Settings › System** and on his web page.",
+  "**StackChan:** hold the bottom button about 6 s to switch him fully off, then on, or his head won't move.",
 ];
 
 export const FIXES: { title: string; body: string; boards?: BoardId[] }[] = [
   {
     title: "I can't open vizbot-xxxx.local",
-    body: "Swipe up. The address is at the top of the dock, and **Settings › Connect** has the IP. Use the IP instead, like `http://192.168.1.42`. Some Android phones and older Windows PCs can't do .local names. The 1.3 shows its address when it boots.",
+    body: "Swipe up. The address is at the top of the dock. Or type the numbers shown under **IP** in **Settings › Connect** instead. Some Android phones and older Windows PCs can't do .local names.",
   },
   {
-    title: "It started its own hotspot again",
-    body: "It couldn't join your WiFi. Usually a changed password, a 5 GHz-only network, or it's too far from the router. Join `vizBot-XXXX` and set it up again. If your WiFi was only down for a while, wait: it keeps retrying and rejoins on its own.",
+    title: "He started his own network again",
+    body: "He couldn't join your Wi‑Fi. Usually a changed password, a 5 GHz-only network, or he's too far from the router. Join **vizBot-XXXX** and set him up again. If your Wi‑Fi was only down for a while, wait: he keeps retrying and rejoins on his own.",
+  },
+  {
+    title: "Two of my bots have the same name",
+    body: "Bots on firmware before 3.13.1 all called themselves vizBot-1FB8. Update each one and they get their own names. Names you picked stay.",
   },
   {
     title: "The update says “Wrong board type”",
-    body: "Wrong file for this board. The name has to contain your board's token, like `esp32s3-lcd169`. The update page tells you which one it wants. Stackchan takes `stackchan`, not `m5cores3`.",
+    body: "Wrong file for this bot. The name has to contain his board, like `esp32s3-lcd169`, and use the file without `-factory` in its name. The update page tells you which one it wants. StackChan takes `stackchan`, not `m5cores3`.",
   },
   {
     title: "The update stopped partway",
-    body: "Nothing changes until the whole file lands, so it keeps the old version. Reload and try again.",
+    body: "Nothing changes until the whole file lands, so he keeps the old version. Reload and try again.",
   },
   {
-    title: "My 1.69 stopped reacting when I shake it",
-    body: "In **Low power** it only gives you four reactions every two minutes, then ignores shakes for three minutes. Wait a few minutes and shake it again. That cap is deliberate — on a lanyard it gets shaken all day.",
+    title: "His face looks different from the photos",
+    body: "Update him. The eyes changed in October.",
+  },
+  {
+    title: "He's asleep and a tap won't wake him",
+    body: "That's on purpose: a tap only gets a sleepy peek. Press and hold the screen or the top of StackChan's head. Or hit **Wake up** on the [Sleep card](/vizbot/web#sleep). Woken at night, he nods off again after 10 quiet minutes. Set **Nods off after** to **Never** to keep him up until morning, or turn **Sleep schedule** off.",
+    boards: ["lcd169", "stackchan"],
+  },
+  {
+    title: "My 1.69 stopped reacting when I shake him",
+    body: "In **Low power** he only gives you four reactions every two minutes, then ignores shakes for three minutes. Wait a few minutes and shake him again. That cap is on purpose: on a lanyard he gets shaken all day.",
     boards: ["lcd169"],
   },
   {
     title: "I can't update a 1.69 that's in low power",
-    body: "Low power keeps WiFi off, so there's no `/update` page to open. Turn on **Hotspot** in **Settings › Connect** — that brings the control page up for one session without leaving low power — then join `vizBot-XXXX` and update as usual. Or hold **Full power** in Settings › System, update, and put it back.",
+    body: "Low power keeps Wi‑Fi off, so there's no `/update` page to open. Turn on **Hotspot** in **Settings › Connect**: that brings his web page up for one session without leaving low power. Then join **vizBot-XXXX** and update as usual. Or hold **Full power** in Settings › System, update, and put him back.",
     boards: ["lcd169"],
   },
   {
-    title: "It's too bright at night",
-    body: "Swipe up, **Light**, **Night**. On the 1.3 use Brightness in the web panel.",
+    title: "He's too bright at night",
+    body: "Swipe up, **Light**, **Night**. Or let him sleep: see [Bedtime](#sleep).",
+    boards: ["lcd169", "cores3", "stackchan"],
   },
   {
-    title: "Stackchan can't find or reach its brain",
-    body: "**\"Can't find my brain\"**: [vizbrain](https://github.com/kpow/vizpow/blob/main/vizbrain/README.md) isn't running on the Mac. **\"Can't reach my brain\"**: the Mac is asleep, off, or on another WiFi. Any other message comes from vizbrain itself and says what to do. On the Mac, `vizbrain doctor` checks everything. Older firmware says \"My brain is offline\" for all of these. The **Brain (voice)** card in the [web panel](/vizbot/web#brain) shows where it is looking; blank means it finds the brain on its own.",
-    boards: ["stackchan"],
-  },
-  {
-    title: "Stackchan says “I didn't hear anything”",
-    body: "It stops listening when it hears nothing for about 6 seconds. Tap the front of its head, wait for the **Listening...** bubble, then talk at a normal volume from about an arm's length.",
-    boards: ["stackchan"],
-  },
-  {
-    title: "The Stackchan head stopped moving after an update",
-    body: "Power it fully off. Hold the bottom button about 6 seconds, or hold **Power off** in Settings › System. Then turn it back on. A plain restart isn't enough for the servos.",
+    title: "StackChan's head stopped moving after an update",
+    body: "Switch him fully off. Hold the bottom button about 6 seconds, or hold **Power off** in Settings › System. Then turn him back on. A plain restart isn't enough for the servos.",
     boards: ["stackchan"],
   },
 ];
@@ -354,24 +383,26 @@ export const FIXES: { title: string; body: string; boards?: BoardId[] }[] = [
 // ------------------------------------------------------------------ web panel
 // /vizbot/web. One section per card, in the panel's own order. Facts come from
 // the firmware's web_server.h (the page and its handlers) plus the headers the
-// handlers call. Screenshots: a Stackchan on 3.4.0, captured at 2x.
+// handlers call. Screenshots: a StackChan on 3.4.0, captured at 2x (recapture on
+// 3.13.1 is on the shot list; the Sleep card is from 3.13.0). The 1.3 is off the
+// pages for now, so its notes are gone from here too.
 
 const W = "/images/vizbot/web/";
 
 export const WEB_FULL = { src: W + "web-full.jpg", w: 1400, h: 1842 };
 
 export const WEB_OPEN_STEPS: string[] = [
-  "On anything on the same WiFi, open `http://vizbot-xxxx.local`. The four characters are unique to your bot. Named it? Use the name, like `http://vizbot-desk.local`.",
-  "No luck? Use the IP instead. It's in **Settings › Connect** and on the pill at the top of the dock. The 1.3 shows it when it boots.",
+  "On anything on the same Wi‑Fi, open `http://vizbot-xxxx.local`. The four characters are his alone. Named him? Use the name, like `http://vizbot-desk.local`.",
+  "No luck? Use the numbers under **IP** in **Settings › Connect** instead. The pill at the top of the dock shows his address too.",
   "Bookmark it. It works the same on a phone or a desktop.",
 ];
 
 /** What's on the page before the cards. */
 export const WEB_LAYOUT: string[] = [
-  "**The yellow bar** shows the firmware version and the bot's name. Two dots on the right: **Connected** and **WLED**.",
+  "**The yellow bar** shows the firmware version and his name. Two dots on the right: **Connected** and **WLED**.",
   "**The cards** sit in two columns on a wide screen and stack in one on a phone. This page follows their order.",
   "**Fold a card** by tapping its title. The ▾ turns sideways. Expressions and Say Something don't fold. The panel remembers what you folded, in that browser.",
-  "**The bar at the bottom** names the bot you're talking to and its .local address.",
+  "**The bar at the bottom** names the bot you're talking to and his .local address.",
 ];
 
 export interface WebControl {
@@ -388,6 +419,8 @@ export interface WebSection {
   /** The card's title in the panel */
   card: string;
   shot: string;
+  /** A shot still to take: the SLOTS key shown instead of `shot` */
+  slot?: SlotId;
   /** Screenshot size in pixels (2x) */
   w: number;
   h: number;
@@ -408,7 +441,7 @@ export const WEB_SECTIONS: WebSection[] = [
     shot: W + "web-expressions.png",
     w: 1100,
     h: 382,
-    lead: "All 25 faces, Neutral to Sassy. Tap one and the bot wears it. The last one you tapped turns yellow.",
+    lead: "All 25 faces, Neutral to Sassy. Tap one and he wears it. The last one you tapped turns yellow.",
     controls: [],
   },
   {
@@ -418,7 +451,7 @@ export const WEB_SECTIONS: WebSection[] = [
     shot: W + "web-say.png",
     w: 1100,
     h: 146,
-    lead: "Type up to 60 characters and hit **Send**. It shows up in a speech bubble on the bot for about 4 seconds.",
+    lead: "Type up to 60 characters and hit **Send**. It shows up in his speech bubble for about 4 seconds.",
     controls: [],
     note: "With **Forward Speech** on in [WLED display](#wled), the words go to the matrix too, one word at a time.",
   },
@@ -450,7 +483,7 @@ export const WEB_SECTIONS: WebSection[] = [
       { k: "Face Color", v: "White, Cyan, Green, Pink or Yellow." },
       {
         k: "Background",
-        v: "**Black** is a plain black screen behind the face. **Ambient** runs a scene back there and opens the controls below.",
+        v: "**Black** is a plain black screen behind the face. **Ambient** runs a scene back there and opens the controls below. **Kaleido HD** (1.69 only) is a slowly turning kaleidoscope, made for wearing him.",
       },
       {
         k: "Ambient Effect",
@@ -462,7 +495,7 @@ export const WEB_SECTIONS: WebSection[] = [
       },
       {
         k: "Party mode",
-        v: "Gives the scene the whole screen and shrinks the face into a black ferrofluid blob in a corner. He reaches into the show with tentacles, flicks droplets that flow back, and grows magnet-style spike patterns, sometimes two at once. Tap the show and a tentacle reaches for your finger; tap the blob and he slingshots to another corner. Speech bubbles stay hidden while it's on, except on a Stackchan talking to vizBot Brain: its listening, thinking and reply bubbles show beside the blob, and the blob itself perks up to listen, swirls while it thinks and swells as it talks. **Small**, **Medium** and **Large** show under the switch while it's on.",
+        v: "Gives the scene the whole screen and shrinks the face into a black ferrofluid blob in a corner. He reaches into the show with tentacles, flicks droplets that flow back, and grows magnet-style spike patterns, sometimes two at once. Tap the show and a tentacle reaches for your finger; tap the blob and he slingshots to another corner. Speech bubbles stay hidden while it's on, except on a StackChan talking to his brain: his listening, thinking and reply bubbles show beside the blob, and the blob perks up to listen, swirls while he thinks and swells as he talks. **Small**, **Medium** and **Large** show under the switch while it's on.",
       },
       {
         k: "Audio FX",
@@ -516,7 +549,7 @@ export const WEB_SECTIONS: WebSection[] = [
     lead: "Brightness, the clock and the firmware.",
     controls: [
       { k: "Brightness", v: "Screen brightness, 1 to 255. Default 15." },
-      { k: "Volume", v: "Sound volume, 0 to 255. The speaker on a CoreS3 or Stackchan, the buzzer on the 1.69. The 1.3 has neither.", boards: SOUND_BOARDS },
+      { k: "Volume", v: "Sound volume, 0 to 255. The speaker on a CoreS3 or StackChan, the buzzer on the 1.69.", boards: SOUND_BOARDS },
       { k: "Time Overlay", v: "Puts the clock on the face. Same as **Clock** in the dock." },
       {
         k: "Time Zone",
@@ -528,9 +561,34 @@ export const WEB_SECTIONS: WebSection[] = [
       },
       {
         k: "Firmware · Update",
-        v: "The version it's running. **Update** opens the update page at `/update`. The steps are in [updating firmware](/vizbot/guide#update).",
+        v: "The version he's running. **Update** opens the update page at `/update`. The steps are in [Updating](/vizbot/guide#update).",
       },
     ],
+  },
+  {
+    id: "sleep",
+    name: "sleep",
+    card: "Sleep",
+    shot: W + "web-sleep.png",
+    w: 1070,
+    h: 697,
+    boards: ["lcd169", "stackchan"],
+    lead: "When he goes to bed and gets up. Asleep, his eyes shut with a Zzz and he stays quiet: no sayings, chirps, random faces or party visits. The card shows on a 1.69 or a StackChan.",
+    controls: [
+      { k: "Sleep schedule", v: "On by default. Off, he never falls asleep on his own. **Sleep now** still works." },
+      { k: "Bedtime", v: "When he falls asleep. Default 23:00. If you're playing with him at bedtime, he waits until you stop." },
+      { k: "Wake up", v: "When he gets up. Default 08:00." },
+      {
+        k: "Nods off after",
+        v: "Woken by hand at night, he falls back asleep after this many quiet minutes: 5, 10 (default), 20, 30 or 60. **Never** keeps him up until the wake time.",
+      },
+      {
+        k: "Status line",
+        v: "**Awake**, or **Asleep (schedule)**, or **Asleep (manual)** when you put him to bed. **No clock** means he doesn't know the time yet, so the schedule waits.",
+      },
+      { k: "Sleep now · Wake up", v: "Puts him to bed or gets him up right away, whatever the schedule says." },
+    ],
+    note: "On the bot himself, a tap only gets a sleepy peek. Press and hold the screen, or the top of StackChan's head, to wake him. StackChan sleeps in deep rest: head parked, servos and base LEDs off, screen dimmed, not listening.",
   },
   {
     id: "sounds",
@@ -540,7 +598,7 @@ export const WEB_SECTIONS: WebSection[] = [
     w: 1070,
     h: 1108,
     boards: SOUND_BOARDS,
-    lead: "Every sound the bot makes, on buttons. The card fills in on a CoreS3, Stackchan or 1.69.",
+    lead: "Every sound he makes, on buttons. The card fills in on a CoreS3, StackChan or 1.69.",
     controls: [
       {
         k: "MIDI Synth",
@@ -553,7 +611,7 @@ export const WEB_SECTIONS: WebSection[] = [
       },
       {
         k: "Sound buttons",
-        v: "37 of them: Boot Chime, Tap Boop, Level Up, Funky Bot, Retro Quest and the rest. These are the sounds it plays on its own. Tap one to hear it.",
+        v: "Dozens of them: Boot Chime, Tap Boop, Level Up, Funky Bot, Retro Quest and the rest. These are the sounds he plays on his own. Tap one to hear it.",
       },
     ],
   },
@@ -564,7 +622,7 @@ export const WEB_SECTIONS: WebSection[] = [
     shot: W + "web-weather.png",
     w: 1070,
     h: 544,
-    lead: "Weather on the bot's screen, and a timed weather and sprite show for the WLED matrix.",
+    lead: "Weather on his screen, and a timed weather and sprite show for the WLED matrix.",
     controls: [
       {
         k: "Show Weather",
@@ -592,20 +650,24 @@ export const WEB_SECTIONS: WebSection[] = [
     shot: W + "web-wifi.png",
     w: 1070,
     h: 528,
-    lead: "The bot's name and the network it's on.",
+    lead: "His name and the network he's on.",
     controls: [
       {
         k: "Device Name",
-        v: "Becomes the address and the hotspot name, as typed. Enter `vizbot-desk`, hit **Set**, restart the bot, and it's at `vizbot-desk.local`. Spaces turn into hyphens. Up to 23 characters.",
+        v: "Becomes his address and his network's name, as typed. Enter `vizbot-desk`, hit **Set**, restart him, and he's at `vizbot-desk.local`. Spaces turn into hyphens. Up to 23 characters.",
       },
-      { k: "Connected to", v: "The network it's on and its IP." },
+      { k: "Connected to", v: "The network he's on and his IP." },
       {
         k: "Scan Networks",
-        v: "Lists the networks it can hear, with signal bars. Open ones say OPEN. Tap one, type the password, hit **Connect**. The new IP shows once it's on.",
+        v: "Lists the networks he can hear, with signal bars. Open ones say OPEN. Tap one, type the password, hit **Connect**. The new IP shows once he's on.",
       },
       {
         k: "Forget Network",
-        v: "Clears the saved WiFi. The bot goes back to its own hotspot, like a new one. Start over at [get it online](/vizbot/guide#setup).",
+        v: "Clears the saved Wi‑Fi. He goes back to his own network, like a new one. Start over at [Get him online](/vizbot/guide#setup).",
+      },
+      {
+        k: "Cloud Server",
+        v: "Shows when he's linked to Kevin's VizCloud. Leave the box empty.",
       },
     ],
   },
@@ -616,7 +678,7 @@ export const WEB_SECTIONS: WebSection[] = [
     shot: W + "web-wled.png",
     w: 1070,
     h: 604,
-    lead: "Point the bot at a WLED matrix and it sends its speech there. It's built for a 32×8 matrix.",
+    lead: "Point him at a WLED matrix and he sends his speech there. It's built for a 32×8 matrix.",
     controls: [
       {
         k: "Status line",
@@ -628,7 +690,7 @@ export const WEB_SECTIONS: WebSection[] = [
       },
       {
         k: "Hologram Mode",
-        v: "Flips the bot's own screen top to bottom. It lives in this card but doesn't touch the matrix. It's for a beamsplitter cube: the reflection comes out the right way up and the face floats in the glass. Silly trick, looks great.",
+        v: "Flips his screen top to bottom, for showing him through a mirror or glass.",
       },
       { k: "Flip Text (H)", v: "For a matrix wired the other way. Text on the matrix reads backwards? Turn this on." },
       { k: "WLED IP · Set", v: "The matrix's IP address. Type it and hit **Set**." },
@@ -638,37 +700,37 @@ export const WEB_SECTIONS: WebSection[] = [
   },
   {
     id: "stackchan",
-    name: "Stackchan",
+    name: "StackChan",
     card: "StackChan",
     shot: W + "web-stackchan.png",
     w: 1070,
     h: 1474,
     boards: ["stackchan"],
-    lead: "Head, base LEDs, chill and power. The card only shows up on a Stackchan.",
+    lead: "Head, base LEDs, chill and power. The card only shows up on a StackChan.",
     controls: [
       {
         k: "Head Control",
-        v: "**Left** and **Right** turn the head. **Up** and **Down** tilt it. **Center** brings it home. **Nod** and **Shake** are the moves it makes when you tap the front or back of its head (on firmware with voice, the front tap talks instead).",
+        v: "**Left** and **Right** turn the head. **Up** and **Down** tilt it. **Center** brings it home. **Nod** and **Shake** are the moves he makes when you tap the front or back of his head (on firmware with voice, the front tap talks instead).",
       },
       { k: "Yaw", v: "Turn, −90° to 90°. The head moves when you let go of the slider." },
       { k: "Pitch", v: "Tilt, 25° to 85°. The 25° floor keeps the head off the base." },
       {
         k: "Base LEDs",
-        v: "The 12-LED ring. Eleven modes: Off, Breathing, Rainbow, Chase, Fire, Twinkle, Pulse, Aurora, Mood, Audio and Screen. **Mood** takes its color from the face's expression. **Audio** reacts to the mic. **Screen** copies the colors and motion of the scene behind the face.",
+        v: "The 12-LED ring. Eleven modes: Off, Breathing, Rainbow, Chase, Fire, Twinkle, Pulse, Aurora, Mood, Audio and Screen. **Mood** takes its color from his face. **Audio** reacts to the mic. **Screen** copies the colors and motion of the scene behind the face.",
       },
       { k: "Brightness · Speed", v: "For the ring. 10 to 255 each, defaults 80 and 128." },
       {
         k: "Chill Mode",
-        v: "The head goes home and stops moving for the time set below. The face goes Chill, it says Zzz and the ring breathes slowly. Tap it again to wake it up. Holding the top of its head for 2 seconds does the same.",
+        v: "His head goes home and stops moving for the time set below. The face goes Chill, he says Zzz and the ring breathes slowly. Tap it again to wake him up. Holding the top of his head for 2 seconds does the same.",
       },
       {
         k: "Chill for",
-        v: "10 min, 30 min, 1 hour or 2 hours. It remembers your pick, and the head-hold uses it too. Change it mid-chill and the timer restarts at the new length. While chilling, it shows the minutes left.",
+        v: "10 min, 30 min, 1 hour or 2 hours. He remembers your pick, and the head-hold uses it too. Change it mid-chill and the timer restarts at the new length. While chilling, it shows the minutes left.",
       },
       { k: "Battery", v: "Battery voltage and current draw." },
       {
         k: "Power Off",
-        v: "Asks first. Then it turns off the servos, the ring and the screen and shuts down. It's the full power-off a stuck head needs after an update.",
+        v: "Asks first. Then he turns off the servos, the ring and the screen and shuts down. It's the full power-off a stuck head needs after an update.",
       },
     ],
   },
@@ -680,45 +742,133 @@ export const WEB_SECTIONS: WebSection[] = [
     w: 1070,
     h: 516,
     boards: ["stackchan"],
-    lead: "Talking to your Stackchan. Needs [vizbrain](https://github.com/kpow/vizpow/blob/main/vizbrain/README.md) running on a Mac; vizbrain 1.1 and newer need firmware 3.7.31 or newer. The card only shows up on firmware with voice.",
+    lead: "Talking to StackChan. Set-up and fixes are on [Talk to StackChan](/vizbot/voice). The card only shows up on firmware with voice.",
     controls: [
       {
         k: "State line",
-        v: "What it's doing right now (**idle**, **listening**, **thinking**, **speaking**), where it found the brain, and how many conversations worked or failed. The last error shows here too.",
+        v: "What he's doing right now (**idle**, **listening**, **thinking**, **speaking**), where he found his brain, and how many conversations worked or failed. The last error shows here too.",
       },
       {
         k: "Voice (front head tap)",
-        v: "On: tapping the front of its head starts listening. Off: the front tap nods like before.",
+        v: "On: tapping the front of his head starts listening. Off: the front tap nods like before.",
       },
       {
         k: "Speaking voice",
-        v: "Its voice, from a list: every English Kokoro voice, American and British, plus a few mixes. Pick one and it says a sample line in it, then keeps it. Firmware 3.7.35 and vizbrain 1.2.0; shows \"brain offline\" when vizbrain can't be reached.",
+        v: "His voice, from a list: every English Kokoro voice, American and British, plus a few mixes. Pick one and he says a sample line in it, then keeps it. Shows \"brain offline\" when vizbrain can't be reached.",
       },
       {
         k: "Talk through the Mac's speaker",
-        v: "On: its voice plays on the Mac's sound output (pick the speaker in the Mac's Sound settings, such as a paired Bluetooth speaker), and it moves its mouth with its own speaker muted. A front head tap stops the Mac too. Off: its own speaker. Firmware 3.7.37 and vizbrain 1.3.0; if one is too old, the card says what's missing.",
+        v: "On: his voice plays on the Mac's sound output (pick the speaker in the Mac's Sound settings, such as a paired Bluetooth speaker), and he moves his mouth with his own speaker muted. A front head tap stops the Mac too. Off: his own speaker. If something is too old, the card says what's missing.",
       },
       {
         k: "Host · Set",
-        v: "Where vizbrain runs, like `192.168.1.20:4050`. Leave it blank and it finds the brain on its own. vizbrain fills this in by itself and keeps it current, and if the Mac's address changes the bot looks for the brain again.",
+        v: "Where vizbrain runs. Leave it blank. vizbrain fills it in and keeps it current, and if the Mac's address changes he looks for his brain again.",
       },
-      { k: "Listen now", v: "Same as tapping the front of its head. Handy from across the room." },
-      { k: "Heard", v: "The last thing it heard you say and the start of its answer." },
+      { k: "Listen now", v: "Same as tapping the front of his head. Handy from across the room." },
+      { k: "Heard", v: "The last thing he heard you say and the start of his answer." },
     ],
-    note: "It stops listening about a second after you stop talking. Answers start about three seconds later and play while the rest is still being written.",
+    note: "He stops listening about a second after you stop talking. Answers start a second or two later and play while the rest is still being written.",
+  },
+  {
+    id: "leds",
+    name: "LED matrix",
+    card: "LED Matrix",
+    shot: "",
+    slot: "webLeds",
+    w: 1070,
+    h: 520,
+    boards: ["lcd169"],
+    lead: "The glow inside a 1.69. The card shows only when an LED panel is set up.",
+    controls: [
+      { k: "LED mode", v: "What the panel does. **Screen** copies the colours of the scene behind his face." },
+      { k: "Brightness", v: "10 to 255." },
+      { k: "Speed", v: "10 to 255." },
+      { k: "Red · Green · Blue · Off", v: "A solid colour, or off." },
+    ],
   },
 ];
 
 // ------------------------------------------------------------------ releases
 
 export const INSTALL_STEPS: string[] = [
-  "On the same WiFi, open `http://your-bot.local/update`.",
+  "On the same Wi‑Fi, open `http://your-bot.local/update`.",
   "Choose {ota} and tap **Upload**. Not the `-factory.bin`.",
-  "It restarts in about a minute.",
+  "He restarts in about a minute.",
 ];
 
+/** Shown under the install steps when StackChan is picked. */
+export const STACKCHAN_AFTER = "Then hold the bottom button about 6 s to switch him fully off and on, or his head won't move.";
+
 export const USB_STEPS: string[] = [
-  "**Download mode.** CoreS3 and Stackchan: hold the bottom button about 2 seconds until the green light comes on. Waveshare: hold **BOOT** while you plug in USB.",
+  "**Download mode.** CoreS3 and StackChan: hold the bottom button about 2 seconds until the green light comes on. The 1.69: hold **BOOT** while you plug in USB.",
   "In Chrome or Edge, open [Espressif's web flasher](https://espressif.github.io/esptool-js/). Connect, set the address to `0x0`, pick your board's `-factory.bin`, hit **Program**.",
-  "Unplug it and plug it back in. It starts the `vizBot-XXXX` hotspot. Carry on from [Get it online](/vizbot/guide#setup).",
+  "Unplug him and plug him back in. He starts his own network, **vizBot-XXXX**. Carry on from [Get him online](/vizbot/guide#setup).",
 ];
+
+// ------------------------------------------------------------------ media still to shoot
+// Photos, clips and screens only Kevin's camera or a bot on 3.13.1 can make.
+// `src: null` shows a marked FPO box, on the live site too (Kevin's call: a
+// nudge to shoot it). Set `src` (and `poster` for a clip) to swap one in.
+
+export interface Slot {
+  kind: "photo" | "clip" | "screen";
+  what: string;
+  src: string | null;
+  poster?: string;
+  w: number;
+  h: number;
+  alt: string;
+}
+
+export const SLOTS = {
+  partyClip: {
+    kind: "clip",
+    what: "10 to 15 s of party mode on a real 1.69 or StackChan: the blob, a tentacle, spikes",
+    src: null,
+    w: 1280,
+    h: 720,
+    alt: "Party mode on a vizBot",
+  },
+  sleepFace: {
+    kind: "photo",
+    what: "A 1.69 asleep (eyes shut, Zzz, dimmed) beside a StackChan with his head parked",
+    src: null,
+    w: 1600,
+    h: 900,
+    alt: "A sleeping 1.69 beside a StackChan resting with his head parked",
+  },
+  info169Sleep: {
+    kind: "screen",
+    what: "Settings › Info on a 1.69 on 3.13.1, with the Bedtime, Wake up and Sleep now rows",
+    src: null,
+    w: 480,
+    h: 560,
+    alt: "Settings › Info on the 1.69 with the bedtime rows",
+  },
+  webBrainVoice: {
+    kind: "screen",
+    what: "The Brain (voice) card on 3.13.1 with the brain host blank and the voice list open",
+    src: null,
+    w: 1070,
+    h: 640,
+    alt: "The Brain (voice) card on his web page, with the voice list open",
+  },
+  webLeds: {
+    kind: "screen",
+    what: "The LED Matrix card on a 1.69's web page, on 3.13.1",
+    src: null,
+    w: 1070,
+    h: 520,
+    alt: "The LED Matrix card on his web page",
+  },
+  touchScreens: {
+    kind: "screen",
+    what: "All 13 touch screens recaptured on 3.13.1 via /debug/screen (the touch page's set, new eyes)",
+    src: null,
+    w: 480,
+    h: 560,
+    alt: "vizBot's touch screens on 3.13.1",
+  },
+} satisfies Record<string, Slot>;
+
+export type SlotId = keyof typeof SLOTS;

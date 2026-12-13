@@ -1,297 +1,333 @@
-import { ArrowRight, BookOpen, Download } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { SEO } from "@/components/global/SEO";
-import { VizBotShell } from "@/components/vizbot/VizBotShell";
-import { DinoFrame, LandscapeFrame } from "@/components/vizbot/frames";
-import { BoardIcon, GestureGlyph } from "@/components/vizbot/icons";
-import { Btn, Caption, Chip, Code, Eyebrow, Lead, SectionHeading, VbLink, linkCls } from "@/components/vizbot/bits";
-import { BOARDS, DOC_VERSION, FEATURES, GESTURES_SHORT, REPO_URL, SCREENS } from "@/content/vizbot";
+import { VizBotShell, useHashScroll } from "@/components/vizbot/VizBotShell";
+import { Rich, VbLink } from "@/components/vizbot/bits";
+import { BotGlyph, Lcd169Art } from "@/components/vizbot/BotArt";
+import {
+  BedtimeToy,
+  BotHub,
+  Deeper,
+  FacePicker,
+  HeroClip,
+  JumpChips,
+  LatestBand,
+  MoodFamily,
+  PartyToy,
+  Shot,
+  SlotMedia,
+  TapClip,
+  useReducedMotion,
+} from "@/components/vizbot/Overview";
+import { FACE, HERO, JUMP, ONE_OFF, PARTY, PENDANT, SLEEP, TOGETHER, VOICE } from "@/content/vizbot-overview";
+import { DOC_VERSION, REPO_URL } from "@/content/vizbot";
+import { splitReleases, useVizbotReleases, versionOf } from "@/lib/vizbot";
 
-// vizBot overview. Copy and layout from the approved comps (Main / IntroMobile).
+// vizBot overview: one face, four bodies. Design: docs/comps/vizbot-section/
+// comp.html (spec.md §2.1). Words: content/vizbot-overview.ts.
 
-const MEDIA = "/images/vizbot/media";
-const HERO_VIDEO = `${MEDIA}/hero.mp4`;
-const HERO_POSTER = `${MEDIA}/hero-poster.jpg`;
-
-// One real photo per supported board (sources: the vizBot build log).
-const BOARD_PHOTOS: Record<string, { src: string; alt: string }> = {
-  lcd169: { src: `${MEDIA}/board-lcd169.jpg`, alt: "Waveshare 1.69 in the lime-green dino case" },
-  lcd13: { src: `${MEDIA}/board-lcd13.jpg`, alt: "Two Waveshare 1.3 bots as holograms, faces floating in beamsplitter cubes" },
-  cores3: { src: `${MEDIA}/board-cores3.jpg`, alt: "M5Stack CoreS3 in a seated spaceman body" },
-  stackchan: { src: `${MEDIA}/board-stackchan.jpg`, alt: "Stackchan: a CoreS3 on the robot base, head turning" },
-};
-
-function BoardPhotos() {
+function Bullets({ items }: { items: string[] }) {
   return (
-    <section className="mt-10 md:mt-12" aria-labelledby="vb-family">
-      <h2 id="vb-family" className="sr-only">
-        The four vizBot boards
-      </h2>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        {BOARDS.map((b) => {
-          const photo = BOARD_PHOTOS[b.id];
-          if (!photo) return null;
-          return (
-            <VbLink
-              key={b.id}
-              href={`/vizbot/releases?board=${b.id}`}
-              className="vb-focus group block overflow-hidden rounded-xl border border-gray-200 bg-white text-[#0a0a0a] no-underline transition-colors hover:border-gray-300"
-            >
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                loading="lazy"
-                className="block aspect-[4/5] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-              <span className="block px-3.5 py-3">
-                <span className="block text-[15px] font-bold leading-snug">{b.short}</span>
-                <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{b.sub}</span>
-              </span>
+    <ul className="vb-bl">
+      {items.map((t) => (
+        <li key={t}>
+          <Rich text={t} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Stats({ items }: { items: [string, string][] }) {
+  return (
+    <div className="vb-stats">
+      {items.map(([n, l]) => (
+        <span key={l} className="vb-stat">
+          {n ? <b>{n}</b> : null}
+          {l}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function Hero() {
+  const { data } = useVizbotReleases();
+  const { latest } = splitReleases(data);
+  const version = latest ? versionOf(latest) : DOC_VERSION;
+  return (
+    <section className="vb-stage vb-dk vb-hero" id="top" aria-labelledby="vb-h1">
+      <div className="vb-glow" style={{ width: 440, height: 340, left: -140, top: -80, background: "#FFD23F", opacity: 0.16 }} />
+      <div className="vb-glow" style={{ width: 420, height: 320, right: -120, top: 60, background: "#7646e8", opacity: 0.36 }} />
+      <div className="vb-glow" style={{ width: 520, height: 260, left: "20%", bottom: -160, background: "#3DDC84", opacity: 0.12 }} />
+      <div className="vb-hero-top">
+        <div>
+          <p className="vb-eyebrow">
+            <span className="vb-nw">{HERO.eyebrow[0]}</span> <span className="vb-nw wide">{HERO.eyebrow[1]}</span>{" "}
+            <span className="vb-nw">v{version}</span>
+          </p>
+          <h1 id="vb-h1">{HERO.title}</h1>
+          <p className="vb-lead">{HERO.lead}</p>
+          <div className="vb-hero-cta">
+            <a className="vb-cta vb-cta-acc" href="#family">
+              <ArrowDown aria-hidden="true" />
+              Meet the family
+            </a>
+            <VbLink className="vb-cta vb-cta-ghost" href="/vizbot/guide">
+              Got one? Start here
             </VbLink>
-          );
-        })}
+          </div>
+          <div className="vb-hero-sub">
+            <VbLink className="vb-link-dk" href="/builds/vizbot">
+              How he got built <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </VbLink>
+            <small>
+              <span className="vb-nw">{HERO.licence[0]}</span> <span className="vb-nw">{HERO.licence[1]}</span>{" "}
+              <a className="vb-nw" href={REPO_URL} target="_blank" rel="noopener noreferrer">
+                {HERO.licence[2]}
+              </a>
+            </small>
+          </div>
+          <p className="vb-hstats">
+            {HERO.stats.map(([n, l]) => (
+              <span key={l}>
+                <b>{n}</b> {l}
+              </span>
+            ))}
+          </p>
+        </div>
+        <HeroClip m={HERO.video} />
+      </div>
+
+      <div className="vb-fam" id="family" aria-labelledby="vb-h-family">
+        <MoodFamily
+          head={
+            <>
+              <p className="vb-eyebrow">the family</p>
+              <h2 className="vb-h-sec mt-1.5" id="vb-h-family">
+                One face, four bodies.
+              </h2>
+              <p className="vb-lead">What changes is the screen, the sensors and what's bolted on.</p>
+            </>
+          }
+        />
+        <VbLink className="vb-oneoff" href={ONE_OFF.href}>
+          <img src={ONE_OFF.img} alt="" loading="lazy" />
+          <span>
+            <Rich text={ONE_OFF.text} />
+          </span>
+          <ArrowRight className="arr" aria-hidden="true" />
+        </VbLink>
       </div>
     </section>
   );
 }
 
-function Hero() {
+function FaceSection() {
   return (
-    <section className="grid items-center gap-7 border-b border-gray-200 pb-10 lg:grid-cols-[minmax(0,1fr)_500px] lg:gap-14 lg:pb-11">
-      <div>
-        <Eyebrow>a tiny desk robot · open-source firmware</Eyebrow>
-        <h1 className="mb-4 font-slackey text-[38px] font-normal leading-[1.05] tracking-tight md:text-[54px]">
-          Hi. I live on your desk.
-        </h1>
-        <p className="mb-6 max-w-[46ch] text-base leading-relaxed text-gray-700 md:text-lg">
-          vizBot is firmware that gives a little ESP32 screen a face and a personality. It makes faces, mutters in
-          speech bubbles and keeps an eye on the time and weather. Poke it and it pokes back.
-        </p>
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-          <Btn href="/vizbot/releases" icon={<Download className="h-[17px] w-[17px]" />}>
-            Get the firmware
-          </Btn>
-          <Btn href="/vizbot/guide" kind="outline" icon={<BookOpen className="h-[17px] w-[17px]" />}>
-            Read the guide
-          </Btn>
-          <VbLink
-            href="/builds/vizbot"
-            className="inline-flex items-center gap-1.5 px-1 py-2 text-sm font-medium text-blue-600 no-underline hover:text-blue-700 sm:self-center"
-          >
-            How it got built <ArrowRight className="h-[15px] w-[15px]" />
-          </VbLink>
+    <section className="vb-sec" id="face" aria-labelledby="vb-h-face">
+      <div className="vb-spread txt-first">
+        <div className="media">
+          <FacePicker />
         </div>
-        <p className="vb-mono mt-4 text-xs text-muted-foreground">
-          v{DOC_VERSION} · 4 boards · MIT licensed ·{" "}
-          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-gray-600 underline underline-offset-2">
-            source on GitHub
-          </a>
-        </p>
+        <div>
+          <p className="vb-eyebrow">{FACE.eyebrow}</p>
+          <h2 id="vb-h-face">{FACE.title}</h2>
+          <p className="vb-lead">{FACE.lead}</p>
+          <Bullets items={FACE.bullets} />
+          <p className="vb-note">
+            <span className="k">how</span>
+            <span>{FACE.how}</span>
+          </p>
+        </div>
       </div>
-      <figure className="m-0">
-        <video
-          width={720}
-          height={1280}
-          className="mx-auto block aspect-[9/16] h-auto max-h-[640px] w-auto max-w-full rounded-2xl bg-[#0e1014] shadow-[0_18px_50px_rgba(0,0,0,.28)]"
-          src={HERO_VIDEO}
-          poster={HERO_POSTER}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-label="vizBot in its lime-green dino case, saying hi on a desk"
-        />
-        <figcaption className="vb-mono mt-3 text-center text-xs text-muted-foreground">
-          waveshare 1.69 in the dino case · v{DOC_VERSION}
-        </figcaption>
+      <figure className="vb-ph vb-eyes-ph">
+        <img src={FACE.photo.src} width={FACE.photo.w} height={FACE.photo.h} alt={FACE.photo.alt} loading="lazy" />
+        <figcaption>{FACE.photo.caption}</figcaption>
       </figure>
     </section>
   );
 }
 
-function Features() {
+function PartySection() {
   return (
-    <section className="mt-12 md:mt-16">
-      <SectionHeading>what it's like</SectionHeading>
-      <Lead>
-        Part pet, part desk clock, part lava lamp. These are real screens running {DOC_VERSION}.
-      </Lead>
-      <div className="grid gap-4 md:grid-cols-2">
-        {FEATURES.map((f) => (
-          <article key={f.title} className="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white">
-            <div className="flex h-[300px] flex-col items-center justify-center bg-[#0e1014] md:h-[344px]">
-              {f.frame === "dino" ? (
-                <DinoFrame src={SCREENS[f.screen]} alt={f.title} className="[--sw:150px] md:[--sw:170px]" />
-              ) : (
-                <LandscapeFrame src={SCREENS[f.screen]} alt={f.title} className="[--sw:250px] md:[--sw:300px]" />
-              )}
-              <Caption className="mt-3.5">{f.caption}</Caption>
-            </div>
-            <div className="px-5 pb-5 pt-[18px]">
-              <h3 className="mb-1.5 font-slackey text-[17px] font-normal leading-tight md:text-lg">{f.title}</h3>
-              <p className="text-[14.5px] leading-relaxed text-muted-foreground">{f.body}</p>
-            </div>
-          </article>
+    <section className="vb-sec vb-stage vb-dk vb-party" id="party" aria-labelledby="vb-h-party">
+      <div className="vb-glow" style={{ width: 380, height: 320, right: -80, top: -90, background: "#ff5a2a", opacity: 0.26 }} />
+      <div className="vb-glow" style={{ width: 360, height: 260, left: -90, bottom: -110, background: "#7646e8", opacity: 0.34 }} />
+      <div className="vb-party-grid">
+        <div>
+          <p className="vb-eyebrow">{PARTY.eyebrow}</p>
+          <h2 className="vb-h-sec mt-1.5" id="vb-h-party">
+            {PARTY.title}
+          </h2>
+          <p className="vb-lead mt-2.5">{PARTY.lead}</p>
+          <h3>{PARTY.sub}</h3>
+          <p>{PARTY.body}</p>
+          <Bullets items={PARTY.bullets} />
+          <Stats items={PARTY.stats} />
+        </div>
+        <PartyToy />
+      </div>
+      <div className="vb-pstrip">
+        {PARTY.shots.map((s) => (
+          <Shot key={s.src} src={s.src} alt={s.alt} caption={s.caption} />
         ))}
+        <SlotMedia id="partyClip" ratio={null} />
       </div>
     </section>
   );
 }
 
-function TouchBand() {
+function VoiceSection() {
   return (
-    <section className="mt-12 md:mt-16">
-      <div className="grid items-center gap-7 rounded-2xl bg-[#0e1014] px-5 py-6 text-white shadow-[0_18px_50px_rgba(0,0,0,.28)] md:px-11 md:py-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10">
-        <div>
-          <Eyebrow className="text-[#FFD23F]">touch it</Eyebrow>
-          <h2 className="font-slackey text-[28px] font-normal leading-tight text-white md:text-4xl">One swipe away.</h2>
-          <p className="mt-3 max-w-[50ch] text-[15px] leading-relaxed text-gray-300 md:text-base">
-            The face gets the whole screen. Moods, scenes, brightness and all the settings are one gesture away.
-          </p>
-          <ul className="mt-5 grid gap-2.5">
-            {GESTURES_SHORT.map((g) => (
-              <li key={g.k} className="flex items-center gap-3 text-[15px] text-gray-200">
-                <span className="grid h-[34px] w-[34px] flex-none place-items-center rounded-[9px] bg-white/10 text-[#FFD23F]">
-                  <GestureGlyph name={g.icon} />
-                </span>
-                <span>
-                  <b className="font-bold text-white">{g.k}</b> <span className="text-gray-400">·</span> {g.v}
-                </span>
-              </li>
+    <section className="vb-sec" id="voice" aria-labelledby="vb-h-voice">
+      <div className="vb-spread flip">
+        <div className="media vb-vmedia">
+          <TapClip m={VOICE.video} />
+          <div className="vb-vstrip">
+            {VOICE.shots.map((s) => (
+              <Shot key={s.src} src={s.src} alt={s.alt} caption={s.caption} />
             ))}
-          </ul>
-          <p className="mt-5 max-w-[50ch] text-sm leading-relaxed text-gray-400">
-            No touch screen? It all works from the bot's web page too, at <Code dark>vizbot-xxxx.local</Code>.
-          </p>
-          <div className="mt-[22px]">
-            <Btn href="/vizbot/touch" kind="ondark" iconRight={<ArrowRight className="h-4 w-4" />}>
-              How to use it
-            </Btn>
           </div>
         </div>
-        <div className="flex flex-col items-center">
-          <LandscapeFrame
-            src={SCREENS.s3dock}
-            alt="Stackchan's quick dock: two side rails of tiles around the face"
-            base
-            className="[--sw:250px] sm:[--sw:300px] md:[--sw:330px]"
-          />
-          <Caption className="mt-3.5">stackchan · the dock as two side rails</Caption>
+        <div className="vb-vbody">
+          <p className="vb-eyebrow">
+            <span className="vb-bchip mr-2">
+              <BotGlyph id="stackchan" />
+              StackChan
+            </span>
+            + a Mac
+          </p>
+          <h2 id="vb-h-voice">{VOICE.title}</h2>
+          <p className="vb-lead">{VOICE.lead}</p>
+          <Bullets items={VOICE.bullets} />
+          <Stats items={VOICE.stats} />
+          <p className="vb-note">
+            <span className="k">in the lab</span>
+            <span>{VOICE.lab}</span>
+          </p>
+          <div className="vb-cta-row">
+            <VbLink className="vb-cta vb-cta-dark" href="/vizbot/voice">
+              Set up voice <ArrowRight aria-hidden="true" />
+            </VbLink>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function Boards() {
+function SleepSection() {
   return (
-    <section className="mt-12 md:mt-16">
-      <SectionHeading>pick your bot</SectionHeading>
-      <Lead>
-        Four boards. Same face on all of them. What changes is the screen shape, touch, and what's bolted on.
-      </Lead>
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-        {BOARDS.map((b) => (
-          <article key={b.id} className="flex flex-col gap-2.5 rounded-xl border border-gray-200 bg-white p-[18px]">
-            <div className="flex items-center gap-3">
-              <BoardIcon id={b.id} size={44} />
-              <div>
-                <p className="text-[15px] font-bold leading-snug text-gray-900">{b.short}</p>
-                <p className="mt-0.5 text-xs leading-snug text-muted-foreground">{b.sub}</p>
-              </div>
-            </div>
-            <p className="text-sm leading-relaxed text-gray-700">{b.hint}</p>
-            <div className="flex flex-wrap gap-[5px]">
-              {b.feats.map((f) => (
-                <Chip key={f}>{f}</Chip>
-              ))}
-            </div>
-            <VbLink
-              href={`/vizbot/releases?board=${b.id}`}
-              className="mt-auto inline-flex items-center gap-1.5 pt-1 text-sm font-medium text-blue-600 no-underline hover:text-blue-700"
-            >
-              Download for this board <ArrowRight className="h-[15px] w-[15px]" />
-            </VbLink>
-          </article>
-        ))}
+    <section className="vb-sec vb-stage vb-dk vb-nightst" id="sleep" aria-labelledby="vb-h-sleep">
+      <div className="vb-glow" style={{ width: 360, height: 300, right: -60, top: -100, background: "#6366f1", opacity: 0.3 }} />
+      <div className="vb-sleep-grid">
+        <div>
+          <p className="vb-eyebrow">
+            <span className="vb-nw">{SLEEP.eyebrow[0]}</span> <span className="vb-nw">{SLEEP.eyebrow[1]}</span>
+          </p>
+          <h2 className="vb-h-sec mt-1.5" id="vb-h-sleep">
+            {SLEEP.title}
+          </h2>
+          <p className="vb-lead mt-2.5">{SLEEP.lead}</p>
+          <Bullets items={SLEEP.bullets} />
+        </div>
+        <BedtimeToy />
+        <SlotMedia id="sleepFace" ratio="16 / 9" dark />
       </div>
     </section>
   );
 }
 
-function BigCard({
-  href,
-  icon,
-  title,
-  body,
-  cta,
-}: {
-  href: string;
-  icon: React.ReactNode;
-  title: string;
-  body: string;
-  cta: string;
-}) {
+function PendantSection() {
+  const rm = useReducedMotion();
   return (
-    <VbLink
-      href={href}
-      className="vb-focus flex items-start gap-4 rounded-xl border border-gray-200 bg-white p-[18px] text-[#0a0a0a] no-underline transition-colors hover:border-gray-300 hover:bg-gray-50 md:px-6 md:py-[22px]"
-    >
-      <span className="grid h-11 w-11 flex-none place-items-center rounded-[10px] border-[1.5px] border-[#0a0a0a] bg-[#FFD23F]">
-        {icon}
-      </span>
-      <span className="block">
-        <span className="block font-slackey text-[19px] leading-tight md:text-[22px]">{title}</span>
-        <span className="mt-1.5 block text-[14.5px] leading-relaxed text-muted-foreground">{body}</span>
-        <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-blue-600">
-          {cta} <ArrowRight className="h-[15px] w-[15px]" />
-        </span>
-      </span>
-    </VbLink>
+    <section className="vb-sec" id="pendant" aria-labelledby="vb-h-pendant">
+      <div className="vb-spread">
+        <div className="media vb-pmedia">
+          <TapClip m={PENDANT.video} className="span2" />
+          <figure className="vb-ph r43">
+            <img src={PENDANT.glow.src} alt={PENDANT.glow.alt} loading="lazy" style={{ objectPosition: "50% 48%" }} />
+            <figcaption>{PENDANT.glow.caption}</figcaption>
+          </figure>
+          <div className="vb-ptile">
+            <Lcd169Art case="pendant" scene="plasma" anim={rm ? false : undefined} />
+          </div>
+        </div>
+        <div>
+          <p className="vb-eyebrow">
+            <span className="vb-bchip mr-2">
+              <BotGlyph id="pendant" />
+              the 1.69
+            </span>
+            out and about
+          </p>
+          <h2 id="vb-h-pendant">{PENDANT.title}</h2>
+          <p className="vb-lead">{PENDANT.lead}</p>
+          <Bullets items={PENDANT.bullets} />
+          <p className="mt-2.5">
+            <VbLink className="vb-link" href="/vizbot/guide#boards">
+              The 1.69 in the guide <ArrowRight aria-hidden="true" />
+            </VbLink>
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TogetherSection() {
+  return (
+    <section className="vb-sec" id="together" aria-labelledby="vb-h-together">
+      <div className="mb-[18px]">
+        <p className="vb-eyebrow">{TOGETHER.eyebrow}</p>
+        <h2 className="vb-h-sec mt-1.5" id="vb-h-together">
+          {TOGETHER.title}
+        </h2>
+        <p className="vb-lead mt-2">{TOGETHER.lead}</p>
+      </div>
+      <div className="vb-hub">
+        <BotHub />
+        <div className="vb-facts">
+          {TOGETHER.facts.map((f, i) => (
+            <article key={f.t} className="vb-fact">
+              <span className="k" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3>{f.t}</h3>
+              <p>{f.d}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div className="vb-stage vb-dk vb-vband">
+        <div className="vb-glow" style={{ width: 340, height: 260, left: -90, bottom: -120, background: "#7646e8", opacity: 0.4 }} />
+        <div>
+          <p className="vb-eyebrow">{TOGETHER.band.eyebrow}</p>
+          <h3>{TOGETHER.band.title}</h3>
+          <p className="vb-lead">{TOGETHER.band.lead}</p>
+        </div>
+        <TapClip m={TOGETHER.band.video} />
+      </div>
+    </section>
   );
 }
 
 export default function VizBot() {
+  useHashScroll();
   return (
     <>
       <SEO />
       <VizBotShell>
         <Hero />
-        <BoardPhotos />
-        <Features />
-        <TouchBand />
-        <Boards />
-
-        <section className="mt-10 md:mt-12">
-          <div className="flex flex-col items-start gap-3.5 rounded-xl border border-yellow-200 bg-yellow-50 p-4 md:flex-row md:items-center md:justify-between md:px-5">
-            <p className="text-[15px] leading-relaxed text-gray-700">
-              <span className="vb-mono mr-2 text-xs font-medium uppercase tracking-[1px] text-yellow-800">
-                new in {DOC_VERSION}
-              </span>
-              Stackchan starts quietly: no phantom head touches after a power-on, and its voice stream no longer starves the WiFi of memory.
-            </p>
-            <VbLink href="/vizbot/releases#latest" className={`${linkCls} whitespace-nowrap`}>
-              Release notes →
-            </VbLink>
-          </div>
-        </section>
-
-        <section className="mt-10 grid gap-3.5 md:mt-12 md:grid-cols-2">
-          <BigCard
-            href="/vizbot/guide"
-            icon={<BookOpen className="h-[22px] w-[22px]" strokeWidth={1.9} />}
-            title="User guide"
-            body="WiFi setup, gestures, the web panel, updates, and fixes for when something's off."
-            cta="Open the guide"
-          />
-          <BigCard
-            href="/vizbot/releases"
-            icon={<Download className="h-[22px] w-[22px]" strokeWidth={1.9} />}
-            title="Downloads"
-            body={`Firmware ${DOC_VERSION} for all four boards. Three steps to install over WiFi.`}
-            cta="Get the firmware"
-          />
-        </section>
+        <JumpChips items={JUMP} />
+        <FaceSection />
+        <PartySection />
+        <VoiceSection />
+        <SleepSection />
+        <PendantSection />
+        <TogetherSection />
+        <LatestBand />
+        <Deeper />
       </VizBotShell>
     </>
   );

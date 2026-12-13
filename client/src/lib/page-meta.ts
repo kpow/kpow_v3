@@ -44,7 +44,8 @@ export const CARDS = {
   home: card("home", "kpow: the viz family of LED builds on a desk"),
   about: card("about", "kpow: about Kevin"),
   builds: card("builds", "kpow build log: LED instruments, handheld consoles and robots"),
-  vizbot: card("vizbot", "vizBot: a tiny desk robot with a face"),
+  // drawn: the family (scripts/og-cards/vizbot-svgs.tsx), from the site's BotArt drawings
+  vizbot: card("vizbot", "vizBot, drawn: one robot face on four bodies, a 1.69 pendant, an M5Stack CoreS3, a StackChan robot head and the tiny vizMini"),
   vizspot: card("vizspot", "vizSpot: a 64×64 LED board showing what Spotify is playing"),
   // drawn: the fleet (scripts/og-cards/vizmac-svgs.tsx), from the site's FleetArt drawings
   vizmac: card("vizmac", "vizMac, drawn: a MacBook running vizMac, a keyboard lit key by key, the desk controller and vizMac mini"),
@@ -107,28 +108,33 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
     CARDS.builds,
   ),
   "/vizbot": page(
-    "vizBot: a tiny desk robot",
-    "vizBot is open-source firmware that gives a little ESP32 screen a face and a personality. Moods, speech bubbles, clock, weather and light shows on four boards.",
+    "vizBot: one robot face, four bodies",
+    "vizBot is open-source firmware that gives small screens a face with moods. It runs on a pendant, an M5Stack CoreS3, a StackChan robot head that talks back, and the tiny vizMini.",
     CARDS.vizbot,
   ),
   "/vizbot/guide": page(
-    "vizBot user guide",
-    "Get vizBot on your WiFi, update the firmware, read the notes for your board, fix common problems.",
+    "vizBot guide: turn him on, get him online, fix what's off",
+    "Which vizBot you have, how to turn him on, get him on your Wi‑Fi, set his bedtime and update him, with notes for each board and fixes for what goes wrong.",
+    CARDS.vizbot,
+  ),
+  "/vizbot/voice": page(
+    "Talk to StackChan: vizBot's voice",
+    "Tap StackChan's head and ask. Set up vizbrain on a Mac, what to say, his voice and speaker, what leaves your house, and what to do when he doesn't answer.",
     CARDS.vizbot,
   ),
   "/vizbot/touch": page(
     "vizBot touch screen",
-    "How to drive vizBot from its touch screen: gestures, the quick dock, the scene, mood and light sheets, settings, and the CoreS3 and Stackchan layout.",
+    "How to drive vizBot from his touch screen: gestures, the quick dock, the scene, mood and light sheets, settings, and the CoreS3 and StackChan layout.",
     CARDS.vizbot,
   ),
   "/vizbot/web": page(
-    "vizBot web panel",
-    "Every card on vizBot's web panel: expressions, personality, appearance, WLED sprites, device, sounds, weather, WiFi, WLED display and Stackchan head control.",
+    "vizBot's web page",
+    "Every card on vizBot's web page: expressions, personality, appearance, WLED sprites, device, bedtime, sounds, weather, Wi‑Fi, WLED display, StackChan head control and voice.",
     CARDS.vizbot,
   ),
   "/vizbot/releases": page(
-    "vizBot downloads",
-    "vizBot firmware for the Waveshare 1.69, Waveshare 1.3, M5Stack CoreS3 and Stackchan. Pick your board, grab one file, update over WiFi.",
+    "vizBot updates",
+    "vizBot firmware for the Waveshare 1.69, M5Stack CoreS3 and StackChan. Pick your bot, grab one file, update over Wi‑Fi. Settings stay put.",
     CARDS.vizbot,
   ),
   "/vizspot/guide": page(

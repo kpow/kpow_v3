@@ -27,7 +27,7 @@ const ROUTES = [
   ["/tinyfun", 200], ["/tinyfun/update", 200],
   ["/builds/no-such-build", 404],
   ["/vizspot/guide", 200], ["/vizspot/controls", 200],
-  ["/vizbot", 200], ["/vizbot/guide", 200], ["/vizbot/touch", 200], ["/vizbot/web", 200], ["/vizbot/releases", 200],
+  ["/vizbot", 200], ["/vizbot/guide", 200], ["/vizbot/voice", 200], ["/vizbot/touch", 200], ["/vizbot/web", 200], ["/vizbot/releases", 200],
   ["/vizmac", 200], ["/vizmac/guide", 200], ["/vizmac/controller", 200],
   ["/auth", 200], ["/admin", 200], ["/admin/shows", 200], ["/no-such-page", 404],
 ];

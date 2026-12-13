@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>vizBot · og card · comp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600;700&family=Slackey&display=block" rel="stylesheet" />
+<script src="art.js"></script>
+<!-- The /vizbot share card (1200x630), drawn like og/tinyfun.jpg and the vizMac
+     card: the five bodies on the dark dot field, all on the awake face.
+     Port: a "drawn" entry in scripts/og-cards/cards.html, SVGs exported by a
+     vizbot-svgs.tsx. Replaces client/public/og/vizbot.jpg (old eyes).
+     Fallback per copy.md §3.0: a 1200x630 crop of bots-matrix-hero.jpg. -->
+<style>
+  html, body { margin: 0; background: #222; }
+  .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #0e1014; color: #fff; font-family: Roboto, sans-serif; isolation: isolate; }
+  .card::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.09) 1.3px, transparent 1.6px); background-size: 22px 22px; }
+  .glow { position: absolute; z-index: -1; border-radius: 50%; filter: blur(90px); }
+  .logo { position: absolute; left: 60px; top: 50px; display: flex; align-items: center; gap: 16px; font: 400 40px Slackey, sans-serif; }
+  .logo span { width: 72px; height: 72px; border-radius: 50%; background: #000; display: grid; place-items: center; box-shadow: 0 0 0 2px #1f2229; }
+  .logo img { width: 46px; }
+  .txt { position: absolute; left: 60px; bottom: 74px; width: 440px; }
+  .chip { display: inline-block; padding: 7px 12px; border-radius: 6px; background: #FFD23F; color: #0a0a0a; font: 700 20px "Roboto Mono", monospace; letter-spacing: .04em; text-transform: uppercase; }
+  h1 { margin: 18px 0 0; font: 400 104px/0.95 Slackey, sans-serif; letter-spacing: -1px; }
+  p { margin: 22px 0 0; font: 500 30px/1.32 Roboto, sans-serif; color: #e5e7eb; }
+  .devs { position: absolute; right: 40px; bottom: 64px; width: 680px; height: 500px; }
+  .devs > div { position: absolute; }
+  .devs svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .devs .ring { fill: none; stroke: none; }
+  .floor { position: absolute; right: 40px; bottom: 58px; width: 680px; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent); }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="glow" style="width:560px;height:420px;right:60px;top:30px;background:#FFD23F;opacity:.16"></div>
+  <div class="glow" style="width:440px;height:360px;right:-60px;bottom:-60px;background:#7646e8;opacity:.45"></div>
+  <div class="glow" style="width:300px;height:260px;right:420px;bottom:-40px;background:#A4D932;opacity:.18"></div>
+  <div class="logo"><span><img src="img/skull-white.svg" alt="" /></span>kpow</div>
+  <div class="txt">
+    <span class="chip">kpow.xyz/vizbot</span>
+    <h1>vizBot</h1>
+    <p>One robot face, five bodies.</p>
+  </div>
+  <div class="floor"></div>
+  <div class="devs">
+    <div id="d-sc" style="left:210px;top:28px;width:268px"></div>
+    <div id="d-169" style="left:20px;top:176px;width:218px"></div>
+    <div id="d-13" style="left:478px;top:188px;width:196px"></div>
+    <div id="d-s3" style="left:150px;top:350px;width:150px"></div>
+    <div id="d-mini" style="left:408px;top:340px;width:132px"></div>
+  </div>
+</div>
+<script>
+  const o = (x) => Object.assign({ label: "", anim: false }, x);
+  document.getElementById("d-sc").innerHTML = VB.stackchan(o({ mood: "talk", say: "Hi! I'm vizBot!" }));
+  document.getElementById("d-169").innerHTML = VB.lcd169(o({ plates: true, scene: "plasma" }));
+  document.getElementById("d-13").innerHTML = VB.lcd13(o({ scene: "lime" }));
+  document.getElementById("d-s3").innerHTML = VB.cores3(o({ scene: "ocean" }));
+  document.getElementById("d-mini").innerHTML = VB.mini(o({}));
+</script>
+</body>
+</html>

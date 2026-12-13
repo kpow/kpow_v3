@@ -30,6 +30,7 @@ import VizSpotControls from "@/pages/VizSpotControls";
 import VizBot from "@/pages/VizBot";
 import VizBotGuide from "@/pages/VizBotGuide";
 import VizBotReleases from "@/pages/VizBotReleases";
+import VizBotVoice from "@/pages/VizBotVoice";
 import VizBotTouch from "@/pages/VizBotTouch";
 import VizBotWeb from "@/pages/VizBotWeb";
 import VizMac from "@/pages/VizMac";
@@ -85,6 +86,7 @@ function Router() {
         <Route path="/vizspot/controls" component={VizSpotControls} />
         {/* specific /vizbot/* routes before /vizbot — first match wins in wouter */}
         <Route path="/vizbot/guide" component={VizBotGuide} />
+        <Route path="/vizbot/voice" component={VizBotVoice} />
         <Route path="/vizbot/touch" component={VizBotTouch} />
         <Route path="/vizbot/web" component={VizBotWeb} />
         <Route path="/vizbot/releases" component={VizBotReleases} />

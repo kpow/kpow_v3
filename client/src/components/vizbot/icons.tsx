@@ -109,6 +109,16 @@ const BOARD_PATHS: Record<BoardId, JSX.Element> = {
       <path d="M36 37h.01" />
     </>
   ),
+  // the yeti: two horns, a round body, a small screen
+  vizmini: (
+    <>
+      <path d="M14 15l-3-10 7 6" />
+      <path d="M34 15l3-10-7 6" />
+      <path d="M11 40c-3-8-3-18 3-24 5-4 15-4 20 0 6 6 6 16 3 24z" />
+      <rect x="16" y="21" width="16" height="10" rx="1.5" />
+      <path d="M17 40v3M31 40v3" />
+    </>
+  ),
 };
 
 export function BoardIcon({ id, size = 44, className }: { id: BoardId; size?: number; className?: string }) {

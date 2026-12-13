@@ -4,7 +4,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { ChevronRight, Code2, Download } from "lucide-react";
-import { BOARDS, ISSUES_URL, isBoardId, type BoardId, type TocItem } from "@/content/vizbot";
+import { BOARDS, GUIDE_BOARDS, ISSUES_URL, isBoardId, type BoardId, type TocItem } from "@/content/vizbot";
 import { cn } from "@/lib/utils";
 import { Chip, Eyebrow, NumBadge, VbLink } from "./bits";
 
@@ -53,7 +53,7 @@ export function BoardSelect({
   id,
   value,
   onChange,
-  boards = BOARDS.map((b) => b.id),
+  boards = GUIDE_BOARDS,
   className,
 }: {
   id: string;
@@ -124,7 +124,7 @@ export function Toc({
         on this page
       </p>
       <nav aria-label={label}>
-        <ol className="grid gap-0.5">
+        <ol className="grid">
           {items.map((t, i) => {
             const on = t.id === active;
             return (
@@ -137,7 +137,7 @@ export function Toc({
                   }}
                   aria-current={on ? "location" : undefined}
                   className={cn(
-                    "vb-focus flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm no-underline",
+                    "vb-focus flex min-h-11 items-center gap-2.5 rounded-lg px-2 py-1 text-sm no-underline",
                     on ? "bg-[var(--vb-tint)] font-medium text-[#0a0a0a]" : "text-gray-600 hover:bg-gray-50 hover:text-gray-900",
                   )}
                 >
@@ -147,7 +147,7 @@ export function Toc({
                       on ? "border-[1.5px] border-[#0a0a0a] bg-[var(--vb-yellow)] text-[#0a0a0a]" : "bg-gray-100 text-gray-600",
                     )}
                   >
-                    {i + 1}
+                    {t.num ?? i + 1}
                   </span>
                   {t.name}
                 </a>
@@ -170,7 +170,7 @@ export function Toc({
             href={ISSUES_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2.5 flex items-center gap-2 px-2 py-1 text-[13px] text-gray-600 no-underline hover:text-gray-900"
+            className="vb-focus mt-1 flex min-h-11 items-center gap-2 rounded-lg px-2 text-[13px] text-gray-600 no-underline hover:text-gray-900"
           >
             <Code2 className="h-[15px] w-[15px]" /> Report a problem
           </a>
@@ -190,11 +190,11 @@ export function JumpBar({ items, active }: { items: TocItem[]; active: string })
         id="vb-jump"
         value={active}
         onChange={(e) => goTo(e.target.value)}
-        className="vb-focus h-[38px] min-w-0 flex-1 rounded-lg border border-gray-200 bg-white px-2.5 text-[15px] font-medium text-[#0a0a0a]"
+        className="vb-focus h-11 min-w-0 flex-1 rounded-lg border border-gray-200 bg-white px-2.5 text-[15px] font-medium text-[#0a0a0a]"
       >
         {items.map((t, i) => (
           <option key={t.id} value={t.id}>
-            {i + 1} · {t.name}
+            {t.num ?? i + 1} · {t.name}
           </option>
         ))}
       </select>

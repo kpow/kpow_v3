@@ -4,7 +4,7 @@
 // offered: update over WiFi = vizbot-<board>-v<version>.bin, never -factory.
 
 import { CircleX } from "lucide-react";
-import { BOARDS, BOARD_BY_ID, factoryFileName, type BoardId } from "@/content/vizbot";
+import { BOARD_BY_ID, UPDATE_BOARDS, factoryFileName, type BoardId } from "@/content/vizbot";
 import { cn } from "@/lib/utils";
 import { Code, Stage } from "./bits";
 
@@ -64,7 +64,7 @@ export function TokenList({ className, highlight }: { className?: string; highli
       <p className="vb-mono border-b border-yellow-200 bg-yellow-50 px-3.5 py-2 text-[11px] font-medium uppercase tracking-[1px] text-yellow-800">
         look for your board in the name
       </p>
-      {BOARDS.map((b, i) => (
+      {UPDATE_BOARDS.map((id) => BOARD_BY_ID[id]).map((b, i) => (
         <div
           key={b.id}
           className={cn(

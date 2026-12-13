@@ -6,8 +6,11 @@ import { VizBotShell, useHashScroll } from "@/components/vizbot/VizBotShell";
 import { BoardIcon } from "@/components/vizbot/icons";
 import { Callout, Code, Eyebrow, Lead, NumBadge, Rich, SectionHeading, VbLink, linkCls } from "@/components/vizbot/bits";
 import {
-  BOARDS,
+  FILE_BOARDS,
+  STACKCHAN_AFTER,
+  UPDATE_BOARDS,
   BOARD_BY_ID,
+  DOC_RELEASE,
   DOC_VERSION,
   INSTALL_STEPS,
   RELEASES_URL,
@@ -36,18 +39,19 @@ import { cn } from "@/lib/utils";
 
 // vizBot downloads. Picker -> one OTA file for that board -> three install steps.
 // The -factory.bin files live only inside "First install over USB": they pass
-// the bot's filename check too, so the page never offers them for a WiFi update.
+// the bot's filename check too, so the page never offers them for a Wi-Fi update.
 // Only releases with major >= 3 count as current; 2.x is legacy.
 
 function initialBoard(): BoardId {
   try {
     const q = new URLSearchParams(window.location.search).get("board");
-    if (isBoardId(q)) return q;
+    // old links (?board=lcd13, ?board=vizmini) land on the default picker
+    if (isBoardId(q) && UPDATE_BOARDS.includes(q)) return q;
   } catch {
     /* ignore */
   }
   const saved = loadBoard();
-  return isBoardId(saved) ? saved : "lcd169";
+  return isBoardId(saved) && UPDATE_BOARDS.includes(saved) ? saved : "lcd169";
 }
 
 function StepLabel({ n, children }: { n: string; children: React.ReactNode }) {
@@ -61,21 +65,25 @@ function StepLabel({ n, children }: { n: string; children: React.ReactNode }) {
 
 // ------------------------------------------------------------------ picker
 
+// the picker offers the bots you can update yourself; the files table and the
+// USB list still carry every file in the release (the 1.3's included)
+const PICK = UPDATE_BOARDS.map((id) => BOARD_BY_ID[id]);
+
 function BoardPicker({ value, onChange }: { value: BoardId; onChange: (b: BoardId) => void }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const onKey = (e: KeyboardEvent, i: number) => {
     const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
     if (!d) return;
     e.preventDefault();
-    const j = (i + d + BOARDS.length) % BOARDS.length;
-    onChange(BOARDS[j].id);
+    const j = (i + d + PICK.length) % PICK.length;
+    onChange(PICK[j].id);
     refs.current[j]?.focus();
   };
   return (
     <div>
-      <StepLabel n="1">which board do you have?</StepLabel>
-      <div role="radiogroup" aria-label="Your board" className="grid gap-2 sm:grid-cols-2 sm:gap-2.5">
-        {BOARDS.map((b, i) => {
+      <StepLabel n="1">which bot do you have?</StepLabel>
+      <div role="radiogroup" aria-label="Your bot" className="grid gap-2 sm:gap-2.5">
+        {PICK.map((b, i) => {
           const on = b.id === value;
           return (
             <button
@@ -120,7 +128,7 @@ function BoardPicker({ value, onChange }: { value: BoardId; onChange: (b: BoardI
 
 // ------------------------------------------------------------------ latest
 
-function InstallSteps({ fileName }: { fileName: string }) {
+function InstallSteps({ fileName, board }: { fileName: string; board: Board }) {
   return (
     <div className="mt-6">
       <StepLabel n="3">install it</StepLabel>
@@ -134,8 +142,13 @@ function InstallSteps({ fileName }: { fileName: string }) {
           </li>
         ))}
       </ol>
+      {board.id === "stackchan" && (
+        <p className="mt-2.5 pl-9 text-[14.5px] leading-normal text-gray-700">
+          <b className="text-gray-900">StackChan:</b> {STACKCHAN_AFTER}
+        </p>
+      )}
       <p className="mt-3 text-[13px] leading-normal text-muted-foreground">
-        The bot checks the name and refuses files for other boards.{" "}
+        He checks the name and refuses files for other boards.{" "}
         <VbLink href="/vizbot/guide#update" className={linkCls}>
           Full update guide
         </VbLink>
@@ -149,7 +162,7 @@ function FileRule({ board }: { board: Board }) {
     <div className="mt-3 flex items-start gap-2 rounded-lg border border-yellow-200 bg-yellow-50 px-3 py-2.5 text-[13px] leading-normal text-gray-700">
       <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-yellow-800" aria-hidden="true" />
       <span>
-        For a WiFi update, use this file: <b className="text-gray-900">{board.token}</b> in the name,{" "}
+        For a Wi‑Fi update, use this file: <b className="text-gray-900">{board.token}</b> in the name,{" "}
         <b className="text-gray-900">no -factory</b> on the end. Never upload a <Code>-factory.bin</Code> to the update
         page.
       </span>
@@ -170,7 +183,7 @@ function DownloadPanel({ release, board }: { release: VizbotRelease; board: Boar
           </a>
           .
         </Callout>
-        <InstallSteps fileName={otaFileName(board, versionOf(release))} />
+        <InstallSteps fileName={otaFileName(board, versionOf(release))} board={board} />
       </div>
     );
   }
@@ -186,7 +199,7 @@ function DownloadPanel({ release, board }: { release: VizbotRelease; board: Boar
         <span className="flex-none text-[13px] text-muted-foreground">{formatSize(ota.size)}</span>
       </div>
       <FileRule board={board} />
-      <InstallSteps fileName={ota.name} />
+      <InstallSteps fileName={ota.name} board={board} />
     </div>
   );
 }
@@ -204,13 +217,13 @@ function ComingSoonPanel({ board }: { board: Board }) {
         </p>
       </div>
       <FileRule board={board} />
-      <InstallSteps fileName={otaFileName(board, DOC_VERSION)} />
+      <InstallSteps fileName={otaFileName(board, DOC_VERSION)} board={board} />
     </div>
   );
 }
 
 function LatestHead({ release }: { release: VizbotRelease | null }) {
-  const title = release ? releaseTitle(release) : "Touch UI redesign";
+  const title = release ? releaseTitle(release) : DOC_RELEASE.name;
   return (
     <div className="flex flex-col items-start gap-2.5 bg-[#0e1014] p-[18px] text-white md:flex-row md:items-center md:justify-between md:gap-4 md:px-[26px] md:py-5">
       <div className="flex flex-wrap items-center gap-3.5">
@@ -314,7 +327,7 @@ function Latest({
 // ------------------------------------------------------------------ files
 
 function FilesTable({ release, board }: { release: VizbotRelease; board: BoardId }) {
-  const rows = BOARDS.map((b) => ({ b, ota: assetFor(release, b.id, "ota") }));
+  const rows = FILE_BOARDS.map((id) => BOARD_BY_ID[id]).map((b) => ({ b, ota: assetFor(release, b.id, "ota") }));
   const note = (
     <p className="border-t border-gray-200 bg-gray-50 px-3.5 py-2.5 text-[13px] leading-normal text-gray-600">
       <AlertTriangle className="-mt-0.5 mr-1.5 inline h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
@@ -402,7 +415,7 @@ function FilesTable({ release, board }: { release: VizbotRelease; board: BoardId
 
 function UsbDisclosure({ release, board }: { release: VizbotRelease | null; board: Board }) {
   const version = release ? versionOf(release) : DOC_VERSION;
-  const factories = BOARDS.map((b) => ({ b, f: assetFor(release, b.id, "factory") }));
+  const factories = FILE_BOARDS.map((id) => BOARD_BY_ID[id]).map((b) => ({ b, f: assetFor(release, b.id, "factory") }));
   const selected = assetFor(release, board.id, "factory");
   return (
     <section className="mt-5">
@@ -423,7 +436,7 @@ function UsbDisclosure({ release, board }: { release: VizbotRelease | null; boar
           <p className="mb-3.5 max-w-[70ch] text-[14.5px] leading-relaxed text-gray-700">
             Use the <Code>-factory.bin</Code>. It has the bootloader in it, so it goes on over USB,{" "}
             <b className="text-gray-900">not the update page</b>. It{" "}
-            <b className="text-gray-900">wipes saved WiFi and settings</b>.
+            <b className="text-gray-900">wipes saved Wi‑Fi and settings</b>.
           </p>
 
           <div className="mb-4 overflow-hidden rounded-xl border border-amber-200">
@@ -593,10 +606,10 @@ export default function VizBotReleases() {
       <SEO />
       <VizBotShell>
         <section>
-          <Eyebrow>downloads · firmware</Eyebrow>
+          <Eyebrow>updates · firmware</Eyebrow>
           <h1 className="mb-3 font-slackey text-[34px] font-normal leading-[1.08] md:text-[46px]">Fresh firmware.</h1>
           <p className="max-w-[56ch] text-base leading-relaxed text-gray-700 md:text-[17px]">
-            Pick your board, grab one file, send it to your bot over WiFi. Settings stay put.
+            Got your vizBot from Kevin? Kevin sends updates for you. To do it yourself: pick your bot, grab one file, send it over Wi‑Fi. Settings stay put.
           </p>
         </section>
 

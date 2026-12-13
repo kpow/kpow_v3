@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>vizBot family · drawings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600;700&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<!-- The vizBot family (art.js) on its own: every body in every mood, every part
+     ringed once, the face's expressions, the glyphs. ?still=1 stops the blinks
+     for renders. Port target: client/src/components/vizbot/BotArt.tsx. -->
+<style>
+  body { padding: 32px; background: #fff; }
+  h1 { font-size: 28px; }
+  h2 { font-size: 18px; margin: 30px 0 12px; }
+  body > p { margin: 4px 0 20px; color: var(--g6); max-width: 80ch; line-height: 1.5; }
+  .row { display: flex; gap: 22px; align-items: flex-end; flex-wrap: wrap; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .cell b { font: 600 11.5px var(--mono); color: var(--g6); }
+  .stage { padding: 26px; }
+  .stage .cell b { color: #aeb6c2; }
+  .night { background: var(--night); }
+  .faces .vb-face { border-radius: 10px; border: 1.5px solid var(--ink); }
+  .vb-glyph { width: 40px; height: 32px; }
+</style>
+<script src="art.js"></script>
+</head>
+<body>
+<h1>vizBot family · drawings</h1>
+<p>Comp art for <code class="code">BotArt.tsx</code>. One face function draws the new eyes into any screen; five bodies call it. Same language as tinyfun's DeviceArt and vizMac's FleetArt: flat fills, one ink outline, floor shadow, every part addressable.</p>
+
+<h2>The family, awake (the hero lineup)</h2>
+<div class="stage dk"><div class="row" id="a"></div></div>
+
+<h2>One mood, every body: listen · talk · party · sleep</h2>
+<div class="stage dk"><div class="row" id="b"></div><div class="row" id="b2" style="margin-top:22px"></div></div>
+<div class="stage dk night" style="margin-top:12px"><div class="row" id="c"></div></div>
+
+<h2>Parts (hl) and variants</h2>
+<div class="row" id="d"></div>
+
+<h2>The face: expressions (VB.face) and party spikes</h2>
+<div class="row faces" id="e"></div>
+<div class="row faces" id="e2" style="margin-top:16px"></div>
+
+<h2>Hub nodes and glyphs</h2>
+<div class="row" id="f"></div>
+<div class="row" id="g" style="margin-top:18px;color:var(--ink)"></div>
+
+<script>
+  const still = new URLSearchParams(location.search).get("still");
+  const A = (o) => Object.assign({ label: "" }, still ? { anim: false } : {}, o);
+  const cell = (svg, label, h, w) => `<div class="cell"><div style="height:${h}px;${w ? `width:${w}px` : ""}">${svg}</div><b>${label}</b></div>`;
+  const fit = (svg, h) => svg.replace('class="vb-dev"', `class="vb-dev" style="height:${h}px;width:auto"`);
+  const H = 210;
+  document.getElementById("a").innerHTML =
+    cell(fit(VB.lcd169(A({ plates: true })), H), "VB.lcd169 · desk + plates", H) +
+    cell(fit(VB.lcd13(A({ scene: "lime" })), H), "VB.lcd13", H) +
+    cell(fit(VB.cores3(A({ scene: "ocean" })), 178), "VB.cores3", H) +
+    cell(fit(VB.stackchan(A({})), H), "VB.stackchan", H) +
+    cell(fit(VB.mini(A({})), 186), "VB.mini", H);
+  const set = (mood, extra = {}) => [
+    VB.lcd169(A({ mood, case: "clear", ...extra })), VB.lcd13(A({ mood, ...extra })), VB.cores3(A({ mood, ...extra })),
+    VB.stackchan(A({ mood, tilt: mood === "sleep" ? 10 : mood === "listen" ? -5 : 0, ...extra })), VB.mini(A({ mood, ...extra })),
+  ];
+  const names = ["1.69 clear", "1.3", "CoreS3", "StackChan", "vizMini"];
+  const hs = [170, 170, 140, 170, 150];
+  document.getElementById("b").innerHTML =
+    cell(fit(VB.stackchan(A({ mood: "listen", tilt: -5 })), 170), "stackchan · listen", 170) +
+    cell(fit(VB.stackchan(A({ mood: "talk", say: "It's 4 degrees out." })), 170), "stackchan · talk", 170) +
+    cell(fit(VB.stackchan(A({ mood: "chill", tilt: 6 })), 170), "stackchan · chill", 170) +
+    cell(fit(VB.lcd169(A({ case: "clear", say: "Hi! I'm vizBot!" })), 170), "1.69 · a saying", 170);
+  document.getElementById("b2").innerHTML = set("party", { spikes: "crown", tentacle: -20 }).map((s, i) => cell(fit(s, hs[i]), names[i] + " · party", 170)).join("");
+  document.getElementById("c").innerHTML = set("sleep").map((s, i) => cell(fit(s, hs[i]), names[i] + " · sleep", 170)).join("");
+  document.getElementById("d").innerHTML =
+    cell(fit(VB.lcd169(A({ hl: ["screen", "base"] })), 180), "1.69 desk · hl screen, base", 180) +
+    cell(fit(VB.lcd169(A({ case: "pendant", glow: "#B967FF", hl: ["bail", "pwr"] })), 180), "pendant · hl bail, pwr", 180) +
+    cell(fit(VB.lcd169(A({ case: "clear", glow: "#FFD23F", hl: ["leds"] })), 180), "clear · hl leds", 180) +
+    cell(fit(VB.lcd13(A({ hl: ["cube"] })), 180), "1.3 · hl cube", 180) +
+    cell(fit(VB.stackchan(A({ hl: ["front", "top", "back"] })), 180), "stackchan · hl front, top, back", 180) +
+    cell(fit(VB.mini(A({ hl: ["button", "screen"], lights: "#5EEAD4" })), 160), "mini · hl button, screen", 180);
+  const ex = ["idle", "happy", "wink", "love", "shocked", "sad", "dizzy", "grumpy"];
+  document.getElementById("e").innerHTML = ex.map((x) => cell(VB.face(A({ expr: x, scene: "black", w: 120, h: 140 })), x, 140, 120)).join("") +
+    cell(VB.face(A({ expr: "happy", scene: "lime", w: 120, h: 140 })), "on a scene", 140, 120);
+  document.getElementById("e2").innerHTML = ["crown", "ring", "wave", "petals"].map((s) => cell(VB.face(A({ mood: "party", spikes: s, tentacle: s === "crown" ? -30 : null, w: 120, h: 140 })), "party · " + s, 140, 120)).join("") +
+    cell(VB.face(A({ mood: "party", mono: true, w: 128, h: 64 })), "mini · ferro", 64, 128) +
+    cell(VB.face(A({ mood: "idle", mono: true, w: 128, h: 64 })), "mini · OLED", 64, 128);
+  document.getElementById("f").innerHTML = cell(fit(VB.sign({ label: "" }), 64), "VB.sign", 70) + cell(fit(VB.phone({ label: "" }), 110), "VB.phone", 110) + cell(fit(VB.cloud({ label: "" }), 80), "VB.cloud", 90);
+  document.getElementById("g").innerHTML = ["lcd169", "pendant", "lcd13", "cores3", "stackchan", "mini", "face", "party", "voice", "sleep", "family", "hub", "up"].map((g) => cell(VB.glyph(g), g, 34)).join("");
+</script>
+</body>
+</html>
