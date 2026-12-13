@@ -119,15 +119,29 @@ export const BOARDS: Board[] = [
     notes: [
       "**The button:** press for a new face and new lights. Hold 1 s for the clock and weather; there, press flips between them and hold goes back to his face.",
       "**Online:** with no Wi‑Fi saved he starts **vizMini-XXXX**, no password. Join it and pick your Wi‑Fi on the page that pops up. Then he's at `http://vizmini-xxxx.local`.",
-      "**His web page:** faces, lights, face moves, ferro mode, bedtime, his name.",
-      "**Ferro mode:** now and then the screen turns white and he becomes a black ferrofluid drop for a minute.",
+      "**His web page:** faces, lights, face moves, party mode, bedtime, his name.",
+      "**Party mode:** the screen turns white and he becomes a black drop.",
       "**Updates:** on his page, **⬆ Firmware update**, then the `vizmini-c3-v…bin` file. Not the `-factory` one.",
     ],
   },
 ];
 
+/** The newest release, for when GitHub can't be reached (updates page, overview band). */
+export const DOC_RELEASE = {
+  version: DOC_VERSION,
+  name: "Real Names",
+  line: "Every bot starts with a name of his own, so two on one Wi‑Fi don't clash.",
+};
+
 /** Bots the guide's chooser and filter offer. */
-export const GUIDE_BOARDS: BoardId[] = ["lcd169", "cores3", "stackchan", "vizmini"];
+// vizMini is mentioned, not walked through (Decision 1): one note card in the guide.
+export const GUIDE_BOARDS: BoardId[] = ["lcd169", "cores3", "stackchan"];
+/** The guide's one vizMini card (Decision 1: mentioned, not walked through). */
+export const VIZMINI_NOTE: string[] = [
+  "**On and off:** plug him in to turn him on, unplug him to turn him off.",
+  "**Bedtime:** he has his own. Set it on his web page.",
+  "**Updates:** Kevin sends them for you.",
+];
 /** Bots the updates page offers a file for. */
 export const UPDATE_BOARDS: BoardId[] = ["lcd169", "cores3", "stackchan"];
 /** Bots whose files the release tables list (release data, so the 1.3 stays). */
@@ -190,7 +204,7 @@ export const TOC: TocItem[] = [
   { id: "setup", name: "Get him online", num: 3 },
   { id: "touch", name: "The touch screen", num: 4, boards: ["lcd169", "cores3", "stackchan"] },
   { id: "web", name: "His web page", num: 5 },
-  { id: "sleep", name: "Bedtime", num: 6, boards: ["lcd169", "stackchan", "vizmini"] },
+  { id: "sleep", name: "Bedtime", num: 6, boards: ["lcd169", "stackchan"] },
   { id: "voice", name: "Talk to StackChan", num: 7, boards: ["stackchan"] },
   { id: "update", name: "Updating", num: 8 },
   { id: "boards", name: "Board notes", num: 9 },
@@ -217,18 +231,12 @@ export const POWER: { id: BoardId; on: string; off: string; charge: string }[] =
     off: "Hold the bottom button about 6 s, or **Power off** on his web page",
     charge: "USB-C. The base charges to 4.1 V",
   },
-  {
-    id: "vizmini",
-    on: "Plug in USB-C",
-    off: "Unplug him",
-    charge: "No battery: he runs on USB",
-  },
 ];
 
-/** Guide #sleep: bots with a bedtime (vizbot/config.h HAS_SLEEP_SCHEDULE, plus vizMini). */
-export const SLEEP_BOARDS: BoardId[] = ["lcd169", "stackchan", "vizmini"];
+/** Guide #sleep: bots with a bedtime (vizbot/config.h HAS_SLEEP_SCHEDULE). vizMini has his own, in his note. */
+export const SLEEP_BOARDS: BoardId[] = ["lcd169", "stackchan"];
 export const SLEEP_NOTES: string[] = [
-  "**Wake him:** press and hold the screen, the top of StackChan's head, or the mini's button. A tap gets a sleepy peek.",
+  "**Wake him:** press and hold the screen, or the top of StackChan's head. A tap gets a sleepy peek.",
   "**Change the hours** on his web page, [Sleep card](/vizbot/web#sleep), or in Settings › Info on the 1.69 and StackChan.",
   "**Woken at night** he nods off after 10 quiet minutes. Set **Never** to keep him up.",
   "**No clock, no bedtime.** In low power, or before he's on Wi‑Fi, he doesn't know the time and won't sleep on his own.",
@@ -243,9 +251,10 @@ export const TOUCH_TOC: TocItem[] = [
   { id: "landscape", name: "CoreS3 and StackChan", boards: ["cores3", "stackchan"] },
 ];
 
+// {net} is the network name, kept on one line by the guide
 export const SETUP_STEPS: string[] = [
-  "**Plug him in.** He runs a self-check and shows his face. With no Wi‑Fi saved he starts his own network, **vizBot-XXXX**. The four characters are his alone.",
-  "On your phone, join **vizBot-XXXX**. Password `12345678`. His setup page should pop up. If it doesn't, open any website.",
+  "**Plug him in.** He runs a self-check and shows his face. With no Wi‑Fi saved he starts his own network, {net}. The four characters are his alone.",
+  "On your phone, join {net}. Password `12345678`. His setup page should pop up. If it doesn't, open any website.",
   "Tap **Scan Networks**, pick your Wi‑Fi, type the password, tap **Connect**.",
   "Put your phone back on your home Wi‑Fi. His own network stays on so he can talk to other bots. Ignore it.",
   "Open `http://vizbot-xxxx.local` (same four characters). That's his [web page](/vizbot/web). Bookmark it.",
@@ -346,8 +355,8 @@ export const FIXES: { title: string; body: string; boards?: BoardId[] }[] = [
   },
   {
     title: "He's asleep and a tap won't wake him",
-    body: "That's on purpose: a tap only gets a sleepy peek. Press and hold the screen, the top of StackChan's head or the mini's button. Or hit **Wake up** on the [Sleep card](/vizbot/web#sleep). Woken at night, he nods off again after 10 quiet minutes. Set **Nods off after** to **Never** to keep him up until morning, or turn **Sleep schedule** off.",
-    boards: ["lcd169", "stackchan", "vizmini"],
+    body: "That's on purpose: a tap only gets a sleepy peek. Press and hold the screen or the top of StackChan's head. Or hit **Wake up** on the [Sleep card](/vizbot/web#sleep). Woken at night, he nods off again after 10 quiet minutes. Set **Nods off after** to **Never** to keep him up until morning, or turn **Sleep schedule** off.",
+    boards: ["lcd169", "stackchan"],
   },
   {
     title: "My 1.69 stopped reacting when I shake him",
@@ -368,11 +377,6 @@ export const FIXES: { title: string; body: string; boards?: BoardId[] }[] = [
     title: "StackChan's head stopped moving after an update",
     body: "Switch him fully off. Hold the bottom button about 6 seconds, or hold **Power off** in Settings › System. Then turn him back on. A plain restart isn't enough for the servos.",
     boards: ["stackchan"],
-  },
-  {
-    title: "Two minis have the same name",
-    body: "Give each a name on his web page (System card). The 3.13.1 name fix didn't reach vizMini.",
-    boards: ["vizmini"],
   },
 ];
 
@@ -686,7 +690,7 @@ export const WEB_SECTIONS: WebSection[] = [
       },
       {
         k: "Hologram Mode",
-        v: "Flips his own screen top to bottom. It lives in this card but doesn't touch the matrix. It's for a beamsplitter cube: the reflection comes out the right way up and the face floats in the glass.",
+        v: "Flips his screen top to bottom, for showing him through a mirror or glass.",
       },
       { k: "Flip Text (H)", v: "For a matrix wired the other way. Text on the matrix reads backwards? Turn this on." },
       { k: "WLED IP · Set", v: "The matrix's IP address. Type it and hit **Set**." },
@@ -856,6 +860,14 @@ export const SLOTS = {
     w: 1070,
     h: 520,
     alt: "The LED Matrix card on his web page",
+  },
+  touchScreens: {
+    kind: "screen",
+    what: "All 13 touch screens recaptured on 3.13.1 via /debug/screen (the touch page's set, new eyes)",
+    src: null,
+    w: 480,
+    h: 560,
+    alt: "vizBot's touch screens on 3.13.1",
   },
 } satisfies Record<string, Slot>;
 

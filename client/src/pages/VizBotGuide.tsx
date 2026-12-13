@@ -13,6 +13,7 @@ import {
   DOC_VERSION,
   FIXES,
   GUIDE_BOARDS,
+  VIZMINI_NOTE,
   ISSUES_URL,
   POWER,
   SCREENS,
@@ -93,7 +94,7 @@ function Which({ filter, setFilter, still }: { filter: Filter; setFilter: (f: Fi
           return (
             <li key={id}>
               <button type="button" className="vb-pick" aria-pressed={on} onClick={() => setFilter(on ? "all" : id)}>
-                <span className={cn("art", (id === "cores3" || id === "vizmini") && "short")}>
+                <span className={cn("art", id === "cores3" && "short")}>
                   <BodyArt id={BODY[id]} o={{ anim: still ? false : undefined }} />
                   <span className="ck" aria-hidden="true">
                     <Check />
@@ -185,18 +186,12 @@ function Setup({ filter, still }: { filter: Filter; still: boolean }) {
         <b>Got him from Kevin?</b> He was on Kevin's Wi‑Fi, so at your place he starts his own network again. That's
         expected: do the steps below.
       </Note>
-      {filter === "vizmini" ? (
-        <Note icon={<Info />}>
-          <b>vizMini</b> starts <b>vizMini-XXXX</b>, with no password. Join it and pick your Wi‑Fi on the page that pops
-          up. Then he's at <Code>http://vizmini-xxxx.local</Code>.
-        </Note>
-      ) : null}
       <div className="vb-setup-grid">
         <div>
           <div className="mt-4 grid gap-2.5">
             {SETUP_STEPS.map((s, i) => (
               <Step key={i} n={i + 1}>
-                <Rich text={s} />
+                <Rich text={s} slots={{ net: <b className="whitespace-nowrap font-bold text-gray-900">vizBot-XXXX</b> }} />
               </Step>
             ))}
           </div>
@@ -311,7 +306,7 @@ function Sleep({ filter }: { filter: Filter }) {
             </li>
           ))}
         </ul>
-        <SlotMedia id="info169Sleep" className="mt-4" />
+        <SlotMedia id="info169Sleep" className="mx-auto mt-4 w-full max-w-[260px]" />
       </div>
     </Sec>
   );
@@ -345,12 +340,6 @@ function Update({ filter }: { filter: Filter }) {
         Kevin sends updates for you to the bots he gave away. To do it yourself, it's one file and about two minutes.
         Wi‑Fi and settings survive it.
       </p>
-      {filter === "vizmini" ? (
-        <Note icon={<Info />}>
-          <b>vizMini:</b> on his web page, <b>⬆ Firmware update</b>, then the <Code>vizmini-c3-v…bin</Code> file. Not the{" "}
-          <Code>-factory</Code> one. The steps below are for the other bots.
-        </Note>
-      ) : null}
       <div className="mt-4 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div>
           <div className="grid gap-2.5">
@@ -420,6 +409,26 @@ function BoardNotes({ filter }: { filter: Filter }) {
             ) : null}
           </article>
         ))}
+        {filter === "all" ? (
+          <article id="board-vizmini" className={cn("vb-bnote vb-mininote", sectionCls)}>
+            <div className="hd">
+              <span className="gl" aria-hidden="true">
+                <BotGlyph id="mini" />
+              </span>
+              <div>
+                <h3>Have a vizMini?</h3>
+                <p>The little yeti. Only three exist.</p>
+              </div>
+            </div>
+            <ul className="vb-bl">
+              {VIZMINI_NOTE.map((n) => (
+                <li key={n}>
+                  <Rich text={n} />
+                </li>
+              ))}
+            </ul>
+          </article>
+        ) : null}
       </div>
     </Sec>
   );

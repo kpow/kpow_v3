@@ -20,7 +20,7 @@ const M = "/images/vizbot/media/";
 export const HERO = {
   eyebrow: ["tiny robots ·", "open-source firmware ·"],
   title: "Hi. I'm vizBot.",
-  lead: "A little robot face with moods. He lives on a desk, around your neck, in a cube, and on a robot head that turns, listens and talks back.",
+  lead: "A little robot face with moods. He lives on a desk, around your neck, on a little M5Stack cube, and on a robot head that turns, listens and talks back.",
   licence: ["MIT licensed", "(the StackChan build is GPL-3.0) ·", "source on GitHub"],
   stats: [
     ["25", "faces"],
@@ -33,7 +33,7 @@ export const HERO = {
     src: M + "bots-matrix-hero.mp4",
     poster: M + "bots-matrix-hero.jpg",
     alt: "Two vizBots in clear glowing cases make faces while a long LED sign between them shows pixel sprites.",
-    caption: "two vizBots and the WLED sign they share",
+    caption: "two vizBots, one WLED sign",
   },
 };
 
@@ -58,7 +58,7 @@ export const MOOD_STATUS: Record<MoodId, string> = {
   awake: "**Awake** on all four: blinking, glancing around, muttering in speech bubbles.",
   listen: "**Listening** is StackChan's: tap the front of his head. The others have no voice.",
   talk: "**Talking** takes a StackChan and a Mac on the same Wi‑Fi.",
-  party: "**Party** on all four. On vizMini it's ferro mode: the screen turns white and he becomes a black drop.",
+  party: "**Party** on all four. On vizMini the screen turns white and he becomes a black drop.",
   sleep: "**Asleep** from 23:00 on the 1.69, StackChan and vizMini. A plain CoreS3 stays up: his firmware has no bedtime.",
 };
 

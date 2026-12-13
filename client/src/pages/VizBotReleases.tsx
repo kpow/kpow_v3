@@ -10,6 +10,7 @@ import {
   STACKCHAN_AFTER,
   UPDATE_BOARDS,
   BOARD_BY_ID,
+  DOC_RELEASE,
   DOC_VERSION,
   INSTALL_STEPS,
   RELEASES_URL,
@@ -222,7 +223,7 @@ function ComingSoonPanel({ board }: { board: Board }) {
 }
 
 function LatestHead({ release }: { release: VizbotRelease | null }) {
-  const title = release ? releaseTitle(release) : "Real Names";
+  const title = release ? releaseTitle(release) : DOC_RELEASE.name;
   return (
     <div className="flex flex-col items-start gap-2.5 bg-[#0e1014] p-[18px] text-white md:flex-row md:items-center md:justify-between md:gap-4 md:px-[26px] md:py-5">
       <div className="flex flex-wrap items-center gap-3.5">
@@ -608,7 +609,7 @@ export default function VizBotReleases() {
           <Eyebrow>updates · firmware</Eyebrow>
           <h1 className="mb-3 font-slackey text-[34px] font-normal leading-[1.08] md:text-[46px]">Fresh firmware.</h1>
           <p className="max-w-[56ch] text-base leading-relaxed text-gray-700 md:text-[17px]">
-            Got your vizBot from Kevin? He can send updates for you. To do it yourself: pick your bot, grab one file, send it over Wi‑Fi. Settings stay put.
+            Got your vizBot from Kevin? Kevin sends updates for you. To do it yourself: pick your bot, grab one file, send it over Wi‑Fi. Settings stay put.
           </p>
         </section>
 

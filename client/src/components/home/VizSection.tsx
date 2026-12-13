@@ -90,7 +90,7 @@ const VIZ_APPS: VizApp[] = [
     id: "vizbot",
     name: "vizBot",
     eyebrow: "tiny desk robot",
-    line: "A little robot face with moods. Poke it and it pokes back.",
+    line: "A little robot face with moods. Poke him and he pokes back.",
     pitch:
       "A little robot face with moods, on four kinds of bot. The robot one talks back. A desk full of them find each other and say their piece on a WLED sign.",
     facts: ["25 faces", "4 bodies", "talks back"],

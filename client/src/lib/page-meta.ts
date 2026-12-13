@@ -128,12 +128,12 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
     CARDS.vizbot,
   ),
   "/vizbot/web": page(
-    "vizBot web panel",
+    "vizBot's web page",
     "Every card on vizBot's web page: expressions, personality, appearance, WLED sprites, device, bedtime, sounds, weather, Wi‑Fi, WLED display, StackChan head control and voice.",
     CARDS.vizbot,
   ),
   "/vizbot/releases": page(
-    "vizBot downloads",
+    "vizBot updates",
     "vizBot firmware for the Waveshare 1.69, M5Stack CoreS3 and StackChan. Pick your bot, grab one file, update over Wi‑Fi. Settings stay put.",
     CARDS.vizbot,
   ),

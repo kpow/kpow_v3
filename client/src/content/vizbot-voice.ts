@@ -54,7 +54,7 @@ export const SAY: { k: string; q: string[] }[] = [
 
 export const SAY_MORE: { k: string; q: string[] }[] = [
   { k: "Forget", q: ["Forget my dog's name."] },
-  { k: "Stop a routine", q: ["Stop the morning weather."] },
+  { k: "Stop a routine", q: ["Remove the morning routine."] },
 ];
 
 export const IFS: { t: string; q: string; d: string }[] = [
