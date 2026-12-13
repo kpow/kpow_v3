@@ -19,7 +19,7 @@ import {
   useReducedMotion,
 } from "@/components/vizbot/Overview";
 import { FACE, HERO, JUMP, ONE_OFF, PARTY, PENDANT, SLEEP, TOGETHER, VOICE } from "@/content/vizbot-overview";
-import { DOC_VERSION, REPO_URL } from "@/content/vizbot";
+import { DOC_VERSION } from "@/content/vizbot";
 import { splitReleases, useVizbotReleases, versionOf } from "@/lib/vizbot";
 
 // vizBot overview: one face, four bodies. Design: docs/comps/vizbot-section/
@@ -80,12 +80,6 @@ function Hero() {
             <VbLink className="vb-link-dk" href="/builds/vizbot">
               How he got built <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </VbLink>
-            <small>
-              <span className="vb-nw">{HERO.licence[0]}</span> <span className="vb-nw">{HERO.licence[1]}</span>{" "}
-              <a className="vb-nw" href={REPO_URL} target="_blank" rel="noopener noreferrer">
-                {HERO.licence[2]}
-              </a>
-            </small>
           </div>
           <p className="vb-hstats">
             {HERO.stats.map(([n, l]) => (

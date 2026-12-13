@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, Clock, Download, ExternalLink, Usb } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, Clock, Download, Usb } from "lucide-react";
 import { SEO } from "@/components/global/SEO";
 import { Markdown } from "@/components/buildlog/Markdown";
 import { VizBotShell, useHashScroll } from "@/components/vizbot/VizBotShell";
@@ -13,7 +13,6 @@ import {
   DOC_RELEASE,
   DOC_VERSION,
   INSTALL_STEPS,
-  RELEASES_URL,
   USB_STEPS,
   factoryFileName,
   isBoardId,
@@ -177,11 +176,7 @@ function DownloadPanel({ release, board }: { release: VizbotRelease; board: Boar
       <div>
         <StepLabel n="2">download</StepLabel>
         <Callout kind="warn">
-          There's no {board.short} file in {release.tag}.{" "}
-          <a href={release.htmlUrl} target="_blank" rel="noopener noreferrer" className={linkCls}>
-            See the release on GitHub
-          </a>
-          .
+          There's no {board.short} file in {release.tag}. Text Kevin and he'll send it over.
         </Callout>
         <InstallSteps fileName={otaFileName(board, versionOf(release))} board={board} />
       </div>
@@ -236,14 +231,6 @@ function LatestHead({ release }: { release: VizbotRelease | null }) {
       {release && (
         <div className="vb-mono flex items-center gap-4 text-xs text-gray-400">
           <span>{formatDate(release.publishedAt)}</span>
-          <a
-            href={release.htmlUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-gray-300 no-underline hover:text-white"
-          >
-            GitHub <ExternalLink className="h-[13px] w-[13px]" />
-          </a>
         </div>
       )}
     </div>
@@ -267,7 +254,7 @@ function Latest({
       <div>
         <StepLabel n="2">download</StepLabel>
         <div className="h-[58px] animate-pulse rounded-[10px] bg-gray-200" />
-        <p className="vb-mono mt-3 text-xs text-gray-400">checking GitHub for the latest release…</p>
+        <p className="vb-mono mt-3 text-xs text-gray-400">checking for the latest release…</p>
       </div>
     );
   } else if (state === "error") {
@@ -275,11 +262,8 @@ function Latest({
       <div>
         <StepLabel n="2">download</StepLabel>
         <Callout kind="warn">
-          Couldn't reach GitHub. The files are on{" "}
-          <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>
-            the GitHub releases page
-          </a>
-          : pick <Code>{otaFileName(board, "X.Y.Z")}</Code>, never a <Code>-factory.bin</Code>.
+          The files didn't load. Reload the page, or text Kevin and he'll send{" "}
+          <Code>{otaFileName(board, "X.Y.Z")}</Code> over.
         </Callout>
       </div>
     );
@@ -550,14 +534,6 @@ function Older({ releases }: { releases: VizbotRelease[] }) {
                     ))}
                   </ul>
                 )}
-                <a
-                  href={r.htmlUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-medium text-blue-600 no-underline hover:underline"
-                >
-                  On GitHub <ExternalLink className="h-3 w-3" />
-                </a>
               </div>
             </details>
           );
@@ -617,16 +593,6 @@ export default function VizBotReleases() {
         {latest && <FilesTable release={latest} board={boardId} />}
         <UsbDisclosure release={latest} board={board} />
         <Older releases={older} />
-
-        <section className="mt-5">
-          <p className="text-sm text-muted-foreground">
-            New versions show up here as soon as they're on{" "}
-            <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>
-              GitHub
-            </a>
-            .
-          </p>
-        </section>
       </VizBotShell>
     </>
   );

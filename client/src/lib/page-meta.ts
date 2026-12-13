@@ -109,7 +109,7 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
   ),
   "/vizbot": page(
     "vizBot: one robot face, four bodies",
-    "vizBot is open-source firmware that gives small screens a face with moods. It runs on a pendant, an M5Stack CoreS3, a StackChan robot head that talks back, and the tiny vizMini.",
+    "vizBot gives small screens a face with moods. It runs on a pendant, an M5Stack CoreS3, a StackChan robot head that talks back, and the tiny vizMini.",
     CARDS.vizbot,
   ),
   "/vizbot/guide": page(

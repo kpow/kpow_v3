@@ -1,0 +1,351 @@
+[
+  {
+    "tag": "v3.13.1",
+    "name": "v3.13.1 - Real Names",
+    "publishedAt": "2026-12-12T16:12:50Z",
+    "body": "Every bot now gets its own name. Until now they all called themselves **vizBot-1FB8** (`vizbot-1fb8.local`), and the network renamed the rest `-2`, `-3`, ... in whatever order they booted.\n\n**Every vizBot (1.69, 1.3, CoreS3, Stackchan)**\n- **Its own name.** The default name now comes from the end of the board's MAC address, so `AA:BB:CC:DD:12:34` is **vizBot-1234** at `vizbot-1234.local`. The setup Wi-Fi network uses the same name.\n- **Old shared name dropped.** A bot that had \"vizBot-1FB8\" saved (for example from vizCloud) moves to its own name too. A name you picked yourself is kept.\n- vizCloud already told bots apart by MAC address, so nothing needs re-adding. The names there update on the next sync.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`. After the update, the bot is at its new address.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.13.1.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.13.1.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.13.1.bin` |\n| Stackchan | `vizbot-stackchan-v3.13.1.bin` |\n\nvizMini is unchanged (still 0.9.0).\n\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "vizbot-esp32s3-lcd169-v3.13.1-factory.bin",
+        "size": 1909184,
+        "url": "/vizbot/firmware/vizbot-esp32s3-lcd169-v3.13.1-factory.bin",
+        "board": "lcd169",
+        "kind": "factory"
+      },
+      {
+        "name": "vizbot-esp32s3-lcd169-v3.13.1.bin",
+        "size": 1843648,
+        "url": "/vizbot/firmware/vizbot-esp32s3-lcd169-v3.13.1.bin",
+        "board": "lcd169",
+        "kind": "ota"
+      },
+      {
+        "name": "vizbot-m5cores3-v3.13.1-factory.bin",
+        "size": 2029840,
+        "url": "/vizbot/firmware/vizbot-m5cores3-v3.13.1-factory.bin",
+        "board": "cores3",
+        "kind": "factory"
+      },
+      {
+        "name": "vizbot-m5cores3-v3.13.1.bin",
+        "size": 1964304,
+        "url": "/vizbot/firmware/vizbot-m5cores3-v3.13.1.bin",
+        "board": "cores3",
+        "kind": "ota"
+      },
+      {
+        "name": "vizbot-stackchan-v3.13.1-factory.bin",
+        "size": 2269200,
+        "url": "/vizbot/firmware/vizbot-stackchan-v3.13.1-factory.bin",
+        "board": "stackchan",
+        "kind": "factory"
+      },
+      {
+        "name": "vizbot-stackchan-v3.13.1.bin",
+        "size": 2203664,
+        "url": "/vizbot/firmware/vizbot-stackchan-v3.13.1.bin",
+        "board": "stackchan",
+        "kind": "ota"
+      }
+    ]
+  },
+  {
+    "tag": "v3.13.0",
+    "name": "v3.13.0 - Sleep",
+    "publishedAt": "2026-11-25T18:52:28Z",
+    "body": "Your bots now go to sleep at night. By default they sleep from 23:00 to 08:00, and you can change the times or turn it off on each bot's web page.\n\n**Every bot (Stackchan, 1.69, vizMini)**\n- **Bedtime and wake-up.** A new **Sleep** card on the bot's web page sets the schedule, the bedtime and the wake time, and has **Sleep now** / **Wake up** buttons. The schedule is on by default, 23:00 → 08:00.\n- **Hold to wake.** Hold him (head or screen, or long-press the mini's button) to wake him up. A quick tap only gets a sleepy peek.\n- **Back to sleep by himself.** Woken at night, he nods off again after 10 quiet minutes. You can change that, or set \"never\" to keep him up until morning.\n- **Bedtime waits for play.** If you're playing with him when bedtime comes, he waits until you've stopped.\n- **Asleep he's quiet:** eyes shut with a Zzz, no sayings, chirps, random faces or party visits. A bot that doesn't know the time (no WiFi yet, or a 1.69 in low power mode) never falls asleep on his own.\n\n**Stackchan**\n- **Deep rest.** His head parks and the servos switch off, the base LEDs go dark, the screen dims, and he stops listening for \"Hey vizBot\". He wakes with his head back up and ready.\n- Battery care and sleep share the head nicely: a full battery won't wake a sleeping head.\n\n**1.69**\n- Asleep, the screen dims to 8 % and the LED ring and buzzer go quiet. Bedtime, wake time and Sleep now are also on the **Info** page of the touch screen.\n\n**vizMini**\n- Asleep, the eyes shut, the screen dims and the LED strip goes dark.\n\n**CoreS3 and 1.3**\n- No changes. Their files are rebuilt with the new version number.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.13.0.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.13.0.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.13.0.bin` |\n| Stackchan | `vizbot-stackchan-v3.13.0.bin` |\n| vizMini | `vizmini-c3-v0.9.0.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\n**Updating a 1.69 that's in low power mode:** it has no network, so there's no `/update` page to reach. Turn on **Hotspot** on the **Connect** screen, then join `vizBot-xxxx` and update as usual. Or turn low power off, update, and turn it back on.\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.12.2",
+    "name": "v3.12.2 - Quiet Start",
+    "publishedAt": "2026-11-24T21:02:07Z",
+    "body": "StackChan no longer gets phantom head touches after a power-on, and its voice stream can't starve the WiFi of memory any more.\n\n**StackChan**\n- **No phantom touches at power-on.** StackChan now starts its 5 V output the same way M5's own firmware does. Starting with it off brought on a storm of fake head touches after a cold boot.\n- **Charges from the moment it starts.** A StackChan that is set to keep its 5 V output off now switches it off right at boot, so USB charging works from the first second.\n- **Steadier memory.** The \"Hey vizBot\" mic stream waits for room in the WiFi queue instead of piling packets up on a weak signal. A packet is dropped rather than starve the bot of RAM. `/brain/status` counts the drops under `txDrops`.\n\n**All other boards**\n- No changes. Their files are rebuilt with the new version number.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.12.2.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.12.2.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.12.2.bin` |\n| Stackchan | `vizbot-stackchan-v3.12.2.bin` |\n| vizMini | no change: stays on `vizmini-c3-v0.8.1.bin` from v3.11.2 |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\n**Updating a 1.69 that's in low power mode:** it has no network, so there's no `/update` page to reach. Turn on **Hotspot** on the **Connect** screen, then join `vizBot-xxxx` and update as usual. Or turn low power off, update, and turn it back on.\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.12.1",
+    "name": "v3.12.1 - Steady StackChan",
+    "publishedAt": "2026-11-24T00:18:07Z",
+    "body": "StackChan's firmware is rebuilt so its parts stop tripping over each other, and every board now fixes a WiFi link that looks connected but has gone dead.\n\n**StackChan**\n- **Rebuilt for stability.** The head servos, touch, mic and speaker, and the shared I2C bus each have one owner now, and those owners tell each other what they're doing. The screen no longer freezes while the head nods. Touch also knows when the servos, LEDs or speaker might fake a touch.\n- **No phantom taps.** A tap needs a real finger. Single electrical blips are ignored.\n- **Holds and pats work while he's idle.** The idle head drift now waits while your hand is on his head.\n- **Voice comes first.** Cloud check-ins wait until a voice turn ends.\n- **Power off parks the head** before switching off.\n- **Base LEDs** only update when their colours change, which keeps the bus quiet.\n\n**All boards**\n- **Dead WiFi recovers.** The bot pings your router every 20 seconds. If the router stops answering while WiFi still says connected, the bot rejoins on its own, and restarts after three failures in a row. `/debug/tasks` shows this under `net`.\n- **Steadier WiFi updates.** A long firmware upload no longer trips the watchdog.\n- **Real RAM numbers.** `/debug/tasks` shows the true lowest free RAM and counts failed allocations.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.12.1.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.12.1.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.12.1.bin` |\n| Stackchan | `vizbot-stackchan-v3.12.1.bin` |\n| vizMini | no change: stays on `vizmini-c3-v0.8.1.bin` from v3.11.2 |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\n**Updating a 1.69 that's in low power mode:** it has no network, so there's no `/update` page to reach. Turn on **Hotspot** on the **Connect** screen, then join `vizBot-xxxx` and update as usual. Or turn low power off, update, and turn it back on.\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.12.0",
+    "name": "v3.12.0 - Kaleido HD",
+    "publishedAt": "2026-11-20T19:56:31Z",
+    "body": "Kaleido HD comes to the 1.69 pendant, StackChan's head stops feeling phantom touches, and updates survive a cloud sync.\n\n**Waveshare 1.69**\n- **Kaleido HD.** A new background: a slowly turning kaleidoscope, made for wearing the 1.69 as a pendant. Pick **Kaleido HD** as the background on the bot's page; it stays off until you do. It slows down while the bot talks to the cloud and stops during a firmware update, so syncs and updates work as before. Worn in low power mode it ran about 12 hours on a full battery.\n\n**StackChan**\n- **No more phantom head touches.** After a full power-off the head touch chip could report touches nobody made. It now starts with its settings in place, and if it ever reports a storm of touches it restarts itself and drops them.\n- **Battery care.** The base battery charges to 4.1 V. When it runs low the head parks and the servos and LED ring turn off, and they come back once it recovers. Near empty and not charging, the bot switches off.\n- **Slower top servo** for a calmer head.\n\n**All boards**\n- **Updates survive a cloud sync.** A firmware upload that overlapped a cloud check-in used to restart the bot. The cloud check-in now gives way, and uploads finish.\n- **Better crash reports.** `/debug/crash` shows why the bot last crashed, over WiFi. `/debug/mem` shows who is using memory.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.12.0.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.12.0.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.12.0.bin` |\n| Stackchan | `vizbot-stackchan-v3.12.0.bin` |\n| vizMini | no change: stays on `vizmini-c3-v0.8.1.bin` from v3.11.2 |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\n**Updating a 1.69 that's in low power mode:** it has no network, so there's no `/update` page to reach. Turn on **Hotspot** on the **Connect** screen, then join `vizBot-xxxx` and update as usual. Or turn low power off, update, and turn it back on.\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.11.2",
+    "name": "v3.11.2 - VizCloud",
+    "publishedAt": "2026-11-14T16:17:35Z",
+    "body": "vizBot meets the new VizCloud, and StackChan stops boot-looping. vizMini joins the cloud for the first time.\n\n**VizCloud (all boards and vizMini)**\n- **New cloud connection.** The bot signs on to VizCloud with its own key and its own name (the one on its web page), then waits until it's approved in the admin.\n- **Cloud updates.** Once approved, firmware updates can come from VizCloud: the bot downloads, checks and installs them on its next check-in. Check-ins pause while an update is uploading.\n- **Comes back after a reset.** If the bot is removed from VizCloud, it signs on again by itself and waits for approval. Nothing on the bot is lost.\n\n**StackChan**\n- **No more boot loop.** The voice wake stream could starve the network while content downloaded, and the bot restarted over and over. The stream now pauses during cloud traffic, and content is read in PSRAM. If a piece of content ever crashes the bot, it skips that content for an hour.\n- **Charges on USB.** The 5V output stays off, so USB charges the battery.\n- **Steadier head.** A frozen head servo is detected and its power cycled, and the pitch no longer hits its end stop.\n- **Recovers from hangs.** If Wi-Fi or the main loop hangs, the bot restarts and keeps a crash record.\n\n**Other fixes**\n- Cloud syncs work again on boards where secure connections ran out of memory.\n- Photos fit again with cloud sound sequences loaded (camera boards).\n\n**vizMini 0.8.1**\n- VizCloud support: signs on with its own name, waits for approval, takes faces, sayings and LED commands, and updates from the cloud.\n- Each vizMini gets its own name, shown on its control page.\n- Weather, cloud and web uploads take turns on the network, so they no longer trip over each other.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.11.2.plog1.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.11.2.plog1.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.11.2.plog1.bin` |\n| Stackchan | `vizbot-stackchan-v3.11.2.plog1.bin` |\n| vizMini | `vizmini-c3-v0.8.1.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\nAfter updating, the bot shows up in VizCloud waiting for approval within a few minutes. The `.plog1` in the vizBot file names means the power log is built in; it's the same 3.11.2.\n\n**Updating a 1.69 that's in low power mode:** it has no network, so there's no `/update` page to reach. Turn on **Hotspot** on the **Connect** screen, then join `vizBot-xxxx` and update as usual. Or turn low power off, update, and turn it back on.\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.10.2",
+    "name": "v3.10.2 - LED grid",
+    "publishedAt": "2026-11-01T02:16:12Z",
+    "body": "A small look tweak: the low-res patterns now read like a real LED matrix.\n\n**All boards**\n- **LED grid on low-res patterns.** With high-res off, each block of a pattern now has a thin 2px black line around it, so the screen looks like a panel of LEDs instead of flat squares.\n- **Tighter 8x8 view.** The 8x8 matrix view uses the same 2px gap (it was 4px), so its pixels are a little bigger.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.10.2.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.10.2.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.10.2.bin` |\n| Stackchan | `vizbot-stackchan-v3.10.2.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\n**Updating a 1.69 that's in low power mode:** it has no network, so there's no `/update` page to reach. Turn on **Hotspot** on the **Connect** screen — that brings the web page up for one session without leaving low power — then join `vizBot-xxxx` and update as usual. Or turn low power off, update, and turn it back on.\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.10.1",
+    "name": "v3.10.1 - LED panel on GPIO3",
+    "publishedAt": "2026-10-28T03:26:21Z",
+    "body": "A small fix for the newest 1.69 builds: the inside LED panel now lights whether it's wired to GPIO17 or GPIO3.\n\n**Waveshare 1.69**\n- **LED panel on GPIO3.** Newer 1.69 builds wire the interior LED panel to GPIO3 instead of GPIO17. The firmware now sends the same colours to both pins, so the panel works either way with nothing to set.\n\n**All other boards**\n- No changes. Same as v3.10.0.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.10.1.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.10.1.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.10.1.bin` |\n| Stackchan | `vizbot-stackchan-v3.10.1.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\n**Updating a 1.69 that's in low power mode:** it has no network, so there's no `/update` page to reach. Turn on **Hotspot** on the **Connect** screen — that brings the web page up for one session without leaving low power — then join `vizBot-xxxx` and update as usual. Or turn low power off, update, and turn it back on.\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.10.0",
+    "name": "v3.10.0 - code mode",
+    "publishedAt": "2026-10-27T22:36:30Z",
+    "body": "Ask your Stackchan how it works and it looks it up in its own code. While it digs it turns into a big ink drop reading a scrolling wall of code, cracks a joke now and then, and shouts \"found it\" before it explains.\n\n**Stackchan (with vizBot Brain 1.4.0 and the vizself connector)**\n- **Code mode.** His face rounds into a big ink drop in the middle of the screen, over a dim scrolling code minimap. Two mirrored tentacles read along the lines while his eyes scan them, and patterns stack on his head the longer it takes: a progress-bar \"compile\", a raised \"aha\" finger, crowns, waves and the carousel.\n- **Jokes while he digs.** Every few seconds he stops reading, turns to you and says something corny. The mouth surfaces in the ink and a little crown of spikes pops with his voice. A rimshot follows every third one if the Unit Synth is plugged in.\n- **Found it.** One line of code lights up, both tentacles grab its ends, a big crown bursts with a pair of droplets, he yanks the line in and turns back into his face to answer.\n- **No answer?** He shrugs: a calm dome, a confused look, and back to normal.\n- **Works in party mode too.** He flies in from his corner, reads in the middle, and flies back after.\n- Gentle head moves, a reading scanner on the base LEDs, and key-tap ticks on the Unit Synth.\n- Longer replies fit: a single answer can now run to a minute.\n\n**All boards**\n- `GET /bot/code` plays code mode on any board for testing (`?v=1`, `?hero=quip|found|shrug`).\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.10.0.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.10.0.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.10.0.bin` |\n| Stackchan | `vizbot-stackchan-v3.10.0.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\n**Updating a 1.69 that's in low power mode:** it has no network, so there's no `/update` page to reach. Turn on **Hotspot** on the **Connect** screen — that brings the web page up for one session without leaving low power — then join `vizBot-xxxx` and update as usual. Or turn low power off, update, and turn it back on.\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.9.1",
+    "name": "v3.9.1 - party mode finds its voice",
+    "publishedAt": "2026-10-27T17:01:33Z",
+    "body": "Talk to a Stackchan in party mode and you can see what it's doing again: its speech bubbles show beside the blob, and the blob itself listens, thinks and talks.\n\n**Stackchan (with vizBot Brain)**\n- **Speech bubbles are back in party mode.** \"Listening...\", \"Hmm...\" and the reply show next to the blob, with the bubble's tail pointing at him. In a top corner the bubble sits at the bottom of the screen; in a bottom corner it moves to the top.\n- **The blob shows what the brain is doing.** Listening, he perks up and reaches one tentacle toward you. Thinking, a slow swirl runs round his edge with a small fan of spikes circling. Talking, he swells with his voice and puffs spikes on each word.\n- **He stays put while he talks.** No wandering off to another corner mid-sentence. Poke him during a reply and he flinches but stays by his bubble.\n\n**All boards**\n- Outside a voice turn, party mode still hides speech bubbles, so the show keeps the screen.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.9.1.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.9.1.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.9.1.bin` |\n| Stackchan | `vizbot-stackchan-v3.9.1.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\n**Updating a 1.69 that's in low power mode:** it has no network, so there's no `/update` page to reach. Turn on **Hotspot** on the **Connect** screen — that brings the web page up for one session without leaving low power — then join `vizBot-xxxx` and update as usual. Or turn low power off, update, and turn it back on.\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.9.0",
+    "name": "v3.9.0 - ferrofluid",
+    "publishedAt": "2026-10-27T01:23:21Z",
+    "body": "Party mode's blob turns into real ferrofluid: tentacles that reach out, droplets that fly off and flow back, a much jigglier body, and magnet-style spike patterns that can pile on top of each other.\n\n**All boards (Waveshare 1.69, Waveshare 1.3, M5Stack CoreS3, Stackchan)**\n- **Tentacles.** Plump arms with round tips grow out of the blob and feel their way into the show, often two or three at once. Tap the show and one reaches for your finger. Turning party mode on, he stretches toward the middle of the screen.\n- **Droplets.** Now and then a flick throws off a droplet that bounces off the edge of the screen and flows back into him. Shake him and he splashes.\n- **Jigglier.** His body wobbles and sloshes like liquid when he hops, lands or gets poked.\n- **Ferrofluid patterns.** Like a magnet moving under a dish of ferrofluid: a crown of spikes that pops up from the middle out and trembles, a ring of spikes circling round him, one tall peak splitting into two and then three, nine little spikes merging into three tall ones, a wave of spikes running across him, a pair of arms opening like petals, and a calm, glossy dome. Mostly medium-sized, with a big one now and then.\n- **They stack.** Sometimes two patterns play at once, and their spikes add up.\n- **Tap the blob** and he flinches, peeks at your finger, then grabs a point across the screen and slingshots himself to another corner.\n\n**Waveshare 1.69**\n- **Smoother.** About 30 frames a second, up from about 13, so everything on the screen moves more smoothly, party mode or not.\n- The most tentacles and droplets at once (5 and 6). The other boards have up to 3 and 2.\n\n**M5Stack CoreS3 and Stackchan**\n- With **Audio FX** on, tentacles drum the beat, and the spike patterns throb with it.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.9.0.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.9.0.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.9.0.bin` |\n| Stackchan | `vizbot-stackchan-v3.9.0.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\n**Updating a 1.69 that's in low power mode:** it has no network, so there's no `/update` page to reach. Turn on **Hotspot** on the **Connect** screen — that brings the web page up for one session without leaving low power — then join `vizBot-xxxx` and update as usual. Or turn low power off, update, and turn it back on.\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.8.0",
+    "name": "v3.8.0 - party mode",
+    "publishedAt": "2026-10-26T04:55:55Z",
+    "body": "vizBot gets a party mode: the light show takes the whole screen, and vizBot shrinks into a little black blob in a corner with his eyes inside.\n\n**All boards (Waveshare 1.69, Waveshare 1.3, M5Stack CoreS3, Stackchan)**\n- **Party mode.** Turn it on and vizBot hops out of the middle of the screen into a corner as a small blob with a wobbly, liquid edge, a shine that picks up the colours of the show, and a soft shadow underneath. The animation gets the screen; he keeps you company from the side.\n- **He picks his own corner.** Tap the blob and he dashes to another one. Every minute or so he wanders to a new corner by himself.\n- **He reacts.** Tap anywhere else and spikes reach toward your finger. Shake him and he goes spiky all over with dizzy eyes. Now and then he fidgets: a slow probing spike, a shiver, a little hop.\n- **Turn it on** from the touch screen (swipe up, **More**, **Look**, **Party mode**) or the web page (**Appearance**, **Ambient**, **Party mode**). Pick **Small**, **Medium** or **Large**. Party mode plays over the ambient scenes; turning it on from Black switches to one.\n- While he's partying there's no mouth and no speech bubbles, and the clock and messages move out of his way.\n\n**M5Stack CoreS3 and Stackchan**\n- With **Audio FX** on, his spikes pump to the beat of the music in the room, and he hops on big bass notes.\n\n**vizBrain**\n- vizBrain's next update can switch party mode on and off when you ask (\"party time!\"). Until then, use the touch screen or the web page.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.8.0.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.8.0.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.8.0.bin` |\n| Stackchan | `vizbot-stackchan-v3.8.0.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\n**Updating a 1.69 that's in low power mode:** it has no network, so there's no `/update` page to reach. Turn on **Hotspot** on the **Connect** screen — that brings the web page up for one session without leaving low power — then join `vizBot-xxxx` and update as usual. Or turn low power off, update, and turn it back on.\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.7.39",
+    "name": "v3.7.39 - new eyes",
+    "publishedAt": "2026-10-25T15:25:45Z",
+    "body": "vizBot gets new eyes: every face is redrawn with a new eye model, and they move more like real eyes.\n\n**All boards (Waveshare 1.69, Waveshare 1.3, M5Stack CoreS3, Stackchan)**\n- **New eyes on all 25 faces.** Each eye now has real upper and lower lids, so a face can squint, droop, glare or go soft instead of switching between a few fixed eye shapes. Pupils can turn into hearts and stars, and dizzy, shocked and glitchy faces get proper X, spiral and glitch eyes. Brows move with the lids.\n- **Smoother changes.** Going from one face to the next eases in and settles instead of snapping halfway through. Blinks, glances and the little idle fidgets have their own timing, so a resting face looks alive without looking busy.\n- The mood chips on the touch screen and the small face on the info screen use the new eyes too.\n- Nothing changes for vizBrain or the `/expr` endpoint: the same 25 faces, under the same names.\n\n**Waveshare 1.69 in low power mode**\n- The screen stops redrawing while the face is resting, so a pendant spends less power keeping its face up.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.7.39.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.7.39.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.7.39.bin` |\n| Stackchan | `vizbot-stackchan-v3.7.39.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\n**Updating a 1.69 that's in low power mode:** it has no network, so there's no `/update` page to reach. Turn on **Hotspot** on the **Connect** screen — that brings the web page up for one session without leaving low power — then join `vizBot-xxxx` and update as usual. Or turn low power off, update, and turn it back on.\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.7.38",
+    "name": "v3.7.38 - the pendant reacts when you shake it",
+    "publishedAt": "2026-10-17T20:01:39Z",
+    "body": "Shaking a 1.69 in low power mode now gets you a reaction instead of a blank weather page.\n\n**Waveshare 1.69**\n- **Shake it and it reacts.** In **low power mode** the radio never starts, so the weather page a shake used to open had nothing on it — and a 1.69 worn on a lanyard shakes all day, so it kept going there. Now a shake rolls one of three reactions:\n  - **Dizzy spell.** Keep shaking and it winds up — surprised, then dizzy, then glitching out — with a word for each and the LED ring flashing to match. It settles once you stop.\n  - **Fortune.** A magic-8-ball answer: *Obviously*, *Doubtful*, *Ask again later*, and thirteen more.\n  - **New look.** Rerolls the palette and the LED ring effect.\n- **It goes quiet if you overdo it.** Four reactions in two minutes, then three minutes of ignoring shakes. That's on purpose — a pendant shouldn't put on a show the whole way down the block. If it stops reacting while you're trying it out, that's the cool-off, not a crash. Shake it again in a few minutes.\n- Out of low power mode nothing changes: a shake still opens the weather page as before.\n\n**Waveshare 1.3, M5Stack CoreS3 and Stackchan**\n- No changes in this release. The files are here so every board is on the same version.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.7.38.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.7.38.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.7.38.bin` |\n| Stackchan | `vizbot-stackchan-v3.7.38.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\n**Updating a 1.69 that's in low power mode:** it has no network, so there's no `/update` page to reach. Turn on **Hotspot** on the **Connect** screen — that brings the web page up for one session without leaving low power — then join `vizBot-xxxx` and update as usual. Or turn low power off, update, and turn it back on.\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.7.37",
+    "name": "v3.7.37 - louder through the Mac's speaker",
+    "publishedAt": "2026-10-15T23:22:55Z",
+    "body": "The Stackchan can talk through your Mac's speaker, such as a Bluetooth speaker paired to the Mac, when its own speaker is too quiet for the room. Needs vizbrain 1.3.0 on the Mac.\n\n**Stackchan**\n- **Louder voice through the Mac.** Turn on **Talk through the Mac's speaker** in the **Brain (voice)** card on its web page. vizbrain plays each reply on the Mac's sound output, and the Stackchan still moves its mouth in time with its own speaker muted. Tapping the front of its head stops the Mac too. Turn the switch off to go back to its own speaker.\n- The Stackchan can't play Bluetooth audio itself: its chip (ESP32-S3) has Bluetooth Low Energy only, without the Classic Bluetooth that speakers use. That's why the sound goes through the Mac.\n\n**Waveshare 1.69, Waveshare 1.3 and M5Stack CoreS3**\n- No changes in this release. The files are here so every board is on the same version.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.7.37.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.7.37.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.7.37.bin` |\n| Stackchan | `vizbot-stackchan-v3.7.37.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.7.36",
+    "name": "v3.7.36 - covers on every song, face stays on",
+    "publishedAt": "2026-10-15T01:28:52Z",
+    "body": "Album covers now behave like vizSpot's Now Playing, and the Stackchan keeps its face on while one shows. Needs vizbrain 1.2.1 on the Mac.\n\n**Stackchan**\n- **Face stays on.** While an album cover shows, its face stays on, small, in a black circle in the top right corner. It still blinks, looks around and moves its mouth.\n- **A cover for every song.** With vizbrain 1.2.1 and the Spotify connector, the cover flashes for 8 seconds whenever a new song starts, from any app or speaker. Before, it only showed when the bot itself started the music or was asked what's playing. It doesn't flash while the bot is talking with you.\n\n**Waveshare 1.69, Waveshare 1.3 and M5Stack CoreS3**\n- No changes in this release. The files are here so every board is on the same version.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.7.36.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.7.36.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.7.36.bin` |\n| Stackchan | `vizbot-stackchan-v3.7.36.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.7.35",
+    "name": "v3.7.35 - Stackchan answers back, album covers, voice picker",
+    "publishedAt": "2026-10-15T00:38:57Z",
+    "body": "The Stackchan listens for your answer when it asks you something, shows album covers on its screen, and lets you pick its voice from its own web page. These need vizbrain 1.2.0 on the Mac.\n\n**Stackchan**\n- **Answer without tapping.** When a reply ends in a question, it beeps and listens for your answer, up to 3 times in a row. It waits 1.5 seconds of quiet before it stops, so a pause mid-answer doesn't cut you off. Say nothing and it shows \"Okay.\" and goes back to its face.\n- **Album covers.** When vizbrain starts a song or says what's playing (with the Spotify connector), the cover shows on the screen for 8 seconds, then the face comes back. Tapping its head brings the face back straight away.\n- **Voice picker.** The bot's page has a \"Speaking voice\" list in the Brain (voice) card: every English Kokoro voice, American and British, plus a few mixes. Pick one and it says a sample line in it, then keeps it.\n- With vizbrain 1.1.x all three stay off; nothing else changes.\n\n**Waveshare 1.69, Waveshare 1.3 and M5Stack CoreS3**\n- No changes in this release. The files are here so every board is on the same version.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.7.35.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.7.35.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.7.35.bin` |\n| Stackchan | `vizbot-stackchan-v3.7.35.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.7.31",
+    "name": "v3.7.31 - 1.69 battery meter, Stackchan pairs with vizbrain",
+    "publishedAt": "2026-10-14T04:38:11Z",
+    "body": "The Waveshare 1.69 now shows how much battery is left and switches itself off before the cell runs flat. The Stackchan pairs with vizbrain 1.1.0 and says what went wrong when it can't reach it.\n\n**Waveshare 1.69**\n- **Battery meter.** A 0 to 4 bar battery shows in the top of the home screen, and a Battery row in Settings → System. On USB it shows a bolt instead.\n- **Low-battery cutoff.** On battery, after 10 seconds below 3.30 V the bot shows \"Battery empty\" and switches off. Before, it ran the cell down until it browned out.\n- **Fixed: touch errors.** On some 1.69s the touch chip went to sleep 2 seconds after the last touch, and every check after that logged an error, about 17 a second. Touch still worked, but the log filled up. The chip is now kept awake, and it is reset on the right pin.\n\n**Stackchan**\n- **Pairs with vizbrain.** vizbrain 1.1.0 gives the bot a pairing token, and from then on it only takes voice from the bot that holds it. vizbrain 1.1.0 needs this firmware. Older vizbrain keeps working with it.\n- **Finds the brain again.** If the Mac's address changes, the bot looks for the brain again after two failed tries, instead of saying \"My brain is offline\" until vizbrain is restarted.\n- **Says what went wrong.** \"My brain is offline.\" is replaced by \"Can't find my brain. Is vizbrain running on the Mac?\", \"Can't reach my brain. Is the Mac awake and on this Wi-Fi?\", or the brain's own explanation, like a rejected key.\n\n**Waveshare 1.3 and M5Stack CoreS3**\n- No changes in this release. The files are here so every board is on the same version.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.7.31.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.7.31.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.7.31.bin` |\n| Stackchan | `vizbot-stackchan-v3.7.31.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\nThe Waveshare 1.69 and 1.3 `-factory.bin` files were replaced on October 14. The first ones had a flash header that made some newer boards restart over and over after a USB install. The firmware inside is the same, so nothing needs redoing if your bot already runs v3.7.31.\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.7.20",
+    "name": "v3.7.20 - 1.69 battery + low power",
+    "publishedAt": "2026-10-12T14:59:33Z",
+    "body": "The Waveshare 1.69 can now run from a battery, and has a low power mode to go with it.\n\n**Waveshare 1.69**\n- **Runs on battery.** On battery the PWR button only powers the board while it is held. The bot now latches power on at boot, so a short press starts it and it stays on.\n- **Power off.** Hold PWR for 2 seconds, or hold **Power off** in Settings → System. Settings are saved first. On USB the bot restarts instead, because the latch can't cut USB power.\n- **Board revision.** The latch uses GPIO41 and the button GPIO40, which is the current board revision. The older revision uses different pins, so the latch won't hold there.\n- **Low power mode.** Hold **Low power** in Settings → System. The bot restarts with WiFi never started, the CPU at 80 MHz instead of 240, and the screen at 60% of your brightness setting. It boots in about 1.3 seconds instead of 8. The top of the home screen shows a moon and \"Low power\".\n- **What low power turns off.** The control page, cloud sync, weather, clock sync, the mesh and updates all need WiFi. Hold **Full power** in the same place to get them back, including before you install an update.\n- **Fixed: cloud registration.** The 1.69 firmware wrongly reported that it had no PSRAM, which capped cloud replies at 16 KB. The registration reply is larger than that, so a 1.69 could not register.\n\n**Waveshare 1.3, M5Stack CoreS3 and Stackchan**\n- No changes in this release. The files are here so every board is on the same version.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.7.20.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.7.20.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.7.20.bin` |\n| Stackchan | `vizbot-stackchan-v3.7.20.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.7.15",
+    "name": "v3.7.15 - 1.69 LED matrix",
+    "publishedAt": "2026-10-10T16:39:01Z",
+    "body": "The Waveshare 1.69's interior light is now a 5x5 LED matrix, and it shows a tiny copy of the screen.\n\n**Waveshare 1.69**\n- **5x5 LED matrix.** The interior light is now a 5x5 WS2812B panel (25 LEDs, zig-zag wired) in place of the 8-LED ring. Wiring is the same: data on GPIO17, power from 5V (not the board's 3.3V pin).\n- **The matrix mirrors the screen.** In **screen** mode (the default) each LED shows the average colour of its patch of the background effect, so the panel is a 5x5 copy of the display. When the background is plain, it glows in the colour of the face's mood.\n- **Other modes** (rainbow, chase, fire, twinkle and more) run along the panel's LED chain.\n- **Renamed settings.** Settings → Light now has **LEDs** (brightness) and **LED mode**. The web panel card is **LED Matrix**. Your saved mode, brightness and speed carry over.\n- **Still on the 8-LED ring?** It will light up, but screen mode is laid out for the 5x5 panel and won't match the display. Stay on v3.7.11 or swap in a 5x5 panel.\n\n**Stackchan**\n- **Groundwork for a \"Hey vizBot\" wake word.** When vizBot Brain is on, the bot can now send mic audio to the Mac while the room is louder than its background noise, so the Mac can listen for the phrase. The wake word model is not included with vizbrain yet, so nothing changes for you in this release.\n\n**Waveshare 1.3 and M5Stack CoreS3**\n- No changes in this release. The files are here so every board is on the same version.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.7.15.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.7.15.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.7.15.bin` |\n| Stackchan | `vizbot-stackchan-v3.7.15.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.7.11",
+    "name": "v3.7.11 - 1.69 LED ring",
+    "publishedAt": "2026-10-09T15:01:11Z",
+    "body": "The Waveshare 1.69 can drive an LED ring now, to light up the inside of the bot.\n\n**Waveshare 1.69**\n- **LED ring support.** Wire an 8-LED WS2812B ring to GPIO17 and power it from 5V (not the board's 3.3V pin). It lights up on its own after the update.\n- **The ring follows the screen.** Its new default mode, **screen**, takes its colours from the background effect on the display and moves the way the effect does: Galaxy spins, Scanline sweeps, Snakes become two chasing dots. When the background is plain, the ring glows in the colour of the face's mood.\n- **Tap flash.** Tapping the face flashes the ring in the colour of the face it pulls, then fades back. Shaking it flashes purple, and waking it flashes cyan.\n- **Ring settings.** Settings → Light now has a **Ring** brightness slider and a **Ring mode** picker (screen, rainbow, chase, fire, twinkle, mood, off and more). Your choice is kept after a restart.\n- **Web panel:** a new LED Ring card has the mode, brightness, speed and solid colour buttons.\n- No ring? Nothing changes. You can ignore the Ring rows or set Ring mode to off.\n\n**Stackchan**\n- Screen taps and shakes now flash the base LEDs too. Flashes follow your LED brightness setting and stay dark when the LEDs are set to off.\n- New **screen** LED mode, the same one as on the 1.69.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.7.11.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.7.11.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.7.11.bin` |\n| Stackchan | `vizbot-stackchan-v3.7.11.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.7.5",
+    "name": "v3.7.5 - 1.69 sounds",
+    "publishedAt": "2026-10-09T12:08:17Z",
+    "body": "The Waveshare 1.69 can make sounds now, using the buzzer built into the board.\n\n**Waveshare 1.69**\n- **Sounds when you use it.** Tap the face for a boop. Swiping the menu up or down, toggles and buttons each have their own short sound. It also chimes when it starts up and when it wakes, and rattles when you shake it.\n- **It chirps when it's lonely.** After 5 minutes with nobody touching it, it now and then makes a small sound and pulls a matching face (curious, happy, whistling, yawning…). It's random, every 4–12 minutes. Silent from 10pm to 8am.\n- **Sound settings.** Settings → Light now has a **Sound** on/off switch and a **Volume** slider. The slider plays a boop while you drag so you can hear the level. The Light tile in the swipe-up menu still goes straight to screen brightness.\n- **Web panel:** the Sounds card and volume slider now show for the 1.69 too, so you can play every sound from your browser.\n- The buzzer pin is now held off when it's quiet. Before this release it was left floating, which Waveshare says makes the board run warmer.\n\n**All boards**\n- **Same colors everywhere.** vizBot now uses the same 23 palettes as the Noodle console, vizSpot and vizMac. The old 15 palettes are gone, so a saved palette will now show a different one. Pick it again in Settings → Look.\n- **Rejoins WiFi on its own.** If the router drops, the bot keeps retrying (after 30 s, then less often, up to every 5 min) instead of staying offline until you unplug it.\n\n**Stackchan**\n- Voice can now look things up on the web (needs an updated vizbrain).\n- The camera only switches on when it takes a photo, and the bot uses less memory for secure (HTTPS) connections.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.7.5.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.7.5.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.7.5.bin` |\n| Stackchan | `vizbot-stackchan-v3.7.5.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.6.0",
+    "name": "v3.6.0 - vizBot Brain 1.0",
+    "publishedAt": "2026-10-02T02:32:54Z",
+    "body": "vizBot Brain 1.0: you can talk to Stackchan now.\n\n**Stackchan**\n- **Talk to it.** Tap the **front** of its head, ask anything, and it answers out loud with a moving mouth. Tap the front again to stop it. The thinking runs in vizbrain, a small app on a Mac on the same WiFi, using Claude.\n- **It can see.** Ask \"what am I holding?\" and it takes a photo with its head camera.\n- **It notices you.** Walk in after a few quiet minutes and it says hi (it checks a photo first, so it doesn't greet an empty room). Lean in close and it reacts.\n- **It remembers and keeps routines.** \"Remember the pugs are Roosevelt and Maybe.\" \"Every weekday at 9, say good morning with the weather.\"\n- **It runs the lab.** WLED lights, the vizMac keyboard, its own LED ring, the weather.\n- **Sounds** from the synth while it listens and thinks, and chimes when lights change.\n- On firmware with voice, the front tap talks instead of nodding. The back tap still shakes and the 2-second hold still chills.\n- New **Brain (voice)** card in the web panel: state, where the brain is, a Listen button.\n\nVoice needs vizbrain running on a Mac. Without it, Stackchan works exactly as before.\n\nOther boards: longer speech-bubble text from the web panel (up to 95 characters). No other changes.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.6.0.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.6.0.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.6.0.bin` |\n| Stackchan | `vizbot-stackchan-v3.6.0.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\nAfter updating a Stackchan, power it fully off and on (hold the bottom button about 6 seconds) so the head servos come back.\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.4.2",
+    "name": "v3.4.2 - Chill length",
+    "publishedAt": "2026-09-29T00:31:15Z",
+    "body": "Chill length on Stackchan.\n\n- **Pick how long it chills:** 10 min, 30 min, 1 hour or 2 hours. On the bot it's **Settings › Head › Chill time**. In the web panel it's **Chill for** on the Stackchan card.\n- **It remembers your pick** after a restart. Holding the top of the head for 2 seconds uses it too.\n- **Change it mid-chill** and the timer restarts at the new length. The web panel shows the minutes left.\n\nOther boards: no changes apart from the version number.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.4.2.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.4.2.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.4.2.bin` |\n| Stackchan | `vizbot-stackchan-v3.4.2.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.4.1",
+    "name": "v3.4.1 - Web panel fixes",
+    "publishedAt": "2026-09-25T18:37:16Z",
+    "body": "Web panel fixes.\n\n- **Personality picker works.** Picking one in the web panel did nothing before. Now it switches, and unticking Rotate stops the rotation.\n- **Rotate minutes apply right away** while Rotate is on.\n- **Sounds and Volume only show on boards with a speaker** (CoreS3 and Stackchan). They did nothing on the Waveshare boards.\n- **No more garbled symbols.** The panel and the update page are served as UTF-8, so ⏸, ° and the arrows show up right.\n- **The Connected dot** re-checks every 10 seconds and goes red when the bot stops answering.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.4.1.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.4.1.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.4.1.bin` |\n| Stackchan | `vizbot-stackchan-v3.4.1.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v3.4.0",
+    "name": "v3.4.0 - New touch UI",
+    "publishedAt": "2026-09-25T16:59:20Z",
+    "body": "New touch UI, and WiFi finally works on the 1.69.\n\n### Touch UI (1.69, CoreS3, Stackchan)\n- **Tap** the face to poke it. **Swipe sideways** to change the scene.\n- **Swipe up** or long-press for the dock: Mood, Scene, Weather, Clock, Light, More. On CoreS3 it's two side rails and adds Sound, plus Head on Stackchan.\n- **Scene** runs the real effect behind the controls. Picking one by hand turns auto-cycle off, so it sticks.\n- **Mood** has the three personalities and all 25 expressions.\n- **Settings** on the bot: Look, Mood, Info, Light & sound, Connect, System. Connect shows the `.local` address and IP, or the hotspot steps when it's offline.\n- **Stackchan** gets head controls, base LED and volume sliders, battery voltage, and a hold-to-confirm Power off.\n\n### Fixes\n- **1.69 WiFi.** It was transmitting at full power (19.5 dBm), which this board can't handle. Now 15 dBm and it connects every time.\n- Brightness can't wrap around to black anymore.\n- CoreS3 remembers your brightness across reboots.\n\n### Which file?\nOpen `http://<your-bot>.local/update` and upload the plain `.bin` for your board. **Not** the `-factory.bin`.\n\n| Board | Update file |\n|---|---|\n| Waveshare 1.69 | `vizbot-esp32s3-lcd169-v3.4.0.bin` |\n| Waveshare 1.3 | `vizbot-esp32s3-lcd13-v3.4.0.bin` |\n| M5Stack CoreS3 | `vizbot-m5cores3-v3.4.0.bin` |\n| Stackchan | `vizbot-stackchan-v3.4.0.bin` |\n\nThe `-factory.bin` files are for a first install over USB (flash at `0x0`).\n\nGuide and downloads: https://kpow.xyz/vizbot\n",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v2.1.11",
+    "name": "v2.1.11 - OTA auto-update test target",
+    "publishedAt": "2026-03-27T20:41:01Z",
+    "body": "Identical to v2.1.10. Used to verify the OTA auto-update flow end-to-end.",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v2.1.10",
+    "name": "v2.1.10 - OTA download task fix",
+    "publishedAt": "2026-03-27T20:16:09Z",
+    "body": "Fix: Move OTA download to dedicated FreeRTOS task (Core 0, 32KB stack) to prevent mbedtls stack overflow during GitHub→CDN TLS redirect.",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v2.1.9",
+    "name": "v2.1.9 - Test release for GitHub auto-update verification",
+    "publishedAt": "2026-03-27T14:55:17Z",
+    "body": "Test release to verify the HTTP 302 redirect fix in auto-update (v2.1.8).\n\nDevices on v2.1.8 should be able to auto-update to this version via Check for Updates → Update Now.\n\n## Boards\n- vizbot-m5cores3-2.1.9.bin\n- vizbot-esp32s3-lcd169-2.1.9.bin\n- vizbot-esp32s3-lcd13-2.1.9.bin",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v2.1.8",
+    "name": "v2.1.8 - Fix GitHub OTA auto-download (follow HTTP 302 redirect)",
+    "publishedAt": "2026-03-27T14:38:23Z",
+    "body": "Fix auto-update download failing with 'Error: HTTP 302'.\n\nRoot cause: GitHub's binary download URL returns HTTP 302 to Azure CDN with an ~800-byte Location URL. The esp_http_client open/read streaming pattern does not auto-follow redirects (only perform() does). The device was seeing the 302 status and immediately reporting an error.\n\nFix: capture the Location header via event handler, close the initial connection, then re-open directly to the CDN URL and stream the firmware from there.\n\n## Boards\n- vizbot-m5cores3-2.1.8.bin\n- vizbot-esp32s3-lcd169-2.1.8.bin\n- vizbot-esp32s3-lcd13-2.1.8.bin",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v2.1.7",
+    "name": "v2.1.7 - Fix GitHub OTA auto-download (redirect buffer)",
+    "publishedAt": "2026-03-27T13:56:38Z",
+    "body": "Fix HTTP 302 redirect failure during OTA download from GitHub CDN.\n\nGitHub's binary download URL returns a 302 redirect to Azure CDN with a ~800-byte Location header. The previous 1024-byte HTTP client buffer was too small to parse it, causing auto-update to fail with 'Error: HTTP 302'. Increased buffer_size to 2048.\n\n## Changes\n- Fix: increase esp_http_client buffer_size to 2048 in performOTAFromURL() to handle GitHub CDN redirects\n\n## Boards\n- vizbot-m5cores3-2.1.7.bin\n- vizbot-esp32s3-lcd169-2.1.7.bin\n- vizbot-esp32s3-lcd13-2.1.7.bin",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v2.1.6",
+    "name": "v2.1.6 — OTA auto-update test",
+    "publishedAt": "2026-03-27T13:16:10Z",
+    "body": "Test release for verifying GitHub auto-update flow. No code changes from v2.1.5 except version bump.",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v2.1.5",
+    "name": "v2.1.5 — Fix OTA auto-update (repo name + redirects)",
+    "publishedAt": "2026-03-27T13:03:30Z",
+    "body": "## Changes\n- Fix OTA GitHub repo name (esp32-led-matrix → vizpow)\n- Add redirect following to version check endpoint\n- Devices on v2.1.4 must manually upload this version first\n- After v2.1.5, all future updates will work via auto-update\n\n## Firmware Binaries\n| Board | File |\n|-------|------|\n| M5Stack Core S3 | `vizbot-m5cores3-2.1.5.bin` |\n| Waveshare LCD 1.69 | `vizbot-esp32s3-lcd169-2.1.5.bin` |\n| Waveshare LCD 1.3 | `vizbot-esp32s3-lcd13-2.1.5.bin` |",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  },
+  {
+    "tag": "v2.1.4",
+    "name": "v2.1.4 — Brightness fix + OTA auto-update",
+    "publishedAt": "2026-03-27T12:42:21Z",
+    "body": "## Changes\n- Remove brightness cap at 50, allow full 0-255 range\n- Sync LCD backlight with brightness slider\n- Fix OTA cert: GitHub switched from DigiCert to Sectigo (USERTrust ECC)\n- Add ISRG Root X1 for GitHub CDN download redirects\n\n## Firmware Binaries\n| Board | File |\n|-------|------|\n| M5Stack Core S3 | `vizbot-m5cores3-2.1.4.bin` |\n| Waveshare LCD 1.69 | `vizbot-esp32s3-lcd169-2.1.4.bin` |\n| Waveshare LCD 1.3 | `vizbot-esp32s3-lcd13-2.1.4.bin` |",
+    "htmlUrl": "",
+    "prerelease": false,
+    "assets": []
+  }
+]

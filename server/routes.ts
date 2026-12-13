@@ -59,7 +59,7 @@ export function registerRoutes(app: Express): Server {
   registerMusicRoutes(router);
   registerAdminRoutes(router);
   registerVizspotRoutes(router);   // vizSpot LED board phone pairing
-  registerVizbotRoutes(router);    // vizBot firmware releases (GitHub, cached)
+  registerVizbotRoutes(router);    // vizBot releases + firmware files (firmware/vizbot/)
   registerTinyradarRoutes(router); // tinyradar firmware for the radar's own page (CORS)
   registerTinyfunRoutes(router);   // tinyfun firmware for /tinyfun/update
   registerVizbrainRoutes(router);  // vizbrain install links (/vb/<code>, by invitation)

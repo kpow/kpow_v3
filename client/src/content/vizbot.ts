@@ -11,11 +11,6 @@ export type BoardId = "lcd169" | "lcd13" | "cores3" | "stackchan" | "vizmini";
 /** The firmware version these pages describe. The live latest version comes from /api/vizbot/releases. */
 export const DOC_VERSION = "3.13.1";
 
-export const REPO_URL = "https://github.com/kpow/vizpow";
-export const RELEASES_URL = "https://github.com/kpow/vizpow/releases";
-export const ISSUES_URL = "https://github.com/kpow/vizpow/issues";
-export const VIZBRAIN_README = "https://github.com/kpow/vizpow/blob/main/vizbrain/README.md";
-export const VIZBRAIN_PRIVACY = "https://github.com/kpow/vizpow/blob/main/vizbrain/docs/privacy-and-cost.md";
 
 export interface Board {
   id: BoardId;
