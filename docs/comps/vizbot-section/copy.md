@@ -4,6 +4,16 @@ Status: **copy deck, nothing built.** Content specialist, 2026-12-12.
 Quality bar: the tinyfun pages (Dec 10–11) and the vizMac fleet deck (`docs/comps/vizmac-fleet/copy.md`). This file owns words, facts, page structure and media picks. Design is the designer's call.
 Companion file: `guide-pages-audit.md` (what's stale or wrong on all five pages today, plus the touch, web panel and updates page changes).
 
+## Decisions (2026-12-12)
+
+Kevin answered §9. These override the deck and `spec.md` wherever they differ.
+
+1. **vizMini (Q1): no.** Mention him as a small member of the family. Only 3 exist and Kevin keeps one. No `/vizbot/mini` page, and never present him as a gift. His family card links to the build log.
+2. **Updates (Q2): yes.** The copy can say "Kevin sends updates for you" (VizCloud).
+3. **Power and boards (Q3).** Drop the Waveshare 1.3 from the pages for now (none running): out of the family, the drawings, the guide's chooser and the guide. Old links that pointed at 1.3 content land on the guide or the family. The releases file table may still list the 1.3 file (release data). CoreS3: a power button and a USB port. vizMini: plug in to turn on, unplug to turn off. Sleep: no dimmed mood or line may say a bot "has no bedtime" unless the firmware agrees (checked against vizpow `vizbot/config.h` `HAS_SLEEP_SCHEDULE` and `docs/plan-sleep.md`).
+4. **3.13.1 notes MAC (Q4):** already fixed on GitHub. Nothing to do.
+5. **Media (Q5).** `169-connect.png` and `web-brain.png` may stay (Wi-Fi details are fine). Every photo or clip still to shoot gets a marked **FPO** placeholder, listed in `SLOTS` in the content file (tinyradar's pattern). Never use `board-cores3.jpg`.
+
 **Read first (3 things that change the build):**
 
 1. **The owners changed. The pages didn't.** Today's section is written for makers who flash a board ("Get the firmware", "Open an issue on GitHub"). The bots are now going out as gifts: VizCloud runs "under 25 bots, gifts for close friends this Christmas. Recipients never log in." [BL 11-13-vizcloud] Gift bots can also get updates from VizCloud [REL 3.11.2]. So the guide leads with "you got a vizBot", and "still stuck" means "ask Kevin". GitHub moves to a small maker link.
