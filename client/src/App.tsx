@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { AuthProvider } from "@/hooks/use-auth";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import AdminPage from "@/pages/AdminPage";
@@ -53,7 +54,8 @@ import TinyFunRedirect from "@/pages/TinyFunRedirect";
 import TinyFunBuild from "@/pages/TinyFunBuild";
 import Glizzy from "@/pages/Glizzy";
 import GlizzyBuild from "@/pages/GlizzyBuild";
-import GlizzyFlash from "@/pages/GlizzyFlash";
+// the flasher pulls in esptool-js: load it only on /glizzy/flash
+const GlizzyFlash = lazy(() => import("@/pages/GlizzyFlash"));
 import GlizzyHelp from "@/pages/GlizzyHelp";
 import VizMacController from "@/pages/VizMacController";
 
@@ -125,7 +127,11 @@ function Router() {
         <Route path="/tinyfun" component={TinyFun} />
         {/* specific /glizzy/* routes before /glizzy, as above */}
         <Route path="/glizzy/build" component={GlizzyBuild} />
-        <Route path="/glizzy/flash" component={GlizzyFlash} />
+        <Route path="/glizzy/flash">
+          <Suspense fallback={<div className="min-h-[60vh]" />}>
+            <GlizzyFlash />
+          </Suspense>
+        </Route>
         <Route path="/glizzy/help" component={GlizzyHelp} />
         <Route path="/glizzy" component={Glizzy} />
         <Route path="/auth" component={AuthPage} />

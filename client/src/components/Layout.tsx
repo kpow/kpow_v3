@@ -23,7 +23,7 @@ export function Layout({ children }: LayoutProps) {
           children
         ) : (
           <div
-            className={`${glizzy ? "bg-black" : "bg-white"} rounded-lg shadow-lg p-2 md:p-6 lg:p-8 min-h-[calc(100vh-theme(spacing.24)-theme(spacing.12))]`}
+            className={`${glizzy ? "bg-black overflow-clip" : "bg-white"} rounded-lg shadow-lg p-2 md:p-6 lg:p-8 min-h-[calc(100vh-theme(spacing.24)-theme(spacing.12))]`}
           >
             {children}
           </div>
