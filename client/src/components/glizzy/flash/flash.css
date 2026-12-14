@@ -1,0 +1,122 @@
+/* /glizzy/flash: page rules from docs/comps/glizzy-section/comp-flash.html, scoped under .glizzy.
+   "A calm instrument": the one round thing is the status disc; only the progress arc moves while writing. */
+.glizzy .fhead { display: grid; gap: 18px; padding-bottom: 26px; border-bottom: 1px solid var(--gz-line); }
+@media (min-width: 960px) { .glizzy .fhead { grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 40px; } }
+.glizzy .fhead h1 { margin-top: 10px; font-size: 38px; line-height: 1.04; }
+@media (min-width: 768px) { .glizzy .fhead h1 { font-size: 54px; } }
+.glizzy .rel { max-width: 380px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font: 500 13px var(--mono); color: var(--gz-text-3); }
+.glizzy .rel .link { font: inherit; }
+.glizzy .notes { margin-top: 16px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--gz-line); background: var(--gz-surface); max-width: 560px; }
+.glizzy .notes h2 { font-size: 20px; }
+.glizzy .notes p { margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--gz-text-2); }
+
+/* ================================================================ the flasher frame */
+.glizzy .frame { position: relative; display: grid; gap: 22px; padding: 20px; border-radius: 24px; border: 1px solid var(--gz-line); background: #000; overflow: hidden; }
+@media (min-width: 860px) { .glizzy .frame { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 40px; padding: 32px; align-items: start; } }
+.glizzy .sd { position: relative; width: min(100%, 360px); margin: 0 auto; }
+.glizzy .sd .sq { position: relative; isolation: isolate; }
+.glizzy .sd .face { position: absolute; inset: 9%; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #000; }
+.glizzy .sd .face > img { width: 100%; height: 100%; object-fit: cover; }
+.glizzy .sd .face .gz-dev { width: 76%; height: auto; }
+.glizzy .sd .face > span { display: contents; }
+.glizzy .sd .face .pair { display: flex; gap: 4%; width: 86%; align-items: center; justify-content: center; }
+.glizzy .sd .face .pair > span { display: contents; }
+.glizzy .sd .face .pair .gz-dev { width: 48%; }
+.glizzy .sd svg.dring { display: block; width: 100%; height: auto; }
+.glizzy .sd .lace { inset: 9%; opacity: .06; z-index: 0; }
+.glizzy .sd .pct { margin-top: 12px; text-align: center; font: 500 22px var(--mono); font-variant-numeric: tabular-nums; color: var(--gz-text); }
+.glizzy .sd .say { margin-top: 10px; text-align: center; font-size: 15px; color: var(--gz-text-2); font-variant-numeric: tabular-nums; }
+.glizzy .breathe { animation: gz-breathe 2.4s ease-in-out infinite; }
+@keyframes gz-breathe { 0%, 100% { opacity: .4; } 50% { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .glizzy .breathe { animation: none; opacity: .6; } }
+
+/* stepper */
+.glizzy .stp { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: st; }
+.glizzy .stp > li { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 12px; align-items: start; padding: 8px 0; color: var(--gz-text-3); font-size: 15px; }
+.glizzy .stp > li::before { counter-increment: st; content: counter(st); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,.16); font: 500 13px/1 var(--mono); color: var(--gz-text-3); }
+.glizzy .stp > li.done::before { content: "✓"; color: var(--gz-ok); border-color: rgba(77,245,166,.45); }
+.glizzy .stp > li.done .sum { color: var(--gz-text-3); }
+.glizzy .stp > li.done .sum button { color: var(--gz-text-2); margin-left: 6px; font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
+.glizzy .stp > li.cur::before { background: var(--gz-cyan); border-color: var(--gz-cyan); color: var(--gz-ink); }
+.glizzy .stp > li.cur.err::before { content: "!"; background: none; border-color: var(--gz-err); color: var(--gz-err); }
+.glizzy .stp > li.cur.warn::before { content: "!"; background: none; border-color: var(--gz-warn); color: var(--gz-warn); }
+.glizzy .stp > li > span { padding-top: 5px; }
+.glizzy .stp .lbl { font-weight: 500; }
+.glizzy .stp > li.cur .lbl { color: var(--gz-text); }
+.glizzy .stp.skel > li { opacity: .7; }
+.glizzy .cur-body { margin-top: 8px; color: var(--gz-text-2); }
+.glizzy .cur-body h2 { font-size: 26px; line-height: 1.1; color: var(--gz-text); }
+.glizzy .cur-body h2[tabindex="-1"]:focus, .glizzy .cur-body h2[tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
+.glizzy .cur-body > p { margin-top: 8px; font-size: 16px; line-height: 1.55; max-width: 52ch; }
+.glizzy .cur-body > p b { color: var(--gz-text); font-weight: 500; }
+.glizzy .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.glizzy .trust, .glizzy .cur-body > p.trust { margin-top: 12px; font: 500 12.5px/1.6 var(--mono); color: var(--gz-text-3); }
+.glizzy .trust button { font: inherit; color: var(--gz-text-2); text-decoration: underline; text-underline-offset: 3px; }
+.glizzy .ok-line, .glizzy .err-line, .glizzy .warn-line, .glizzy .note-line { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14.5px; font-weight: 500; }
+.glizzy .ok-line { color: var(--gz-ok); } .glizzy .err-line { color: var(--gz-err); } .glizzy .warn-line { color: var(--gz-warn); } .glizzy .note-line { color: var(--gz-text); }
+.glizzy .ok-line svg, .glizzy .err-line svg, .glizzy .warn-line svg, .glizzy .note-line svg { width: 18px; height: 18px; flex: none; }
+.glizzy .chk { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.glizzy .chk li { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 10px; font-size: 15px; line-height: 1.5; }
+.glizzy .chk li i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--gz-raised); font: 500 12px var(--mono); font-style: normal; color: var(--gz-text-2); }
+.glizzy .chk li i.now { background: var(--gz-cyan); color: var(--gz-ink); }
+.glizzy .chk li i.ok { color: var(--gz-ok); }
+.glizzy .chk b { color: var(--gz-text); font-weight: 500; }
+.glizzy .chk .mono { margin-left: 8px; font-size: 13px; color: var(--gz-text-3); }
+.glizzy .frame details { margin-top: 14px; }
+.glizzy .frame summary { display: list-item; list-style: disclosure-closed inside; align-items: center; min-height: 44px; line-height: 44px; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--gz-text-2); }
+.glizzy .frame details[open] > summary { list-style-type: disclosure-open; }
+.glizzy .log { margin-top: 6px; padding: 12px 14px; border-radius: 12px; background: var(--gz-raised); border: 1px solid var(--gz-line); font: 400 12px/1.6 var(--mono); color: var(--gz-text-2); white-space: pre-wrap; max-height: 210px; overflow: auto; }
+.glizzy .callout.flash { margin-top: 12px; }
+
+/* board + mode pickers (radio cards) */
+.glizzy .pick { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 14px; }
+.glizzy .rc { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 18px; border: 1.5px solid var(--gz-line); background: var(--gz-surface); text-align: left; color: var(--gz-text-2); font-size: 14px; line-height: 1.45; }
+.glizzy .rc[aria-checked="true"] { border-color: var(--gz-cyan); background: rgba(61,232,255,.05); }
+.glizzy .rc[aria-disabled="true"] { border-style: dashed; opacity: .75; cursor: not-allowed; }
+.glizzy .rc > b { font-size: 16px; font-weight: 500; color: var(--gz-text); padding-right: 24px; }
+.glizzy .rc .dot { position: absolute; top: 14px; right: 14px; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.3); }
+.glizzy .rc[aria-checked="true"] .dot { border-color: var(--gz-cyan); box-shadow: inset 0 0 0 4px #000, inset 0 0 0 10px var(--gz-cyan); }
+.glizzy .rc .art { width: 64%; margin: 0 auto 6px; }
+.glizzy .rc .art svg { width: 100%; height: auto; display: block; }
+.glizzy .rc .t { font: 500 12px var(--mono); color: var(--gz-text-3); }
+.glizzy .rc .w { display: flex; gap: 6px; align-items: flex-start; color: var(--gz-warn); }
+.glizzy .rc .o { display: flex; gap: 6px; align-items: flex-start; color: var(--gz-ok); }
+.glizzy .rc .w svg, .glizzy .rc .o svg { width: 16px; height: 16px; flex: none; margin-top: 2px; }
+.glizzy .rc .why { margin-top: 4px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,.12); color: var(--gz-text-3); font-size: 13.5px; }
+.glizzy .rc .pill { min-height: 24px; padding: 0 8px; margin-left: 4px; vertical-align: 1px; }
+.glizzy .rc .pill b { font-size: 11.5px; }
+@media (max-width: 420px) { .glizzy .pick { grid-template-columns: minmax(0,1fr); } }
+
+/* port picker picture (stands in for the F3 screenshots) */
+.glizzy .chooser { width: 100%; max-width: 360px; margin: 0 auto; border-radius: 12px; background: #2a2b2f; box-shadow: 0 0 0 1px rgba(255,255,255,.12); color: #e8eaed; font: 13px/1.4 system-ui, sans-serif; overflow: hidden; }
+.glizzy .chooser .hd { padding: 14px 16px 10px; }
+.glizzy .chooser .row { display: flex; justify-content: space-between; gap: 8px; padding: 9px 16px; border-top: 1px solid rgba(255,255,255,.06); color: #bdc1c6; }
+.glizzy .chooser .row.hit { color: #fff; background: rgba(61,232,255,.10); box-shadow: inset 0 0 0 2px var(--gz-cyan); }
+.glizzy .chooser .ft { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; }
+.glizzy .chooser .ft span { padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); }
+.glizzy .chooser .ft span.p { background: #8ab4f8; color: #202124; border-color: #8ab4f8; }
+.glizzy .ost { margin-top: 12px; }
+.glizzy .ost td, .glizzy .ost th { padding: 10px 12px; font-size: 14px; }
+
+/* erase dialog: a real <dialog> (modal, top layer); .inline is the dev board's in-frame copy */
+.glizzy dialog.dlg { width: min(calc(100% - 32px), 440px); margin: auto; padding: 24px; border-radius: 22px; background: var(--gz-surface); border: 1px solid rgba(255,201,92,.35); color: var(--gz-text); }
+.glizzy dialog.dlg::backdrop { background: rgba(0,0,0,.78); }
+.glizzy .scrim { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.78); }
+.glizzy .scrim dialog.dlg { position: static; display: block; }
+.glizzy .dlg h2 { display: flex; gap: 10px; align-items: center; font-size: 26px; }
+.glizzy .dlg h2 svg { width: 26px; height: 26px; color: var(--gz-warn); flex: none; }
+.glizzy .dlg p { margin-top: 10px; font-size: 16px; line-height: 1.55; color: var(--gz-text-2); }
+
+/* unsupported */
+.glizzy .frame.unsup-phone { display: block; text-align: center; padding: 28px 20px; }
+.glizzy .unsup-phone .sd { width: min(78%, 280px); }
+.glizzy .unsup-phone h2 { margin-top: 18px; font-size: 28px; line-height: 1.1; }
+.glizzy .unsup-phone p { margin: 10px auto 0; font-size: 16px; line-height: 1.55; color: var(--gz-text-2); max-width: 40ch; }
+.glizzy .unsup-phone .acts { justify-content: center; }
+.glizzy .unsup-phone .more { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 22px; margin-top: 10px; }
+
+/* dev state board (DEV only) */
+.glizzy .devboard { display: grid; gap: 22px; margin-top: 22px; }
+.glizzy .devboard .label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.glizzy .devboard .label b { font: 500 12px var(--mono); letter-spacing: .06em; color: var(--gz-cyan); padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(61,232,255,.3); }
+.glizzy .devboard .label a { font: 500 12px var(--mono); color: var(--gz-text-3); }

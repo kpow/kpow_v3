@@ -1,0 +1,25 @@
+/* /glizzy/help page rules (from comp-help.html), scoped under .glizzy. */
+.glizzy .jchips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.glizzy .jchips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: var(--gz-surface); color: var(--gz-text); font-size: 14.5px; font-weight: 500; text-decoration: none; }
+.glizzy .jchips a:hover { border-color: rgba(61,232,255,.5); }
+.glizzy .qa { display: grid; gap: 8px; margin-top: 16px; }
+.glizzy .qa details { border-radius: 16px; border: 1px solid var(--gz-line); background: var(--gz-surface); scroll-margin-top: 132px; transition: border-color .4s var(--ease); }
+.glizzy .qa details[open] { border-color: rgba(61,232,255,.3); }
+.glizzy .qa summary { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 12px 18px; cursor: pointer; list-style: none; font-size: 16.5px; font-weight: 500; color: var(--gz-text); }
+.glizzy .qa summary::-webkit-details-marker { display: none; }
+.glizzy .qa summary::after { content: ""; margin-left: auto; width: 10px; height: 10px; border-right: 2px solid var(--gz-text-3); border-bottom: 2px solid var(--gz-text-3); transform: rotate(45deg); transition: transform .4s var(--ease); flex: none; }
+.glizzy .qa details[open] summary::after { transform: rotate(-135deg); }
+.glizzy .qa summary small { font: 500 11.5px var(--mono); color: var(--gz-text-3); }
+.glizzy .qa .a { padding: 0 18px 18px; font-size: 15.5px; line-height: 1.55; color: var(--gz-text-2); }
+.glizzy .qa .a .steps { margin-top: 4px; }
+.glizzy .qa .a p + p { margin-top: 8px; }
+.glizzy .qa .a b { color: var(--gz-text); font-weight: 500; }
+.glizzy .qa .fpo { margin-top: 14px; max-width: 420px; }
+.glizzy .stuck { margin-top: 22px; padding: 24px; display: grid; gap: 16px; }
+@media (min-width: 760px) {
+.glizzy .stuck { grid-template-columns: minmax(0,1fr) auto; align-items: center; padding: 28px; }
+}
+.glizzy .h5 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; max-width: 420px; margin-top: 14px; }
+.glizzy .h5 figure { margin: 0; text-align: center; }
+.glizzy .h5 .disc { border: 1px solid rgba(255,255,255,.12); }
+.glizzy .h5 figcaption { margin-top: 6px; }

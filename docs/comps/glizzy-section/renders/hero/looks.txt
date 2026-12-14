@@ -1,0 +1,4 @@
+0: mirrors 16, palette Earth, lines Web, Lava Cells, zoom 1.30, spin +0.07, dark 11%
+1: mirrors 16, palette Acid, lines Flower, Flora, zoom 1.12, spin -0.11, dark 14%
+2: mirrors 5, palette Neon, lines Off, Marbling, zoom 1.20, spin -0.15, dark 17%
+3: mirrors 7, palette Synthwave, lines Flower, Lava Cells, zoom 1.15, spin +0.11, dark 5%

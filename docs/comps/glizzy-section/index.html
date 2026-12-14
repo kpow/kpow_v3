@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Glizzy section comps</title>
+<meta name="claude:search" content="Index of the Glizzy section design comps for kpow.xyz: overview page with the try-it kaleidoscope, web flasher states, build guide and help page, plus review screenshots." />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<style>
+.ix { display: grid; gap: 12px; margin-top: 26px; }
+@media (min-width: 760px) { .ix { grid-template-columns: 1fr 1fr; } }
+.ix a { display: block; padding: 22px; text-decoration: none; color: var(--gz-text-2); }
+.ix b { display: block; font: 400 24px var(--display); color: var(--gz-text); }
+.ix code { display: inline-block; margin: 6px 0 8px; }
+.docs { margin-top: 36px; }
+.docs li { margin-top: 6px; }
+</style>
+</head>
+<body>
+<main class="site-main bg-pattern"><div class="site-card"><div class="glizzy">
+  <p class="eyebrow">design comps · kpow.xyz</p>
+  <h1 style="font-size:44px;margin-top:10px">Glizzy section</h1>
+  <p class="lead">Static high-fidelity comps. Serve this folder (<code>python3 -m http.server</code>) so the hero video and the WebGL toy load.</p>
+  <div class="ix">
+    <a class="card" href="comp.html"><b>Overview</b><code>/glizzy</code><br>Hero (real pendant video), at a show, how you play it, the try-it kaleidoscope, two sizes, get one.</a>
+    <a class="card" href="comp-flash.html"><b>Flasher</b><code>/glizzy/flash</code><br>Every main state side by side. Under 760 px it shows the "use a computer" state.</a>
+    <a class="card" href="comp-build.html"><b>Build</b><code>/glizzy/build</code><br>Parts, print files and settings, flash-first callout, six assembly steps, charging.</a>
+    <a class="card" href="comp-help.html"><b>Help</b><code>/glizzy/help</code><br>Troubleshooting by group; every answer has its own anchor the flasher can link to.</a>
+  </div>
+  <ul class="docs body">
+    <li><a class="link" href="spec.md">spec.md</a>: page map, components, tokens and contrast, toy notes, open decisions</li>
+    <li><a class="link" href="renders/">renders/</a>: review screenshots (1440 and 390)</li>
+    <li>Brief: <a class="link" href="README.md">README</a> · <a class="link" href="COPY.md">COPY</a> · <a class="link" href="ART_DIRECTION.md">ART_DIRECTION</a> · <a class="link" href="FLASHER_FLOW.md">FLASHER_FLOW</a></li>
+  </ul>
+</div></div></main>
+</body>
+</html>
