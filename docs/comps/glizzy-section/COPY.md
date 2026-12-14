@@ -19,7 +19,7 @@ This file owns words, facts and page structure. Layout, type and motion are the 
 ### 0.2 Never on these pages
 
 - The old name. Only "Glizzy".
-- "Audio-reactive", "listens", "moves to the music" or "beat" anywhere near the **pendant**. It has no mic. Those words belong only to the medallion card.
+- "Audio-reactive", "listens", "moves to the music" or "beat" anywhere near the **pendant** (it has no mic). Those words belong only to the medallion card. **Never point out that the pendant doesn't listen** (owner, 2026-12-14): just don't claim it.
 - Pinch, two-finger swipes or the PWR button on the pendant. Its screen reads one finger, and it has one button.
 - Source code, file names, repo names, build environments, frame-time numbers, memory figures, algorithm names. "How it works" is a story, not a spec.
 - Six-pointed-star imagery or words for it. Don't feature the Snowflake look in hero or explainer art.
@@ -83,7 +83,6 @@ This file owns words, facts and page structure. Layout, type and motion are the 
 - Lead: Bold shapes read from across the room. Fine lace rewards the person standing next to you.
 - Bullets:
   - **It moves on its own.** Patterns flow, mirrors turn and palettes morph. Nothing sits still.
-  - **It doesn't listen.** The pendant has no mic, so a quiet set and a loud drop look the same. You're the one who plays it.
   - **Hand it over.** One finger drives everything. People get it in about two seconds.
   - **No menus in the way.** The controls stay hidden until you tap three times.
   - **It tells you when it's tired.** A note at 20 % battery and at 15 %. When it's empty it saves your looks and switches off.
