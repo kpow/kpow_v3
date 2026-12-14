@@ -648,7 +648,6 @@ Shown as a compact block at the foot of `/glizzy`, `/glizzy/build` and `/glizzy/
 - **Kaleido.** Glizzy's pendant firmware grew out of the Kaleido app from esp-mosaico, used under the Apache License 2.0. It has been changed for the Waveshare round boards. [License](TODO link to hosted Apache-2.0 text + NOTICE)
 - **Slackey** typeface by Sideshow, under the Apache License 2.0. [License](TODO link)
 - **esptool-js** by Espressif runs this flasher, under the Apache License 2.0. [License](TODO link)
-- **Inspired by** the work of [@trashgirl_art](https://www.instagram.com/trashgirl_art/) and [@strangedreamupstream](https://www.instagram.com/strangedreamupstream/).
 - TODO: other open-source parts in the firmware (§8).
 
 **NOTICE line** (ship with the firmware download and on the licenses page):
