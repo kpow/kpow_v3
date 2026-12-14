@@ -126,7 +126,7 @@ export const RESUME = {
           blocks: [
             {
               bullets: [
-                { text: "Ran every partner integration, from first contact (and helping close the deal) to launch and optimizing after." },
+                { text: "Ran partner integrations, from first contact (and helping close the deal) to launch and optimizing after." },
                 { text: "Wrote the implementation plans and built proofs of concept and product designs for each partner." },
                 { text: "Wrote and managed our product docs and the site they're published on." },
                 { text: "Booth and demos at InsureTech Connect (Vegas) and InsurTech NY since 2022. I'm one of the first people Buddy puts at the booth." },
