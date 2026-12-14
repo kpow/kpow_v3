@@ -40,6 +40,13 @@ export interface PageMeta {
 /** A 1200×630 card from client/public/og/ (made by scripts/og-cards). */
 const card = (name: string, alt: string): ShareImage => ({ src: `/og/${name}.jpg`, w: 1200, h: 630, alt });
 
+/**
+ * Glizzy (/glizzy/*) is live but unlisted until launch: no menu entry, noindex, left out
+ * of the sitemap. Flip to true to link it into the site (SlideMenu reads this too).
+ */
+export const GLIZZY_LISTED = false;
+const glizzyExtra: Partial<PageMeta> = GLIZZY_LISTED ? {} : { noindex: true };
+
 export const CARDS = {
   home: card("home", "kpow: the viz family of LED builds on a desk"),
   about: card("about", "kpow: about Kevin"),
@@ -209,21 +216,25 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
     "Glizzy: something to stare into",
     "A round screen you wear. You build it: the board, the case files and the firmware, flashed from your browser.",
     CARDS.glizzy,
+    glizzyExtra,
   ),
   "/glizzy/build": page(
     "build a Glizzy",
     "Parts, print files and assembly for the Glizzy pendant: a Waveshare 1.28 touch board, a small battery and a printed case.",
     CARDS.glizzy,
+    glizzyExtra,
   ),
   "/glizzy/flash": page(
     "flash Glizzy",
     "Put the Glizzy firmware on your board from Chrome or Edge on a computer. Install fresh or update and keep your looks.",
     CARDS.glizzy,
+    glizzyExtra,
   ),
   "/glizzy/help": page(
     "Glizzy help",
     "Fixes for flashing, turning it on, charging and the phone page.",
     CARDS.glizzy,
+    glizzyExtra,
   ),
   "/tinyfun": page(
     "tinyfun: tiny game consoles",
