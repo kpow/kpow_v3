@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Glizzy flasher comp</title>
+<meta name="claude:search" content="Design comp for the Glizzy web flasher at kpow.xyz/glizzy/flash: a calm black page with a round status disc and a five-step stepper. Shows every main state side by side: unsupported browser, pick board, connect with port-picker help, board found with Install and Update cards, erase confirm, writing progress, success and two errors." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<script src="art.js"></script>
+<!--
+/glizzy/flash comp. "A calm instrument, not a rave": the one round thing is the status
+disc; lace is at 6 % or off; only the progress ring moves while writing.
+Behaviour: FLASHER_FLOW.md (state names in the chips). Words: COPY.md §3. Look: ART §5.
+Every state below is the same component (FlashFrame) fed a state object.
+?state=detected|picking|... jumps the board to one state (for renders).
+-->
+<style>
+.fhead { display: grid; gap: 18px; padding-bottom: 26px; border-bottom: 1px solid var(--gz-line); }
+@media (min-width: 960px) { .fhead { grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 40px; } }
+.fhead h1 { margin-top: 10px; font-size: 38px; line-height: 1.04; }
+@media (min-width: 768px) { .fhead h1 { font-size: 54px; } }
+.rel { max-width: 380px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font: 500 13px var(--mono); color: var(--gz-text-3); }
+
+/* ================================================================ the flasher frame */
+.frame { position: relative; display: grid; gap: 22px; padding: 20px; border-radius: 24px; border: 1px solid var(--gz-line); background: #000; overflow: hidden; }
+@media (min-width: 860px) { .frame { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 40px; padding: 32px; align-items: start; } }
+.sd { position: relative; width: min(100%, 360px); margin: 0 auto; }
+.sd .sq { position: relative; isolation: isolate; }
+.sd .face { position: absolute; inset: 9%; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #000; }
+.sd .face img { width: 100%; height: 100%; object-fit: cover; }
+.sd .face .gz-dev { width: 76%; height: auto; }
+.sd .face .pair { display: flex; gap: 4%; width: 86%; align-items: center; justify-content: center; }
+.sd .face .pair .gz-dev { width: 48%; }
+.sd svg.ring { display: block; width: 100%; height: auto; }
+.sd .lace { inset: 9%; opacity: .06; z-index: 0; }
+.sd .pct { margin-top: 12px; text-align: center; font: 500 22px var(--mono); font-variant-numeric: tabular-nums; color: var(--gz-text); }
+.sd .say { margin-top: 10px; text-align: center; font-size: 15px; color: var(--gz-text-2); }
+.breathe { animation: gz-breathe 2.4s ease-in-out infinite; }
+@keyframes gz-breathe { 0%, 100% { opacity: .4; } 50% { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .breathe { animation: none; opacity: .6; } }
+
+/* stepper */
+.stp { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: st; }
+.stp > li { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 12px; align-items: start; padding: 8px 0; color: var(--gz-text-3); font-size: 15px; }
+.stp > li::before { counter-increment: st; content: counter(st); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,.16); font: 500 13px/1 var(--mono); color: var(--gz-text-3); }
+.stp > li.done::before { content: "✓"; color: var(--gz-ok); border-color: rgba(77,245,166,.45); }
+.stp > li.done .sum { color: var(--gz-text-3); }
+.stp > li.done .sum a { color: var(--gz-text-2); margin-left: 6px; font-size: 13.5px; }
+.stp > li.cur::before { background: var(--gz-cyan); border-color: var(--gz-cyan); color: var(--gz-ink); }
+.stp > li.cur.err::before { content: "!"; background: none; border-color: var(--gz-err); color: var(--gz-err); }
+.stp > li.cur.warn::before { content: "!"; background: none; border-color: var(--gz-warn); color: var(--gz-warn); }
+.stp > li > span { padding-top: 5px; }
+.stp .lbl { font-weight: 500; }
+.stp > li.cur .lbl { color: var(--gz-text); }
+.cur-body { margin-top: 8px; color: var(--gz-text-2); }
+.cur-body h2 { font-size: 26px; line-height: 1.1; color: var(--gz-text); }
+.cur-body > p { margin-top: 8px; font-size: 16px; line-height: 1.55; max-width: 52ch; }
+.cur-body > p b { color: var(--gz-text); font-weight: 500; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.trust, .cur-body > p.trust { margin-top: 12px; font: 500 12.5px/1.6 var(--mono); color: var(--gz-text-3); }
+.ok-line, .err-line, .warn-line { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14.5px; font-weight: 500; }
+.ok-line { color: var(--gz-ok); } .err-line { color: var(--gz-err); } .warn-line { color: var(--gz-warn); }
+.ok-line svg, .err-line svg, .warn-line svg { width: 18px; height: 18px; flex: none; }
+.chk { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.chk li { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 10px; font-size: 15px; line-height: 1.5; }
+.chk li i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--gz-raised); font: 500 12px var(--mono); font-style: normal; color: var(--gz-text-2); }
+.chk b { color: var(--gz-text); font-weight: 500; }
+details { margin-top: 14px; }
+summary { display: list-item; list-style: disclosure-closed inside; align-items: center; min-height: 44px; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--gz-text-2); }
+.log { margin-top: 6px; padding: 12px 14px; border-radius: 12px; background: var(--gz-raised); border: 1px solid var(--gz-line); font: 400 12px/1.6 var(--mono); color: var(--gz-text-2); white-space: pre-wrap; max-height: 210px; overflow: auto; }
+
+/* board + mode pickers (radio cards) */
+.pick { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 14px; }
+.rc { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 18px; border: 1.5px solid var(--gz-line); background: var(--gz-surface); text-align: left; color: var(--gz-text-2); font-size: 14px; line-height: 1.45; }
+.rc[aria-checked="true"] { border-color: var(--gz-cyan); background: rgba(61,232,255,.05); }
+.rc[aria-disabled="true"] { border-style: dashed; opacity: .75; cursor: not-allowed; }
+.rc b { font-size: 16px; font-weight: 500; color: var(--gz-text); }
+.rc .dot { position: absolute; top: 14px; right: 14px; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.3); }
+.rc[aria-checked="true"] .dot { border-color: var(--gz-cyan); box-shadow: inset 0 0 0 4px #000, inset 0 0 0 10px var(--gz-cyan); }
+.rc .art { width: 64%; margin: 0 auto 6px; }
+.rc .t { font: 500 12px var(--mono); color: var(--gz-text-3); }
+.rc .w { display: flex; gap: 6px; align-items: flex-start; color: var(--gz-warn); }
+.rc .o { display: flex; gap: 6px; align-items: flex-start; color: var(--gz-ok); }
+.rc .w svg, .rc .o svg { width: 16px; height: 16px; flex: none; margin-top: 2px; }
+.rc .why { margin-top: 4px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,.12); color: var(--gz-text-3); font-size: 13.5px; }
+
+/* port picker mock (stands in for F3 screenshots) */
+.chooser { width: 100%; max-width: 360px; margin: 0 auto; border-radius: 12px; background: #2a2b2f; box-shadow: 0 0 0 1px rgba(255,255,255,.12); color: #e8eaed; font: 13px/1.4 system-ui, sans-serif; overflow: hidden; }
+.chooser .hd { padding: 14px 16px 10px; }
+.chooser .row { display: flex; justify-content: space-between; padding: 9px 16px; border-top: 1px solid rgba(255,255,255,.06); color: #bdc1c6; }
+.chooser .row.hit { color: #fff; background: rgba(61,232,255,.10); box-shadow: inset 0 0 0 2px var(--gz-cyan); }
+.chooser .ft { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; }
+.chooser .ft span { padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); }
+.chooser .ft span.p { background: #8ab4f8; color: #202124; border-color: #8ab4f8; }
+.ost { margin-top: 12px; }
+.ost td, .ost th { padding: 10px 12px; font-size: 14px; }
+
+/* modal */
+.scrim { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.78); }
+.dlg { width: min(100%, 440px); padding: 24px; border-radius: 22px; background: var(--gz-surface); border: 1px solid rgba(255,201,92,.35); }
+.dlg h2 { display: flex; gap: 10px; align-items: center; font-size: 26px; }
+.dlg h2 svg { width: 26px; height: 26px; color: var(--gz-warn); flex: none; }
+.dlg p { margin-top: 10px; font-size: 16px; line-height: 1.55; color: var(--gz-text-2); }
+.dlg .acts .btn-sec:first-child { outline: 2px solid var(--gz-cyan); outline-offset: 3px; box-shadow: 0 0 0 6px rgba(61,232,255,.22); }
+
+/* state board */
+.board { display: grid; gap: 22px; margin-top: 22px; }
+@media (min-width: 1280px) { .board.two { grid-template-columns: 1fr 1fr; } .board.two .frame { grid-template-columns: minmax(0,.7fr) minmax(0,1fr); padding: 24px; gap: 26px; } .board.two .cur-body h2 { font-size: 22px; } }
+.sb-item > .label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.sb-item > .label b { font: 500 12px var(--mono); letter-spacing: .06em; color: var(--gz-cyan); padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(61,232,255,.3); }
+.sb-item > .label span { font-size: 14px; color: var(--gz-text-3); }
+.live-phone { display: none; }
+@media (max-width: 759px) { .live-desk { display: none; } .live-phone { display: block; } }
+.unsup { text-align: center; padding: 28px 20px; }
+.unsup .sd { width: min(78%, 280px); }
+.unsup h2 { margin-top: 18px; font-size: 28px; line-height: 1.1; }
+.unsup p { margin: 10px auto 0; font-size: 16px; line-height: 1.55; color: var(--gz-text-2); max-width: 40ch; }
+.unsup .acts { justify-content: center; }
+.unsup .more { display: flex; justify-content: center; gap: 22px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<header class="site-hd"><div class="in">
+  <div class="logo"><span class="skull"><img src="img/skull-white.svg" alt="" /></span>kpow</div>
+  <span class="burger" aria-hidden="true"><i></i></span>
+</div></header>
+
+<main class="site-main bg-pattern"><div class="site-card"><div class="glizzy">
+  <nav class="subnav" aria-label="Glizzy">
+    <a class="brand" href="index.html"><span data-draw="mark"></span><b>Glizzy</b></a>
+    <div class="tabs">
+      <a href="comp.html">overview</a>
+      <a href="comp-build.html">build</a>
+      <a href="comp-flash.html" aria-current="page">flash</a>
+      <a href="comp-help.html">help</a>
+    </div>
+    <a class="chip-fw" href="#"><i></i>1.0.0 · pendant</a>
+  </nav>
+
+  <header class="fhead">
+    <div>
+      <p class="eyebrow">put Glizzy on a board</p>
+      <h1>Flash Glizzy from your browser</h1>
+      <p class="lead">Plug the board into your computer, press one button, wait a couple of minutes. Nothing to install on a Mac. Windows may need one small driver.</p>
+    </div>
+    <p class="rel"><span>Glizzy 1.0.0 · for the 1.28 pendant · released Dec 14 · 1.6 MB</span><a class="link" href="#">What's new</a></p>
+  </header>
+
+  <!-- the live flasher: desktop shows the state, phones show "use a computer" -->
+  <section class="sec live" style="margin-top:28px" aria-label="Flasher">
+    <div class="live-desk" id="live"></div>
+    <div class="live-phone">
+      <div class="frame unsup" style="display:block">
+        <div class="sd" id="unsupDisc"></div>
+        <h2>Open this on a computer</h2>
+        <p>Flashing needs a USB cable and a desktop browser. Phones can't talk to the board this way.</p>
+        <p>Send yourself the link and open it in Chrome or Edge on a Mac, Windows PC, Linux or Chromebook.</p>
+        <div class="acts"><button class="btn btn-pri" type="button" id="copyLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy link</button></div>
+        <div class="more"><a class="go" href="comp.html">What Glizzy is →</a><a class="go" href="comp-build.html">Build one →</a></div>
+      </div>
+      <p class="compnote" style="margin-top:14px">comp: every phone and tablet lands here (F-02 variant A). The desktop states follow, stacked, for review.</p>
+    </div>
+  </section>
+
+  <section class="sec" style="margin-top:56px" aria-labelledby="h-states">
+    <p class="eyebrow">comp · every main state</p>
+    <h2 class="h-sec" id="h-states">One frame, many states</h2>
+    <p class="lead">The same component in each state. Chips name the FLASHER_FLOW state and the copy-deck screen.</p>
+    <div class="board" id="board"></div>
+  </section>
+
+</div></div></main>
+<footer class="site-ft">© kpow · site footer as today</footer>
+
+<script>
+{
+  const I = {
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17v.2"/></svg>',
+    err: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></svg>',
+    plug: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5"/></svg>',
+  };
+  const STEPS = ["Plug in", "Connect", "Check board", "Install or Update", "It's alive"];
+
+  /* status disc: ring track, value arc (round caps, from 12 o'clock), drift glow on the leading 15 deg */
+  function disc(o) {
+    const C = 2 * Math.PI * 46, v = o.v ?? 0, col = o.col || "#3DE8FF";
+    const arc = v > 0 ? `<circle cx="50" cy="50" r="46" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-dasharray="${(C * v).toFixed(1)} ${C}" transform="rotate(-90 50 50)"/>` : "";
+    const glow = o.glow && v > 0 ? `<circle cx="50" cy="50" r="46" fill="none" stroke="url(#dg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(C * 15 / 360).toFixed(1)} ${C}" transform="rotate(${-90 + v * 360 - 15} 50 50)" opacity=".9" filter="url(#bl)"/>` : "";
+    const track = `<circle cx="50" cy="50" r="46" fill="none" stroke="${o.track || "rgba(255,255,255,.1)"}" stroke-width="1"${o.breathe ? ' class="breathe"' : ""}/>`;
+    return `<div class="sd"><div class="sq">${o.lace ? '<div class="lace" data-draw="lace" data-kind="web"></div>' : ""}
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="dg"><stop offset="0" stop-color="#788DFF"/><stop offset="1" stop-color="#3DE8FF"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation=".8"/></filter></defs>${track}${arc}${glow}</svg>
+      <div class="face" style="${o.dim ? "opacity:.3" : ""}">${o.face || ""}</div></div>
+      ${o.pct ? `<p class="pct">${o.pct}</p>` : ""}${o.say ? `<p class="say">${o.say}</p>` : ""}</div>`;
+  }
+  const mandala = op => `<img src="img/disc-rose.jpg" alt="" style="opacity:${op}">`;
+  const pendant = () => GZ.pendant({ screen: "img/disc-ember.jpg", label: "1.28 pendant" });
+
+  function stepper(cur, body, kind = "", sums = []) {
+    return `<ol class="stp">${STEPS.map((s, i) => i < cur
+      ? `<li class="done"><span><span class="lbl">${s}</span> <span class="sum">· ${sums[i] || "done"}</span></span></li>`
+      : i === cur ? `<li class="cur ${kind}" aria-current="step"><span><span class="lbl">${s}</span><div class="cur-body">${body}</div></span></li>`
+      : `<li><span class="lbl">${s}</span></li>`).join("")}</ol>`;
+  }
+  const SUM = ["1.28 pendant <a href='#'>change</a>", "port open", "1.28 pendant, no Glizzy yet", "Install, verified"];
+  const trust = `<p class="trust">Glizzy 1.0.0 · Dec 14 · 1.6 MB · Runs in your browser. Nothing is uploaded.</p>`;
+
+  const S = {
+    unsupported: {
+      tag: "UNSUPPORTED · F-02 B", note: "Safari or Firefox on a computer. Never a dead Connect button.",
+      disc: disc({ lace: true, face: '<img src="img/disc-teal.jpg" alt="" style="opacity:.55">' }),
+      body: `<div class="cur-body"><h2>This needs Chrome or Edge</h2><p>The flasher talks to the board over USB through a browser feature only Chrome, Edge and Opera have. Safari and Firefox don't.</p>
+        <div class="acts"><a class="btn btn-pri" href="#">Get Chrome</a><button class="btn btn-sec" type="button">Copy link</button></div>
+        <p class="trust">Variant C, same panel: "Your browser has USB access turned off" (managed work laptops).</p></div>` },
+    pick: {
+      tag: "PICK_BOARD · F-01", note: "Shown when someone presses change. With one live board it lands pre-done.",
+      disc: disc({ lace: true, say: "Plug in your Glizzy" }),
+      body: stepper(0, `<h2>Which board?</h2>
+        <div class="pick" role="radiogroup" aria-label="Board">
+          <button class="rc" role="radio" aria-checked="true" type="button"><span class="dot"></span><span class="art">${pendant()}</span><b>1.28 pendant</b><span>Waveshare ESP32-S3-Touch-LCD-1.28. Round 240 × 240 touch screen.</span></button>
+          <button class="rc" role="radio" aria-checked="false" aria-disabled="true" type="button"><span class="dot"></span><span class="art">${GZ.medallion({})}</span><b>1.75 medallion <span class="pill soon" style="min-height:24px;padding:0 8px"><i></i><b style="font-size:11.5px">Soon</b></span></b><span>Waveshare ESP32-S3-Touch-AMOLED-1.75C.</span><span class="why">Coming once the boards land.</span></button>
+        </div>
+        <div class="acts"><button class="btn btn-pri" type="button">Continue</button></div>`) },
+    picking: {
+      tag: "PICKING · F-03 + F-04", note: "The browser's own chooser is open; the page says what to pick, in words and a picture.",
+      disc: `<div class="sd" style="width:100%"><div class="chooser" role="img" aria-label="Chrome's port chooser with the row USB Single Serial (cu.usbmodem…) ringed">
+          <div class="hd"><b>kpow.xyz wants to connect to a serial port</b></div>
+          <div class="row"><span>Bluetooth-Incoming-Port</span></div>
+          <div class="row hit"><span>USB Single Serial (cu.usbmodem5A7…)</span><span>paired</span></div>
+          <div class="row"><span>debug-console</span></div>
+          <div class="ft"><span>Cancel</span><span class="p">Connect</span></div></div>
+          <p class="say" style="margin-top:14px">FPO F3a · real Mac and Windows screenshots replace this <span class="tbc">verify names</span></p></div>`,
+      body: stepper(1, `<h2>Pick the board in the list</h2>
+        <p>Your browser now shows a small list of devices. Choose the one that looks like this, then press <b>Connect</b>.</p>
+        <div class="tw ost"><table><thead><tr><th>Your computer</th><th>Look for</th></tr></thead><tbody>
+          <tr><td>Mac</td><td><b>USB Single Serial</b> or a name with <b>usbmodem</b></td></tr>
+          <tr><td>Windows</td><td><b>USB-Enhanced-SERIAL CH343 (COM…)</b></td></tr>
+          <tr><td>Linux, Chromebook</td><td><b>USB Single Serial</b> or <b>ttyACM</b></td></tr></tbody></table></div>
+        <p style="margin-top:12px"><b>The list is empty, or nothing looks right.</b> Unplug the board, plug it back in and press Connect again. Still nothing? <a class="link" href="comp-help.html#empty-list">Fix an empty list</a></p>`, "", SUM) },
+    detected: {
+      tag: "DETECTED · F-06 + F-07", note: "Launch case: a bare board with no Glizzy. Install is preselected; Update says why it's off.",
+      disc: disc({ track: "rgba(77,245,166,.55)", face: pendant(), say: '<span class="pill" style="color:var(--gz-text)"><i style="background:var(--gz-ok);box-shadow:none"></i>1.28 pendant ✓</span>' }),
+      body: stepper(3, `<h2>Found it: a 1.28 pendant</h2>
+        <p class="trust" style="margin-top:6px">ESP32-S3 · 2 MB PSRAM · 16 MB flash · No Glizzy on it yet.</p>
+        <div class="pick" role="radiogroup" aria-label="What to do">
+          <button class="rc" role="radio" aria-checked="true" type="button"><span class="dot"></span><b>Install</b><span>Wipes the board and puts Glizzy on fresh.</span><span class="w">${I.warn}Your saved looks and settings are erased.</span><span class="t">about 2 min <span class="tbc">time</span></span></button>
+          <button class="rc" role="radio" aria-checked="false" aria-disabled="true" type="button"><span class="dot"></span><b>Update</b><span>Puts the new version on and keeps everything you've saved.</span><span class="why">There's no Glizzy on this board yet. Install puts it on.</span></button>
+        </div>
+        <div class="acts"><button class="btn btn-pri" type="button">Install Glizzy 1.0.0</button></div>
+        <p class="trust">Not sure? If Glizzy has never been on this board, choose Install.</p>${trust}
+        <details><summary>Details</summary><div class="log">sha256 3f9a…c41e ✓ (download checked)\nChip is ESP32-S3 (QFN56) (revision v0.2)\nFeatures: WiFi, BLE, Embedded PSRAM 2MB\nMAC: ••:••:••:••:ab:64\nApp at 0x10000: not Glizzy</div></details>`, "", ["1.28 pendant <a href='#'>change</a>", "port open", "checked"]) },
+    update: {
+      tag: "DETECTED · later release", note: "Returning board: Update preselected, with the keeps-looks tick.",
+      disc: disc({ track: "rgba(77,245,166,.55)", face: pendant(), say: "Glizzy 1.0.0 is on it" }),
+      body: stepper(3, `<h2>Found it: a 1.28 pendant</h2>
+        <p class="trust" style="margin-top:6px">Glizzy 1.0.0 is on it. This page has 1.1.0.</p>
+        <div class="pick" role="radiogroup" aria-label="What to do">
+          <button class="rc" role="radio" aria-checked="true" type="button"><span class="dot"></span><b>Update</b><span>Puts the new version on and keeps everything you've saved.</span><span class="o">${I.ok}Keeps your saved looks</span><span class="t">about 1 min</span></button>
+          <button class="rc" role="radio" aria-checked="false" type="button"><span class="dot"></span><b>Install</b><span>Fresh start.</span><span class="w">${I.warn}Erases saved looks</span><span class="t">about 2 min</span></button>
+        </div>
+        <div class="acts"><button class="btn btn-pri" type="button">Update to 1.1.0</button></div>${trust.replace("1.0.0", "1.1.0")}`, "", ["1.28 pendant <a href='#'>change</a>", "port open", "checked"]) },
+    confirm: {
+      tag: "CONFIRM_ERASE · F-07c", note: "Real dialog: focus trap, Esc and Back cancel, Back has the first focus.",
+      disc: disc({ track: "rgba(77,245,166,.55)", face: pendant() }),
+      body: stepper(3, `<h2>Found it: a 1.28 pendant</h2><div class="acts"><button class="btn btn-pri" type="button">Install Glizzy 1.0.0</button></div>`, "", ["1.28 pendant", "port open", "checked"]),
+      modal: `<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgh"><h2 id="dlgh">${I.warn}Erase this board?</h2>
+        <p>Install wipes everything on it, including saved looks and settings. This can't be undone.</p>
+        <div class="acts"><button class="btn btn-sec" type="button">Back</button><button class="btn btn-warn" type="button">Erase and install</button></div></div></div>` },
+    flashing: {
+      tag: "FLASHING · F-08", note: "No buttons. The arc is the only thing moving on the page. Announced every 25 %.",
+      disc: disc({ v: .42, glow: true, face: mandala(.42), pct: "42 %", say: "Writing, 0.7 of 1.6 MB · about 40 s left" }),
+      body: stepper(3, `<h2>Writing Glizzy… 42 %</h2>
+        <ul class="chk"><li><i>✓</i><span>Getting Glizzy 1.0.0</span></li><li><i>✓</i><span>Erasing the board</span></li><li><i style="background:var(--gz-cyan);color:var(--gz-ink)">3</i><span><b>Writing</b></span></li><li><i>4</i><span>Checking it landed right</span></li><li><i>5</i><span>Restarting the board</span></li></ul>
+        <p class="warn-line">${I.plug}Don't unplug it, and keep this tab open.</p>
+        <div role="progressbar" aria-valuenow="42" aria-valuetext="Writing, 42 percent, about 40 seconds left" class="sr"></div>`, "", SUM) },
+    success: {
+      tag: "SUCCESS · F-09", note: "Write verified and the boot log heard. The first-boot clip plays once in the disc.",
+      disc: disc({ v: 1, col: "#4DF5A6", face: '<img src="img/disc-rose.jpg" alt="Glizzy\'s first look blooming in">', say: "FPO F6 · 5 s first-boot clip" }),
+      body: `<ol class="stp">${STEPS.slice(0, 4).map((s, i) => `<li class="done"><span><span class="lbl">${s}</span> <span class="sum">· ${SUM[i].replace(/ <a.*a>/, "")}</span></span></li>`).join("")}
+        <li class="cur" aria-current="step" style="--x:0"><span><span class="lbl">It's alive</span><div class="cur-body"><h2 style="font-size:32px">It's alive.</h2>
+        <p>Glizzy restarts by itself. You should see the intro within a few seconds: <b>Turn it. Swipe it. Get lost.</b></p>
+        <p>Screen still dark after 5 s? Unplug the cable. It wakes on its battery, or plug it back in.</p>
+        <ul class="chk"><li><i>1</i><span>Tap three times on the glass to see the controls.</span></li><li><i>2</i><span><a class="link" href="comp-build.html#assemble">Close up the case</a> if it's a bare board.</span></li></ul>
+        <div class="acts"><a class="btn btn-pri" href="comp.html#play">How you play it</a><button class="btn btn-sec" type="button">Flash another board</button></div>
+        <p class="trust">Update variant: "Updated to 1.1.0. Your saved looks are still there."</p></div></span></li></ol>` },
+    nosync: {
+      tag: "E_NO_SYNC · E-12", note: "Nothing written. One cause, the manual recipe, one button. Log under Details.",
+      disc: disc({ track: "rgba(255,122,112,.6)", face: GZ.pendant({ back: true, hl: "button", label: "The back of the pendant, the button flap ringed" }), say: "Hold the flap while you plug in" }),
+      body: stepper(1, `<p class="err-line" style="margin-top:0">${I.err}Didn't work</p><h2 style="margin-top:6px">The board isn't answering</h2>
+        <p>Let's start it in flashing mode by hand.</p>
+        <ul class="chk"><li><i>1</i><span>Unplug the cable.</span></li><li><i>2</i><span>Hold the <b>BOOT</b> button. On a bare board it's on the back; in the case, press the flap on the lid.</span></li><li><i>3</i><span>Plug the cable back in, then let go.</span></li></ul>
+        <p class="ok-line">${I.ok}Nothing was changed on your board.</p>
+        <div class="acts"><button class="btn btn-pri" type="button">Connect again</button><a class="go" href="comp-help.html#no-answer">More help →</a></div>
+        <details open><summary>Details</summary><div class="log">12:04:31 Connecting…\n12:04:31 ClassicReset 50 ms … no reply\n12:04:33 ClassicReset 550 ms … no reply\n12:04:39 Failed to connect: no serial data received (7 tries)</div><button class="go" type="button">Copy log</button></details>`, "err", ["1.28 pendant"]) },
+    wrong: {
+      tag: "E_WRONG_BOARD · E-01", note: "Read-only check failed: an ESP32-S3 with 8 MB PSRAM. No override.",
+      disc: disc({ track: "rgba(255,201,92,.6)", face: `<div class="pair">${pendant()}${GZ.medallion({})}</div>`, say: "Expected the pendant · found a 1.75C" }),
+      body: stepper(2, `<p class="warn-line" style="margin-top:0">${I.warn}Wrong board</p><h2 style="margin-top:6px">That's a 1.75C</h2>
+        <p>Glizzy for the 1.75 medallion isn't out yet. It's coming once the boards land.</p>
+        <p class="ok-line">${I.ok}Nothing was changed on your board.</p>
+        <div class="acts"><button class="btn btn-pri" type="button">Disconnect</button><a class="go" href="comp-build.html#parts">What to buy →</a></div>`, "warn", ["1.28 pendant", "port open"]) },
+  };
+
+  const frame = (k, s) => `<div class="frame">${s.modal || ""}<div>${s.disc}</div><div>${s.body}</div></div>`;
+  document.getElementById("live").innerHTML = frame("detected", S.detected);
+  const only = new URLSearchParams(location.search).get("state");
+  document.getElementById("board").innerHTML = Object.entries(S).filter(([k]) => !only || k === only).map(([k, s]) =>
+    `<div class="sb-item"><p class="label"><b>${s.tag}</b><span>${s.note}</span></p>${frame(k, s)}</div>`).join("");
+  document.getElementById("unsupDisc").outerHTML = disc({ lace: true, face: '<img src="img/disc-ember.jpg" alt="Glizzy\'s screen showing an orange mandala">' });
+  document.getElementById("copyLink").onclick = e => { navigator.clipboard?.writeText(location.href); e.currentTarget.lastChild.textContent = "Link copied"; };
+  GZ.hydrate();
+}
+</script>
+</body>
+</html>

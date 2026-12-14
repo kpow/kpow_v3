@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Build a Glizzy comp</title>
+<meta name="claude:search" content="Design comp for kpow.xyz/glizzy/build: the build guide for the Glizzy 1.28 pendant. A black doc page with a section list on the left, a parts table, print files with settings, a flash-first callout, six photo-led assembly steps and charging notes." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<script src="art.js"></script>
+<!-- /glizzy/build comp. Words: COPY.md §2. Slots: ART_DIRECTION §6 (B1-B11). Doc shell shared with /glizzy/help. -->
+<style>
+.hero-media { position: relative; }
+.hero-media .lace { inset: -10%; }
+.thumb { width: 52px; height: 52px; border-radius: 50%; border: 1.5px dashed rgba(61,232,255,.4); background: repeating-linear-gradient(135deg, rgba(61,232,255,.06) 0 6px, transparent 6px 12px); display: grid; place-items: center; font: 500 9.5px var(--mono); color: var(--gz-text-3); flex: none; }
+.part { display: flex; align-items: center; gap: 12px; }
+.files { display: grid; gap: 8px; margin-top: 18px; }
+.file { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
+.file .ic { width: 40px; height: 40px; border-radius: 12px; background: var(--gz-raised); display: grid; place-items: center; color: var(--gz-cyan); flex: none; }
+.file .ic svg { width: 20px; height: 20px; }
+.file code { background: none; border: 0; padding: 0; font-size: 14px; white-space: normal; overflow-wrap: anywhere; }
+.file p { margin-top: 2px; font-size: 14px; color: var(--gz-text-3); }
+.file .btn { margin-left: auto; min-height: 44px; padding: 0 14px; }
+.file.main { border-color: rgba(61,232,255,.35); }
+.dlrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
+.asm { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 14px; counter-reset: a; }
+@media (min-width: 700px) { .asm { grid-template-columns: 1fr 1fr; } }
+.asm li { counter-increment: a; padding: 12px 12px 18px; }
+.asm .fpo { border-radius: 14px; }
+.asm h3 { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 20px; }
+.asm h3::before { content: counter(a); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--gz-cyan); color: var(--gz-cyan); font: 500 14px/1 var(--mono); flex: none; }
+.asm p { margin-top: 8px; padding-left: 42px; font-size: 15.5px; line-height: 1.55; color: var(--gz-text-2); }
+.asm p b { color: var(--gz-text); font-weight: 500; }
+.done-line { margin-top: 18px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.done-line b { font: 400 22px var(--display); }
+@media (max-width: 699px) {
+  .stack thead { display: none; }
+  .stack tr { display: grid; padding: 10px 0; border-top: 1px solid var(--gz-line); }
+  .stack tr:first-child { border-top: 0; }
+  .stack td { display: block; border: 0; padding: 4px 16px 4px calc(16px + 7.5em); position: relative; }
+  .stack td::before { content: attr(data-l); position: absolute; left: 16px; width: 7em; font: 500 11px/2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gz-text-3); }
+  .stack td:first-child { padding-left: 16px; } .stack td:first-child::before { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="site-hd"><div class="in">
+  <div class="logo"><span class="skull"><img src="img/skull-white.svg" alt="" /></span>kpow</div>
+  <span class="burger" aria-hidden="true"><i></i></span>
+</div></header>
+
+<main class="site-main bg-pattern"><div class="site-card"><div class="glizzy">
+  <nav class="subnav" aria-label="Glizzy">
+    <a class="brand" href="index.html"><span data-draw="mark"></span><b>Glizzy</b></a>
+    <div class="tabs">
+      <a href="comp.html">overview</a>
+      <a href="comp-build.html" aria-current="page">build</a>
+      <a href="comp-flash.html">flash</a>
+      <a href="comp-help.html">help</a>
+    </div>
+    <a class="chip-fw" href="comp-flash.html"><i></i>1.0.0 · pendant</a>
+  </nav>
+
+  <header class="doc-hero">
+    <div>
+      <p class="eyebrow">build one · 1.28 pendant</p>
+      <h1>Build a Glizzy</h1>
+      <p class="lead">One board, one battery, four printed parts and no screws. About two hours of printing and ten minutes with your hands.</p>
+      <div class="chips"><span class="tag">~2 h print</span><span class="tag">~10 min assembly</span><span class="tag">~5 min to flash</span><span class="tag">no soldering</span></div>
+    </div>
+    <div class="hero-media"><div class="fpo r32"><b>B1 · 3:2</b><span>Every part on black velvet, top-down, evenly spaced: board, battery, four printed parts, cord.</span><small>photo · shoot E</small></div></div>
+  </header>
+
+  <div class="jumpsel"><label for="js">Jump to</label><select id="js" onchange="location.hash=this.value"><option value="parts">What to buy</option><option value="print">Print the case</option><option value="first">Flash it first</option><option value="assemble">Put it together</option><option value="charge">Charging</option></select></div>
+
+  <div class="doc">
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ol>
+      <li><a href="#parts" aria-current="true">What to buy</a></li>
+      <li><a href="#print">Print the case</a></li>
+      <li><a href="#first">Flash it first</a></li>
+      <li><a href="#assemble">Put it together</a></li>
+      <li><a href="#charge">Charging</a></li>
+    </ol></nav>
+
+    <div>
+      <section class="dsec" id="parts" aria-labelledby="h-parts">
+        <h2 id="h-parts">What to buy</h2>
+        <div class="tw"><table class="stack">
+          <thead><tr><th>Part</th><th>Qty</th><th>What to look for</th><th>Buy</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><span class="part"><span class="thumb">B11</span><b>Waveshare ESP32-S3-Touch-LCD-1.28</b></span></td><td>1</td><td>The <b>Touch</b> version. 240 × 240 round screen, ESP32-S3 with 2 MB PSRAM</td><td><a class="link" href="#">Buy</a> <span class="tbc">link</span></td><td>The plain "ESP32-S3-LCD-1.28" has no touch and won't work.</td></tr>
+            <tr><td><span class="part"><span class="thumb">B11</span><b>LiPo battery</b></span></td><td>1</td><td>3.7 V, <b>500 mAh</b>, size 103020 (30 × 20 × 10 mm), <b>MX1.25</b> 2-pin plug</td><td><a class="link" href="#">Buy</a> <span class="tbc">link</span></td><td>Check the red wire goes to + before you plug it in. <span class="tbc">confirm cell</span></td></tr>
+            <tr><td><span class="part"><span class="thumb">B11</span><b>Printed case</b></span></td><td>1 set</td><td>Case, carrier, ring and lid. Files below.</td><td><a class="link" href="#print">Print it</a></td><td>PETG works (what I use).</td></tr>
+            <tr><td><span class="part"><span class="thumb">B11</span><b>Cord</b></span></td><td>1</td><td>Up to 4 mm thick, to pass the 4.5 mm loop</td><td><a class="link" href="#">Buy</a> <span class="tbc">which cord</span></td><td></td></tr>
+            <tr><td><span class="part"><span class="thumb">B11</span><b>USB-C cable</b></span></td><td>1</td><td>A <b>data</b> cable, not a charge-only one</td><td>You probably have one</td><td>The one that came with a phone usually works.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="cap" style="margin-top:10px">No screws: the back screws on. Prices and stock change. I'm not paid for any of these links.</p>
+      </section>
+
+      <section class="dsec" id="print" aria-labelledby="h-print">
+        <h2 id="h-print">Print the case</h2>
+        <p class="lead">Four parts, already the right way up. One file for Bambu Studio or OrcaSlicer, or four STLs for anything else.</p>
+        <div class="fpo r219" style="margin-top:18px"><b>B2 · 16:9 (cropped here)</b><span>The four printed parts exploded along one axis, labelled. A CAD render on black is fine.</span><small>stand-in: SolidCraft render of glizzy128-pendant-v6</small></div>
+        <div class="files" id="files"></div>
+        <div class="dlrow"><a class="btn btn-pri" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/></svg>Download all (.zip)</a><span class="pill">case v6</span></div>
+        <h3 style="margin-top:30px;font-size:20px">Settings <span class="tbc">confirm before publishing</span></h3>
+        <div class="tw"><table>
+          <tbody>
+            <tr><td style="width:34%">Material</td><td><b>PETG</b> <span class="tbc">or PLA?</span></td></tr>
+            <tr><td>Nozzle · layer</td><td><b>0.4 mm · 0.2 mm</b></td></tr>
+            <tr><td>Walls · infill</td><td><b>2 · 15 %, grid</b></td></tr>
+            <tr><td>Supports</td><td><b>Case only</b>, from the build plate, under the cord loop. Nothing else.</td></tr>
+            <tr><td>Orientation</td><td>As exported. Case back face down, carrier floor down, ring lip down, lid flat with its posts up.</td></tr>
+            <tr><td>Print time</td><td><span class="tbc">time</span></td></tr>
+          </tbody>
+        </table></div>
+        <div class="callout"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.2"/></svg><span><b>The ring is a big thread.</b> If it binds, print it again rather than forcing it. The 3MF has a small skull inlay on the lid in a second colour: skip it on a single-colour printer. <span class="tbc">keep the inlay?</span></span></div>
+        <div class="fpo r219" style="margin-top:14px"><b>printed-parts · 21:9</b><span>The four parts fresh off the plate, in assembly order, back sides up.</span></div>
+      </section>
+
+      <section class="dsec" id="first" aria-labelledby="h-first">
+        <div class="callout" style="padding:22px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)">
+          <h2 id="h-first" style="font-size:26px">Put Glizzy on the board first</h2>
+          <p class="body">Flash the bare board before it goes in the case. If anything's off, every button is still in reach.</p>
+          <div><a class="btn btn-pri" href="comp-flash.html" target="_blank" rel="noopener">Open the flasher <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-8 8M10 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4"/></svg></a></div>
+        </div>
+      </section>
+
+      <section class="dsec" id="assemble" aria-labelledby="h-asm">
+        <h2 id="h-asm">Put it together</h2>
+        <p class="lead">About ten minutes. You need the parts and a small flat screwdriver.</p>
+        <ol class="asm" id="asm"></ol>
+        <div class="card done-line"><span data-draw="mark" style="width:36px;height:36px"></span><span><b>That's a Glizzy.</b><br><span class="body">Tap three times on the glass to see the controls, or go to <a class="link" href="comp.html#play">how you play it</a>.</span></span></div>
+      </section>
+
+      <section class="dsec" id="charge" aria-labelledby="h-ch">
+        <h2 id="h-ch">Charging</h2>
+        <p class="body" style="margin-top:10px">Plug any USB-C charger into the slot on the bottom. Glizzy keeps running while it charges.</p>
+        <p class="body" style="margin-top:8px">The battery level is in <b>Settings</b>. <span class="tbc">does the screen show charging?</span></p>
+      </section>
+
+      <footer class="fine">
+        <div><h3>The fine print</h3><ul><li><b>Free for personal use.</b> No resale of firmware, boards with it on, or case files.</li><li><b>LiPo care.</b> Use a cell with protection, don't puncture or squash it, and don't leave it charging unattended.</li><li><b>No warranty.</b> A hobby project, provided as is. <a href="comp.html#terms">All terms</a></li></ul></div>
+        <div><h3>Stuck?</h3><ul><li><a href="comp-help.html">Help: short fixes for flashing and wearing Glizzy</a></li></ul></div>
+      </footer>
+    </div>
+  </div>
+</div></div></main>
+<footer class="site-ft">© kpow · site footer as today</footer>
+<script>
+{
+  const FILES = [
+    ["glizzy128-pendant-v6.3mf", "All four parts on the plate, with my settings.", true],
+    ["glizzy128-case-v6.stl", "The front shell with the cord loop and the USB-C slot"],
+    ["glizzy128-carrier-v6.stl", "Sits behind the board and holds it in place"],
+    ["glizzy128-ring-v6.stl", "The threaded back ring"],
+    ["glizzy128-lid-v6.stl", "The back lid, with the battery fence and the button flap"],
+  ];
+  const cube = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>';
+  document.getElementById("files").innerHTML = FILES.map(([f, d, main]) =>
+    `<div class="card file${main ? " main" : ""}"><span class="ic">${cube}</span><span><code>${f}</code><p>${d}</p></span><a class="btn ${main ? "btn-pri" : "btn-sec"}" href="#" aria-label="Download ${f}">Download</a></div>`).join("");
+
+  const ASM = [
+    ["Board in, glass first", "Drop the board into the case from the back, screen facing out. The flat tab at the bottom of the board goes into the pocket by the USB-C slot.", "B3 · the board sliding into the case, USB-C lined up with the slot"],
+    ["Plug in the battery", "It goes in the <b>BAT</b> socket. Check the red wire lines up with + first.", "B4 · close-up of the plug going in, polarity mark visible"],
+    ["Carrier in", "Legs toward the board, the key tab over the USB side. Feed the battery wires through the slot in its floor.", "B5 · carrier going in, wires through the slot"],
+    ["Battery into the lid", "Sit the battery in the lid's fence, then lower the lid in, pin and fence first. The pin goes in the bigger hole, by the button.", "B6 · lid lowered in, pin lined up with its hole"],
+    ["Screw on the ring", "Turn it until the flange meets the case. Tighter does no harm. The two notches take a screwdriver tip.", "B7 · thumb turning the ring"],
+    ["Check the button", "Press the U-shaped flap on the back. Glizzy should change look.", "B8 · back view, finger on the flap, the screen changing in a mirror"],
+  ];
+  document.getElementById("asm").innerHTML = ASM.map(([h, p, f]) => {
+    const [id, ...rest] = f.split(" · ");
+    return `<li class="card"><div class="fpo r43"><b>${id} · 4:3</b><span>${rest.join(" · ")}</span></div><h3>${h}</h3><p>${p}</p></li>`;
+  }).join("");
+
+  /* phone tables: label each cell from its header (stacked rows) */
+  document.querySelectorAll("table.stack").forEach(t => { const hs = [...t.tHead.rows[0].cells].map(c => c.textContent);
+    [...t.tBodies[0].rows].forEach(r => [...r.cells].forEach((c, i) => c.dataset.l = hs[i])); });
+  GZ.hydrate();
+}
+</script>
+</body>
+</html>
