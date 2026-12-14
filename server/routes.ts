@@ -16,6 +16,7 @@ import { registerVizspotRoutes } from "./routes/vizspot-routes";
 import { registerVizbotRoutes } from "./routes/vizbot-routes";
 import { registerTinyradarRoutes } from "./routes/tinyradar-routes";
 import { registerTinyfunRoutes } from "./routes/tinyfun-routes";
+import { registerGlizzyRoutes } from "./routes/glizzy-routes";
 import { registerVizbrainRoutes } from "./routes/vizbrain-routes";
 import { registerShowzRoutes } from "./routes/showz-routes";
 import { registerPhashboardRoutes } from "./routes/phashboard-routes";
@@ -62,6 +63,7 @@ export function registerRoutes(app: Express): Server {
   registerVizbotRoutes(router);    // vizBot releases + firmware files (firmware/vizbot/)
   registerTinyradarRoutes(router); // tinyradar firmware for the radar's own page (CORS)
   registerTinyfunRoutes(router);   // tinyfun firmware for /tinyfun/update
+  registerGlizzyRoutes(router);    // glizzy firmware for the web flasher (/glizzy/flash)
   registerVizbrainRoutes(router);  // vizbrain install links (/vb/<code>, by invitation)
   registerShowzRoutes(router);     // k-shows concert clips (Spaces, cached)
   registerPhashboardRoutes(router); // phashboard: phish.net + phish.in + phantasyfish, cached

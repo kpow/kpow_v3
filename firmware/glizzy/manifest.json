@@ -1,0 +1,59 @@
+{
+  "product": "glizzy",
+  "version": "1.0.0",
+  "released": "2026-12-14",
+  "notes": "First public release",
+  "boards": [
+    {
+      "id": "glizzy128",
+      "name": "Glizzy pendant",
+      "board": "Waveshare ESP32-S3-Touch-LCD-1.28",
+      "status": "live",
+      "chip": "ESP32-S3",
+      "psram_mb": 2,
+      "psram_cap": 2,
+      "flash_mb": 16,
+      "usb": "CH343 USB-serial bridge (UART0)",
+      "usb_vid": "0x1a86",
+      "install": {
+        "file": "glizzy128-v1.0.0-install.bin",
+        "offset": 0,
+        "erase": true,
+        "size": 1582960,
+        "sha256": "154672843794b82643327efb90c7d067ecbedd7a6fb86d16055fe26741718c31",
+        "md5": "999c386f1f726016401fcf269042ef75"
+      },
+      "update": {
+        "file": "glizzy128-v1.0.0-update.bin",
+        "offset": 65536,
+        "erase": false,
+        "size": 1517424,
+        "sha256": "eecbb33bc5fb4adc4ecc32d55bdf5b150cabfafbf8aa9611f14954a97f4ec864",
+        "md5": "c447cff210db50c04a792c8cddd92dc6"
+      },
+      "otadata": {
+        "offset": 57344,
+        "size": 8192
+      },
+      "app_elf_sha256": "fcc8c586b69399bcc1d16dc6803ad9a2a243b0601cfc6e11d40c2151f85a9881",
+      "known_apps": {
+        "fcc8c586b69399bcc1d16dc6803ad9a2a243b0601cfc6e11d40c2151f85a9881": "1.0.0"
+      },
+      "partitions_sha256": "bd0f7954aca2ef7d925ee21aaa1f3dc8822d1d6ce5cbbd26a135e5886bfff6ce",
+      "install_only": false,
+      "min_update_from": "1.0.0"
+    },
+    {
+      "id": "glizzy175",
+      "name": "Glizzy medallion",
+      "board": "Waveshare ESP32-S3-Touch-AMOLED-1.75C",
+      "status": "soon",
+      "chip": "ESP32-S3",
+      "psram_mb": 8,
+      "psram_cap": 1,
+      "flash_mb": 16,
+      "usb": "native USB",
+      "usb_vid": "0x303a"
+    }
+  ]
+}
