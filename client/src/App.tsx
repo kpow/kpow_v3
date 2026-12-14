@@ -51,6 +51,10 @@ import TinyFunUpdate1 from "@/pages/TinyFunUpdate1";
 import TinyFunUpdate2 from "@/pages/TinyFunUpdate2";
 import TinyFunRedirect from "@/pages/TinyFunRedirect";
 import TinyFunBuild from "@/pages/TinyFunBuild";
+import Glizzy from "@/pages/Glizzy";
+import GlizzyBuild from "@/pages/GlizzyBuild";
+import GlizzyFlash from "@/pages/GlizzyFlash";
+import GlizzyHelp from "@/pages/GlizzyHelp";
 import VizMacController from "@/pages/VizMacController";
 
 function Router() {
@@ -119,6 +123,11 @@ function Router() {
         <Route path="/tinyfun/update" component={TinyFunUpdate} />
         <Route path="/tinyfun/build" component={TinyFunBuild} />
         <Route path="/tinyfun" component={TinyFun} />
+        {/* specific /glizzy/* routes before /glizzy, as above */}
+        <Route path="/glizzy/build" component={GlizzyBuild} />
+        <Route path="/glizzy/flash" component={GlizzyFlash} />
+        <Route path="/glizzy/help" component={GlizzyHelp} />
+        <Route path="/glizzy" component={Glizzy} />
         <Route path="/auth" component={AuthPage} />
         <ProtectedRoute path="/admin" component={AdminPage} />
         <ProtectedRoute path="/admin/:section" component={AdminPage} />

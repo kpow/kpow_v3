@@ -32,6 +32,7 @@ import {
   Radar,
   Flower2,
   FileText,
+  Aperture,
 } from "lucide-react";
 import { ContactDialog } from "@/components/ContactDialog";
 
@@ -79,6 +80,7 @@ const GROUPS: NavGroup[] = [
       { icon: <Grid3x3 className="w-4 h-4" />, label: "8x8 labz", href: "/8x8", match: ["/8x8"] },
       { icon: <Radar className="w-4 h-4" />, label: "tinyradar", href: "/tinyradar", match: ["/tinyradar"] },
       { icon: <Gamepad2 className="w-4 h-4" />, label: "tinyfun", href: "/tinyfun", match: ["/tinyfun"] },
+      { icon: <Aperture className="w-4 h-4" />, label: "glizzy", href: "/glizzy", match: ["/glizzy"] },
       { icon: <Lightbulb className="w-4 h-4" />, label: "led art", href: "/led", match: ["/led"] },
       { icon: <Flower2 className="w-4 h-4" />, label: "phyllo sim", href: "/phyllo-sim/index.html", match: ["/phyllo-sim"], plain: true },
     ],

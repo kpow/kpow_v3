@@ -1,0 +1,76 @@
+// The Glizzy section wrapper. `.glizzy` scopes the section's tokens and atoms
+// (glizzy.css): true black, cyan accent, Slackey / Roboto / Roboto Mono. It sits
+// inside the site's Layout, which swaps the white card for a black one under
+// /glizzy. Design: docs/comps/glizzy-section/ (spec.md, kit.css).
+
+import { useEffect, type ReactNode } from "react";
+import { Link, useLocation } from "wouter";
+import { DOC_VERSION, useGlizzyManifest } from "@/lib/glizzy";
+import { Draw } from "./art";
+import "./glizzy.css";
+
+const TABS = [
+  { name: "overview", href: "/glizzy" },
+  { name: "build", href: "/glizzy/build" },
+  { name: "flash", href: "/glizzy/flash" },
+  { name: "help", href: "/glizzy/help" },
+];
+
+function VersionChip() {
+  const { data } = useGlizzyManifest();
+  const live = data?.boards.find((b) => b.status === "live");
+  return (
+    <Link href="/glizzy/flash" className="chip-fw">
+      <i aria-hidden="true" />
+      {data?.version ?? DOC_VERSION} · {live ? "pendant" : "firmware"}
+    </Link>
+  );
+}
+
+function SubNav() {
+  const [location] = useLocation();
+  const path = location.replace(/\/+$/, "") || "/";
+  return (
+    <nav className="subnav" aria-label="Glizzy">
+      <Link href="/glizzy" className="brand">
+        <Draw kind="mark" />
+        <b>Glizzy</b>
+      </Link>
+      <div className="tabs">
+        {TABS.map((t) => (
+          <Link key={t.href} href={t.href} aria-current={path === t.href ? "page" : undefined}>
+            {t.name}
+          </Link>
+        ))}
+      </div>
+      <VersionChip />
+    </nav>
+  );
+}
+
+export function GlizzyShell({ children }: { children: ReactNode }) {
+  return (
+    <div className="glizzy">
+      <SubNav />
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Scroll to location.hash once the target exists (the site's ScrollToTop jumps
+ * to 0 on every route change). Opens a <details> target.
+ */
+export function useHashScroll(ready: unknown = true) {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const t = window.setTimeout(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el instanceof HTMLDetailsElement) el.open = true;
+      el.scrollIntoView({ block: "start" });
+    }, 60);
+    return () => window.clearTimeout(t);
+  }, [ready]);
+}

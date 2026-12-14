@@ -56,6 +56,8 @@ export const CARDS = {
   // Drawn, not photographed: there's no finished photo of tinyfun 2.0 yet.
   tinyfunBoth: card("tinyfun", "tinyfun 1.0 and tinyfun 2.0, drawn side by side: a lime one with L, OK and R buttons and a purple one with a cross and an OK button"),
   tinyfun2: card("tinyfun2", "tinyfun 2.0, drawn: a purple handheld with a lime top, a square screen, a cross and a round OK button"),
+  // the hero frame: real pendant output from the Kaleido core (glizzy tools/hero_clip.sh)
+  glizzy: card("glizzy", "Glizzy: a round screen showing an orange kaleidoscope on black"),
   led: card("led", "LED art: pixel grids running WLED"),
   shows: card("shows", "k-shows: concert clips"),
   phashboard: card("phashboard", "phashboard: Phish shows and PhantasyFish games"),
@@ -202,6 +204,26 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
     "tinyradar updates",
     "The newest tinyradar firmware, what's in it, and how to install it from the radar's own web page in about 2 minutes.",
     CARDS.tinyradar,
+  ),
+  "/glizzy": page(
+    "Glizzy: something to stare into",
+    "A round screen you wear. You build it: the board, the case files and the firmware, flashed from your browser.",
+    CARDS.glizzy,
+  ),
+  "/glizzy/build": page(
+    "build a Glizzy",
+    "Parts, print files and assembly for the Glizzy pendant: a Waveshare 1.28 touch board, a small battery and a printed case.",
+    CARDS.glizzy,
+  ),
+  "/glizzy/flash": page(
+    "flash Glizzy",
+    "Put the Glizzy firmware on your board from Chrome or Edge on a computer. Install fresh or update and keep your looks.",
+    CARDS.glizzy,
+  ),
+  "/glizzy/help": page(
+    "Glizzy help",
+    "Fixes for flashing, turning it on, charging and the phone page.",
+    CARDS.glizzy,
   ),
   "/tinyfun": page(
     "tinyfun: tiny game consoles",

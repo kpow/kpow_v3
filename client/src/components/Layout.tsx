@@ -9,9 +9,11 @@ interface LayoutProps {
 }
 
 export function Layout({ children }: LayoutProps) {
-  // /admin brings its own dark card (pages/AdminPage.tsx) instead of the white one
+  // /admin brings its own dark card (pages/AdminPage.tsx) instead of the white one;
+  // /glizzy gets a true-black card (its screen is an AMOLED: black is the canvas)
   const [path] = useLocation();
   const admin = path === "/admin" || path.startsWith("/admin/");
+  const glizzy = path === "/glizzy" || path.startsWith("/glizzy/");
   return (
     <div className="min-h-screen bg-pattern flex flex-col">
       <ScrollToTop />
@@ -20,7 +22,9 @@ export function Layout({ children }: LayoutProps) {
         {admin ? (
           children
         ) : (
-          <div className="bg-white rounded-lg shadow-lg p-2 md:p-6 lg:p-8 min-h-[calc(100vh-theme(spacing.24)-theme(spacing.12))]">
+          <div
+            className={`${glizzy ? "bg-black" : "bg-white"} rounded-lg shadow-lg p-2 md:p-6 lg:p-8 min-h-[calc(100vh-theme(spacing.24)-theme(spacing.12))]`}
+          >
             {children}
           </div>
         )}
