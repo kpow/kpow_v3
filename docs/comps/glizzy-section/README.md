@@ -10,12 +10,12 @@ Brief: `glizzy/docs/design/SITE_AND_FLASHER.md` (private repo). Firmware served 
 
 When two disagree: FLOW wins on behaviour, COPY on words, ART on look.
 
-## Decide before the design comp
-1. Accent colour: cyan `#3DE8FF` (recommended; tinyFun already owns lime).
-2. Page frame: site header + hex background around a true-black card (recommended), or full-bleed black.
-3. Hero until the shoot: host render of the real pendant code (needs a small capture tool in the glizzy host tests; recommended), or a crop of `hero.mp4`.
-4. A small web kaleidoscope (our own web code) for the "It folds" explainer: recommended yes.
-5. Phone-page Wi-Fi password: every pendant shares `glizzy-glow`. Per-device password shown on screen (firmware change, recommended) vs publishing the shared one.
+## Decided (owner, 2026-12-14)
+1. Accent colour: cyan `#3DE8FF`.
+2. Page frame: site header + hex background around a true-black card.
+3. Hero until the shoot: host render of the real pendant code (capture tool in the glizzy host tests).
+4. "It folds" explainer: a **try-it kaleidoscope in the browser with the same controls as the pendant's phone page** (Picture / Pattern / Captures tabs, Presets, Shape, Colour, prev / next / tour / capture toolbar; source of truth: `glizzy/ports/kaleido/components/kaleido_web/web/index.html`). Our own web code: never ship or port the firmware's kaleido engine.
+5. Phone-page Wi-Fi password stays shared (`glizzy-glow`) **as a feature**: you can join and play with any nearby Glizzy. Non-destructive, no personal data, community. Publish it on the page and say so warmly.
 
 ## Needed before launch
 - Battery: capacity, size, plug, polarity, buy link, runtime.
