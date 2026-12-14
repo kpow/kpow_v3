@@ -122,7 +122,7 @@ Gesture explainer note for the designer: one card per gesture, the drawing does 
   2. Open **http://192.168.4.1**.
 - Note: Wi-Fi switches off on every restart, to save battery.
 - Network card rows: `Network` glizzy-XXXX · `Password` glizzy-glow [Copy] · `Open` 192.168.4.1
-- Shared-password box (owner to approve):
+- Shared-password box (approved 2026-12-14):
   - Title: **Same password on every Glizzy**
   - **glizzy-glow**, on purpose. Spot another one? Ask its owner to turn on Web UI, then join in.
   - Nothing personal on it, and nothing to break.
