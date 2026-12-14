@@ -58,7 +58,7 @@
     <div>
       <p class="eyebrow">help</p>
       <h1>Fix it</h1>
-      <p class="lead">Find what you're seeing, then do the fix. Most problems are the cable.</p>
+      <p class="lead">Most problems are the cable.</p>
       <nav class="jchips" aria-label="Jump to"><a href="#flashing">Flashing</a><a href="#after">After flashing</a><a href="#using">Using it</a><a href="#phone">Phone page</a><a href="#stuck">Still stuck</a></nav>
     </div>
   </header>
@@ -80,42 +80,42 @@
   const ol = a => `<ol class="steps">${a.map(s => `<li><span>${s}</span></li>`).join("")}</ol>`;
   const G = [
     ["flashing", "Flashing", [
-      ["empty-list", "The list of devices is empty", ol(["Try another USB-C cable. Charge-only cables are the number one cause.", "Plug straight into the computer, not a hub or a monitor.", "Windows: install the CH343 driver (below), then restart Chrome.", "Unplug, wait 3 s, plug back in, press Connect again."]) + `<div class="fpo r32"><b>H1 · 3:2</b><span>A data cable beside a charge-only cable, and how to tell them apart.</span></div>`],
-      ["windows-driver", "Windows: no COM port, or \"Unknown device\"", ol(["Download the CH343 driver from WCH, the chip's maker: <a class='link' href='#'>CH343 driver</a> <span class='tbc'>official link</span>", "Run it, then unplug and replug the board.", "Close every Chrome or Edge window and open the flasher again."]) + `<p>Macs and Linux don't need it.</p><div class="fpo r1610"><b>H3a-b · 16:10</b><span>Device Manager before (unknown device) and after (the serial port listed).</span></div>`],
+      ["empty-list", "The list of devices is empty", ol(["Try another USB-C cable. Charge-only cables are the usual cause.", "Plug straight into the computer, not a hub or a monitor.", "Windows: install the CH343 driver (below), then restart Chrome.", "Unplug, wait 3 s, plug back in, press Connect again."]) + `<div class="fpo r32"><b>H1 · 3:2</b><span>A data cable beside a charge-only cable, and how to tell them apart.</span></div>`],
+      ["windows-driver", "Windows: no COM port, or \"Unknown device\"", ol(["Get the CH343 driver from WCH, the chip's maker: <a class='link' href='#'>CH343 driver</a> <span class='tbc'>official link</span>", "Run it, then unplug and replug the board.", "Close every Chrome or Edge window, then reopen the flasher."]) + `<p>Macs and Linux don't need it.</p><div class="fpo r1610"><b>H3a-b · 16:10</b><span>Device Manager before (unknown device) and after (the serial port listed).</span></div>`],
       ["linux", "Linux: \"Permission denied\" or the board won't open", ol(["Add yourself to the <code>dialout</code> group: <code>sudo usermod -aG dialout $USER</code>", "Log out and back in."])],
-      ["busy", "\"Something else is using the board\"", `<p>Close any serial monitor, Arduino IDE, PlatformIO, Thonny, or another tab with the flasher open. Then press Connect again.</p>`],
-      ["no-answer", "\"The board isn't answering\"", `<p>Start it in flashing mode by hand:</p>` + ol(["Unplug the cable.", "Hold <b>BOOT</b>. Bare board: the button on the back marked BOOT. In the case: press the U-shaped flap on the lid.", "Plug in, then let go. Press Connect."]) + `<p>Flashing a bare board? That's easier than in the case. Flash first, close it up after.</p><div class="fpo r11" style="max-width:260px"><b>H2 · 1:1 · 4 s</b><span>The back of the pendant: holding the button while plugging in.</span></div>`],
+      ["busy", "\"Something else is using the board\"", `<p>Close any serial monitor, Arduino IDE, PlatformIO, Thonny or other flasher tab, then press Connect.</p>`],
+      ["no-answer", "\"The board isn't answering\"", `<p>Start it in flashing mode by hand:</p>` + ol(["Unplug the cable.", "Hold <b>BOOT</b>: the button on the back of a bare board, or the U-shaped flap on the lid.", "Plug in, then let go. Press Connect."]) + `<p>Easier on a bare board: flash first, close it up after.</p><div class="fpo r11" style="max-width:260px"><b>H2 · 1:1 · 4 s</b><span>The back of the pendant: holding the button while plugging in.</span></div>`],
       ["wrong-board", "It says the board is wrong", `<p>Glizzy needs the <b>Waveshare ESP32-S3-Touch-LCD-1.28</b>. The non-touch 1.28, other round boards and other ESP32s won't work.</p><p>Got a 1.75C? Its Glizzy is coming. Nothing was changed on your board.</p><div class="fpo r32"><b>H4 · 3:2</b><span>Pendant and medallion side by side, same light. Drawings until then.</span></div>`],
-      ["partway", "Flashing stopped partway", `<p>Nothing is broken. The chip's own loader can't be overwritten, so you can always flash again.</p><p>Plug straight into the computer, swap the cable if you can, and run <b>Install</b>.</p>`],
+      ["partway", "Flashing stopped partway", `<p>Nothing is broken. The chip's loader can't be overwritten, so you can always flash again.</p><p>Plug straight into the computer, swap the cable if you can, and run <b>Install</b>.</p>`],
     ]],
     ["after", "After flashing", [
-      ["dark-after-flash", "The screen stays dark", ol(["Wait 5 s. The first start takes a moment.", "Unplug the cable. A board held in reset by the computer wakes up when the cable comes out.", "Still dark? Hold the button about 1 s. It may be switched off.", "Still dark? Charge it for 10 minutes and try again.", "Still dark? Run <b>Install</b> once more."]) + `<div class="h5"><figure><div class="disc"></div><figcaption class="cap">off</figcaption></figure><figure><div class="disc" style="background:radial-gradient(closest-side,#1a1c20,#000)"></div><figcaption class="cap">starting</figcaption></figure><figure><div class="disc"><img src="img/disc-ember.jpg" alt=""></div><figcaption class="cap">a look</figcaption></figure></div><p class="cap" style="margin-top:6px">H5 stand-in: three screen states.</p>`],
+      ["dark-after-flash", "The screen stays dark", ol(["Wait 5 s.", "Unplug the cable. The computer can hold it in reset.", "Still dark? Hold the button about 1 s. It may be off.", "Still dark? Charge it for 10 minutes and try again.", "Still dark? Run <b>Install</b> once more."]) + `<div class="h5"><figure><div class="disc"></div><figcaption class="cap">off</figcaption></figure><figure><div class="disc" style="background:radial-gradient(closest-side,#1a1c20,#000)"></div><figcaption class="cap">starting</figcaption></figure><figure><div class="disc"><img src="img/disc-ember.jpg" alt=""></div><figcaption class="cap">a look</figcaption></figure></div><p class="cap" style="margin-top:6px">H5 stand-in: three screen states.</p>`],
       ["update-wont-start", "I chose Update and it won't start", `<p>Update only works on a board that already has Glizzy. Run <b>Install</b> instead.</p>`],
-      ["update-erased", "Update erased my looks", `<p>Update keeps them. Install erases them. If this release said <b>Install only</b>, it had to start fresh. Sorry about that.</p>`],
+      ["update-erased", "Update erased my looks", `<p>Update keeps them; Install erases them. A release marked <b>Install only</b> has to start fresh.</p>`],
     ]],
     ["using", "Using it", [
-      ["wont-turn-on", "It won't turn on", `<p>Hold the button for about 1 s. A quick bump doesn't wake it, on purpose, so it won't switch on in a bag.</p><p>Nothing? Charge it with USB-C for 10 minutes.</p>`],
-      ["switched-off", "It switched itself off", `<p>The battery ran out. When it gets low it shows a countdown, saves your looks and switches off. Charge it, then hold the button 1 s.</p>`],
-      ["dark-on", "It went dark but it's still on", `<p>It's face down, so it's resting. Pick it up or tap it and it says hello again.</p>`],
-      ["touch", "Touch does nothing", `<p>Peel off the screen's protective film, if it's still on.</p><p>The controls need <b>three quick taps</b>. One tap does nothing on purpose, so swipes never pop them open.</p>`],
-      ["smudge", "My finger smears the picture; I want to slide it", `<p>Turn <b>Smudge</b> off: tap three times, then the Smudge pill at the bottom. Off, a drag slides the picture.</p>`],
-      ["empty", "The screen goes almost empty for a second", `<p>Normal between some looks, especially when leaving Cathedral or Acid Bloom. It fills back in within a couple of seconds.</p>`],
-      ["shake", "Shaking doesn't do anything", `<p>It wants a real shake: five quick back-and-forth swings. That way dancing and jumping don't set it off.</p>`],
-      ["button", "The button feels stuck, or does nothing", `<p>The flap on the lid presses the button for you. Unscrew the ring a little and screw it back on. If the lid sits crooked, take it out and drop it back in with the pin in the bigger hole.</p>`],
+      ["wont-turn-on", "It won't turn on", `<p>Hold the button about 1 s. A quick press won't wake it.</p><p>Nothing? Charge it with USB-C for 10 minutes.</p>`],
+      ["switched-off", "It switched itself off", `<p>The battery ran out; your looks were saved. Charge it, then hold the button 1 s.</p>`],
+      ["dark-on", "It went dark but it's still on", `<p>It was face down. Pick it up or tap it.</p>`],
+      ["touch", "Touch does nothing", `<p>Peel off the screen's protective film, if it's still on.</p><p>The controls need <b>three quick taps</b>. One tap does nothing, on purpose.</p>`],
+      ["smudge", "My finger smears the picture; I want to slide it", `<p>Turn <b>Smudge</b> off: tap three times, then the Smudge pill. Off, a drag slides the picture.</p>`],
+      ["empty", "The screen goes almost empty for a second", `<p>Normal between some looks. It fills back in.</p>`],
+      ["shake", "Shaking doesn't do anything", `<p>It needs a hard shake: five quick back-and-forth swings.</p>`],
+      ["button", "The button feels stuck, or does nothing", `<p>The flap on the lid presses the button. Loosen the ring and screw it back on. Lid crooked? Reseat it with the pin in the bigger hole.</p>`],
     ]],
     ["phone", "Phone page", [
-      ["no-network", "I can't find the glizzy network", ol(["Turn it on first: tap three times, <b>Settings → Web UI</b>. Wait until it shows the network name.", "It's off every time Glizzy starts, to save battery. Turn it on again after a restart.", "Two phones max. Disconnect another phone."]) + `<p>The password is <b>glizzy-glow</b> on every Glizzy, yours and everyone else's.</p>`],
-      ["no-internet", "My phone says \"no internet\" and wants to leave", `<p>That's expected: Glizzy's network isn't on the internet. Choose <b>stay connected</b> or <b>use without internet</b>, then open <b>http://192.168.4.1</b>.</p>`],
+      ["no-network", "I can't find the glizzy network", ol(["Turn it on: tap three times, then <b>Settings → Web UI</b>. Wait for the network name.", "It switches off on every restart. Turn it on again.", "Two phones max. Disconnect one."]) + `<p>The password is <b>glizzy-glow</b>, on every Glizzy.</p>`],
+      ["no-internet", "My phone says \"no internet\" and wants to leave", `<p>Expected: Glizzy's network has no internet. Choose <b>stay connected</b> or <b>use without internet</b>, then open <b>http://192.168.4.1</b>.</p>`],
       ["wont-open", "The page won't open", `<p>Type the whole address, with <code>http://</code>: <b>http://192.168.4.1</b>. Turn off a VPN if you use one.</p>`],
-      ["photo", "My photo won't load", `<p>Use a JPEG. PNG isn't supported, and some "progressive" JPEGs aren't either. A screenshot saved as JPEG works.</p><p><b>Add by link</b> needs the internet, and Glizzy's network doesn't have it. Upload from your phone instead.</p>`],
-      ["snap", "Snap doesn't do anything", `<p>Snap needs the phone page switched on. Turn on <b>Web UI</b> first. Your snaps show up on the phone page.</p>`],
+      ["photo", "My photo won't load", `<p>Use a JPEG. PNG and some "progressive" JPEGs won't load. A screenshot saved as JPEG works.</p><p><b>Add by link</b> needs the internet, which Glizzy's network doesn't have. Upload from your phone instead.</p>`],
+      ["snap", "Snap doesn't do anything", `<p>Snap needs the phone page. Turn on <b>Web UI</b> first; snaps show up there.</p>`],
     ]],
   ];
   const openHash = location.hash.slice(1);
   document.getElementById("groups").innerHTML = G.map(([id, h, qs], gi) =>
     `<section class="dsec" id="${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${h}</h2><div class="qa">${qs.map(([a, q, body], i) =>
       `<details id="${a}"${a === openHash || (!openHash && gi === 0 && i === 0) ? " open" : ""}><summary>${q}</summary><div class="a">${body}</div></details>`).join("")}</div></section>`).join("")
-    + `<section class="dsec" id="stuck" aria-labelledby="h-stuck"><div class="card stuck"><div><h2 id="h-stuck" style="font-size:28px">Still stuck?</h2><p class="body" style="margin-top:8px">Write to me and I'll help. Tell me your computer and browser, which board you have, and what the flasher said (a screenshot is perfect).</p></div><a class="btn btn-pri" href="#">Get in touch</a></div><p class="cap" style="margin-top:8px"><span class="tbc">contact link</span></p></section>`;
+    + `<section class="dsec" id="stuck" aria-labelledby="h-stuck"><div class="card stuck"><div><h2 id="h-stuck" style="font-size:28px">Still stuck?</h2><p class="body" style="margin-top:8px">Write to me with your computer, browser, board and what the flasher said. A screenshot helps.</p></div><a class="btn btn-pri" href="#">Get in touch</a></div><p class="cap" style="margin-top:8px"><span class="tbc">contact link</span></p></section>`;
   if (openHash) document.getElementById(openHash)?.scrollIntoView();
   GZ.hydrate();
 }

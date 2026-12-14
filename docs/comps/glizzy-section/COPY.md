@@ -1,6 +1,6 @@
 # Glizzy section: copy deck
 
-Status: **copy deck, nothing built.** Content specialist, 2026-12-14.
+Status: **copy deck, nothing built.** Content specialist, 2026-12-14. Cut pass the same day (owner: "straight up corny", "way too hyper specific"): every page says less; the comps match this file.
 Brief: `~/projects/glizzy/docs/design/SITE_AND_FLASHER.md`. Quality bar: the tinyfun, tinyradar and vizBot sections.
 This file owns words, facts and page structure. Layout, type and motion are the designer's call. FPO captions say what each shot must show; the art director owns the shot list.
 
@@ -10,8 +10,11 @@ This file owns words, facts and page structure. Layout, type and motion are the 
 
 ### 0.1 Voice
 
-- Plain, warm, specific. Short sentences. Sentence case everywhere.
-- Max 2 sentences per paragraph, 5 bullets per list.
+- **Say less.** One short line beats a headline + kicker + paragraph. Cut any sentence the visuals already show.
+- **Not obvious.** Don't narrate what it is or what it looks like (no "liquid colour", "mandalas", "never sits still"). No taglines, no imperative triplets, no cute personification, no marketing adjectives.
+- **Not hyper-specific on the overview.** No counts, percentages, thresholds or timings there. Specifics belong where someone is doing a task (flash, build, help), and only the ones they need to act.
+- **Tasks stay exact.** Flasher, build and help steps keep every cable, port name, button, click and fix, in fewer words. Errors: cause and fix, calm, no "Oops".
+- Plain, warm, short sentences. Sentence case everywhere. Max 2 sentences per paragraph, 5 bullets per list.
 - **Glizzy** with a capital G in prose. The device's own wordmark is lowercase `glizzy`; keep that only in screenshots and the Wi-Fi name.
 - Glizzy is **it**. The person reading is **you**. The owner is **I** (first person, like the build log).
 - Makers are fine with "ESP32-S3", "USB-C" and "flash". Explain anything past that the first time it appears.
@@ -44,48 +47,34 @@ This file owns words, facts and page structure. Layout, type and motion are the 
 
 ## 1. `/glizzy`: what it is
 
+Overview rule: no counts, percentages, thresholds or timings on this page. Specifics live on build, flash and help.
+
 ### 1.1 Hero
 
-**Headline options**
-
-1. **A kaleidoscope you wear to shows.** *(recommended)*
-2. **Turn it. Swipe it. Get lost.**
-3. **Liquid light on a cord.**
-
-**Why #1:** it says what the thing is and where it lives in seven words, and nobody else's product says it. #2 is the line Glizzy shows on its own screen at first boot, so it works best as the kicker under #1, where the device "answers" the page.
-
-**Recommended set**
-
-- Eyebrow: `wearable · round screen · home-made firmware`
 - H1: **Glizzy**
-- Headline: **A kaleidoscope you wear to shows.**
-- Kicker: *Turn it. Swipe it. Get lost.*
-- Lead: A round screen on a cord, full of liquid colour that folds into mandalas and never sits still. Play it with a fingertip. Build one yourself and put the firmware on from this page.
-- Stats row: `10` looks · `13` palettes · `5–16` mirrors · `25` fps · `55` mm
-- Buttons: **Build one** (→ `/glizzy/build`) · **Put Glizzy on a board** (→ `/glizzy/flash`)
-- Small line under the buttons: Free for personal use. You need a Waveshare 1.28 touch board, a battery and a 3D printer.
+- Headline: **Something to stare into.** *(owner-approved)*
+- Lead: A round screen you wear. You build it: hardware, firmware and case, all here. *(owner-approved)*
+- Buttons: **Build one** (→ `/glizzy/build`) · **Flash a board** (→ `/glizzy/flash`)
+- Status pills: `1.28 pendant · available now` · `1.75 medallion · coming soon`
+- Hero caption: From the pendant's own code. (After the shoot: "Real screen. Not a render.")
 
 **FPO: hero clip (loop, 8–12 s, sound off).** The pendant on its cord against a dark crowd, close enough to fill the frame. A finger drags across the glass and the colour smears and heals. True black around the disc. No faces in focus.
 
 ### 1.2 What it is
 
 - Eyebrow: `what it is`
-- Title: **A little window into a moving painting**
-- Body: Glizzy paints slow, living patterns, then folds them through mirrors into a mandala. The colours drift from one palette to the next, and fine glowing lines turn behind it all.
-- Body: It's a Waveshare touch board in a printed screw-back case, with a small battery inside. It hangs on a cord and runs for hours on a charge (exact battery life TODO, §8).
+- Title: **Board, battery, case**
+- Lead: A Waveshare touch board and a small battery in a printed screw-back case, on a cord. Hours on a charge. (Battery life TODO, §8)
 
 **FPO: product still.** The pendant face-on, centred, on true black. Screen showing a warm look (Ember or Rose Window). Even light on the case edge so the rounded front reads.
 
 ### 1.3 At a show
 
 - Eyebrow: `at a show`
-- Title: **Made to be looked at from across the room**
-- Lead: Bold shapes read from across the room. Fine lace rewards the person standing next to you.
+- Title: **Pass it around**
 - Bullets:
-  - **It moves on its own.** Patterns flow, mirrors turn and palettes morph. Nothing sits still.
-  - **Hand it over.** One finger drives everything. People get it in about two seconds.
-  - **No menus in the way.** The controls stay hidden until you tap three times.
-  - **It tells you when it's tired.** A note at 20 % battery and at 15 %. When it's empty it saves your looks and switches off.
+  - **One finger plays it.** The controls stay hidden until you want them.
+  - **Low battery?** It saves your looks, then switches off.
 
 **FPO: show still.** Two people in a crowd, one holding the pendant out to the other. Stage light behind, the screen the brightest thing in frame.
 
@@ -93,51 +82,54 @@ This file owns words, facts and page structure. Layout, type and motion are the 
 
 - Eyebrow: `how you play it`
 - Title: **One finger, one button**
-- Lead: Everything below works with the case closed. The button is on the back, under the little flap in the lid.
+- Lead: The button is under the flap on the back.
 
 | Do this | It does |
 |---|---|
-| **Press the button** | A new look. Pattern, mirrors, colours, spin and lines all change, and glide in over about a second. |
-| **Drag in the middle** | Paint. Your finger pushes the colour around and splits it into red, green and blue. It heals in about six seconds. |
-| **Flick and let go** | Throw it. Lift while you're moving and the whole view drifts under the paint. |
-| **Drag round the edge** | Turn it. The glowing lines twirl after your finger. |
-| **Tap three times** | Controls. Tap anywhere off them to hide them again. |
-| **Shake it hard** | New colours, a new pattern, or both. The look stays. |
-| **Lay it face down** | The screen goes dark. Pick it up and it says hello again. |
-| **Hold the button 2 s** | Off. Hold about 1 s to switch it back on. |
+| **Press the button** | A new look. |
+| **Drag in the middle** | Paint. It heals back. |
+| **Flick and let go** | The view keeps drifting. |
+| **Drag round the edge** | Turns the lines. |
+| **Tap three times** | Controls. Tap off them to hide. |
+| **Shake it hard** | New colours or a new pattern. |
+| **Lay it face down** | Rests until you pick it up. |
+| **Hold the button** | Off. Hold again to wake it. |
 
-Gesture explainer note for the designer: one interactive disc, one row per gesture. A finger dot shows the motion; the disc answers. Keep it to these eight.
+Gesture explainer note for the designer: one card per gesture, the drawing does the explaining. Keep it to these eight.
 
 **FPO: gesture loops (one per row, 3 s each, top-down on the glass).** Finger and screen only, no case edge cropping. Press: shot from the back, thumb on the flap. Paint: one stroke across the middle. Throw: flick off the edge. Turn: a half circle at the rim. Shake: a blurred wrist. Face down: set on a table, screen glow disappears.
 
 #### The controls (after three taps)
 
-- Title: **Five pills round the bottom edge**
-- Body: The controls sit in a smile along the bottom of the disc, so the art keeps showing above them.
+- Title: **The controls**
 
 | Pill | What's in it |
 |---|---|
-| **Source** | The pattern under the mirrors: Lava Cells, Flora, Marbling, or a photo you've added from your phone. |
-| **Look** | Ten finished looks to jump to, from Rose Window and Ember to Tidepool, Tunnel, Cathedral and Acid Bloom. |
-| **Smudge** | Painting on or off. Off, a drag slides the picture instead. |
-| **Tune** | One setting at a time: mirrors, zoom, spin, speed, colour, palette, how fast palettes morph, and which lines glow. Glizzy keeps your changes for that look. |
-| **Settings** | The phone page, Snap (save the screen as a photo) and the battery level. |
+| **Source** | The pattern under the mirrors, or a photo from your phone. |
+| **Look** | Finished looks to jump to. |
+| **Smudge** | Paint on or off. Off, a drag slides the picture. |
+| **Tune** | One setting at a time. Changes stay with that look. |
+| **Settings** | Phone page, Snap and battery. |
 
 **FPO: controls still.** The screen with the five pills showing, art visible between them. Shot straight on.
 
 #### Your phone
 
-- Title: **A remote on your phone, when you want one**
-- Body: Open **Settings → Web UI** and Glizzy starts its own little Wi-Fi network. No router, no app, no account.
+- Title: **Your phone as a remote**
+- Body: **Settings → Web UI** starts Glizzy's own Wi-Fi. No app, no account.
 - Steps:
-  1. On your phone, join **glizzy-XXXX** (the last four characters are different on every Glizzy). Password: `glizzy-glow`.
-  2. Open **http://192.168.4.1** in the browser.
-  3. Pick patterns, colours and shapes, add a photo, or flip on Auto-tour.
-- Note: Wi-Fi costs battery, so it's off every time Glizzy starts. Two phones at a time, max.
-- Bullets:
-  - **Your photos, folded.** Upload a JPEG from your camera roll and it becomes the painting under the mirrors.
-  - **A live round preview** of what's on the glass.
-  - **Snap** saves the screen as a photo you can download from the page.
+  1. Join **glizzy-XXXX** on your phone.
+  2. Open **http://192.168.4.1**.
+- Note: Wi-Fi switches off on every restart, to save battery.
+- Network card rows: `Network` glizzy-XXXX · `Password` glizzy-glow [Copy] · `Open` 192.168.4.1
+- Shared-password box (owner to approve):
+  - Title: **Same password on every Glizzy**
+  - **glizzy-glow**, on purpose. Spot another one? Ask its owner to turn on Web UI, then join in.
+  - Nothing personal on it, and nothing to break.
+- Cards:
+  - **Your photos** under the mirrors.
+  - **A live preview** of the screen.
+  - **Snap** saves the screen as a photo.
 
 **FPO: phone + pendant.** A phone in one hand showing the round preview, the pendant in the other showing the same look. Phone screen readable, status bar cropped.
 
@@ -145,72 +137,64 @@ Gesture explainer note for the designer: one interactive disc, one row per gestu
 
 - Eyebrow: `how it works`
 - Title: **Paint, fold, colour, glow**
-- Lead: No video, no pictures stored for the looks. Every frame is made on the spot, 25 times a second, by the little chip on the back of the screen.
+- Lead: Nothing is pre-recorded. The chip behind the screen makes every frame.
 
-**Beat 1: It paints.**
-A slow, living pattern fills a square canvas: glowing cells drifting like lava, petals opening, ink marbling on water. Or your own photo.
-*Explainer:* the square canvas alone, moving, before any mirrors.
-**FPO: the raw canvas.** A square of Lava Cells moving, no fold. 4 s loop.
+| Beat | Line | Explainer / FPO |
+|---|---|---|
+| **It paints.** | A moving pattern on a square canvas, or your own photo. | The square canvas alone, moving, before any mirrors. 4 s loop of Lava Cells. |
+| **It folds.** | A slice of the canvas is mirrored round the centre. Move the slice and everything changes. | A wedge cut from the canvas, then copied round the disc; a scrubber slides the wedge. |
+| **It colours.** | Brightness maps to a palette, which slowly shifts to the next. | One frozen frame swept through Blackbody, Glacier and Oil Slick, then a 6 s morph. |
+| **It glows.** | Fine geometric lines fill the dark gaps behind the picture. | Flower plate alone, then the full look with the lines peeking through. |
 
-**Beat 2: It folds.**
-Glizzy takes a thin slice of that canvas and mirrors it round the centre, 5 to 16 times, like the mirrors in a real kaleidoscope tube. Move the slice and the whole mandala changes.
-*Explainer:* a wedge cut from the canvas, then copied round the disc. A scrubber lets the reader slide the wedge across the canvas and watch the mandala change.
-**FPO: wedge to disc.** Animation: one wedge highlighted on the canvas, then repeated round the circle until it's a mandala.
+Each beat has a **Show me →** button that drives the try-it kaleidoscope.
 
-**Beat 3: It colours.**
-The painting's brightness runs through one of 13 palettes: Neon, Synthwave, Blackbody, Glacier, Aurora, Oil Slick, Gold Leaf and more. Every so often it melts into the next one, round the colour wheel, so fire turns to ice through yellow and green, never grey.
-*Explainer:* one frozen mandala, its palette swept slowly through three ramps. The ramp strip shown under it.
-**FPO: palette sweep.** The same frame in Blackbody, Glacier and Oil Slick side by side, then as a 6 s morph.
+- Try-it header chip: Try it here
+- Picture panel line: Drag the painting under the slice.
+- Captions under the toy: A web sketch. The real looks are richer. · Same tabs as the phone page.
 
-**Beat 4: It glows, and keeps itself full.**
-Fine lines in sacred-geometry shapes glow in the dark gaps behind the picture and turn the other way. When the slice drifts into empty space, Glizzy finds the shapes again, so the screen stays full.
-*Explainer:* the line plate alone on black, then the picture laid over it so the lines only show through the gaps.
-**FPO: lines behind.** Split frame: Flower plate alone, then the full look with the lines peeking through.
-
-Optional fifth beat if the layout wants it:
-
-**Beat 5: Your finger is in the paint.**
-With Smudge on, a drag pushes the colour along like a finger through wet paint, splits it into red, green and blue, then lets it heal back over about six seconds.
-**FPO: smudge.** One stroke across a busy look, then the heal, at real speed.
+**Smudge card**
+- Eyebrow: `5 · your finger`
+- Title: **Smudge**
+- Body: Drag to push the colour around. It heals back on its own.
+- Frame captions: before · mid-stroke · healing
 
 ### 1.6 Two sizes
 
 - Eyebrow: `two sizes`
-- Title: **One Glizzy, two sizes**
+- Title: **Pendant or medallion**
 
 **Card A: 1.28 pendant · available now**
 - Board: Waveshare ESP32-S3-Touch-LCD-1.28
-- Line: The small one. A 240 × 240 round touch screen in a 55 mm printed case, on a cord. Kaleidoscope looks you play by hand, and a phone remote.
+- Line: The small one, on a cord.
 - Tags: `touch` · `one button` · `battery` · `phone remote`
-- Buttons: **Build it** · **Put Glizzy on it**
+- Buttons: **Build it** · **Flash it**
 - **FPO:** the pendant on its cord, three-quarter view.
 
-**Card B: 1.75 medallion · coming soon**
+**Card B: 1.75 medallion · coming soon** (the only place audio words appear)
 - Board: Waveshare ESP32-S3-Touch-AMOLED-1.75C
-- Line: The big one. A 466 × 466 AMOLED on true black and a mic that hears the room.
-- What it's built to do:
-  - **Move with the music.** Kicks, tempo and drops drive the looks.
-  - **Fly itself.** An autopilot plays looks like a song: it starts simple, builds, peaks, breaks down, then grows a new one.
-  - **Stay show-safe.** At most 3 full-screen flashes a second.
-- Status line: The boards land the week of December 21. This card fills in once it runs.
-- Tags: `AMOLED` · `mic` · `autopilot`
+- Line: The big one: an AMOLED screen and a mic.
+- Bullets:
+  - **Moves with the music.**
+  - **Plays itself**, building and breaking like a song.
+  - **Show-safe.** No strobing.
+- Caption: Simulator frame. More once it runs.
 - Button: none. A muted chip: **Soon**
 - **FPO:** a render or simulator frame of a medallion look, captioned "simulator frame".
 
 ### 1.7 Get one
 
 - Eyebrow: `get one`
-- Title: **Build it, then put Glizzy on it**
-- Lead: Glizzy isn't sold. You buy the board, print the case and put the firmware on from your browser. Free for your own use.
+- Title: **Build your own**
+- Lead: It isn't sold. Free for your own use.
 
-| Step | Time | Link |
-|---|---|---|
-| 1 · Get the parts | a few days of shipping | **Parts list** → `/glizzy/build#parts` |
-| 2 · Print the case | about 2 hours (TODO, §8) | **Print files** → `/glizzy/build#print` |
-| 3 · Put Glizzy on the board | about 5 minutes | **Open the flasher** → `/glizzy/flash` |
-| 4 · Close it up | about 10 minutes | **Assembly** → `/glizzy/build#assemble` |
+| Step | Link |
+|---|---|
+| 1 · Get the parts | **Parts list** → `/glizzy/build#parts` |
+| 2 · Print the case | **Print files** → `/glizzy/build#print` |
+| 3 · Flash the board | **Open the flasher** → `/glizzy/flash` |
+| 4 · Close it up | **Assembly** → `/glizzy/build#assemble` |
 
-- Footnote: Do step 3 before step 4. It's easier to fix anything on a bare board.
+- Footnote: Flash before you close it up.
 - Footer links: **Help** (→ `/glizzy/help`) · **Build log** (→ `/builds/glizzy`)
 
 ---
@@ -221,7 +205,7 @@ With Smudge on, a drag pushes the colour along like a finger through wet paint, 
 
 - Eyebrow: `build one · 1.28 pendant`
 - Title: **Build a Glizzy**
-- Lead: One board, one battery, four printed parts and no screws. About two hours of printing and ten minutes with your hands.
+- Lead: One board, one battery, four printed parts.
 - Chips: `~2 h print` · `~10 min assembly` · `~5 min to flash` · `no soldering`
 
 ### 2.2 Parts (`#parts`)
@@ -232,27 +216,27 @@ With Smudge on, a drag pushes the colour along like a finger through wet paint, 
 |---|---|---|---|---|
 | Waveshare ESP32-S3-Touch-LCD-1.28 | 1 | The **Touch** version. 240 × 240 round screen, ESP32-S3 with 2 MB PSRAM | TODO link | The plain "ESP32-S3-LCD-1.28" has no touch and won't work. |
 | LiPo battery | 1 | 3.7 V, **500 mAh**, size 103020 (30 × 20 × 10 mm), **MX1.25** 2-pin plug | TODO link | TODO: confirm capacity, plug and polarity (§8). Check the red wire goes to + before you plug it in. |
-| Printed case | 1 set | Case, carrier, ring and lid. Files below. | print it | PETG works (what I use). |
-| Cord | 1 | Up to 4 mm thick, to pass the 4.5 mm loop | TODO link | TODO: what I use (§8). |
-| USB-C cable | 1 | A **data** cable, not a charge-only one | you probably have one | The one that came with a phone usually works. |
+| Printed case | 1 set | Case, carrier, ring and lid. Files below. | print it | I use PETG. |
+| Cord | 1 | Up to 4 mm thick | TODO link | TODO: what I use (§8). |
+| USB-C cable | 1 | A **data** cable, not a charge-only one | you probably have one | |
 | Screws | 0 | None needed | — | TODO: confirm (§8). The back screws on. |
 
-- Note under the table: Prices and stock change. I'm not paid for any of these links.
+- Note under the table: No screws needed. I'm not paid for these links.
 
 **FPO: flat lay.** The bare board, the battery and the four printed parts laid out on a dark mat, labelled with small text.
 
 ### 2.3 Print files (`#print`)
 
 - Title: **Print the case**
-- Lead: Four parts, already the right way up. One file for Bambu Studio or OrcaSlicer, or four STLs for anything else.
+- Lead: One 3MF for Bambu Studio or OrcaSlicer, or four STLs for anything else.
 
 | File | What it is |
 |---|---|
 | `glizzy128-pendant-v6.3mf` | All four parts on the plate, with my settings. **Download** |
-| `glizzy128-case-v6.stl` | The front shell with the cord loop and the USB-C slot |
-| `glizzy128-carrier-v6.stl` | Sits behind the board and holds it in place |
-| `glizzy128-ring-v6.stl` | The threaded back ring |
-| `glizzy128-lid-v6.stl` | The back lid, with the battery fence and the button flap |
+| `glizzy128-case-v6.stl` | Front shell |
+| `glizzy128-carrier-v6.stl` | Holds the board |
+| `glizzy128-ring-v6.stl` | Threaded back ring |
+| `glizzy128-lid-v6.stl` | Back lid with the button flap |
 
 - Button: **Download all (.zip)** · version chip `case v6`
 
@@ -269,42 +253,41 @@ With Smudge on, a drag pushes the colour along like a finger through wet paint, 
 | Orientation | As exported. Case back face down, carrier floor down, ring lip down, lid flat with its posts up |
 | Print time | TODO (§8) |
 
-- Tip: The ring is a big thread. If it binds, print it again rather than forcing it.
-- Optional: The 3MF has a small skull inlay on the lid in a second colour. Skip it on a single-colour printer. (TODO: keep or drop, §8)
+- Callout: **Ring binds?** Reprint it; don't force it. The lid's skull inlay is a second colour: skip it on a single-colour printer. (TODO: keep or drop, §8)
 
 **FPO: printed parts.** The four parts fresh off the plate, arranged in assembly order, back sides up.
 
 ### 2.4 Before you close it
 
-- Callout title: **Put Glizzy on the board first**
-- Body: Flash the bare board before it goes in the case. If anything's off, every button is still in reach.
+- Callout title: **Flash it first**
+- Body: Before it goes in the case, while every button is in reach.
 - Button: **Open the flasher** (→ `/glizzy/flash`, opens in a new tab)
 
 ### 2.5 Assembly (`#assemble`)
 
 - Title: **Put it together**
-- Lead: About ten minutes. You need the parts and a small flat screwdriver.
+- Lead: You'll need a small flat screwdriver.
 
-1. **Board in, glass first.** Drop the board into the case from the back, screen facing out. The flat tab at the bottom of the board goes into the pocket by the USB-C slot.
+1. **Board in, glass first.** From the back, screen facing out. The flat tab goes in the pocket by the USB-C slot.
    *FPO: the board sliding into the case, USB-C lined up with the slot.*
-2. **Plug in the battery.** It goes in the BAT socket. Check the red wire lines up with + first.
+2. **Plug in the battery.** Into the **BAT** socket. Red wire to +.
    *FPO: close-up of the plug going in, polarity mark visible.*
-3. **Carrier in.** Legs toward the board, the key tab over the USB side. Feed the battery wires through the slot in its floor.
+3. **Carrier in.** Legs toward the board, key tab over the USB side. Battery wires through the slot in its floor.
    *FPO: carrier going in, wires through the slot.*
-4. **Battery into the lid.** Sit the battery in the lid's fence, then lower the lid in, pin and fence first. The pin goes in the bigger hole, by the button.
+4. **Battery into the lid.** Sit the battery in the lid's fence. Lower the lid in, pin first: it goes in the bigger hole, by the button.
    *FPO: lid lowered in, pin lined up with its hole.*
-5. **Screw on the ring.** Turn it until the flange meets the case. Tighter does no harm. The two notches take a screwdriver tip.
+5. **Screw on the ring.** Turn until the flange meets the case. The notches take a screwdriver tip.
    *FPO: thumb turning the ring.*
-6. **Check the button.** Press the U-shaped flap on the back. Glizzy should change look.
+6. **Check the button.** Press the U-shaped flap on the back. The look should change.
    *FPO: back view, finger on the flap, screen changing in a mirror or second camera.*
 
-- Done line: **That's a Glizzy.** Tap three times on the glass to see the controls, or go to [how you play it](/glizzy#play).
+- Done line: **That's a Glizzy.** Tap three times for the controls, or see [how you play it](/glizzy#play).
 
 ### 2.6 Charging
 
 - Title: **Charging**
-- Body: Plug any USB-C charger into the slot on the bottom. Glizzy keeps running while it charges.
-- Body: The battery level is in **Settings**. TODO: does anything show that it's charging? (§8)
+- Body: Any USB-C charger, into the slot on the bottom. It keeps running while it charges.
+- Body: Battery level is in **Settings**. TODO: does anything show that it's charging? (§8)
 
 ---
 
@@ -318,7 +301,7 @@ Every screen has an ID (F-xx). Error states are E-xx. Buttons are in `[brackets]
 
 - Eyebrow: `put Glizzy on a board`
 - Title: **Flash Glizzy from your browser**
-- Lead: Plug the board into your computer, press one button, wait a couple of minutes. Nothing to install on a Mac. Windows may need one small driver.
+- Lead: Plug the board in and press Connect. Windows may need a small driver.
 - Release line: `Glizzy 1.0.0 · for the 1.28 pendant · released Dec TODO · 1.x MB` · link **What's new**
 
 ### 3.2 F-01 · Board picker
@@ -327,8 +310,8 @@ Every screen has an ID (F-xx). Error states are E-xx. Buttons are in `[brackets]
 
 | Card | State | Copy |
 |---|---|---|
-| **1.28 pendant** | live, selected | Waveshare ESP32-S3-Touch-LCD-1.28. Round 240 × 240 touch screen. |
-| **1.75 medallion** | disabled | Waveshare ESP32-S3-Touch-AMOLED-1.75C. Chip: **Soon**. Line: Coming once the boards land. |
+| **1.28 pendant** | live, selected | Waveshare ESP32-S3-Touch-LCD-1.28 |
+| **1.75 medallion** | disabled | Waveshare ESP32-S3-Touch-AMOLED-1.75C. Chip: **Soon**. Line: Not out yet. |
 
 ### 3.3 F-02 · Browser not supported
 
@@ -336,13 +319,13 @@ Shown instead of the Connect button. Never a dead button.
 
 **Variant A: on a phone or tablet**
 - Title: **Open this on a computer**
-- Body: Flashing needs a USB cable and a desktop browser. Phones can't talk to the board this way.
-- Body: Send yourself the link and open it in Chrome or Edge on a Mac, Windows PC, Linux or Chromebook.
+- Body: Flashing needs a USB cable and a computer.
+- Body: Open the link in Chrome or Edge on a Mac, PC, Linux or Chromebook.
 - Button: `[Copy link]` → toast: **Link copied**
 
 **Variant B: on a computer, wrong browser (Safari, Firefox, others)**
 - Title: **This needs Chrome or Edge**
-- Body: The flasher talks to the board over USB through a browser feature only Chrome, Edge and Opera have. Safari and Firefox don't.
+- Body: Safari and Firefox can't reach USB devices. Use Chrome, Edge or Opera.
 - Buttons: `[Get Chrome]` (→ google.com/chrome) · `[Copy link]`
 
 **Variant C: Chrome or Edge, but the feature is off** (e.g. a managed work laptop, or an insecure page)
@@ -365,7 +348,7 @@ Shown instead of the Connect button. Never a dead button.
 Shown beside the browser's own picker the moment `[Connect]` is pressed.
 
 - Title: **Pick the board in the list**
-- Body: Your browser now shows a small list of devices. Choose the one that looks like this, then press **Connect**.
+- Body: Choose this one in your browser's list, then press **Connect**.
 
 | Your computer | Look for |
 |---|---|
@@ -373,7 +356,7 @@ Shown beside the browser's own picker the moment `[Connect]` is pressed.
 | Windows | **USB-Enhanced-SERIAL CH343 (COM…)** (TODO: confirm, §8) |
 | Linux / Chromebook | **USB Single Serial** or **ttyACM** (TODO: confirm, §8) |
 
-- Not there? Line: **The list is empty, or nothing looks right.** Unplug the board, plug it back in and press Connect again. Still nothing? [Fix an empty list](/glizzy/help#empty-list)
+- Not there? Line: **Empty list?** Unplug the board, plug it back in, press Connect again. Still empty? [Fix an empty list](/glizzy/help#empty-list)
 - **FPO: picker screenshot.** Chrome's port picker on a Mac with the board's entry highlighted. Second screenshot: Windows.
 
 ### 3.6 F-05 · Connecting
@@ -393,17 +376,16 @@ Shown beside the browser's own picker the moment `[Connect]` is pressed.
 Two big choices, side by side. Install is the default for a first visit; Update is the default when the page remembers this board was installed before (if the build can tell; otherwise Install).
 
 **Install** · *first time on this board*
-- Line: Wipes the board and puts Glizzy on fresh.
-- Sub: Your saved looks and settings are erased.
+- Line: A fresh start.
+- Sub: Erases saved looks and settings.
 - Time chip: `about 2 min` (TODO: measure, §8)
 
 **Update** · *already has Glizzy*
-- Line: Puts the new version on and keeps everything you've saved.
-- Sub: Your tuned looks, Smudge and other settings stay.
+- Line: Keeps your saved looks. (Disabled on a board with no Glizzy: "No Glizzy on this board yet.")
 - Time chip: `about 1 min` (TODO: measure)
 
 - Button: `[Install]` / `[Update]` (label follows the choice)
-- Small print: Not sure? If Glizzy has never been on this board, choose Install.
+- Small print: First time on this board? Choose Install.
 
 **F-07b · This release needs Install** (manifest marks it `install_only`)
 - Update card disabled, with chip: **Install only**
@@ -411,7 +393,7 @@ Two big choices, side by side. Install is the default for a first visit; Update 
 
 **F-07c · Install confirm** (modal, only when Install is chosen)
 - Title: **Erase this board?**
-- Body: Install wipes everything on it, including saved looks and settings. This can't be undone.
+- Body: This erases saved looks and settings. It can't be undone.
 - Buttons: `[Erase and install]` · `[Back]`
 
 ### 3.9 F-08 · Progress
@@ -423,20 +405,21 @@ One bar, with a label that changes per stage. Percent on the right.
 | Fetching | **Getting Glizzy 1.0.0…** | Downloading the file from kpow.xyz. |
 | Erasing (Install only) | **Erasing the board…** | This part looks stuck. It isn't. About 30 s. (TODO: measure) |
 | Writing | **Writing Glizzy… 42 %** | |
-| Checking | **Checking it landed right…** | |
+| Checking | **Checking the write…** | |
 | Restarting | **Restarting the board…** | |
 
-- Warning line under the bar, the whole time: **Don't unplug it, and keep this tab open.**
+- Warning line under the bar, the whole time: **Don't unplug it or close this tab.**
 - No cancel button once writing starts. (If the designer wants one: `[Stop]`, with a confirm "Stop now? The board won't start until you flash it again.")
 
 ### 3.10 F-09 · Success
 
-- Title: **It's alive.**
-- Body: Glizzy restarts by itself. You should see the intro within a few seconds: **Turn it. Swipe it. Get lost.**
-- Body: Screen still dark after 5 s? Unplug the cable. It wakes on its battery, or plug it back in.
+- Stepper label: **Done**
+- Title: **Glizzy is on.**
+- Body: It restarts by itself.
+- Body: Still dark after 5 s? Unplug the cable. It starts on its battery, or when you plug it back in.
 - **FPO: first boot clip (5 s).** Straight on: black, then the glizzy wordmark and intro, then the first look blooming in.
 - Next steps:
-  1. Tap three times on the glass to see the controls.
+  1. Tap three times for the controls.
   2. [Close up the case](/glizzy/build#assemble) if it's a bare board.
   3. [How you play it](/glizzy#play)
 - Buttons: `[Flash another board]` · `[Done]`
@@ -446,7 +429,7 @@ One bar, with a label that changes per stage. Percent on the right.
 
 **E-01 · A 1.75C** (S3 with 8 MB PSRAM)
 - Title: **That's a 1.75C**
-- Body: Glizzy for the 1.75 medallion isn't out yet. It's coming once the boards land. Nothing was changed on your board.
+- Body: Glizzy for the 1.75 medallion isn't out yet. Nothing was changed on your board.
 - Button: `[Disconnect]`
 
 **E-02 · An ESP32-S3, but not the 1.28** (PSRAM missing or a different size)
@@ -475,9 +458,9 @@ Every error: what happened, the fix in one or two steps, one button that does th
 
 **E-12 · No answer from the chip** (can't enter the loader, or it's held in reset)
 - Title: **The board isn't answering**
-- Body: Let's start it in flashing mode by hand.
+- Body: Start it in flashing mode by hand:
   1. Unplug the cable.
-  2. Hold the **BOOT** button. On a bare board it's on the back; in the case, press the flap on the lid.
+  2. Hold **BOOT**: the button on the back of a bare board, or the flap on the lid.
   3. Plug the cable back in, then let go.
 - Buttons: `[Connect again]` · link **More help** (→ `/glizzy/help#no-answer`)
 
@@ -535,21 +518,21 @@ Every error: what happened, the fix in one or two steps, one button that does th
 
 - Eyebrow: `help`
 - Title: **Fix it**
-- Lead: Find what you're seeing, then do the fix. Most problems are the cable.
+- Lead: Most problems are the cable.
 - Jump chips: `Flashing` · `After flashing` · `Using it` · `Phone page` · `Still stuck`
 
 ### 4.2 Flashing
 
 **The list of devices is empty** (`#empty-list`)
-1. Try another USB-C cable. Charge-only cables are the number one cause.
+1. Try another USB-C cable. Charge-only cables are the usual cause.
 2. Plug straight into the computer, not a hub or a monitor.
 3. Windows: install the CH343 driver (below), then restart Chrome.
 4. Unplug, wait 3 s, plug back in, press Connect again.
 
 **Windows: no COM port, or "Unknown device"** (`#windows-driver`)
-1. Download the CH343 driver from WCH, the chip's maker: [CH343 driver](TODO official WCH link).
+1. Get the CH343 driver from WCH, the chip's maker: [CH343 driver](TODO official WCH link).
 2. Run it, then unplug and replug the board.
-3. Close every Chrome or Edge window and open the flasher again.
+3. Close every Chrome or Edge window, then reopen the flasher.
 - Note: Macs and Linux don't need it.
 
 **Linux: "Permission denied" or the board won't open**
@@ -557,29 +540,29 @@ Every error: what happened, the fix in one or two steps, one button that does th
 2. Log out and back in.
 
 **"Something else is using the board"**
-- Close any serial monitor, Arduino IDE, PlatformIO, Thonny, or another tab with the flasher open. Then press Connect again.
+- Close any serial monitor, Arduino IDE, PlatformIO, Thonny or other flasher tab, then press Connect.
 
 **"The board isn't answering"** (`#no-answer`)
 - Start it in flashing mode by hand:
   1. Unplug the cable.
-  2. Hold **BOOT**. Bare board: the button on the back marked BOOT. In the case: press the U-shaped flap on the lid.
+  2. Hold **BOOT**: the button on the back of a bare board, or the U-shaped flap on the lid.
   3. Plug in, then let go. Press Connect.
-- Tip: If you're flashing a bare board, that's easier than in the case. Flash first, close it up after.
+- Tip: Easier on a bare board: flash first, close it up after.
 
 **It says the board is wrong**
 - Glizzy needs the **Waveshare ESP32-S3-Touch-LCD-1.28**. The non-touch 1.28, other round boards and other ESP32s won't work.
 - Got a 1.75C? Its Glizzy is coming. Nothing was changed on your board.
 
 **Flashing stopped partway**
-- Nothing is broken. The chip's own loader can't be overwritten, so you can always flash again.
+- Nothing is broken. The chip's loader can't be overwritten, so you can always flash again.
 - Plug straight into the computer, swap the cable if you can, and run **Install**.
 
 ### 4.3 After flashing
 
 **The screen stays dark** (`#dark-after-flash`)
-1. Wait 5 s. The first start takes a moment.
-2. Unplug the cable. A board held in reset by the computer wakes up when the cable comes out.
-3. Still dark? Hold the button about 1 s. It may be switched off.
+1. Wait 5 s.
+2. Unplug the cable. The computer can hold it in reset.
+3. Still dark? Hold the button about 1 s. It may be off.
 4. Still dark? Charge it for 10 minutes and try again.
 5. Still dark? Run **Install** once more.
 
@@ -587,60 +570,61 @@ Every error: what happened, the fix in one or two steps, one button that does th
 - Update only works on a board that already has Glizzy. Run **Install** instead.
 
 **Update erased my looks**
-- Update keeps them. Install erases them. If this release said **Install only**, it had to start fresh. Sorry about that.
+- Update keeps them; Install erases them. A release marked **Install only** has to start fresh.
 
 ### 4.4 Using it
 
 **It won't turn on**
-- Hold the button for about 1 s. A quick bump doesn't wake it, on purpose, so it won't switch on in a bag.
+- Hold the button about 1 s. A quick press won't wake it.
 - Nothing? Charge it with USB-C for 10 minutes.
 
 **It switched itself off**
-- The battery ran out. When it gets low it shows a countdown, saves your looks and switches off. Charge it, then hold the button 1 s.
+- The battery ran out; your looks were saved. Charge it, then hold the button 1 s.
 
 **It went dark but it's still on**
-- It's face down, so it's resting. Pick it up or tap it and it says hello again.
+- It was face down. Pick it up or tap it.
 
 **Touch does nothing**
 - Peel off the screen's protective film, if it's still on.
-- The controls need **three quick taps**. One tap does nothing on purpose, so swipes never pop them open.
+- The controls need **three quick taps**. One tap does nothing, on purpose.
 
 **My finger smears the picture; I want to slide it**
-- Turn **Smudge** off: tap three times, then the Smudge pill at the bottom. Off, a drag slides the picture.
+- Turn **Smudge** off: tap three times, then the Smudge pill. Off, a drag slides the picture.
 
 **The screen goes almost empty for a second**
-- Normal between some looks, especially when leaving Cathedral or Acid Bloom. It fills back in within a couple of seconds.
+- Normal between some looks. It fills back in.
 
 **Shaking doesn't do anything**
-- It wants a real shake: five quick back-and-forth swings. That way dancing and jumping don't set it off.
+- It needs a hard shake: five quick back-and-forth swings.
 
 **The button feels stuck, or does nothing**
-- The flap on the lid presses the button for you. Unscrew the ring a little and screw it back on. If the lid sits crooked, take it out and drop it back in with the pin in the bigger hole.
+- The flap on the lid presses the button. Loosen the ring and screw it back on. Lid crooked? Reseat it with the pin in the bigger hole.
 
 ### 4.5 Phone page
 
 **I can't find the glizzy network**
-1. Turn it on first: tap three times, **Settings → Web UI**. Wait until it shows the network name.
-2. It's off every time Glizzy starts, to save battery. Turn it on again after a restart.
-3. Two phones max. Disconnect another phone.
+1. Turn it on: tap three times, then **Settings → Web UI**. Wait for the network name.
+2. It switches off on every restart. Turn it on again.
+3. Two phones max. Disconnect one.
+- The password is **glizzy-glow**, on every Glizzy.
 
 **My phone says "no internet" and wants to leave**
-- That's expected: Glizzy's network isn't on the internet. Choose **stay connected** or **use without internet**, then open **http://192.168.4.1**.
+- Expected: Glizzy's network has no internet. Choose **stay connected** or **use without internet**, then open **http://192.168.4.1**.
 
 **The page won't open**
 - Type the whole address, with `http://`: **http://192.168.4.1**. Turn off a VPN if you use one.
 
 **My photo won't load**
-- Use a JPEG. PNG isn't supported, and some "progressive" JPEGs aren't either. A screenshot saved as JPEG works.
-- **Add by link** needs the internet, and Glizzy's network doesn't have it. Upload from your phone instead.
+- Use a JPEG. PNG and some "progressive" JPEGs won't load. A screenshot saved as JPEG works.
+- **Add by link** needs the internet, which Glizzy's network doesn't have. Upload from your phone instead.
 
 **Snap doesn't do anything**
-- Snap needs the phone page switched on. Turn on **Web UI** first. Your snaps show up on the phone page.
+- Snap needs the phone page. Turn on **Web UI** first; snaps show up there.
 
 ### 4.6 Still stuck
 
 - Title: **Still stuck?**
-- Body: Write to me and I'll help. Tell me your computer and browser, which board you have, and what the flasher said (a screenshot is perfect).
+- Body: Write to me with your computer, browser, board and what the flasher said. A screenshot helps.
 - Button: `[Get in touch]` → TODO link (§8)
 
 ---
@@ -654,7 +638,7 @@ Shown as a compact block at the foot of `/glizzy`, `/glizzy/build` and `/glizzy/
 - Title: **The fine print**
 - **Free for personal use.** Build one, wear it, make one for a friend. (TODO: confirm gifts are fine, §8)
 - **No resale.** Don't sell the firmware, boards with it on, or the case files, printed or not.
-- **No warranty.** It's a hobby project, provided as is. Flashing is at your own risk, though the chip's loader can't be overwritten.
+- **No warranty.** A hobby project, provided as is. Flashing is at your own risk.
 - **LiPo care.** Use a cell with protection, don't puncture or squash it, and don't leave it charging unattended.
 - **Not affiliated** with Waveshare or Espressif. Product names belong to their owners.
 
@@ -678,12 +662,12 @@ Format follows `client/src/lib/page-meta.ts` (title without the site name; `full
 
 | Path | Title | Description |
 |---|---|---|
-| `/glizzy` | Glizzy: a kaleidoscope you wear to shows | A round touch screen on a cord, full of liquid colour folding into mandalas. Play it with a fingertip, build one yourself and flash it from your browser. |
-| `/glizzy/build` | Build a Glizzy | Parts list, case print files and assembly for the 1.28 pendant: one Waveshare board, a small battery, four printed parts and no screws. |
-| `/glizzy/flash` | Flash Glizzy from your browser | Put Glizzy on a Waveshare 1.28 touch board with a USB cable and Chrome or Edge. Install fresh, or update and keep your saved looks. |
-| `/glizzy/help` | Glizzy help | Short fixes for flashing and wearing Glizzy: cables, the Windows driver, the port list, a dark screen, the button, battery and the phone page. |
+| `/glizzy` | Glizzy: something to stare into | A round screen you wear. Build one yourself and flash it from your browser. |
+| `/glizzy/build` | Build a Glizzy | Parts, print files and assembly for the 1.28 pendant. |
+| `/glizzy/flash` | Flash Glizzy from your browser | Put Glizzy on a Waveshare 1.28 touch board with a USB cable and Chrome or Edge. |
+| `/glizzy/help` | Glizzy help | Fixes for flashing and wearing Glizzy. |
 
-Share card line (OG image text, if the designer wants one): **Glizzy** · a kaleidoscope you wear to shows.
+Share card line (OG image text, if the designer wants one): **Glizzy** · something to stare into.
 
 ---
 

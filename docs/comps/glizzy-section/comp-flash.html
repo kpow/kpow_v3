@@ -144,7 +144,7 @@ summary { display: list-item; list-style: disclosure-closed inside; align-items:
     <div>
       <p class="eyebrow">put Glizzy on a board</p>
       <h1>Flash Glizzy from your browser</h1>
-      <p class="lead">Plug the board into your computer, press one button, wait a couple of minutes. Nothing to install on a Mac. Windows may need one small driver.</p>
+      <p class="lead">Plug the board in and press Connect. Windows may need a small driver.</p>
     </div>
     <p class="rel"><span>Glizzy 1.0.0 · for the 1.28 pendant · released Dec 14 · 1.6 MB</span><a class="link" href="#">What's new</a></p>
   </header>
@@ -156,8 +156,8 @@ summary { display: list-item; list-style: disclosure-closed inside; align-items:
       <div class="frame unsup" style="display:block">
         <div class="sd" id="unsupDisc"></div>
         <h2>Open this on a computer</h2>
-        <p>Flashing needs a USB cable and a desktop browser. Phones can't talk to the board this way.</p>
-        <p>Send yourself the link and open it in Chrome or Edge on a Mac, Windows PC, Linux or Chromebook.</p>
+        <p>Flashing needs a USB cable and a computer.</p>
+        <p>Open the link in Chrome or Edge on a Mac, PC, Linux or Chromebook.</p>
         <div class="acts"><button class="btn btn-pri" type="button" id="copyLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy link</button></div>
         <div class="more"><a class="go" href="comp.html">What Glizzy is →</a><a class="go" href="comp-build.html">Build one →</a></div>
       </div>
@@ -183,7 +183,7 @@ summary { display: list-item; list-style: disclosure-closed inside; align-items:
     err: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></svg>',
     plug: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5"/></svg>',
   };
-  const STEPS = ["Plug in", "Connect", "Check board", "Install or Update", "It's alive"];
+  const STEPS = ["Plug in", "Connect", "Check board", "Install or Update", "Done"];
 
   /* status disc: ring track, value arc (round caps, from 12 o'clock), drift glow on the leading 15 deg */
   function disc(o) {
@@ -212,7 +212,7 @@ summary { display: list-item; list-style: disclosure-closed inside; align-items:
     unsupported: {
       tag: "UNSUPPORTED · F-02 B", note: "Safari or Firefox on a computer. Never a dead Connect button.",
       disc: disc({ lace: true, face: '<img src="img/disc-teal.jpg" alt="" style="opacity:.55">' }),
-      body: `<div class="cur-body"><h2>This needs Chrome or Edge</h2><p>The flasher talks to the board over USB through a browser feature only Chrome, Edge and Opera have. Safari and Firefox don't.</p>
+      body: `<div class="cur-body"><h2>This needs Chrome or Edge</h2><p>Safari and Firefox can't reach USB devices. Use Chrome, Edge or Opera.</p>
         <div class="acts"><a class="btn btn-pri" href="#">Get Chrome</a><button class="btn btn-sec" type="button">Copy link</button></div>
         <p class="trust">Variant C, same panel: "Your browser has USB access turned off" (managed work laptops).</p></div>` },
     pick: {
@@ -220,8 +220,8 @@ summary { display: list-item; list-style: disclosure-closed inside; align-items:
       disc: disc({ lace: true, say: "Plug in your Glizzy" }),
       body: stepper(0, `<h2>Which board?</h2>
         <div class="pick" role="radiogroup" aria-label="Board">
-          <button class="rc" role="radio" aria-checked="true" type="button"><span class="dot"></span><span class="art">${pendant()}</span><b>1.28 pendant</b><span>Waveshare ESP32-S3-Touch-LCD-1.28. Round 240 × 240 touch screen.</span></button>
-          <button class="rc" role="radio" aria-checked="false" aria-disabled="true" type="button"><span class="dot"></span><span class="art">${GZ.medallion({})}</span><b>1.75 medallion <span class="pill soon" style="min-height:24px;padding:0 8px"><i></i><b style="font-size:11.5px">Soon</b></span></b><span>Waveshare ESP32-S3-Touch-AMOLED-1.75C.</span><span class="why">Coming once the boards land.</span></button>
+          <button class="rc" role="radio" aria-checked="true" type="button"><span class="dot"></span><span class="art">${pendant()}</span><b>1.28 pendant</b><span>Waveshare ESP32-S3-Touch-LCD-1.28</span></button>
+          <button class="rc" role="radio" aria-checked="false" aria-disabled="true" type="button"><span class="dot"></span><span class="art">${GZ.medallion({})}</span><b>1.75 medallion <span class="pill soon" style="min-height:24px;padding:0 8px"><i></i><b style="font-size:11.5px">Soon</b></span></b><span>Waveshare ESP32-S3-Touch-AMOLED-1.75C</span><span class="why">Not out yet.</span></button>
         </div>
         <div class="acts"><button class="btn btn-pri" type="button">Continue</button></div>`) },
     picking: {
@@ -234,23 +234,23 @@ summary { display: list-item; list-style: disclosure-closed inside; align-items:
           <div class="ft"><span>Cancel</span><span class="p">Connect</span></div></div>
           <p class="say" style="margin-top:14px">FPO F3a · real Mac and Windows screenshots replace this <span class="tbc">verify names</span></p></div>`,
       body: stepper(1, `<h2>Pick the board in the list</h2>
-        <p>Your browser now shows a small list of devices. Choose the one that looks like this, then press <b>Connect</b>.</p>
+        <p>Choose this one in your browser's list, then press <b>Connect</b>.</p>
         <div class="tw ost"><table><thead><tr><th>Your computer</th><th>Look for</th></tr></thead><tbody>
           <tr><td>Mac</td><td><b>USB Single Serial</b> or a name with <b>usbmodem</b></td></tr>
           <tr><td>Windows</td><td><b>USB-Enhanced-SERIAL CH343 (COM…)</b></td></tr>
           <tr><td>Linux, Chromebook</td><td><b>USB Single Serial</b> or <b>ttyACM</b></td></tr></tbody></table></div>
-        <p style="margin-top:12px"><b>The list is empty, or nothing looks right.</b> Unplug the board, plug it back in and press Connect again. Still nothing? <a class="link" href="comp-help.html#empty-list">Fix an empty list</a></p>`, "", SUM) },
+        <p style="margin-top:12px"><b>Empty list?</b> Unplug the board, plug it back in, press Connect again. Still empty? <a class="link" href="comp-help.html#empty-list">Fix an empty list</a></p>`, "", SUM) },
     detected: {
       tag: "DETECTED · F-06 + F-07", note: "Launch case: a bare board with no Glizzy. Install is preselected; Update says why it's off.",
       disc: disc({ track: "rgba(77,245,166,.55)", face: pendant(), say: '<span class="pill" style="color:var(--gz-text)"><i style="background:var(--gz-ok);box-shadow:none"></i>1.28 pendant ✓</span>' }),
       body: stepper(3, `<h2>Found it: a 1.28 pendant</h2>
         <p class="trust" style="margin-top:6px">ESP32-S3 · 2 MB PSRAM · 16 MB flash · No Glizzy on it yet.</p>
         <div class="pick" role="radiogroup" aria-label="What to do">
-          <button class="rc" role="radio" aria-checked="true" type="button"><span class="dot"></span><b>Install</b><span>Wipes the board and puts Glizzy on fresh.</span><span class="w">${I.warn}Your saved looks and settings are erased.</span><span class="t">about 2 min <span class="tbc">time</span></span></button>
-          <button class="rc" role="radio" aria-checked="false" aria-disabled="true" type="button"><span class="dot"></span><b>Update</b><span>Puts the new version on and keeps everything you've saved.</span><span class="why">There's no Glizzy on this board yet. Install puts it on.</span></button>
+          <button class="rc" role="radio" aria-checked="true" type="button"><span class="dot"></span><b>Install</b><span>A fresh start.</span><span class="w">${I.warn}Erases saved looks and settings.</span><span class="t">about 2 min <span class="tbc">time</span></span></button>
+          <button class="rc" role="radio" aria-checked="false" aria-disabled="true" type="button"><span class="dot"></span><b>Update</b><span>Keeps your saved looks.</span><span class="why">No Glizzy on this board yet.</span></button>
         </div>
         <div class="acts"><button class="btn btn-pri" type="button">Install Glizzy 1.0.0</button></div>
-        <p class="trust">Not sure? If Glizzy has never been on this board, choose Install.</p>${trust}
+        <p class="trust">First time on this board? Choose Install.</p>${trust}
         <details><summary>Details</summary><div class="log">sha256 3f9a…c41e ✓ (download checked)\nChip is ESP32-S3 (QFN56) (revision v0.2)\nFeatures: WiFi, BLE, Embedded PSRAM 2MB\nMAC: ••:••:••:••:ab:64\nApp at 0x10000: not Glizzy</div></details>`, "", ["1.28 pendant <a href='#'>change</a>", "port open", "checked"]) },
     update: {
       tag: "DETECTED · later release", note: "Returning board: Update preselected, with the keeps-looks tick.",
@@ -258,8 +258,8 @@ summary { display: list-item; list-style: disclosure-closed inside; align-items:
       body: stepper(3, `<h2>Found it: a 1.28 pendant</h2>
         <p class="trust" style="margin-top:6px">Glizzy 1.0.0 is on it. This page has 1.1.0.</p>
         <div class="pick" role="radiogroup" aria-label="What to do">
-          <button class="rc" role="radio" aria-checked="true" type="button"><span class="dot"></span><b>Update</b><span>Puts the new version on and keeps everything you've saved.</span><span class="o">${I.ok}Keeps your saved looks</span><span class="t">about 1 min</span></button>
-          <button class="rc" role="radio" aria-checked="false" type="button"><span class="dot"></span><b>Install</b><span>Fresh start.</span><span class="w">${I.warn}Erases saved looks</span><span class="t">about 2 min</span></button>
+          <button class="rc" role="radio" aria-checked="true" type="button"><span class="dot"></span><b>Update</b><span>The new version.</span><span class="o">${I.ok}Keeps your saved looks</span><span class="t">about 1 min</span></button>
+          <button class="rc" role="radio" aria-checked="false" type="button"><span class="dot"></span><b>Install</b><span>A fresh start.</span><span class="w">${I.warn}Erases saved looks</span><span class="t">about 2 min</span></button>
         </div>
         <div class="acts"><button class="btn btn-pri" type="button">Update to 1.1.0</button></div>${trust.replace("1.0.0", "1.1.0")}`, "", ["1.28 pendant <a href='#'>change</a>", "port open", "checked"]) },
     confirm: {
@@ -267,31 +267,31 @@ summary { display: list-item; list-style: disclosure-closed inside; align-items:
       disc: disc({ track: "rgba(77,245,166,.55)", face: pendant() }),
       body: stepper(3, `<h2>Found it: a 1.28 pendant</h2><div class="acts"><button class="btn btn-pri" type="button">Install Glizzy 1.0.0</button></div>`, "", ["1.28 pendant", "port open", "checked"]),
       modal: `<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgh"><h2 id="dlgh">${I.warn}Erase this board?</h2>
-        <p>Install wipes everything on it, including saved looks and settings. This can't be undone.</p>
+        <p>This erases saved looks and settings. It can't be undone.</p>
         <div class="acts"><button class="btn btn-sec" type="button">Back</button><button class="btn btn-warn" type="button">Erase and install</button></div></div></div>` },
     flashing: {
       tag: "FLASHING · F-08", note: "No buttons. The arc is the only thing moving on the page. Announced every 25 %.",
       disc: disc({ v: .42, glow: true, face: mandala(.42), pct: "42 %", say: "Writing, 0.7 of 1.6 MB · about 40 s left" }),
       body: stepper(3, `<h2>Writing Glizzy… 42 %</h2>
-        <ul class="chk"><li><i>✓</i><span>Getting Glizzy 1.0.0</span></li><li><i>✓</i><span>Erasing the board</span></li><li><i style="background:var(--gz-cyan);color:var(--gz-ink)">3</i><span><b>Writing</b></span></li><li><i>4</i><span>Checking it landed right</span></li><li><i>5</i><span>Restarting the board</span></li></ul>
-        <p class="warn-line">${I.plug}Don't unplug it, and keep this tab open.</p>
+        <ul class="chk"><li><i>✓</i><span>Getting Glizzy 1.0.0</span></li><li><i>✓</i><span>Erasing the board</span></li><li><i style="background:var(--gz-cyan);color:var(--gz-ink)">3</i><span><b>Writing</b></span></li><li><i>4</i><span>Checking the write</span></li><li><i>5</i><span>Restarting the board</span></li></ul>
+        <p class="warn-line">${I.plug}Don't unplug it or close this tab.</p>
         <div role="progressbar" aria-valuenow="42" aria-valuetext="Writing, 42 percent, about 40 seconds left" class="sr"></div>`, "", SUM) },
     success: {
       tag: "SUCCESS · F-09", note: "Write verified and the boot log heard. The first-boot clip plays once in the disc.",
       disc: disc({ v: 1, col: "#4DF5A6", face: '<img src="img/disc-rose.jpg" alt="Glizzy\'s first look blooming in">', say: "FPO F6 · 5 s first-boot clip" }),
       body: `<ol class="stp">${STEPS.slice(0, 4).map((s, i) => `<li class="done"><span><span class="lbl">${s}</span> <span class="sum">· ${SUM[i].replace(/ <a.*a>/, "")}</span></span></li>`).join("")}
-        <li class="cur" aria-current="step" style="--x:0"><span><span class="lbl">It's alive</span><div class="cur-body"><h2 style="font-size:32px">It's alive.</h2>
-        <p>Glizzy restarts by itself. You should see the intro within a few seconds: <b>Turn it. Swipe it. Get lost.</b></p>
-        <p>Screen still dark after 5 s? Unplug the cable. It wakes on its battery, or plug it back in.</p>
-        <ul class="chk"><li><i>1</i><span>Tap three times on the glass to see the controls.</span></li><li><i>2</i><span><a class="link" href="comp-build.html#assemble">Close up the case</a> if it's a bare board.</span></li></ul>
+        <li class="cur" aria-current="step" style="--x:0"><span><span class="lbl">Done</span><div class="cur-body"><h2 style="font-size:32px">Glizzy is on.</h2>
+        <p>It restarts by itself.</p>
+        <p>Still dark after 5 s? Unplug the cable. It starts on its battery, or when you plug it back in.</p>
+        <ul class="chk"><li><i>1</i><span>Tap three times for the controls.</span></li><li><i>2</i><span><a class="link" href="comp-build.html#assemble">Close up the case</a> if it's a bare board.</span></li></ul>
         <div class="acts"><a class="btn btn-pri" href="comp.html#play">How you play it</a><button class="btn btn-sec" type="button">Flash another board</button></div>
         <p class="trust">Update variant: "Updated to 1.1.0. Your saved looks are still there."</p></div></span></li></ol>` },
     nosync: {
       tag: "E_NO_SYNC · E-12", note: "Nothing written. One cause, the manual recipe, one button. Log under Details.",
       disc: disc({ track: "rgba(255,122,112,.6)", face: GZ.pendant({ back: true, hl: "button", label: "The back of the pendant, the button flap ringed" }), say: "Hold the flap while you plug in" }),
       body: stepper(1, `<p class="err-line" style="margin-top:0">${I.err}Didn't work</p><h2 style="margin-top:6px">The board isn't answering</h2>
-        <p>Let's start it in flashing mode by hand.</p>
-        <ul class="chk"><li><i>1</i><span>Unplug the cable.</span></li><li><i>2</i><span>Hold the <b>BOOT</b> button. On a bare board it's on the back; in the case, press the flap on the lid.</span></li><li><i>3</i><span>Plug the cable back in, then let go.</span></li></ul>
+        <p>Start it in flashing mode by hand:</p>
+        <ul class="chk"><li><i>1</i><span>Unplug the cable.</span></li><li><i>2</i><span>Hold <b>BOOT</b>: the button on the back of a bare board, or the flap on the lid.</span></li><li><i>3</i><span>Plug the cable back in, then let go.</span></li></ul>
         <p class="ok-line">${I.ok}Nothing was changed on your board.</p>
         <div class="acts"><button class="btn btn-pri" type="button">Connect again</button><a class="go" href="comp-help.html#no-answer">More help →</a></div>
         <details open><summary>Details</summary><div class="log">12:04:31 Connecting…\n12:04:31 ClassicReset 50 ms … no reply\n12:04:33 ClassicReset 550 ms … no reply\n12:04:39 Failed to connect: no serial data received (7 tries)</div><button class="go" type="button">Copy log</button></details>`, "err", ["1.28 pendant"]) },
@@ -299,7 +299,7 @@ summary { display: list-item; list-style: disclosure-closed inside; align-items:
       tag: "E_WRONG_BOARD · E-01", note: "Read-only check failed: an ESP32-S3 with 8 MB PSRAM. No override.",
       disc: disc({ track: "rgba(255,201,92,.6)", face: `<div class="pair">${pendant()}${GZ.medallion({})}</div>`, say: "Expected the pendant · found a 1.75C" }),
       body: stepper(2, `<p class="warn-line" style="margin-top:0">${I.warn}Wrong board</p><h2 style="margin-top:6px">That's a 1.75C</h2>
-        <p>Glizzy for the 1.75 medallion isn't out yet. It's coming once the boards land.</p>
+        <p>Glizzy for the 1.75 medallion isn't out yet.</p>
         <p class="ok-line">${I.ok}Nothing was changed on your board.</p>
         <div class="acts"><button class="btn btn-pri" type="button">Disconnect</button><a class="go" href="comp-build.html#parts">What to buy →</a></div>`, "warn", ["1.28 pendant", "port open"]) },
   };
