@@ -1,10 +1,11 @@
 // The round screen's own status screens, recreated from the radar repo's
 // src/ui/status_screens.cpp (the words are the firmware's). They sit inside a
 // RingDevice (which sets --s, the screen size) or alone via <RoundScreen>.
-// Examples use 192.168.1.40, never a real address.
+// The radar's own number address is drawn as a blank bar: no address but
+// 192.168.4.1 (the setup hotspot's) ever shows on the site.
 
 import type { ReactNode } from "react";
-import { HOST, HOTSPOT, HOTSPOT_IP, SAMPLE_IP } from "@/content/tinyradar";
+import { HOST, HOTSPOT, HOTSPOT_IP } from "@/content/tinyradar";
 import { cn } from "@/lib/utils";
 
 export type ScreenKind =
@@ -49,7 +50,9 @@ function Address({ title }: { title: string }) {
           open
         </div>
         <div className="e">{HOST}</div>
-        <div className="n">or {SAMPLE_IP}</div>
+        <div className="n">
+          or <span className="rs-blank" aria-hidden="true" />
+        </div>
       </div>
     </div>
   );

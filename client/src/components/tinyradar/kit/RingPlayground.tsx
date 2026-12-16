@@ -4,7 +4,7 @@
 
 import { useState } from "react";
 import { Pause, Play } from "lucide-react";
-import { EMERGENCY_CODES, RING_DEFAULTS_NOTE } from "@/content/tinyradar";
+import { EMERGENCY_CODES, RING_DEFAULTS_NOTE } from "@/content/tinyradar-round";
 import { cn } from "@/lib/utils";
 import { AMBIENT_FX, FX_DESC, PALS, RADAR_FX, palCss, type Fx, type PalName } from "./ring";
 import { RingDevice } from "./RingDevice";
@@ -70,15 +70,15 @@ export function RingPlayground() {
       </div>
       <div className="rp-ctl">
         <div className="rp-grp">
-          <span className="rp-lbl">Radar · follows the sweep and planes</span>
+          <span className="rp-lbl">Radar effects: follow the sweep and planes</span>
           <Seg label="Radar effects" opts={RADAR_FX.map((v) => ({ v, l: v }))} value={fx} onPick={setFx} />
         </div>
         <div className="rp-grp">
-          <span className="rp-lbl">Ambient · just a nice glow</span>
+          <span className="rp-lbl">Ambient effects: a glow</span>
           <Seg label="Ambient effects" opts={AMBIENT_FX.map((v) => ({ v, l: v }))} value={fx} onPick={setFx} def="Breathe" />
         </div>
         <div className="rp-grp">
-          <span className="rp-lbl">Colours · 9 sets, or up to 4 of your own</span>
+          <span className="rp-lbl">Colours: 9 sets, or up to 4 of your own</span>
           <div className="rp-pals" role="group" aria-label="Colour sets">
             {Object.keys(PALS).map((n) => (
               <button key={n} type="button" className="vb-focus" aria-pressed={n === pal} onClick={() => setPal(n)}>
