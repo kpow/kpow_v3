@@ -23,7 +23,11 @@ const ROUTES = [
   ["/donut-tour", 200], ["/donut-tour/portland/or", 200], ["/itunez", 200], ["/led", 200], ["/shows", 200],
   ["/builds", 200], ["/builds/recently", 200], ["/builds/vizbot", 200], ["/builds/8x8", 200], ["/builds/radar", 200],
   ["/8x8", 200], ["/8x8/guide", 200],
-  ["/tinyradar", 200], ["/tinyradar/guide", 200], ["/tinyradar/use", 200], ["/tinyradar/help", 200], ["/tinyradar/update", 200],
+  ["/tinyradar", 200], ["/tinyradar/update", 200],
+  ["/tinyradar/round", 200], ["/tinyradar/round/use", 200], ["/tinyradar/round/help", 200], ["/tinyradar/round/update", 200],
+  ["/tinyradar/touch", 200], ["/tinyradar/touch/use", 200], ["/tinyradar/touch/help", 200], ["/tinyradar/touch/update", 200],
+  // old guide URLs on printed gift cards: they carry the round pages' meta
+  ["/tinyradar/guide", 200], ["/tinyradar/use", 200], ["/tinyradar/help", 200], ["/plane-radar", 200],
   ["/tinyfun", 200], ["/tinyfun/update", 200],
   ["/builds/no-such-build", 404],
   ["/vizspot/guide", 200], ["/vizspot/controls", 200],
@@ -78,7 +82,9 @@ for (const [route, want] of ROUTES) {
     const bad = await checkImage(tags["og:image"]);
     if (bad) issues.push(bad);
   }
-  if (!noindex && want === 200) {
+  // an old URL kept for printed links shares its page's title; its canonical names that page
+  const alias = canonical && new URL(canonical, base).pathname !== route;
+  if (!noindex && want === 200 && !alias) {
     if (seenTitles.has(title)) issues.push(`same title as ${seenTitles.get(title)}`);
     seenTitles.set(title, route);
   }
