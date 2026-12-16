@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C: Radar room, overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&family=Nunito:wght@700;800;900&family=Roboto+Mono:wght@500;600&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<link rel="stylesheet" href="c.css" />
+<script src="art.js"></script>
+<!--
+Direction C · "Radar room". /tinyradar (overview + picker). Comp only.
+The section wears the radar's own web page: near-black, phosphor green, Slackey.
+The hero IS a scope; the two radars are its two contacts. Tap one to lock it:
+the readout below compares both, the locked one lit. Copy: copy.md §3.
+-->
+</head>
+<body>
+<div class="comp-bar"><b>Direction C: Radar room</b><span>/tinyradar overview + picker</span><a href="c-guide.html">C guide →</a><a href="a-overview.html">A</a><a href="b-overview.html">B</a><a href="type.html#c">type</a><a href="index.html">all directions</a></div>
+<header class="site-hd"><div class="in">
+  <div class="logo"><span class="skull"><img src="img/skull-white.svg" alt="" /></span>kpow</div>
+  <span class="burger" aria-hidden="true"><i></i></span>
+</div></header>
+
+<main class="site-main bg-pattern"><div class="site-card"><div class="tinyradar dir-c">
+
+  <div class="c-nav">
+    <a class="c-brand" href="c-overview.html"><span data-tr="mark" data-o='{"id":"round"}'></span><span>tiny<b>radar</b></span></a>
+    <nav class="c-tabs" aria-label="tinyradar">
+      <a href="c-overview.html" aria-current="page">overview</a>
+      <a href="#"><span data-tr="mark" data-o='{"id":"round"}'></span>round</a>
+      <a href="c-guide.html"><span data-tr="mark" data-o='{"id":"touch"}'></span>touch</a>
+      <a href="#">updates</a>
+    </nav>
+    <a class="c-ver" href="#"><i></i>v1.2.0</a>
+  </div>
+
+  <section class="c-hero" aria-labelledby="h1">
+    <div>
+      <h1 id="h1">About tinyradar</h1>
+      <p class="lead">tinyradar shows the planes flying around your home right now, on a map of your town, with no antenna and no app.</p>
+      <div class="c-cta"><a class="btn-c btn-ac" href="#which">Which one do you have?</a><a class="btn-c btn-ln" href="#">Updates</a></div>
+    </div>
+
+    <div id="which" aria-labelledby="which-h">
+      <p class="ml" id="which-h" style="text-align:center;margin-bottom:10px">Which tinyradar do you have? <span style="color:var(--so)">Tap one.</span></p>
+      <div class="scope">
+        <span class="sw" aria-hidden="true"></span><span class="n" aria-hidden="true">N</span>
+        <button class="contact r" aria-pressed="false" data-dev="round" aria-label="tinyradar round: a round screen with a button">
+          <span data-tr="round" data-label="" data-o='{"case":"black","trim":"lime","cap":"green","scope":{"look":"green","tags":false}}'></span>
+          <span class="tag">round</span>
+        </button>
+        <button class="contact t" aria-pressed="false" data-dev="touch" aria-label="tinyradar touch: a wide screen you touch">
+          <span data-tr="touch" data-label="" data-o='{"case":"black","trim":"lime","win":{"theme":"dusk","sel":"SWA2614"}}'></span>
+          <span class="tag">touch</span>
+        </button>
+      </div>
+      <div class="readout">
+        <div class="ro-hd"><i></i><span data-col="round"><span data-tr="mark" data-o='{"id":"round"}'></span>round</span><span data-col="touch"><span data-tr="mark" data-o='{"id":"touch"}'></span>touch</span></div>
+        <dl style="margin:0">
+          <div class="ro-row"><dt>screen</dt><dd data-col="round">Round, with a ring of lights</dd><dd data-col="touch">Wide, you tap it</dd></div>
+          <div class="ro-row"><dt>controls</dt><dd data-col="round">One button</dd><dd data-col="touch">Tap, + and −</dd></div>
+          <div class="ro-row"><dt>shows</dt><dd data-col="round">Call signs on a scope</dd><dd data-col="touch">A ticket: from, to, how high</dd></div>
+          <div class="ro-row"><dt>also</dt><dd data-col="round">A choice of looks</dd><dd data-col="touch">Ships and themes</dd></div>
+        </dl>
+        <div class="ro-go"><i></i><a class="btn-c btn-ln" data-col="round" href="#">Set it up</a><a class="btn-c btn-ln" data-col="touch" href="c-guide.html">Set it up</a></div>
+        <p class="ro-live" aria-live="polite" id="ro-live">Both plug in with USB-C and set up from your phone. Each has its web page at <code>tinyradar.local</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-sec" id="round" aria-labelledby="ch-h">
+    <h2 id="ch-h">What each radar does</h2>
+    <div class="chans">
+      <article class="chan">
+        <div class="chan-hd"><span class="ml"><span data-tr="mark" data-o='{"id":"round"}'></span>tinyradar round</span><span class="led">on</span></div>
+        <div class="chan-bd">
+          <h3>The round radar</h3>
+          <p>The round screen shows the planes the way a radar does, with rings, a compass, and each plane's call sign and height.</p>
+          <div class="chan-art" style="max-width:250px"><div class="scr-frame round" style="background:#000;box-shadow:0 0 0 1.5px var(--ln),0 0 0 8px #C6D63A" data-tr="scope" data-label="The round screen" data-o='{"look":"green"}'></div></div>
+          <ul><li><b>One button.</b> Press it for the next range. Press and hold it to see its web address.</li></ul>
+          <a class="go" href="#">The round guide →</a>
+        </div>
+      </article>
+      <article class="chan" id="touch">
+        <div class="chan-hd"><span class="ml"><span data-tr="mark" data-o='{"id":"touch"}'></span>tinyradar touch</span><span class="led">on</span></div>
+        <div class="chan-bd">
+          <h3>The touch radar</h3>
+          <p>A map of your town fills the screen, and a ticket along the bottom shows the nearest flight: who it is, where it's from and going, and how high.</p>
+          <div class="chan-art"><div class="scr-frame" style="background:#000;box-shadow:0 0 0 1.5px var(--ln)" data-tr="win" data-label="The touch screen in Dusk" data-o='{"theme":"dusk","sel":"SWA2614"}'></div></div>
+          <ul><li><b>Tap a plane</b> to put it on the ticket. <b>Tap the ticket</b> for its full card.</li><li><b>Light, Dusk or Night</b> themes, and <b>ships</b> near the coast.</li></ul>
+          <a class="go" href="c-guide.html">The touch guide →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</div></div></main>
+<footer class="site-ft">© kpow</footer>
+<script>
+TR.mount();
+const live = document.getElementById("ro-live");
+const LINE = { round: "tinyradar round. A round screen, a range button and a ring of lights.", touch: "tinyradar touch. A wide screen you tap: a map, and a ticket for the nearest flight." };
+document.querySelectorAll(".contact").forEach((b) => b.addEventListener("click", () => {
+  const dev = b.dataset.dev, on = b.getAttribute("aria-pressed") !== "true";
+  document.querySelectorAll(".contact").forEach((c) => c.setAttribute("aria-pressed", String(on && c === b)));
+  document.querySelectorAll("[data-col]").forEach((c) => c.classList.toggle("on", on && c.dataset.col === dev));
+  document.querySelectorAll(".ro-go a").forEach((a) => a.classList.toggle("btn-ac", on && a.dataset.col === dev));
+  document.querySelectorAll(".ro-go a").forEach((a) => a.classList.toggle("btn-ln", !(on && a.dataset.col === dev)));
+  live.textContent = on ? LINE[dev] : "Both plug in with USB-C and set up from your phone.";
+}));
+</script>
+</body>
+</html>

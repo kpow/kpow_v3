@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>tinyradar · type specimens A B C · comp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&family=Nunito:wght@400;600;700;800;900&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<script src="art.js"></script>
+<style>
+  body { background: #f4f4f5; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 12px 40px; }
+  .wrap > h1 { font: 400 34px/1.1 var(--display); }
+  .wrap > p { margin-top: 6px; color: #4b5563; max-width: 70ch; }
+  .spec { margin-top: 28px; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px #d4d4d8; }
+  .spec-hd { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 12px 16px; font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+  .faces { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .face { padding: 16px; }
+  .face .big { font-size: 64px; line-height: 1; }
+  .face .nm { margin-top: 10px; font: 600 12px var(--mono); letter-spacing: .04em; }
+  .face .job { margin-top: 4px; font-size: 14.5px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 10px 14px; text-align: left; vertical-align: baseline; }
+  th { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  td.m { font: 500 12px var(--mono); white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  .nums { display: flex; flex-wrap: wrap; gap: 18px; padding: 14px 16px; align-items: baseline; }
+  .nums div { display: grid; gap: 2px; }
+
+  /* A */
+  .A { background: #fff; color: #111827; } .A .spec-hd { background: #0b1018; color: #1DFF86; }
+  .A .faces { background: #e5e7eb; } .A .face { background: #fff; }
+  .A tr + tr td { border-top: 1px solid #f0f0f0; } .A th { color: #166534; background: #f0fdf4; }
+  .A .say { display: inline-block; padding: 0 .4em; border-radius: .45em; background: #FFF7EF; box-shadow: inset 0 0 0 1px #D6CBB5; font: 800 .95em/1.45 var(--screen); color: #182431; }
+  /* B */
+  .B { background: #FFF7EF; color: #182431; } .B .spec-hd { background: #182431; color: #FFCB42; }
+  .B .faces { background: #D6CBB5; } .B .face { background: #FFF7EF; }
+  .B tr + tr td { border-top: 1px dashed #D6CBB5; } .B th { color: #6B5B45; background: #FBEFE2; }
+  /* C */
+  .C { background: #030605; color: #EAFFF3; } .C .spec-hd { background: #08100C; color: #1DFF86; border-bottom: 1px solid #1F3A2B; }
+  .C .faces { background: #1F3A2B; } .C .face { background: #030605; }
+  .C tr + tr td { border-top: 1px solid #15281d; } .C th { color: #8FAA9B; background: #08100C; }
+  .C .face .job, .C td { color: #c6d9ce; }
+</style>
+</head>
+<body>
+<div class="comp-bar"><b>Type specimens</b><span>one per direction</span><a href="a-overview.html">A</a><a href="b-overview.html">B</a><a href="c-overview.html">C</a><a href="index.html">all comps</a></div>
+<div class="wrap">
+  <h1>Type, per direction</h1>
+  <p>Sizes are phone → wide (≥900 px). Every number that changes is set in a face with tabular figures: Roboto Mono, B612 Mono, or Nunito (its digits are all 600 units wide by default; never turn on <code>onum</code>). Slackey never sets a changing number.</p>
+
+  <!-- ===================================================== A -->
+  <section class="spec A" id="a">
+    <div class="spec-hd"><span>A · Same sky</span><span>Slackey · Roboto · Roboto Mono · Nunito</span></div>
+    <div class="faces">
+      <div class="face"><p class="big" style="font-family:var(--display)">Aa</p><p class="nm">SLACKEY 400</p><p class="job">The brand. H1, H2, card names, step numbers. Same as the rest of kpow.xyz.</p></div>
+      <div class="face"><p class="big" style="font-family:var(--body)">Aa</p><p class="nm">ROBOTO 400 · 500 · 700</p><p class="job">Kevin talking. Leads, body, buttons. Same as vizBot and tinyfun.</p></div>
+      <div class="face"><p class="big" style="font:600 64px/1 var(--mono)">Aa</p><p class="nm">ROBOTO MONO 500 · 600</p><p class="job">Labels: eyebrows, chips, captions, addresses.</p></div>
+      <div class="face"><p class="big" style="font:800 64px/1 var(--screen)">Aa</p><p class="nm">NUNITO 800</p><p class="job">The radar talking. Any word the screen shows: <span class="say">Connect my radar</span></p></div>
+    </div>
+    <div class="scroll"><table>
+      <tr><th>role</th><th>sample</th><th>face · weight</th><th>size</th><th>track · case</th></tr>
+      <tr><td class="m">H1</td><td style="font:400 40px/1.05 var(--display)">The sky over your house</td><td class="m">Slackey 400</td><td class="m">40 → 54</td><td class="m">-.01em · sentence</td></tr>
+      <tr><td class="m">H2</td><td style="font:400 28px/1.1 var(--display)">Which tinyradar do you have?</td><td class="m">Slackey 400</td><td class="m">28 → 38</td><td class="m">-.01em · sentence</td></tr>
+      <tr><td class="m">H3</td><td style="font:400 20px/1.2 var(--display)">One button.</td><td class="m">Slackey 400</td><td class="m">20 → 22</td><td class="m">-.01em · sentence</td></tr>
+      <tr><td class="m">lead</td><td style="font:400 17px/1.5 var(--body)">No antenna and no app: plug it in and it runs.</td><td class="m">Roboto 400</td><td class="m">16.5 → 18</td><td class="m">0 · sentence</td></tr>
+      <tr><td class="m">body</td><td style="font:400 16px/1.55 var(--body)">Press the button to look farther or closer.</td><td class="m">Roboto 400 / 700</td><td class="m">16</td><td class="m">0 · sentence</td></tr>
+      <tr><td class="m">button</td><td style="font:700 15px var(--body)">Which tinyradar do you have?</td><td class="m">Roboto 700</td><td class="m">15</td><td class="m">0 · sentence</td></tr>
+      <tr><td class="m">eyebrow</td><td style="font:600 11.5px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#166534">desk radars · made by kpow</td><td class="m">Roboto Mono 600</td><td class="m">11.5</td><td class="m">+.13em · CAPS</td></tr>
+      <tr><td class="m">chip / caption</td><td style="font:500 12.5px var(--mono)">tinyradar.local · 6 ranges</td><td class="m">Roboto Mono 500</td><td class="m">12.5</td><td class="m">0 · lower</td></tr>
+      <tr><td class="m">screen word</td><td><span class="say">Saved!</span></td><td class="m">Nunito 800</td><td class="m">.95em</td><td class="m">0 · as on screen</td></tr>
+    </table></div>
+    <div class="nums"><div><span style="font:600 26px var(--mono)">34,000 ft</span><span class="nm" style="font:500 11px var(--mono)">ROBOTO MONO</span></div><div><span style="font:600 26px var(--mono)">41,000 ft</span><span style="font:500 11px var(--mono)">same width ✓</span></div><div><span style="font:900 26px var(--screen)">34,000</span><span style="font:500 11px var(--mono)">NUNITO 900 (ticket)</span></div><div><span style="font:900 26px var(--screen)">11,111</span><span style="font:500 11px var(--mono)">same width ✓</span></div></div>
+  </section>
+
+  <!-- ===================================================== B -->
+  <section class="spec B" id="b">
+    <div class="spec-hd"><span>B · Boarding pass</span><span>Nunito, everywhere · Slackey for H1 only</span></div>
+    <div class="faces">
+      <div class="face"><p class="big" style="font-family:var(--display)">Aa</p><p class="nm">SLACKEY 400</p><p class="job">H1 and the wordmark. Nothing else.</p></div>
+      <div class="face"><p class="big" style="font:900 64px/1 var(--screen)">Aa</p><p class="nm">NUNITO 900</p><p class="job">H2, pass names, big numbers on the board.</p></div>
+      <div class="face"><p class="big" style="font:800 64px/1 var(--screen)">Aa</p><p class="nm">NUNITO 800</p><p class="job">Field labels (caps), values, buttons, H3. The ticket's own voice.</p></div>
+      <div class="face"><p class="big" style="font:400 64px/1 var(--screen)">Aa</p><p class="nm">NUNITO 400 · 600</p><p class="job">Body at 17 px (small x-height), leads at 600.</p></div>
+    </div>
+    <div class="scroll"><table style="font-family:var(--screen)">
+      <tr><th>role</th><th>sample</th><th>face · weight</th><th>size</th><th>track · case</th></tr>
+      <tr><td class="m">H1</td><td style="font:400 40px/1.05 var(--display)">The sky over your house</td><td class="m">Slackey 400</td><td class="m">40 → 58</td><td class="m">-.01em · sentence</td></tr>
+      <tr><td class="m">H2</td><td style="font:900 30px/1.05 var(--screen);letter-spacing:-.02em">Which tinyradar do you have?</td><td class="m">Nunito 900</td><td class="m">30 → 42</td><td class="m">-.02em · sentence</td></tr>
+      <tr><td class="m">pass name</td><td style="font:900 26px/1 var(--screen);letter-spacing:-.02em">round</td><td class="m">Nunito 900</td><td class="m">26</td><td class="m">-.02em · lower</td></tr>
+      <tr><td class="m">lead</td><td style="font:600 18px/1.5 var(--screen);color:#636D7B">Look at the screen. Round with a button?</td><td class="m">Nunito 600</td><td class="m">18 → 20</td><td class="m">0 · sentence</td></tr>
+      <tr><td class="m">body</td><td style="font:400 17px/1.55 var(--screen)">Press the button to look farther or closer.</td><td class="m">Nunito 400 / 800</td><td class="m">17</td><td class="m">0 · sentence</td></tr>
+      <tr><td class="m">field label</td><td style="font:800 11.5px var(--screen);letter-spacing:.12em;text-transform:uppercase;color:#6B5B45">from · to · screen</td><td class="m">Nunito 800</td><td class="m">11.5</td><td class="m">+.12em · CAPS</td></tr>
+      <tr><td class="m">field value</td><td style="font:800 17px var(--screen)">one button</td><td class="m">Nunito 800</td><td class="m">17</td><td class="m">0 · lower</td></tr>
+      <tr><td class="m">button</td><td style="font:800 16px var(--screen)">Set it up →</td><td class="m">Nunito 800</td><td class="m">16</td><td class="m">0 · sentence</td></tr>
+      <tr><td class="m">board number</td><td style="font:900 26px var(--screen);color:#FFCB42;background:#182031;padding:6px 10px;border-radius:8px;display:inline-block">v1.2.0 · 64</td><td class="m">Nunito 900</td><td class="m">22 – 26</td><td class="m">+.02em</td></tr>
+    </table></div>
+  </section>
+
+  <!-- ===================================================== C -->
+  <section class="spec C" id="c">
+    <div class="spec-hd"><span>C · Radar room</span><span>Slackey · B612 · B612 Mono · (Nunito in the drawn screen)</span></div>
+    <div class="faces">
+      <div class="face"><p class="big" style="font-family:var(--display)">Aa</p><p class="nm">SLACKEY 400</p><p class="job">H1, H2. The radar's own web page uses it too.</p></div>
+      <div class="face"><p class="big" style="font:400 64px/1 'B612'">Aa</p><p class="nm">B612 400 · 700</p><p class="job">Body and H3. Drawn by Airbus for cockpit screens: open shapes, 1 l I never confused, made for light text on dark.</p></div>
+      <div class="face"><p class="big" style="font:700 64px/1 'B612 Mono'">Aa</p><p class="nm">B612 MONO 400 · 700</p><p class="job">Labels (caps), readouts, buttons, every number.</p></div>
+      <div class="face"><p class="big" style="font:800 64px/1 var(--screen);color:#1DFF86">Aa</p><p class="nm">NUNITO</p><p class="job">Only inside the drawn touch screen.</p></div>
+    </div>
+    <div class="scroll"><table>
+      <tr><th>role</th><th>sample</th><th>face · weight</th><th>size</th><th>track · case</th></tr>
+      <tr><td class="m">H1</td><td style="font:400 38px/1.05 var(--display);color:#EAFFF3">The sky over <span style="color:#1DFF86">your desk.</span></td><td class="m">Slackey 400</td><td class="m">38 → 56</td><td class="m">-.01em · sentence</td></tr>
+      <tr><td class="m">H2</td><td style="font:400 27px/1.1 var(--display);color:#EAFFF3">Two ways to watch</td><td class="m">Slackey 400</td><td class="m">27 → 36</td><td class="m">-.01em · sentence</td></tr>
+      <tr><td class="m">H3</td><td style="font:700 20px/1.25 'B612';color:#EAFFF3">A window onto the sky.</td><td class="m">B612 700</td><td class="m">20</td><td class="m">0 · sentence</td></tr>
+      <tr><td class="m">body</td><td style="font:400 16px/1.6 'B612'">Press the button to look farther or closer.</td><td class="m">B612 400</td><td class="m">16</td><td class="m">0 · sentence</td></tr>
+      <tr><td class="m">label</td><td style="font:700 11.5px 'B612 Mono';letter-spacing:.08em;text-transform:uppercase;color:#1DFF86">ch 02 · tinyradar touch</td><td class="m">B612 Mono 700</td><td class="m">11.5</td><td class="m">+.08em · CAPS</td></tr>
+      <tr><td class="m">button / tab</td><td style="font:700 14px 'B612 Mono';letter-spacing:.04em;text-transform:uppercase;color:#EAFFF3">Set it up</td><td class="m">B612 Mono 700</td><td class="m">14 (tabs 11 – 12.5)</td><td class="m">+.04em · CAPS</td></tr>
+      <tr><td class="m">readout</td><td style="font:700 16px 'B612 Mono';color:#1DFF86">64 · 3 s · v1.2.0</td><td class="m">B612 Mono 700</td><td class="m">16</td><td class="m">0</td></tr>
+    </table></div>
+    <div class="nums"><div><span style="font:700 26px 'B612 Mono';color:#1DFF86">34,000 ft</span><span style="font:400 11px 'B612 Mono';color:#8FAA9B">B612 MONO</span></div><div><span style="font:700 26px 'B612 Mono';color:#1DFF86">11,111 ft</span><span style="font:400 11px 'B612 Mono';color:#8FAA9B">same width ✓</span></div></div>
+  </section>
+</div>
+</body>
+</html>
