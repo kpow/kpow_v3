@@ -92,12 +92,11 @@ Overview rule: no counts, percentages, thresholds or timings on this page. Speci
 | **Drag round the edge** | Turns the lines. |
 | **Tap three times** | Controls. Tap off them to hide. |
 | **Shake it hard** | New colours or a new pattern. |
-| **Lay it face down** | Rests until you pick it up. |
 | **Hold the button** | Off. Hold again to wake it. |
 
 Gesture explainer note for the designer: one card per gesture, the drawing does the explaining. Keep it to these eight.
 
-**FPO: gesture loops (one per row, 3 s each, top-down on the glass).** Finger and screen only, no case edge cropping. Press: shot from the back, thumb on the flap. Paint: one stroke across the middle. Throw: flick off the edge. Turn: a half circle at the rim. Shake: a blurred wrist. Face down: set on a table, screen glow disappears.
+**FPO: gesture loops (one per row, 3 s each, top-down on the glass).** Finger and screen only, no case edge cropping. Press: shot from the back, thumb on the flap. Paint: one stroke across the middle. Throw: flick off the edge. Turn: a half circle at the rim. Shake: a blurred wrist.
 
 #### The controls (after three taps)
 
@@ -580,9 +579,6 @@ Every error: what happened, the fix in one or two steps, one button that does th
 
 **It switched itself off**
 - The battery ran out; your looks were saved. Charge it, then hold the button 1 s.
-
-**It went dark but it's still on**
-- It was face down. Pick it up or tap it.
 
 **Touch does nothing**
 - Peel off the screen's protective film, if it's still on.

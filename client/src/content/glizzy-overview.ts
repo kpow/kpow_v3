@@ -58,7 +58,6 @@ export const PLAY = {
     ["turn", "Drag round the edge", "Turns the lines."],
     ["tap3", "Tap three times", "Controls. Tap off them to hide."],
     ["shake", "Shake it hard", "New colours or a new pattern."],
-    ["down", "Lay it face down", "Rests until you pick it up."],
     ["hold", "Hold the button", "Off. Hold again to wake it."],
   ] as [kind: string, title: string, text: string][],
   controls: {

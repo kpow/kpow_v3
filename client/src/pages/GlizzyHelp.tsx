@@ -229,7 +229,6 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
         q: "It switched itself off",
         a: <p>The battery ran out; your looks were saved. Charge it, then hold the button 1 s.</p>,
       },
-      { id: "dark-on", q: "It went dark but it's still on", a: <p>It was face down. Pick it up or tap it.</p> },
       {
         id: "touch",
         q: "Touch does nothing",
