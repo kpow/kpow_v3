@@ -206,20 +206,47 @@ writes each page's tags into index.html.
 - Check every route the way a crawler sees it:
   `node scripts/check-page-meta.mjs http://localhost:5000` (or `https://kpow.xyz`).
 
-## tinyradar (`/tinyradar`, `/tinyradar/guide`, `/use`, `/help`, `/update`)
+## tinyradar (`/tinyradar`, `/tinyradar/round…`, `/tinyradar/touch…`, `/tinyradar/update`)
 
 The desk plane radar, called Plane Radar until Nov 2026 (its repo is still the
-private kpow/ESP32-Plane-Radar). Copy lives in `client/src/content/tinyradar.ts`,
-checked against the radar repo; styles are scoped under `.tinyradar`
-(`components/tinyradar/tinyradar.css`, green accent).
+private kpow/ESP32-Plane-Radar). Two radars: **tinyradar round** (round screen,
+range button, light ring; build `s3-4mb`) and **tinyradar touch** (the 3.5" touch
+screen with map and ticket; build `cyd35`). Visitors only see "round" and "touch".
+Design is direction A of `docs/comps/tinyradar-section/` (spec.md, copy.md).
 
-- The guide is three pages: `/tinyradar/guide` (set it up), `/use` (make it yours,
-  incl. the light ring playground) and `/help` (fix it). Old `/tinyradar/guide#anchors`
-  redirect via `MOVED_ANCHORS`. Their pieces are in `components/tinyradar/kit/`:
-  `ring.ts` is a port of the firmware's `led_ring.cpp` (keep it in step), plus
-  RingDevice, RoundScreen (status_screens.cpp words), PhoneMock and StepBoard.
-  Captures live in `client/public/images/tinyradar/`; photos still to shoot are
-  `SLOTS` in the content file (`src: null` shows a marked placeholder).
+- `/tinyradar` is the overview and "which one do you have?" picker (remembers the
+  last radar in `localStorage tr-device`). Each radar has set up / use / help /
+  update pages: `/tinyradar/round`, `/round/use`, `/round/help`, `/round/update`,
+  and the same under `/tinyradar/touch`. `/tinyradar/update` asks which radar.
+- Old URLs are on printed gift cards and all mean the round radar:
+  `/tinyradar/guide`, `/use`, `/help` (and `/tinyradar/guide#anchors` via
+  `MOVED_ANCHORS`) forward to the round pages in `pages/TinyRadarRedirect.tsx`;
+  `/plane-radar` goes to `/tinyradar`. Keep them working.
+- Copy: `client/src/content/tinyradar.ts` (shared, overview, SLOTS, redirects),
+  `tinyradar-round.ts` and `tinyradar-touch.ts`, each fact citing its radar-repo
+  file. Guide copy never says "firmware", "OTA", "CYD" or "env".
+- Drawings: `components/tinyradar/RadarArt.tsx` is the port of the comps'
+  `art.js` (both cabinets, the round scope, the touch screen, the phone), built
+  from the firmware's geometry, colours and words. `kit/ring.ts` is a port of the
+  firmware's `led_ring.cpp` (keep it in step); `kit/` also has RingDevice,
+  RingPlayground and RoundScreen (status_screens.cpp words). Shared page pieces
+  are in `Doc.tsx`, `Setup.tsx`, `Update.tsx`; the shell and sub-nav in
+  `TinyRadarShell.tsx`. Styles are scoped under `.tinyradar`
+  (`tinyradar.css`, green accent; Slackey, Roboto, Roboto Mono, Nunito for the
+  device's own words). Photos still to shoot are `SLOTS` (`src: null` shows a
+  marked box in dev only).
+- Updates: each update page offers only its own radar's build from the manifest
+  (`builds["s3-4mb"]` round, `builds.cyd35` touch). Until `cyd35` exists the touch
+  page says it's up to date, and it switches to the offer by itself once the build
+  is published. Never offer one radar's file on the other's page; never add a
+  `cyd` entry.
+- Share cards are drawn (`scripts/og-cards/tinyradar-svgs.tsx`, then serve.mjs
+  `?only=tinyradar`, `tinyradar-round`, `tinyradar-touch`).
+
+**Living pages.** Any owner-visible radar change (screens, settings, its web page,
+setup, update flow) updates `tinyradar-round.ts` / `tinyradar-touch.ts` and, if it
+changes what a screen looks like, `RadarArt.tsx`, in the same task.
+
 - The radar's own web page (`http://tinyradar.local`) reads
   `https://kpow.xyz/tinyradar/firmware/manifest.json` and downloads the `.bin`
   it names. Older firmware reads `/plane-radar/firmware/`. `server/routes/tinyradar-routes.ts`
@@ -229,8 +256,9 @@ checked against the radar repo; styles are scoped under `.tinyradar`
 - Publishing a release: `node scripts/publish-tinyradar-firmware.mjs vX.Y.Z`
   (uses your `gh` login, checks size and md5), then commit on a branch. Merging to
   main redeploys and every radar offers the update next time its page opens.
-- Never put Wi-Fi names, IPs, MACs or home coordinates on these pages, and no
-  screenshots of the bench radar's map: it shows the owner's home.
+- Never put Wi-Fi names (other than TinyRadar-Setup), IPs (other than
+  192.168.4.1), MACs or home coordinates on these pages, and no screenshots or
+  share cards of the bench radar's map: it shows the owner's home.
 
 ## tinyfun (`/tinyfun`, `/tinyfun/1`, `/tinyfun/2`, `/tinyfun/update`)
 
