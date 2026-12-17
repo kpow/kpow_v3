@@ -134,6 +134,18 @@ export class RawSession {
     return parseVersionLine(this.text);
   }
 
+  /** Wait up to ms for a line matching re (text heard since open); returns its first group. */
+  async waitText(re: RegExp, ms: number): Promise<string | null> {
+    const t0 = performance.now();
+    while (performance.now() - t0 < ms && !this.closed) {
+      const m = re.exec(this.text);
+      if (m) return m[1] ?? m[0];
+      await sleep(50);
+    }
+    const m = re.exec(this.text);
+    return m ? (m[1] ?? m[0]) : null;
+  }
+
   heard(): string {
     return this.text;
   }
