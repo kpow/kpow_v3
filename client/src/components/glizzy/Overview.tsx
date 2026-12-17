@@ -174,7 +174,7 @@ export function WhatItIs() {
             {WHAT.title}
           </h2>
           <p className="lead">
-            {WHAT.lead} <span className="tbc">{WHAT.tbc}</span>
+            {WHAT.lead}
           </p>
         </div>
       </div>
@@ -482,7 +482,13 @@ export function TwoSizes() {
           <h3 style={{ marginTop: 12 }}>{m.title}</h3>
           <p className="board">{m.board}</p>
           <p>{m.p}</p>
-          <Bullets items={m.bullets} />
+          <div className="tags">
+            {m.tags.map((t) => (
+              <span className="tag" key={t}>
+                {t}
+              </span>
+            ))}
+          </div>
           <div className="cta">
             <span className="soonchip">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">

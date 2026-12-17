@@ -90,7 +90,6 @@
       case "turn": g = face + glass() + trail("M22 70A40 40 0 0 1 60 20") + dot(60, 20); break;
       case "tap3": g = face + glass() + dot(60, 60) + `<circle cx="60" cy="60" r="18" fill="none" stroke="#3DE8FF" stroke-opacity=".7"/><circle cx="60" cy="60" r="26" fill="none" stroke="#3DE8FF" stroke-opacity=".45"/><circle cx="60" cy="60" r="34" fill="none" stroke="#3DE8FF" stroke-opacity=".22"/>`; break;
       case "shake": g = `<g transform="rotate(-10 60 60)">${face}${glass()}</g>` + trail("M6 40q-6 20 0 40") + trail("M114 40q6 20 0 40"); break;
-      case "down": g = `<ellipse cx="60" cy="98" rx="50" ry="8" fill="#12141B"/><g transform="translate(0 14) scale(1 .62)" transform-origin="60 60">${face}${glass(true)}</g>`; break;
     }
     return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs>${grad(id)}</defs>${g}</svg>`;
   }

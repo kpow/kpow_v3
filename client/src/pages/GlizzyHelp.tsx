@@ -130,7 +130,7 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
               Glizzy needs the <b>Waveshare ESP32-S3-Touch-LCD-1.28</b>. The non-touch 1.28, other round boards and other ESP32s won't
               work.
             </p>
-            <p>Got a 1.75C? Its Glizzy is coming. Nothing was changed on your board.</p>
+            <p>Glizzy for the 1.75C isn't out yet. Nothing was changed on your board.</p>
             <Fpo id="H4" ratio="3:2" className="r32">
               Pendant and medallion side by side, same light. Drawings until then.
             </Fpo>
@@ -229,7 +229,6 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
         q: "It switched itself off",
         a: <p>The battery ran out; your looks were saved. Charge it, then hold the button 1 s.</p>,
       },
-      { id: "dark-on", q: "It went dark but it's still on", a: <p>It was face down. Pick it up or tap it.</p> },
       {
         id: "touch",
         q: "Touch does nothing",
