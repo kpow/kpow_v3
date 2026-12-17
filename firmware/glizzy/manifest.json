@@ -1,8 +1,8 @@
 {
   "product": "glizzy",
-  "version": "1.0.0",
-  "released": "2026-12-14",
-  "notes": "First public release",
+  "version": "1.1.0",
+  "released": "2026-12-17",
+  "notes": "Adds Wavy, a second mode, picked at power-on. First release for the 1.75C. You can name your Glizzy here or on its Web UI page.",
   "boards": [
     {
       "id": "glizzy128",
@@ -16,28 +16,29 @@
       "usb": "CH343 USB-serial bridge (UART0)",
       "usb_vid": "0x1a86",
       "install": {
-        "file": "glizzy128-v1.0.0-install.bin",
+        "file": "glizzy128-v1.1.0-install.bin",
         "offset": 0,
         "erase": true,
-        "size": 1582960,
-        "sha256": "154672843794b82643327efb90c7d067ecbedd7a6fb86d16055fe26741718c31",
-        "md5": "999c386f1f726016401fcf269042ef75"
+        "size": 1851424,
+        "sha256": "b8a67e2196111e948ac71c1781fa1fec01bed3ab69dcccd1b78c481d3a2dabe6",
+        "md5": "7a5e3fd7387171c961aa861a5e4ce0c6"
       },
       "update": {
-        "file": "glizzy128-v1.0.0-update.bin",
+        "file": "glizzy128-v1.1.0-update.bin",
         "offset": 65536,
         "erase": false,
-        "size": 1517424,
-        "sha256": "eecbb33bc5fb4adc4ecc32d55bdf5b150cabfafbf8aa9611f14954a97f4ec864",
-        "md5": "c447cff210db50c04a792c8cddd92dc6"
+        "size": 1785888,
+        "sha256": "7294b10e39b9c0b7d3f8e42a96c081ff49408b09afc7aac59d4acb62ebcf4ddd",
+        "md5": "f358340ffaba4fa041f434412f0ae915"
       },
       "otadata": {
         "offset": 57344,
         "size": 8192
       },
-      "app_elf_sha256": "fcc8c586b69399bcc1d16dc6803ad9a2a243b0601cfc6e11d40c2151f85a9881",
+      "app_elf_sha256": "115590c65e35c848541da71fb2e81aa38d5bd3a13c5fc130fb523e1d828107a3",
       "known_apps": {
-        "fcc8c586b69399bcc1d16dc6803ad9a2a243b0601cfc6e11d40c2151f85a9881": "1.0.0"
+        "fcc8c586b69399bcc1d16dc6803ad9a2a243b0601cfc6e11d40c2151f85a9881": "1.0.0",
+        "115590c65e35c848541da71fb2e81aa38d5bd3a13c5fc130fb523e1d828107a3": "1.1.0"
       },
       "partitions_sha256": "bd0f7954aca2ef7d925ee21aaa1f3dc8822d1d6ce5cbbd26a135e5886bfff6ce",
       "install_only": false,
@@ -47,13 +48,40 @@
       "id": "glizzy175",
       "name": "Glizzy medallion",
       "board": "Waveshare ESP32-S3-Touch-AMOLED-1.75C",
-      "status": "soon",
+      "status": "live",
       "chip": "ESP32-S3",
       "psram_mb": 8,
       "psram_cap": 1,
       "flash_mb": 16,
-      "usb": "native USB",
-      "usb_vid": "0x303a"
+      "usb": "native USB (USB-Serial/JTAG)",
+      "usb_vid": "0x303a",
+      "install": {
+        "file": "glizzy175-v1.1.0-install.bin",
+        "offset": 0,
+        "erase": true,
+        "size": 2082080,
+        "sha256": "ddf3215abdb92281f75e299bd731315e541732327d43830624493f15a635d80e",
+        "md5": "33e7d6c75364ceb008aac5eaf3bd2ed1"
+      },
+      "update": {
+        "file": "glizzy175-v1.1.0-update.bin",
+        "offset": 65536,
+        "erase": false,
+        "size": 2016544,
+        "sha256": "ad292da4f668ef286659af9bb6fbe8fe81620c3dd77ccb409e8a83c40368c828",
+        "md5": "b83ee2e3a7f325f5a5ab5496afd12a0b"
+      },
+      "otadata": {
+        "offset": 57344,
+        "size": 8192
+      },
+      "app_elf_sha256": "1f3067b86f8310dc6ed6e9cee86be4eebf03ed4248c9d31f92df69d723a600ea",
+      "known_apps": {
+        "1f3067b86f8310dc6ed6e9cee86be4eebf03ed4248c9d31f92df69d723a600ea": "1.1.0"
+      },
+      "partitions_sha256": "bd0f7954aca2ef7d925ee21aaa1f3dc8822d1d6ce5cbbd26a135e5886bfff6ce",
+      "install_only": false,
+      "min_update_from": "1.0.0"
     }
   ]
 }
