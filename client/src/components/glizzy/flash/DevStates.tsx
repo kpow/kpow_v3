@@ -112,8 +112,17 @@ function Frame({ name, m, inline }: { name: string; m: GlizzyManifest; inline?: 
   return <FlashFrame snap={snap} actions={{ ...NOOP, chooseMode: (x) => setMode(x) }} inlineDialog={inline} />;
 }
 
+/** &med=1: preview the 1.75C as if its release were out (live, the 1.28's images as stand-ins, listed first). */
+function asMedallionLive(m: GlizzyManifest): GlizzyManifest {
+  const p = m.boards.find((b) => b.install);
+  const boards = m.boards.map((b) => (/1\.75/.test(b.board) ? { ...p, ...b, status: "live" as const, install: b.install ?? p?.install, update: b.update ?? p?.update } : b));
+  const med = (x: { board: string }) => /1\.75/.test(x.board);
+  return { ...m, boards: [...boards.filter(med), ...boards.filter((x) => !med(x))] };
+}
+
 export default function DevStates({ which }: { which: string }) {
-  const { data } = useGlizzyManifest();
+  const { data: raw } = useGlizzyManifest();
+  const data = raw && new URLSearchParams(window.location.search).has("med") ? asMedallionLive(raw) : raw;
   if (!data) return null;
   if (which !== "all" && FX[which]) return <Frame name={which} m={data} />;
   const names = which === "all" ? Object.keys(FX) : [];

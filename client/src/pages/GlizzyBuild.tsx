@@ -117,7 +117,7 @@ const ASM: [string, ReactNode, string, string][] = [
     "lid lowered in, pin lined up with its hole",
   ],
   ["Screw on the ring", "Turn until the flange meets the case. The notches take a screwdriver tip.", "B7", "thumb turning the ring"],
-  ["Check the button", "Press the U-shaped flap on the back. The look should change.", "B8", "back view, finger on the flap, the screen changing in a mirror"],
+  ["Check the button", "Press the U-shaped flap on the back. The screen should change.", "B8", "back view, finger on the flap, the screen changing in a mirror"],
 ];
 
 export default function GlizzyBuild() {
@@ -272,7 +272,7 @@ export default function GlizzyBuild() {
                   <b>That's a Glizzy.</b>
                   <br />
                   <span className="body">
-                    Tap three times for the controls, or see{" "}
+                    Tap Rolly or Wavy to start, or see{" "}
                     <Link href="/glizzy#play" className="link">
                       how you play it
                     </Link>
@@ -288,7 +288,7 @@ export default function GlizzyBuild() {
                 Any USB-C charger, into the slot on the bottom. It keeps running while it charges.
               </p>
               <p className="body" style={{ marginTop: 8 }}>
-                Battery level is in <b>Settings</b>. <Tbc>does the screen show charging?</Tbc>
+                Battery level is in Rolly's <b>Settings</b> and on the Web UI page in either mode. <Tbc>does the screen show charging?</Tbc>
               </p>
             </section>
 

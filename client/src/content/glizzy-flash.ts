@@ -20,9 +20,10 @@ export const STEPS = ["Plug in", "Connect", "Check board", "Install or Update", 
 export const T = {
   eyebrow: "put Glizzy on a board",
   title: "Flash Glizzy from your browser",
-  lead: "Plug the board in and press Connect. Windows may need a small driver.",
+  lead: "Plug the board in and press Connect. On Windows, the 1.28 may need a small driver.",
   whatsNew: "What's new",
-  release: (v: string, board: string, date: string, mb: string) => `Glizzy ${v} · for the ${board} · released ${date} · ${mb} MB`,
+  /** mb only when one board is live (the sizes differ per board) */
+  release: (v: string, board: string, date: string, mb?: string) => `Glizzy ${v} · for the ${board} · released ${date}${mb ? ` · ${mb} MB` : ""}`,
   trust: (v: string, date: string, mb: string) => `Glizzy ${v} · ${date} · ${mb} MB · Runs in your browser. Nothing is uploaded.`,
   details: "Details",
   copyLog: "Copy log",
@@ -119,7 +120,7 @@ export const T = {
   nameHint: "Its Wi-Fi is called this, so Glizzys side by side are easy to tell apart.",
   nameKeep: "Blank keeps the name it has.",
   nameTooLong: "Too long: 32 bytes at most.",
-  nameDone: (n: string) => `Its Wi-Fi is called ${n}.`,
+  nameDone: (n: string) => `Its Wi-Fi network will be called ${n}.`,
   btnInstall: (v: string) => `Install Glizzy ${v}`,
   btnUpdate: (v: string) => `Update to ${v}`,
   btnReinstall: (v: string) => `Reinstall ${v} (keeps looks)`,
@@ -149,7 +150,7 @@ export const T = {
   looksThere: "Your saved looks are still there.",
   restartsItself: "It restarts by itself.",
   stillDark: "Still dark after 5 s? Unplug the cable. It starts on its battery, or when you plug it back in.",
-  tapThree: "Tap three times for the controls.",
+  startMode: "It opens the launcher: tap Rolly or Wavy.",
   closeCase: "Close up the case",
   closeCaseRest: " if it's a bare board.",
   darkLink: "Screen stayed dark?",
@@ -167,6 +168,7 @@ export const T = {
   noSyncBody: "Start it in flashing mode by hand:",
   noSyncSteps: ["Unplug the cable.", "@BOOT", "Plug the cable back in, then let go."],
   noSyncSay: "Hold the flap while you plug in",
+  noSyncSayBare: "Hold BOOT while you plug in",
   connectAgain: "Connect again",
   wrongChipTitle: (chip: string) => `Wrong chip: this is an ${chip}`,
   wrongChipBody: "Glizzy runs on an ESP32-S3. This board has a different chip, so I stopped before writing anything.",
@@ -200,9 +202,15 @@ export const T = {
   startOver: "Start over",
 };
 
-/** Mac / Windows / Linux port names for F-04 (verify on hardware: COPY §8). */
+/** Mac / Windows / Linux port names for F-04 (verify on hardware: COPY §8). The 1.28 goes through
+ *  its CH343 bridge; the 1.75C is the S3's own USB (names: verify on hardware). */
 export const PORT_NAMES: [string, string[]][] = [
   ["Mac", ["USB Single Serial", "usbmodem"]],
   ["Windows", ["USB-Enhanced-SERIAL CH343 (COM…)"]],
   ["Linux, Chromebook", ["USB Single Serial", "ttyACM"]],
+];
+export const PORT_NAMES_175: [string, string[]][] = [
+  ["Mac", ["USB JTAG/serial debug unit", "usbmodem"]],
+  ["Windows", ["USB JTAG/serial debug unit", "USB Serial Device (COM…)"]],
+  ["Linux, Chromebook", ["USB JTAG/serial debug unit", "ttyACM"]],
 ];

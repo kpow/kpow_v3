@@ -6,7 +6,7 @@ import { Draw, MEDIA } from "@/components/glizzy/art";
 import { shortDate } from "@/lib/glizzy";
 import { boardChipName, boardShort, mb, nameFits, roundEta, type FlashMode } from "@/lib/glizzy-flasher-core";
 import type { FlashState, Snapshot } from "@/lib/glizzy-flasher";
-import { HELP, PORT_NAMES, T } from "@/content/glizzy-flash";
+import { HELP, PORT_NAMES, PORT_NAMES_175, T } from "@/content/glizzy-flash";
 import { EraseDialog, I, LogDetails, RadioCards, StatusDisc, Stepper, useElapsed, type DiscProps } from "./parts";
 
 export interface FlashActions {
@@ -39,7 +39,10 @@ const WARN: FlashState[] = ["E_WRONG_CHIP", "E_WRONG_BOARD", "E_FLASH_SIZE"];
 const ERR: FlashState[] = ["RELEASE_ERROR", "E_PORT_BUSY", "E_PERMISSION", "E_NO_SYNC", "E_DOWNLOAD", "E_WRITE_FAILED", "E_DISCONNECTED", "E_UNEXPECTED"];
 const WRITING: FlashState[] = ["WAIT_FILE", "FLASHING", "RESTARTING", "VERIFY_BOOT"];
 
-const pendantFace = (label?: string) => <Draw kind="pendant" screen={`${MEDIA}/disc-ember.jpg`} label={label ?? "1.28 pendant"} />;
+const pendantFaceOf = (label?: string) => <Draw kind="pendant" screen={`${MEDIA}/disc-ember.jpg`} label={label ?? "1.28 pendant"} />;
+// TODO(asset): Rolly on the pendant (as the overview's sizes card) until a capture of the 1.75C's screen exists
+const MED_SCREEN = `${MEDIA}/disc-teal.jpg`;
+const is175 = (b?: { board: string } | null) => !!b && /1\.75/.test(b.board);
 const mandala = (op: number) => <img src={`${MEDIA}/disc-rose.jpg`} alt="" style={{ opacity: op }} />;
 const lace = <Draw kind="lace" plate="web" className="lace" />;
 const OK_TRACK = "rgba(77,245,166,.55)";
@@ -65,6 +68,9 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
   const v = snap.manifest?.version ?? "";
   const b = snap.board;
   const short = b ? boardShort(b) : "1.28 pendant";
+  const med = is175(b);
+  // the picked board's face: the 1.75C has no case, so it's the plain medallion drawing
+  const pendantFace = (label?: string) => (med ? <Draw kind="medallion" screen={MED_SCREEN} /> : pendantFaceOf(label));
   const sizeMb = b?.install ? mb(b.install.size) : "";
   const date = snap.manifest ? shortDate(snap.manifest.released) : "";
   const trust = <p className="trust">{T.trust(v, date, sizeMb)}</p>;
@@ -131,7 +137,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
               disabled: x.status !== "live",
               children: (
                 <>
-                  <span className="art">{/1\.75/.test(x.board) ? <Draw kind="medallion" /> : pendantFace(boardShort(x))}</span>
+                  <span className="art">{is175(x) ? <Draw kind="medallion" soon={x.status !== "live"} screen={x.status === "live" ? MED_SCREEN : undefined} /> : pendantFaceOf(boardShort(x))}</span>
                   <b>
                     {boardShort(x)}
                     {x.status !== "live" && (
@@ -186,9 +192,15 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
             <li><i>2</i><span><b>Plug the board straight into the computer.</b> Skip hubs and keyboard ports for now.</span></li>
             <li>
               <i>3</i>
-              <span>
-                <b>On Windows?</b> You may need the CH343 driver. <Link className="link" href={HELP.driver}>Get the driver</Link> (2 minutes). Mac and Linux: nothing to install.
-              </span>
+              {med ? (
+                <span>
+                  <b>No driver needed.</b> The 1.75C uses its chip's own USB.
+                </span>
+              ) : (
+                <span>
+                  <b>On Windows?</b> You may need the CH343 driver. <Link className="link" href={HELP.driver}>Get the driver</Link> (2 minutes). Mac and Linux: nothing to install.
+                </span>
+              )}
             </li>
           </ul>
           <div className="acts">
@@ -231,7 +243,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
                 <tr><th>{T.computer}</th><th>{T.lookFor}</th></tr>
               </thead>
               <tbody>
-                {PORT_NAMES.map(([os, names]) => (
+                {(med ? PORT_NAMES_175 : PORT_NAMES).map(([os, names]) => (
                   <tr key={os}>
                     <td>{os}</td>
                     <td>
@@ -465,8 +477,8 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
             </p>
           )}
           <ul className="chk">
-            <li><i>1</i><span>{T.tapThree}</span></li>
-            <li><i>2</i><span><Link className="link" href={HELP.assemble}>{T.closeCase}</Link>{T.closeCaseRest}</span></li>
+            <li><i>1</i><span>{T.startMode}</span></li>
+            {!med && <li><i>2</i><span><Link className="link" href={HELP.assemble}>{T.closeCase}</Link>{T.closeCaseRest}</span></li>}
           </ul>
           <div className="acts">
             <Link className="btn btn-pri" href={HELP.play}>{T.howToPlay}</Link>
@@ -496,7 +508,9 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
     }
 
     case "E_NO_SYNC":
-      disc = { track: ERR_TRACK, face: <Draw kind="pendant" back hl="button" label="The back of the pendant, the button flap ringed" />, say: T.noSyncSay };
+      disc = med
+        ? { track: ERR_TRACK, face: pendantFace(), say: T.noSyncSayBare }
+        : { track: ERR_TRACK, face: <Draw kind="pendant" back hl="button" label="The back of the pendant, the button flap ringed" />, say: T.noSyncSay };
       body = (
         <ErrorBody
           head={h(T.noSyncTitle)}
@@ -505,7 +519,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
               <p>{T.noSyncBody}</p>
               <ul className="chk">
                 <li><i>1</i><span>Unplug the cable.</span></li>
-                <li><i>2</i><span>Hold <b>BOOT</b>: the button on the back of a bare board, or the flap on the lid.</span></li>
+                <li><i>2</i><span>{med ? <>Hold <b>BOOT</b>.</> : <>Hold <b>BOOT</b>: the button on the back of a bare board, or the flap on the lid.</>}</span></li>
                 <li><i>3</i><span>Plug the cable back in, then let go.</span></li>
               </ul>
             </>
@@ -538,7 +552,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
         primary = T.disconnect;
         disc = {
           track: WARN_TRACK,
-          face: <div className="pair">{pendantFace()}<Draw kind="medallion" /></div>,
+          face: <div className="pair">{pendantFaceOf()}<Draw kind="medallion" /></div>,
           say: T.expectedFound(short.replace("1.28 ", ""), boardChipName(other)),
         };
       } else {
@@ -641,7 +655,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
   return (
     <div className="frame" aria-busy={s === "LOAD" || undefined}>
       {modal}
-      <div>{s === "PICKING" ? <ChooserPicture /> : <StatusDisc {...disc} />}</div>
+      <div>{s === "PICKING" ? <ChooserPicture med={med} /> : <StatusDisc {...disc} />}</div>
       <div>
         {s === "LOAD" ? (
           <ol className="stp skel" aria-hidden="true">
@@ -676,13 +690,14 @@ function ErrorBody({ head, lines, ok, acts, log, warn }: { head: ReactNode; line
 }
 
 /** Stand-in for the F3 screenshots: the browser's chooser with the board's row ringed. */
-function ChooserPicture() {
+function ChooserPicture({ med }: { med?: boolean }) {
   const host = typeof location !== "undefined" ? location.host : "kpow.xyz";
+  const port = med ? "USB JTAG/serial debug unit" : "USB Single Serial";
   return (
-    <div className="chooser" role="img" aria-label="Your browser's port list, with the row named USB Single Serial ringed. Choose it, then press Connect." style={{ marginTop: 8 }}>
+    <div className="chooser" role="img" aria-label={`Your browser's port list, with the row named ${port} ringed. Choose it, then press Connect.`} style={{ marginTop: 8 }}>
       <div className="hd"><b>{host} wants to connect to a serial port</b></div>
       <div className="row"><span>Bluetooth-Incoming-Port</span></div>
-      <div className="row hit"><span>USB Single Serial (cu.usbmodem…)</span><span>paired</span></div>
+      <div className="row hit"><span>{port} (cu.usbmodem…)</span><span>paired</span></div>
       <div className="row"><span>debug-console</span></div>
       <div className="ft"><span>Cancel</span><span className="p">Connect</span></div>
     </div>

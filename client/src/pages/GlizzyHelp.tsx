@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { Link } from "wouter";
 import { SEO } from "@/components/global/SEO";
 import { GlizzyShell, useHashScroll } from "@/components/glizzy/GlizzyShell";
 import { MEDIA } from "@/components/glizzy/art";
@@ -45,7 +46,7 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
               items={[
                 "Try another USB-C cable. Charge-only cables are the usual cause.",
                 "Plug straight into the computer, not a hub or a monitor.",
-                "Windows: install the CH343 driver (below), then restart Chrome.",
+                "Windows with a 1.28: install the CH343 driver (below), then restart Chrome.",
                 "Unplug, wait 3 s, plug back in, press Connect again.",
               ]}
             />
@@ -73,7 +74,7 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
                 "Close every Chrome or Edge window, then reopen the flasher.",
               ]}
             />
-            <p>Macs and Linux don't need it.</p>
+            <p>Macs and Linux don't need it, and neither does the 1.75C: it uses its chip's own USB.</p>
             <Fpo id="H3a-b" ratio="16:10" className="r1610">
               Device Manager before (unknown device) and after (the serial port listed).
             </Fpo>
@@ -109,7 +110,7 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
               items={[
                 "Unplug the cable.",
                 <>
-                  Hold <b>BOOT</b>: the button on the back of a bare board, or the U-shaped flap on the lid.
+                  Hold <b>BOOT</b>. On a bare 1.28 it's the button on the back; in the pendant case, the U-shaped flap on the lid.
                 </>,
                 "Plug in, then let go. Press Connect.",
               ]}
@@ -127,10 +128,10 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
         a: (
           <>
             <p>
-              Glizzy needs the <b>Waveshare ESP32-S3-Touch-LCD-1.28</b>. The non-touch 1.28, other round boards and other ESP32s won't
-              work.
+              Glizzy runs on two boards: the <b>Waveshare ESP32-S3-Touch-LCD-1.28</b> and the <b>Waveshare ESP32-S3-Touch-AMOLED-1.75C</b>.
+              The non-touch 1.28, other round boards and other ESP32s won't work.
             </p>
-            <p>Glizzy for the 1.75C isn't out yet. Nothing was changed on your board.</p>
+            <p>Nothing was changed on your board.</p>
             <Fpo id="H4" ratio="3:2" className="r32">
               Pendant and medallion side by side, same light. Drawings until then.
             </Fpo>
@@ -164,7 +165,7 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
               items={[
                 "Wait 5 s.",
                 "Unplug the cable. The computer can hold it in reset.",
-                "Still dark? Hold the button about 1 s. It may be off.",
+                "Still dark? It may be off. Hold BOOT about 1 s on the pendant; press PWR on the medallion.",
                 "Still dark? Charge it for 10 minutes and try again.",
                 <>
                   Still dark? Run <b>Install</b> once more.
@@ -182,9 +183,10 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
               </figure>
               <figure>
                 <div className="disc">
-                  <img src={`${MEDIA}/disc-ember.jpg`} alt="" loading="lazy" />
+                  {/* TODO(asset): launcher-mock.jpg is the Python mock; replace with a capture of the real launcher */}
+                  <img src={`${MEDIA}/launcher-mock.jpg`} alt="" loading="lazy" />
                 </div>
-                <figcaption className="cap">a look</figcaption>
+                <figcaption className="cap">launcher</figcaption>
               </figure>
             </div>
           </>
@@ -215,11 +217,25 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
     title: "Using it",
     qs: [
       {
+        id: "launcher",
+        q: "It shows two circles and nothing starts",
+        a: (
+          <p>
+            That's the launcher: tap Rolly or Wavy.{" "}
+            <Link href="/glizzy#modes" className="link">
+              How the two modes work
+            </Link>
+          </p>
+        ),
+      },
+      {
         id: "wont-turn-on",
         q: "It won't turn on",
         a: (
           <>
-            <p>Hold the button about 1 s. A quick press won't wake it.</p>
+            <p>
+              Pendant: hold <b>BOOT</b> about 1 s. A quick press won't wake it. Medallion: press <b>PWR</b>.
+            </p>
             <p>Nothing? Charge it with USB-C for 10 minutes.</p>
           </>
         ),
@@ -227,7 +243,20 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
       {
         id: "switched-off",
         q: "It switched itself off",
-        a: <p>The battery ran out; your looks were saved. Charge it, then hold the button 1 s.</p>,
+        a: (
+          <p>
+            The pendant's battery ran out; your looks were saved. Charge it, then{" "}
+            <a className="link" href="#wont-turn-on">
+              turn it on
+            </a>
+            .
+          </p>
+        ),
+      },
+      {
+        id: "battery-dashes",
+        q: 'The medallion says "Battery --"',
+        a: <p>The 1.75C doesn't read its battery yet, so it won't warn you or switch itself off.</p>,
       },
       {
         id: "touch",
@@ -236,7 +265,7 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
           <>
             <p>Peel off the screen's protective film, if it's still on.</p>
             <p>
-              The controls need <b>three quick taps</b>. One tap does nothing, on purpose.
+              The menu needs <b>three quick taps</b>. When a mode starts, the first tap only puts its title card away.
             </p>
           </>
         ),
@@ -246,18 +275,19 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
         q: "My finger smears the picture; I want to slide it",
         a: (
           <p>
-            Turn <b>Smudge</b> off: tap three times, then the Smudge pill. Off, a drag slides the picture.
+            Turn <b>Smudge</b> off in Rolly: tap three times, then the Smudge pill. Off, a drag slides the picture.
           </p>
         ),
       },
+      { id: "smudge-none", q: "Smudge does nothing on some looks", a: <p>Cathedral and Acid Bloom don't take it.</p> },
       { id: "empty", q: "The screen goes almost empty for a second", a: <p>Normal between some looks. It fills back in.</p> },
-      { id: "shake", q: "Shaking doesn't do anything", a: <p>It needs a hard shake: five quick back-and-forth swings.</p> },
+      { id: "shake", q: "Shaking doesn't do anything", a: <p>In Rolly, it needs a hard shake: five quick back-and-forth swings.</p> },
       {
         id: "button",
         q: "The button feels stuck, or does nothing",
         a: (
           <p>
-            The flap on the lid presses the button. Loosen the ring and screw it back on. Lid crooked? Reseat it with the pin in the
+            On the pendant, the flap on the lid presses the button. Loosen the ring and screw it back on. Lid crooked? Reseat it with the pin in the
             bigger hole.
           </p>
         ),
@@ -276,17 +306,23 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
             <Steps
               items={[
                 <>
-                  Turn it on: tap three times, then <b>Settings → Web UI</b>. Wait for the network name.
+                  Turn on <b>Web UI</b> in the menu and wait for the network name.{" "}
+                  <Link href="/glizzy#phone" className="link">
+                    Where it is
+                  </Link>
                 </>,
-                "It switches off on every restart. Turn it on again.",
-                "Two phones max. Disconnect one.",
+                "If you named it, look for that name instead of glizzy-XXXX.",
+                "After a restart, turn Web UI on again.",
+                "Two phones at most. Disconnect one.",
               ]}
             />
-            <p>
-              The password is <b>glizzy-glow</b>, on every Glizzy.
-            </p>
           </>
         ),
+      },
+      {
+        id: "rename",
+        q: "I named it, but the network has the old name",
+        a: <p>The network takes the name the next time Web UI turns on. Turn the Glizzy off and on, then turn Web UI on again.</p>,
       },
       {
         id: "no-internet",

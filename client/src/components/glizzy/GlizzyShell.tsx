@@ -18,11 +18,13 @@ const TABS = [
 
 function VersionChip() {
   const { data } = useGlizzyManifest();
-  const live = data?.boards.find((b) => b.status === "live");
+  const live = data?.boards.filter((b) => b.status === "live") ?? [];
+  // one live board: name it; both: the version alone
+  const which = live.length === 1 ? (/1\.75/.test(live[0].board) ? " · medallion" : " · pendant") : live.length ? "" : " · firmware";
   return (
     <Link href="/glizzy/flash" className="chip-fw">
       <i aria-hidden="true" />
-      {data?.version ?? DOC_VERSION} · {live ? "pendant" : "firmware"}
+      {(data?.version ?? DOC_VERSION) + which}
     </Link>
   );
 }

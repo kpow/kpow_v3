@@ -1,6 +1,6 @@
 import { SEO } from "@/components/global/SEO";
 import { GlizzyShell, useHashScroll } from "@/components/glizzy/GlizzyShell";
-import { AtAShow, FinePrint, GetOne, Hero, HowItWorks, HowYouPlay, Marker, TwoSizes, WhatItIs } from "@/components/glizzy/Overview";
+import { AtAShow, FinePrint, GetOne, Hero, HowItWorks, HowWavyWorks, HowYouPlay, Marker, TwoSizes, WhatItIs } from "@/components/glizzy/Overview";
 
 // Glizzy overview: "the page is the screen". Design: docs/comps/glizzy-section/
 // comp.html (spec.md). Words: content/glizzy-overview.ts.
@@ -19,6 +19,8 @@ export default function Glizzy() {
         <HowYouPlay />
         <Marker />
         <HowItWorks />
+        <Marker />
+        <HowWavyWorks />
         <Marker />
         <TwoSizes />
         <GetOne />

@@ -6,7 +6,7 @@ import { FlashFrame, type FlashActions } from "@/components/glizzy/flash/FlashFr
 import { Unsupported } from "@/components/glizzy/flash/Unsupported";
 import { MANIFEST_URL, shortDate, useGlizzyManifest, type GlizzyManifest } from "@/lib/glizzy";
 import { blankSnapshot, getFlasher, type GlizzyFlasher } from "@/lib/glizzy-flasher";
-import { boardShort, mb, selectBoard } from "@/lib/glizzy-flasher-core";
+import { boardShort, isFlashable, mb, selectBoard } from "@/lib/glizzy-flasher-core";
 import { T } from "@/content/glizzy-flash";
 import "@/components/glizzy/flash/flash.css";
 
@@ -42,6 +42,7 @@ function FlashHeader() {
   const { data } = useGlizzyManifest();
   const [open, setOpen] = useState(false);
   const board = data ? selectBoard(data, null)?.board : undefined;
+  const live = data?.boards.filter(isFlashable) ?? [];
   return (
     <>
       <header className="fhead">
@@ -52,7 +53,11 @@ function FlashHeader() {
         </div>
         {data && board?.install && (
           <p className="rel">
-            <span>{T.release(data.version, boardShort(board), shortDate(data.released), mb(board.install.size))}</span>
+            <span>
+              {live.length > 1
+                ? T.release(data.version, live.map(boardShort).join(" and "), shortDate(data.released))
+                : T.release(data.version, boardShort(board), shortDate(data.released), mb(board.install.size))}
+            </span>
             <button className="link" type="button" aria-expanded={open} aria-controls="gz-notes" onClick={() => setOpen((o) => !o)}>
               {T.whatsNew}
             </button>
