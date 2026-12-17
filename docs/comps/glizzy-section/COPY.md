@@ -1,5 +1,7 @@
 # Glizzy section: copy deck
 
+> **2026-12-16:** facts now come from `~/projects/glizzy/docs/design/SITE_FACTS.md`, which wins where this file disagrees (§0.2's medallion card, §0.3's 1.0.0 behaviour). The release copy is in `CONTENT_UPDATE_2026-12.md`.
+
 Status: **copy deck, nothing built.** Content specialist, 2026-12-14. Cut pass the same day (owner: "straight up corny", "way too hyper specific"): every page says less; the comps match this file.
 Brief: `~/projects/glizzy/docs/design/SITE_AND_FLASHER.md`. Quality bar: the tinyfun, tinyradar and vizBot sections.
 This file owns words, facts and page structure. Layout, type and motion are the designer's call. FPO captions say what each shot must show; the art director owns the shot list.

@@ -46,6 +46,26 @@ export function boardChipName(b: GlizzyBoard): string {
   return b.board;
 }
 
+/* ------------------------------------------------------------------ name */
+
+/** The unit's name = its Wi-Fi network's name (firmware glizzy_name_set): at most 32 bytes. */
+export const NAME_MAX_BYTES = 32;
+const utf8Len = (s: string) => new TextEncoder().encode(s).length;
+/** As the firmware keeps it: trimmed, no control characters, quotes or backslashes. */
+export function cleanName(v: string): string {
+  // eslint-disable-next-line no-control-regex
+  return v.replace(/[\u0000-\u001f\u007f"\\]/g, "").trim();
+}
+/** Fits the firmware's 32 bytes, and isn't a lone "-" (the firmware's "clear the name"). */
+export function nameFits(v: string): boolean {
+  const c = cleanName(v);
+  return c !== "-" && utf8Len(c) <= NAME_MAX_BYTES;
+}
+/** Naming arrived after 1.0.0: only offer the field for a release that has it. */
+export function hasNaming(version: string | undefined): boolean {
+  return !!version && compareVersions(version, "1.0.0") > 0;
+}
+
 /* ------------------------------------------------------------------ versions */
 
 const VERSION_RES = [

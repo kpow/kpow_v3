@@ -77,9 +77,9 @@ const FX: Record<string, Fx> = {
   checking: { tag: "FLASHING · checking", note: "MD5 verify after the write.", make: () => fl("checking", 1) },
   restarting: { tag: "RESTARTING", note: "Pending record cleared.", make: () => fl("restarting", 1) },
   verify_boot: { tag: "VERIFY_BOOT", note: "Listening for the version line.", make: () => fl("waking", 1) },
-  success: { tag: "SUCCESS · F-09", note: "Boot line heard.", make: (m) => ({ ...det(m, { kind: "none" }), state: "SUCCESS", result: { mode: "install", version: m.version } }) },
-  "success-update": { tag: "SUCCESS · update", note: "Looks kept.", make: (m) => ({ ...det(m, { kind: "version", version: "1.0.0" }), state: "SUCCESS", result: { mode: "update", version: m.version } }) },
-  success_unheard: { tag: "SUCCESS_UNHEARD", note: "Write verified, no boot line.", make: (m) => ({ ...det(m, { kind: "none" }), state: "SUCCESS_UNHEARD", result: { mode: "install", version: m.version } }) },
+  success: { tag: "SUCCESS · F-09", note: "Boot line heard.", make: (m) => ({ ...det(m, { kind: "none" }), state: "SUCCESS", result: { mode: "install", version: m.version, name: null } }) },
+  "success-update": { tag: "SUCCESS · update", note: "Looks kept.", make: (m) => ({ ...det(m, { kind: "version", version: "1.0.0" }), state: "SUCCESS", result: { mode: "update", version: m.version, name: "Kate's Glizzy" } }) },
+  success_unheard: { tag: "SUCCESS_UNHEARD", note: "Write verified, no boot line.", make: (m) => ({ ...det(m, { kind: "none" }), state: "SUCCESS_UNHEARD", result: { mode: "install", version: m.version, name: null } }) },
   nosync: { tag: "E_NO_SYNC · E-12", note: "Manual BOOT recipe.", make: () => ({ state: "E_NO_SYNC", error: { code: "E_NO_SYNC" } }) },
   busy: { tag: "E_PORT_BUSY · E-11", note: "Another app has the port.", make: () => ({ state: "E_PORT_BUSY", error: { code: "E_PORT_BUSY" } }) },
   permission: { tag: "E_PERMISSION", note: "Linux dialout.", make: () => ({ state: "E_PERMISSION", error: { code: "E_PERMISSION" } }) },
@@ -97,7 +97,7 @@ const FX: Record<string, Fx> = {
 };
 
 const NOOP: FlashActions = {
-  connect() {}, cancelConnect() {}, changeBoard() {}, pickBoard() {}, continueFromPick() {}, chooseMode() {},
+  connect() {}, cancelConnect() {}, changeBoard() {}, pickBoard() {}, continueFromPick() {}, chooseMode() {}, setName() {},
   go() {}, confirmErase() {}, cancelErase() {}, retry() {}, startOver() {}, flashAnother() {}, retryLoad() {}, logText: () => LOG.join("\n"),
 };
 
@@ -112,8 +112,17 @@ function Frame({ name, m, inline }: { name: string; m: GlizzyManifest; inline?: 
   return <FlashFrame snap={snap} actions={{ ...NOOP, chooseMode: (x) => setMode(x) }} inlineDialog={inline} />;
 }
 
+/** &med=1: preview the 1.75C as if its release were out (live, the 1.28's images as stand-ins, listed first). */
+function asMedallionLive(m: GlizzyManifest): GlizzyManifest {
+  const p = m.boards.find((b) => b.install);
+  const boards = m.boards.map((b) => (/1\.75/.test(b.board) ? { ...p, ...b, status: "live" as const, install: b.install ?? p?.install, update: b.update ?? p?.update } : b));
+  const med = (x: { board: string }) => /1\.75/.test(x.board);
+  return { ...m, boards: [...boards.filter(med), ...boards.filter((x) => !med(x))] };
+}
+
 export default function DevStates({ which }: { which: string }) {
-  const { data } = useGlizzyManifest();
+  const { data: raw } = useGlizzyManifest();
+  const data = raw && new URLSearchParams(window.location.search).has("med") ? asMedallionLive(raw) : raw;
   if (!data) return null;
   if (which !== "all" && FX[which]) return <Frame name={which} m={data} />;
   const names = which === "all" ? Object.keys(FX) : [];

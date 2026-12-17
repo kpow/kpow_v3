@@ -140,3 +140,33 @@
 @media (min-width: 1024px) { .glizzy:has(> .hero) { overflow-clip-margin: 32px; } }
 /* the comp's licence links kept the browser underline; Tailwind's preflight strips it */
 .glizzy .fine a { text-decoration: underline; }
+
+/* ================================================================ release copy (modes, buttons, Wavy) */
+.glizzy .modes { scroll-margin-top: 88px; }
+.glizzy .modes .launcher { width: min(100%, 340px); margin: 0 auto; border: 1px solid rgba(255,255,255,.12); }
+.glizzy .gest-row { display: grid; gap: 0 12px; }
+.glizzy .gest-group { margin-top: 28px; min-width: 0; }
+.glizzy .gest-group .gest { margin-top: 10px; }
+@media (min-width: 900px) {
+  .glizzy .gest-row { grid-template-columns: var(--cols, 1fr); }
+  .glizzy .gest-group .gest { grid-template-columns: repeat(var(--n, 4), minmax(0,1fr)); }
+}
+.glizzy .btns { margin-top: 48px; }
+.glizzy .btns .tw { margin-top: 14px; }
+.glizzy .btns th[scope="row"], .glizzy .btns td { padding: 10px 16px; font-size: 15px; line-height: 1.45; }
+.glizzy .btns th[scope="row"] { text-align: left; font: 500 14px/1.45 var(--mono); letter-spacing: 0; text-transform: none; color: var(--gz-text); border-bottom: 0; border-top: 1px solid var(--gz-line); white-space: normal; vertical-align: top; }
+.glizzy .btns tr.bd th { padding: 16px 16px 6px; border-bottom: 0; color: var(--gz-cyan); }
+.glizzy .btns tbody:first-of-type tr.bd th { padding-top: 12px; }
+.glizzy .btns tr.bd + tr th, .glizzy .btns tr.bd + tr td { border-top: 0; }
+.glizzy .btns td { border-top: 1px solid var(--gz-line); }
+.glizzy .btns .note { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--gz-text-2); }
+.glizzy .btns .note b { color: var(--gz-text); font-weight: 500; }
+@media (max-width: 520px) {
+  .glizzy .btns th[scope="row"], .glizzy .btns td, .glizzy .btns thead th, .glizzy .btns tr.bd th { padding-left: 10px; padding-right: 10px; }
+  .glizzy .btns th[scope="row"], .glizzy .btns td { font-size: 14px; }
+}
+.glizzy .wavy { padding: 22px; display: grid; gap: 22px; }
+@media (min-width: 900px) { .glizzy .wavy { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; gap: 40px; padding: 28px; } }
+.glizzy .wavy-disc { width: min(100%, 320px); margin: 0 auto; }
+.glizzy .wavy .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.glizzy .mock-cap { margin-top: 8px; text-align: center; }

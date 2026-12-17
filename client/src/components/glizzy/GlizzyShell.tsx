@@ -6,6 +6,7 @@
 import { useEffect, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { DOC_VERSION, useGlizzyManifest } from "@/lib/glizzy";
+import { isFlashable } from "@/lib/glizzy-flasher-core";
 import { Draw } from "./art";
 import "./glizzy.css";
 
@@ -18,11 +19,13 @@ const TABS = [
 
 function VersionChip() {
   const { data } = useGlizzyManifest();
-  const live = data?.boards.find((b) => b.status === "live");
+  const live = data?.boards.filter((b) => b.status === "live") ?? [];
+  // one live board: name it; both: the version alone
+  const which = live.length === 1 ? (/1\.75/.test(live[0].board) ? " · medallion" : " · pendant") : live.length ? "" : " · firmware";
   return (
     <Link href="/glizzy/flash" className="chip-fw">
       <i aria-hidden="true" />
-      {data?.version ?? DOC_VERSION} · {live ? "pendant" : "firmware"}
+      {(data?.version ?? DOC_VERSION) + which}
     </Link>
   );
 }
@@ -46,6 +49,12 @@ function SubNav() {
       <VersionChip />
     </nav>
   );
+}
+
+/** True once the published manifest offers the 1.75C (live, with images). False while loading. */
+export function useMedallionLive(): boolean {
+  const { data } = useGlizzyManifest();
+  return !!data?.boards.some((b) => /1\.75/.test(b.board) && isFlashable(b));
 }
 
 export function GlizzyShell({ children }: { children: ReactNode }) {

@@ -76,18 +76,33 @@ export function pendant(o: PendantOpts = {}): string {
   </svg>`;
 }
 
-/* The medallion before the boards land: a dashed silhouette */
-export const medallion = (o: { screen?: string } = {}): string => `<svg class="gz-dev" viewBox="0 0 200 236" role="img" aria-label="Glizzy medallion, coming soon">
-  <circle cx="100" cy="30" r="12" fill="none" stroke="#6B7385" stroke-width="2" stroke-dasharray="4 4"/>
+/* The medallion. o.soon = the dashed "not out yet" silhouette; otherwise a plain dark bezel
+   (no case: there are no medallion case files). TODO(asset): a 1.75C photo once the shoot happens. */
+export const medallion = (o: { screen?: string; soon?: boolean } = {}): string => {
+  const id = "gzmc" + uid++;
+  const glass = o.screen ? `<clipPath id="${id}"><circle cx="100" cy="128" r="82"/></clipPath><image href="${o.screen}" x="18" y="46" width="164" height="164" clip-path="url(#${id})" opacity=".9"/>` : "";
+  return o.soon
+    ? `<svg class="gz-dev" viewBox="0 0 200 236" role="img" aria-label="Glizzy medallion, not out yet">
   <circle cx="100" cy="128" r="98" fill="none" stroke="#6B7385" stroke-width="2" stroke-dasharray="7 6"/>
-  <circle cx="100" cy="128" r="84" fill="#000" stroke="#6B7385" stroke-width="1.2" stroke-dasharray="3 5"/>
-  ${o.screen ? `<clipPath id="gzmc${uid}"><circle cx="100" cy="128" r="82"/></clipPath><image href="${o.screen}" x="18" y="46" width="164" height="164" clip-path="url(#gzmc${uid++})" opacity=".9"/>` : ""}
+  <circle cx="100" cy="128" r="84" fill="#000" stroke="#6B7385" stroke-width="1.2" stroke-dasharray="3 5"/>${glass}
+</svg>`
+    : `<svg class="gz-dev" viewBox="0 0 200 236" role="img" aria-label="Glizzy medallion">
+  <circle cx="100" cy="128" r="98" fill="#1A1C20" stroke="#3A3F4A" stroke-width="2"/>
+  <circle cx="100" cy="128" r="84" fill="#000"/>${glass}
+  <circle cx="100" cy="128" r="84" fill="none" stroke="rgba(255,255,255,.08)"/>
+  <path d="M44 84a70 70 0 0 1 44-28" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2" stroke-linecap="round"/>
 </svg>`;
+};
 
-/* Gesture tiles: pendant face, a soft finger dot, a drift trail. */
+/* Gesture tiles: pendant face, a soft finger dot, a drift trail. Wavy's kinds (stretch, spin, pinch-wavy)
+   show a Wavy still; pinch (medallion only) shows the medallion's dark bezel instead of the lime case.
+   The tiles are aria-hidden: the card's words carry them. */
+const WAVY_STILL = MEDIA + "/wavy-mock.jpg"; // TODO(asset): a mock-up; swap for a frame of the real Wavy loop
 export function gesture(kind: string, screen?: string): string {
-  const id = "gzg" + uid++, scr = screen || MEDIA + "/disc-ember.jpg";
-  const face = `<circle cx="60" cy="60" r="56" fill="#C9EE1F"/><circle cx="60" cy="60" r="49" fill="#1A1C20"/><clipPath id="${id}c"><circle cx="60" cy="60" r="44"/></clipPath>`;
+  const wavy = kind === "stretch" || kind === "spin" || kind === "pinch-wavy";
+  kind = kind.replace(/-wavy$/, "");
+  const id = "gzg" + uid++, scr = screen || (wavy ? WAVY_STILL : MEDIA + "/disc-ember.jpg");
+  const face = `<circle cx="60" cy="60" r="56" fill="${kind === "pinch" ? "#3A3F4A" : "#C9EE1F"}"/><circle cx="60" cy="60" r="49" fill="#1A1C20"/><clipPath id="${id}c"><circle cx="60" cy="60" r="44"/></clipPath>`;
   const glass = (dim?: boolean) => `<image href="${scr}" x="16" y="16" width="88" height="88" clip-path="url(#${id}c)" opacity="${dim ? .18 : .55}"/>`;
   const dot = (x: number, y: number) => `<circle cx="${x}" cy="${y}" r="7" fill="#fff" opacity=".85"/><circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#fff" stroke-opacity=".3"/>`;
   const trail = (d: string) => `<path d="${d}" fill="none" stroke="url(#${id})" stroke-width="5" stroke-linecap="round"/>`;
@@ -99,6 +114,10 @@ export function gesture(kind: string, screen?: string): string {
     case "throw": g = face + glass() + trail("M34 82C48 72 64 60 92 34") + dot(92, 34) + `<path d="M98 22l10-8M104 30l12-4" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>`; break;
     case "turn": g = face + glass() + trail("M22 70A40 40 0 0 1 60 20") + dot(60, 20); break;
     case "tap3": g = face + glass() + dot(60, 60) + `<circle cx="60" cy="60" r="18" fill="none" stroke="#3DE8FF" stroke-opacity=".7"/><circle cx="60" cy="60" r="26" fill="none" stroke="#3DE8FF" stroke-opacity=".45"/><circle cx="60" cy="60" r="34" fill="none" stroke="#3DE8FF" stroke-opacity=".22"/>`; break;
+    case "circle": g = face + glass() + trail("M60 36A24 24 0 1 1 36 60") + dot(36, 60); break;
+    case "pinch": g = face + glass() + trail("M54 54L38 38") + trail("M66 66L82 82") + dot(38, 38) + dot(82, 82); break;
+    case "stretch": g = face + glass() + trail("M46 74L74 46") + dot(74, 46) + `<path d="M64 66l-10 10" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4"/>`; break;
+    case "spin": g = face + glass() + trail("M22 70A40 40 0 0 1 60 20") + dot(60, 20) + `<path d="M74 22a40 40 0 0 1 22 22" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/>`; break;
     case "shake": g = `<g transform="rotate(-10 60 60)">${face}${glass()}</g>` + trail("M6 40q-6 20 0 40") + trail("M114 40q6 20 0 40"); break;
   }
   return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs>${grad(id)}</defs>${g}</svg>`;
@@ -109,7 +128,7 @@ type DrawProps =
   | { kind: "marker" }
   | { kind: "mark" }
   | ({ kind: "pendant" } & PendantOpts)
-  | { kind: "medallion"; screen?: string }
+  | { kind: "medallion"; screen?: string; soon?: boolean }
   | { kind: "gesture"; gesture: string; screen?: string };
 
 /** One drawing as inline SVG. The strings are built here from constants, never from input. */
@@ -121,7 +140,7 @@ export function Draw(props: DrawProps & { className?: string; style?: CSSPropert
     case "marker": svg = marker(); break;
     case "mark": svg = mark(); break;
     case "pendant": svg = pendant(props); break;
-    case "medallion": svg = medallion({ screen: props.screen }); break;
+    case "medallion": svg = medallion({ screen: props.screen, soon: props.soon }); break;
     case "gesture": svg = gesture(props.gesture, props.screen); break;
   }
   return <span className={className} style={style} dangerouslySetInnerHTML={{ __html: svg }} />;

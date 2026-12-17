@@ -120,3 +120,11 @@
 .glizzy .devboard .label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
 .glizzy .devboard .label b { font: 500 12px var(--mono); letter-spacing: .06em; color: var(--gz-cyan); padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(61,232,255,.3); }
 .glizzy .devboard .label a { font: 500 12px var(--mono); color: var(--gz-text-3); }
+
+/* The name field (its Wi-Fi network's name) */
+.glizzy .gzname { display: grid; gap: 8px; margin-top: 18px; max-width: 420px; }
+.glizzy .gzname .l { font-weight: 650; font-size: 15px; color: var(--gz-text); }
+.glizzy .gzname input { min-height: 48px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--gz-line); background: var(--gz-surface); color: var(--gz-text); font: inherit; font-size: 16px; }
+.glizzy .gzname input:focus-visible { outline: 2px solid var(--gz-ok); outline-offset: 2px; }
+.glizzy .gzname input[aria-invalid="true"] { border-color: #ff6b4a; }
+.glizzy .gzname .h { font-size: 13.5px; line-height: 1.5; color: var(--gz-text-3); }
