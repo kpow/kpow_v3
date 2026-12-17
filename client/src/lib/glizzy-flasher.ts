@@ -17,6 +17,7 @@ import {
   classifyOpenError,
   cleanName,
   nameFits,
+  hasNaming,
   combineSignals,
   decideMode,
   etaSeconds,
@@ -125,7 +126,8 @@ export interface Snapshot {
   download: { status: "idle" | "loading" | "ok" | "error"; loaded: number; total: number };
   progress: { phase: Phase; fraction: number; bytesDone: number; bytesTotal: number; eta: number | null };
   error: FlashError | null;
-  result: { mode: FlashMode; version: string; name: string | null } | null;
+  /** name: what the board confirmed (null = none); nameAsked: a name was typed for a release that has naming */
+  result: { mode: FlashMode; version: string; name: string | null; nameAsked?: boolean } | null;
   /** The name typed before Install / Update (its Wi-Fi network's name); "" = none. */
   name: string;
   announce: { polite: string; alert: string; seq: number };
@@ -442,7 +444,7 @@ export class GlizzyFlasher {
       // The write was verified before RESTARTING; the restart just wasn't heard.
       this.gen++;
       void this.teardown();
-      this.finishSuccess(false);
+      this.finishSuccess(false, null, hasNaming(this.snap.manifest?.version) && !!cleanName(this.snap.name));
     } else if (st === "E_WRITE_FAILED") {
       this.gen++;
       void this.teardown();
@@ -924,11 +926,12 @@ export class GlizzyFlasher {
         if (g !== this.gen) return;
         this.set({ state: "VERIFY_BOOT", progress: { ...this.snap.progress, phase: "waking" } });
         heard = await s.waitVersion(8000, 2500);
-        const name = cleanName(this.snap.name);
+        const name = hasNaming(this.snap.manifest?.version) ? cleanName(this.snap.name) : "";
         if (heard && name && g === this.gen) {
           await s.send(`name ${name}\n`);
           named = await s.waitText(/glizzy: name saved: ([^\r\n]*)/, 2500);
           this.line(named ? `name: saved ${named}` : "name: no answer");
+          if (named === "(none)") named = null; // the firmware's word for "no name"
         }
       } finally {
         await s.close();
@@ -941,15 +944,15 @@ export class GlizzyFlasher {
     this.port = null;
     const ok = heard === this.snap.manifest!.version;
     this.line(heard ? `boot: heard Glizzy ${heard}` : "boot: no version line heard");
-    this.finishSuccess(ok, named);
+    this.finishSuccess(ok, named, hasNaming(this.snap.manifest?.version) && !!cleanName(this.snap.name));
   }
 
-  private finishSuccess(heard: boolean, name: string | null = null) {
+  private finishSuccess(heard: boolean, name: string | null = null, nameAsked = false) {
     const mode = this.snap.mode;
     const version = this.snap.manifest!.version;
     const mac = this.snap.detected?.mac;
     if (mac) this.clearPending(mac);
-    this.set({ state: heard ? "SUCCESS" : "SUCCESS_UNHEARD", result: { mode, version, name } });
+    this.set({ state: heard ? "SUCCESS" : "SUCCESS_UNHEARD", result: { mode, version, name, nameAsked } });
     this.say(`Done. Glizzy ${version} is ${mode === "update" ? "updated. Your saved looks are kept." : "installed."}`);
   }
 

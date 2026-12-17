@@ -148,8 +148,7 @@
 .glizzy .gest-group { margin-top: 28px; min-width: 0; }
 .glizzy .gest-group .gest { margin-top: 10px; }
 @media (min-width: 900px) {
-  .glizzy .gest-row { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
-  .glizzy .gest-row:has(> :nth-child(2)) { grid-template-columns: 2fr 1fr; }
+  .glizzy .gest-row { grid-template-columns: var(--cols, 1fr); }
   .glizzy .gest-group .gest { grid-template-columns: repeat(var(--n, 4), minmax(0,1fr)); }
 }
 .glizzy .btns { margin-top: 48px; }
@@ -170,3 +169,4 @@
 @media (min-width: 900px) { .glizzy .wavy { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; gap: 40px; padding: 28px; } }
 .glizzy .wavy-disc { width: min(100%, 320px); margin: 0 auto; }
 .glizzy .wavy .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.glizzy .mock-cap { margin-top: 8px; text-align: center; }

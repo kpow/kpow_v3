@@ -56,8 +56,14 @@ export function cleanName(v: string): string {
   // eslint-disable-next-line no-control-regex
   return v.replace(/[\u0000-\u001f\u007f"\\]/g, "").trim();
 }
+/** Fits the firmware's 32 bytes, and isn't a lone "-" (the firmware's "clear the name"). */
 export function nameFits(v: string): boolean {
-  return utf8Len(cleanName(v)) <= NAME_MAX_BYTES;
+  const c = cleanName(v);
+  return c !== "-" && utf8Len(c) <= NAME_MAX_BYTES;
+}
+/** Naming arrived after 1.0.0: only offer the field for a release that has it. */
+export function hasNaming(version: string | undefined): boolean {
+  return !!version && compareVersions(version, "1.0.0") > 0;
 }
 
 /* ------------------------------------------------------------------ versions */

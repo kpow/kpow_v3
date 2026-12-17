@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { SEO } from "@/components/global/SEO";
-import { GlizzyShell, useHashScroll } from "@/components/glizzy/GlizzyShell";
+import { GlizzyShell, useHashScroll, useMedallionLive } from "@/components/glizzy/GlizzyShell";
 import { MEDIA } from "@/components/glizzy/art";
 import { Fpo, Tbc, Toc, type TocItem } from "@/components/glizzy/doc";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -31,6 +31,26 @@ const Steps = ({ items }: { items: ReactNode[] }) => (
 );
 
 type Q = { id: string; q: string; a: ReactNode };
+
+/** Which boards this site flashes follows the manifest: the 1.75C joins once its release is out. */
+function WrongBoard() {
+  const medLive = useMedallionLive();
+  return (
+    <>
+      {medLive ? (
+        <p>
+          Glizzy runs on two boards: the <b>Waveshare ESP32-S3-Touch-LCD-1.28</b> and the <b>Waveshare ESP32-S3-Touch-AMOLED-1.75C</b>.
+        </p>
+      ) : (
+        <p>
+          This site flashes the <b>Waveshare ESP32-S3-Touch-LCD-1.28</b>. A 1.75C runs Glizzy too, but this site can't flash it yet.
+        </p>
+      )}
+      <p>The non-touch 1.28, the 1.75 without the C, other round boards and other ESP32s won't work.</p>
+      <p>Nothing was changed on your board.</p>
+    </>
+  );
+}
 
 const GROUPS: { id: string; title: string; qs: Q[] }[] = [
   {
@@ -127,11 +147,7 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
         q: "It says the board is wrong",
         a: (
           <>
-            <p>
-              Glizzy runs on two boards: the <b>Waveshare ESP32-S3-Touch-LCD-1.28</b> and the <b>Waveshare ESP32-S3-Touch-AMOLED-1.75C</b>.
-              The non-touch 1.28, other round boards and other ESP32s won't work.
-            </p>
-            <p>Nothing was changed on your board.</p>
+            <WrongBoard />
             <Fpo id="H4" ratio="3:2" className="r32">
               Pendant and medallion side by side, same light. Drawings until then.
             </Fpo>
@@ -164,7 +180,7 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
             <Steps
               items={[
                 "Wait 5 s.",
-                "Unplug the cable. The computer can hold it in reset.",
+                "Pendant: unplug the cable. The computer can hold it in reset.",
                 "Still dark? It may be off. Hold BOOT about 1 s on the pendant; press PWR on the medallion.",
                 "Still dark? Charge it for 10 minutes and try again.",
                 <>
@@ -184,7 +200,11 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
               <figure>
                 <div className="disc">
                   {/* TODO(asset): launcher-mock.jpg is the Python mock; replace with a capture of the real launcher */}
-                  <img src={`${MEDIA}/launcher-mock.jpg`} alt="" loading="lazy" />
+                  <img
+                    src={`${MEDIA}/launcher-mock.jpg`}
+                    alt="A mock-up of the launcher: the Glizzy wordmark over two overlapping round windows, Rolly lit and Wavy dim"
+                    loading="lazy"
+                  />
                 </div>
                 <figcaption className="cap">launcher</figcaption>
               </figure>

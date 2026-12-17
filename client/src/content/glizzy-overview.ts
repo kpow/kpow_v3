@@ -8,7 +8,7 @@ import { MEDIA } from "@/components/glizzy/art";
 export const HERO = {
   wordmark: "Glizzy",
   title: "Something to stare into.",
-  lead: "A round screen you wear. You build it: hardware, firmware and case, all here.",
+  lead: "A round screen you wear. You build it: hardware, firmware and pendant case, all here.",
   cta: [
     { label: "Build one", href: "/glizzy/build", pri: true },
     { label: "Flash a board", href: "/glizzy/flash", pri: false },
@@ -25,12 +25,14 @@ export const HERO = {
 export const STATUS = {
   pendant: "1.28 pendant · available now",
   medallion: "1.75C medallion · available now",
+  /** until the manifest lists the 1.75C as flashable */
+  medallionSoon: ["1.75C medallion · ", "coming soon"] as const,
 };
 
 export const WHAT = {
   eyebrow: "what it is",
-  title: "Board, battery, case",
-  lead: "A Waveshare touch board and a small battery in a printed screw-back case, on a cord.",
+  title: "Board and battery",
+  lead: "The pendant: a Waveshare touch board and a small battery in a printed screw-back case, on a cord.",
   modes: "It has two modes: **Rolly**, a kaleidoscope, and **Wavy**, Chladni figures.",
   pendant: { screen: MEDIA + "/disc-rose.jpg", label: "Glizzy pendant: a lime round case on a cord, its screen showing a pink and teal mandala" },
 };
@@ -58,7 +60,7 @@ export const PLAY = {
       "To get back to the launcher: **Settings → Launcher** in Rolly, **Launcher** in Wavy's menu.",
     ],
     // TODO(asset): launcher-mock.jpg is the Python mock (glizzy docs/design/launcher/mock_rolly_lit.png); replace with a capture of the real launcher.
-    img: { src: MEDIA + "/launcher-mock.jpg", alt: "The launcher: the Glizzy wordmark over two overlapping round windows, Rolly lit and Wavy dim" },
+    img: { src: MEDIA + "/launcher-mock.jpg", alt: "A mock-up of the launcher: the Glizzy wordmark over two overlapping round windows, Rolly lit and Wavy dim", cap: "Mock-up" },
   },
   gestures: {
     rolly: [
@@ -71,8 +73,9 @@ export const PLAY = {
     wavy: [
       ["stretch", "Drag in the middle", "Stretches the figure. It springs back."],
       ["spin", "Drag round the edge", "Spins it. Let go and it coasts."],
+      ["pinch-wavy", "Pinch", "More or fewer lines. Medallion only."],
     ],
-    both: [["tap3", "Tap 3x", "The menu, in either mode."]],
+    both: [["tap3", "Tap 3x", "The menu."]],
   } as Record<"rolly" | "wavy" | "both", [kind: string, title: string, text: string][]>,
   groups: [
     ["rolly", "Rolly"],
@@ -95,8 +98,9 @@ export const PLAY = {
         board: "1.75C medallion",
         rows: [
           ["BOOT", "Everything new", "Next look"],
+          ["Hold BOOT", "The next picture", ""],
           ["PWR", "A new picture", "A new figure"],
-          ["Hold PWR briefly", "Back through earlier mixes", ""],
+          ["Hold PWR briefly", "Back through earlier mixes", "A new figure"],
           ["Keep holding PWR", "Off", "Off"],
         ],
       },
@@ -162,7 +166,7 @@ export const HOW = {
 export const SMUDGE = {
   eyebrow: "5 · your finger",
   title: "Smudge",
-  body: "On unless you switch it off in Rolly's menu. A drag paints through the picture; a flick throws the paint. It settles back in about 6 s.",
+  body: "A drag paints through the picture; a flick throws the paint. It settles back in about 6 s.",
   frames: [
     { src: MEDIA + "/disc-ember.jpg", alt: "An orange and violet mandala, untouched", cap: "before" },
     { src: MEDIA + "/disc-ember-smudge.jpg", alt: "The same mandala smeared by a finger stroke, colours split", cap: "mid-stroke" },
@@ -178,7 +182,7 @@ export const WAVY = {
   styles: { label: "Styles", items: ["Sand", "Neon", "Aurora", "Ember", "Jewel", "Duo", "Triad", "Prism"] },
   // TODO(asset): a still cropped from the launcher mock (glizzy docs/design/launcher/mock_wavy_lit.png). Replace with a
   // round Wavy loop captured from the panel (webm + mp4 + poster, 480 px; figures with no six-pointed star).
-  still: { src: MEDIA + "/wavy-mock.jpg", alt: "Wavy: the glowing lines of a Chladni figure" },
+  still: { src: MEDIA + "/wavy-mock.jpg", alt: "A mock-up of Wavy: the glowing lines of a Chladni figure", cap: "Mock-up, not the screen." },
 };
 
 export const SIZES = {
@@ -200,9 +204,10 @@ export const SIZES = {
     screen: MEDIA + "/disc-teal.jpg",
     title: "The medallion",
     board: "Waveshare ESP32-S3-Touch-AMOLED-1.75C",
-    p: "The big one, with an AMOLED screen.",
+    p: "The big one, with an AMOLED screen. No case yet: it's the bare board.",
     tags: ["touch", "pinch to zoom", "two buttons", "phone remote"],
     cta: [{ label: "Flash it", href: "/glizzy/flash?board=glizzy175", pri: true }],
+    soon: "Soon",
   },
 };
 

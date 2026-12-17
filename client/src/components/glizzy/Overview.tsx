@@ -6,6 +6,7 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "wouter";
 import { Draw } from "./art";
+import { useMedallionLive } from "./GlizzyShell";
 import { KaleidoToy, type KaleidoToyHandle } from "./KaleidoToy";
 import { FINE, GET, HERO, HOW, PHONE, PLAY, SHOW, SIZES, SMUDGE, STATUS, WAVY, WHAT, type Beat } from "@/content/glizzy-overview";
 import "./overview.css";
@@ -114,6 +115,7 @@ export function HeroDisc() {
 }
 
 export function Hero() {
+  const medLive = useMedallionLive();
   return (
     <section className="hero" id="top" aria-labelledby="h1">
       <div className="hero-txt">
@@ -133,7 +135,7 @@ export function Hero() {
         </div>
         <div className="status fade" style={fade("2.1s")}>
           <StatusPill board="pendant" />
-          <StatusPill board="medallion" />
+          <StatusPill board="medallion" soon={!medLive} />
         </div>
       </div>
       <HeroDisc />
@@ -141,8 +143,15 @@ export function Hero() {
   );
 }
 
-function StatusPill({ board, style }: { board: keyof typeof STATUS; style?: CSSProperties }) {
-  return (
+/** The medallion's pill follows the manifest: "coming soon" until its release is on the flasher. */
+function StatusPill({ board, soon, style }: { board: "pendant" | "medallion"; soon?: boolean; style?: CSSProperties }) {
+  return soon ? (
+    <span className="pill soon" style={style}>
+      <i />
+      {STATUS.medallionSoon[0]}
+      <b>{STATUS.medallionSoon[1]}</b>
+    </span>
+  ) : (
     <span className="pill" style={style}>
       <i />
       {STATUS[board]}
@@ -380,6 +389,7 @@ export function HowYouPlay() {
           <div className="launcher disc">
             <img src={PLAY.modes.img.src} alt={PLAY.modes.img.alt} loading="lazy" decoding="async" />
           </div>
+          <p className="cap mock-cap">{PLAY.modes.img.cap}</p>
         </div>
         <div>
           <h3 style={{ fontSize: 24 }}>{PLAY.modes.title}</h3>
@@ -393,7 +403,7 @@ export function HowYouPlay() {
 
       {/* Rolly's row, then Wavy and Both side by side on wide screens */}
       {[PLAY.groups.slice(0, 1), PLAY.groups.slice(1)].map((row, ri) => (
-        <div className="gest-row" key={ri}>
+        <div className="gest-row" key={ri} style={{ "--cols": row.map(([g]) => PLAY.gestures[g].length + "fr").join(" ") } as CSSProperties}>
           {row.map(([g, label]) => (
             <div className="gest-group" key={g} style={{ "--n": PLAY.gestures[g].length } as CSSProperties}>
               <p className="eyebrow">{label}</p>
@@ -521,6 +531,7 @@ export function HowWavyWorks() {
           <div className="disc">
             <img src={WAVY.still.src} alt={WAVY.still.alt} loading="lazy" decoding="async" />
           </div>
+          <p className="cap mock-cap">{WAVY.still.cap}</p>
         </div>
         <div>
           <p className="eyebrow">{WAVY.eyebrow}</p>
@@ -551,6 +562,7 @@ export function HowWavyWorks() {
 
 export function TwoSizes() {
   const p = SIZES.pendant, m = SIZES.medallion;
+  const medLive = useMedallionLive();
   return (
     <section className="sec" id="sizes" aria-labelledby="h-sizes" style={{ marginTop: 56 }}>
       <p className="eyebrow">{SIZES.eyebrow}</p>
@@ -582,12 +594,12 @@ export function TwoSizes() {
             ))}
           </div>
         </article>
-        <article className="card size hov">
+        <article className={"card size " + (medLive ? "hov" : "soon")}>
           <div className="art">
-            <Draw kind="lace" plate="web" className="lace" />
-            <Draw kind="medallion" screen={m.screen} />
+            {medLive && <Draw kind="lace" plate="web" className="lace" />}
+            <Draw kind="medallion" screen={m.screen} soon={!medLive} />
           </div>
-          <StatusPill board="medallion" style={{ alignSelf: "flex-start" }} />
+          <StatusPill board="medallion" soon={!medLive} style={{ alignSelf: "flex-start" }} />
           <h3 style={{ marginTop: 12 }}>{m.title}</h3>
           <p className="board">{m.board}</p>
           <p>{m.p}</p>
@@ -599,11 +611,21 @@ export function TwoSizes() {
             ))}
           </div>
           <div className="cta">
-            {m.cta.map((c) => (
-              <Btn key={c.href} href={c.href} pri={c.pri}>
-                {c.label}
-              </Btn>
-            ))}
+            {medLive ? (
+              m.cta.map((c) => (
+                <Btn key={c.href} href={c.href} pri={c.pri}>
+                  {c.label}
+                </Btn>
+              ))
+            ) : (
+              <span className="soonchip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                {m.soon}
+              </span>
+            )}
           </div>
         </article>
       </div>

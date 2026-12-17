@@ -94,11 +94,14 @@ export const medallion = (o: { screen?: string; soon?: boolean } = {}): string =
 </svg>`;
 };
 
-/* Gesture tiles: pendant face, a soft finger dot, a drift trail. Wavy's kinds (stretch, spin) show
-   a Wavy still; pinch (medallion only) shows the medallion's dark bezel instead of the lime case. */
-const WAVY_STILL = MEDIA + "/wavy-mock.jpg"; // TODO(asset): swap for a frame of the real Wavy loop
+/* Gesture tiles: pendant face, a soft finger dot, a drift trail. Wavy's kinds (stretch, spin, pinch-wavy)
+   show a Wavy still; pinch (medallion only) shows the medallion's dark bezel instead of the lime case.
+   The tiles are aria-hidden: the card's words carry them. */
+const WAVY_STILL = MEDIA + "/wavy-mock.jpg"; // TODO(asset): a mock-up; swap for a frame of the real Wavy loop
 export function gesture(kind: string, screen?: string): string {
-  const id = "gzg" + uid++, scr = screen || (kind === "stretch" || kind === "spin" ? WAVY_STILL : MEDIA + "/disc-ember.jpg");
+  const wavy = kind === "stretch" || kind === "spin" || kind === "pinch-wavy";
+  kind = kind.replace(/-wavy$/, "");
+  const id = "gzg" + uid++, scr = screen || (wavy ? WAVY_STILL : MEDIA + "/disc-ember.jpg");
   const face = `<circle cx="60" cy="60" r="56" fill="${kind === "pinch" ? "#3A3F4A" : "#C9EE1F"}"/><circle cx="60" cy="60" r="49" fill="#1A1C20"/><clipPath id="${id}c"><circle cx="60" cy="60" r="44"/></clipPath>`;
   const glass = (dim?: boolean) => `<image href="${scr}" x="16" y="16" width="88" height="88" clip-path="url(#${id}c)" opacity="${dim ? .18 : .55}"/>`;
   const dot = (x: number, y: number) => `<circle cx="${x}" cy="${y}" r="7" fill="#fff" opacity=".85"/><circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#fff" stroke-opacity=".3"/>`;
