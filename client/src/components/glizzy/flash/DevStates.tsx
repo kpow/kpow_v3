@@ -77,9 +77,9 @@ const FX: Record<string, Fx> = {
   checking: { tag: "FLASHING · checking", note: "MD5 verify after the write.", make: () => fl("checking", 1) },
   restarting: { tag: "RESTARTING", note: "Pending record cleared.", make: () => fl("restarting", 1) },
   verify_boot: { tag: "VERIFY_BOOT", note: "Listening for the version line.", make: () => fl("waking", 1) },
-  success: { tag: "SUCCESS · F-09", note: "Boot line heard.", make: (m) => ({ ...det(m, { kind: "none" }), state: "SUCCESS", result: { mode: "install", version: m.version } }) },
-  "success-update": { tag: "SUCCESS · update", note: "Looks kept.", make: (m) => ({ ...det(m, { kind: "version", version: "1.0.0" }), state: "SUCCESS", result: { mode: "update", version: m.version } }) },
-  success_unheard: { tag: "SUCCESS_UNHEARD", note: "Write verified, no boot line.", make: (m) => ({ ...det(m, { kind: "none" }), state: "SUCCESS_UNHEARD", result: { mode: "install", version: m.version } }) },
+  success: { tag: "SUCCESS · F-09", note: "Boot line heard.", make: (m) => ({ ...det(m, { kind: "none" }), state: "SUCCESS", result: { mode: "install", version: m.version, name: null } }) },
+  "success-update": { tag: "SUCCESS · update", note: "Looks kept.", make: (m) => ({ ...det(m, { kind: "version", version: "1.0.0" }), state: "SUCCESS", result: { mode: "update", version: m.version, name: "Kate's Glizzy" } }) },
+  success_unheard: { tag: "SUCCESS_UNHEARD", note: "Write verified, no boot line.", make: (m) => ({ ...det(m, { kind: "none" }), state: "SUCCESS_UNHEARD", result: { mode: "install", version: m.version, name: null } }) },
   nosync: { tag: "E_NO_SYNC · E-12", note: "Manual BOOT recipe.", make: () => ({ state: "E_NO_SYNC", error: { code: "E_NO_SYNC" } }) },
   busy: { tag: "E_PORT_BUSY · E-11", note: "Another app has the port.", make: () => ({ state: "E_PORT_BUSY", error: { code: "E_PORT_BUSY" } }) },
   permission: { tag: "E_PERMISSION", note: "Linux dialout.", make: () => ({ state: "E_PERMISSION", error: { code: "E_PERMISSION" } }) },
@@ -97,7 +97,7 @@ const FX: Record<string, Fx> = {
 };
 
 const NOOP: FlashActions = {
-  connect() {}, cancelConnect() {}, changeBoard() {}, pickBoard() {}, continueFromPick() {}, chooseMode() {},
+  connect() {}, cancelConnect() {}, changeBoard() {}, pickBoard() {}, continueFromPick() {}, chooseMode() {}, setName() {},
   go() {}, confirmErase() {}, cancelErase() {}, retry() {}, startOver() {}, flashAnother() {}, retryLoad() {}, logText: () => LOG.join("\n"),
 };
 

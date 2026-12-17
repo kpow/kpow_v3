@@ -4,7 +4,7 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { Link } from "wouter";
 import { Draw, MEDIA } from "@/components/glizzy/art";
 import { shortDate } from "@/lib/glizzy";
-import { boardChipName, boardShort, mb, roundEta, type FlashMode } from "@/lib/glizzy-flasher-core";
+import { boardChipName, boardShort, mb, nameFits, roundEta, type FlashMode } from "@/lib/glizzy-flasher-core";
 import type { FlashState, Snapshot } from "@/lib/glizzy-flasher";
 import { HELP, PORT_NAMES, T } from "@/content/glizzy-flash";
 import { EraseDialog, I, LogDetails, RadioCards, StatusDisc, Stepper, useElapsed, type DiscProps } from "./parts";
@@ -16,6 +16,7 @@ export interface FlashActions {
   pickBoard(id: string): void;
   continueFromPick(): void;
   chooseMode(m: FlashMode): void;
+  setName(v: string): void;
   go(): void;
   confirmErase(): void;
   cancelErase(): void;
@@ -328,6 +329,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
         ),
       };
       const cards = d.preselect === "update" ? [updateCard, installCard] : [installCard, updateCard];
+      const nameOk = nameFits(snap.name);
       const label =
         d.finishing === snap.mode ? T.btnFinish(snap.mode)
         : snap.mode === "install" ? T.btnInstall(v)
@@ -338,8 +340,25 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
           {h(T.found(short))}
           <p className="trust" style={{ marginTop: 6 }}>{status}</p>
           <RadioCards label={T.whatToDo} value={snap.mode} onChange={actions.chooseMode} options={cards} />
+          <label className="gzname">
+            <span className="l">{T.nameLabel}</span>
+            <input
+              type="text"
+              value={snap.name}
+              maxLength={64}
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="glizzy-XXXX"
+              aria-describedby="gzname-hint"
+              aria-invalid={!nameOk}
+              onChange={(e) => actions.setName(e.target.value)}
+            />
+            <span className="h" id="gzname-hint">
+              {nameOk ? (snap.mode === "update" ? `${T.nameHint} ${T.nameKeep}` : T.nameHint) : T.nameTooLong}
+            </span>
+          </label>
           <div className="acts">
-            <button ref={goBtn} className="btn btn-pri" type="button" onClick={actions.go}>
+            <button ref={goBtn} className="btn btn-pri" type="button" onClick={actions.go} disabled={!nameOk}>
               {label}
             </button>
           </div>
@@ -437,6 +456,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
         <>
           {h(upd ? T.updatedTitle(snap.result?.version ?? v) : T.successTitle, { fontSize: 32 })}
           {upd && <p>{T.looksThere}</p>}
+          {snap.result?.name && <p>{T.nameDone(snap.result.name)}</p>}
           <p>{T.restartsItself}</p>
           <p>{T.stillDark}</p>
           {s === "SUCCESS_UNHEARD" && (

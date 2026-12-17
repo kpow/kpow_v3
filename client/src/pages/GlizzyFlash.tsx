@@ -76,7 +76,7 @@ async function fetchManifestNoStore(): Promise<GlizzyManifest> {
 }
 
 const NOOP: FlashActions = {
-  connect() {}, cancelConnect() {}, changeBoard() {}, pickBoard() {}, continueFromPick() {}, chooseMode() {},
+  connect() {}, cancelConnect() {}, changeBoard() {}, pickBoard() {}, continueFromPick() {}, chooseMode() {}, setName() {},
   go() {}, confirmErase() {}, cancelErase() {}, retry() {}, startOver() {}, flashAnother() {}, retryLoad() {}, logText: () => "",
 };
 const SKELETON = blankSnapshot();
@@ -108,6 +108,7 @@ function Bound({ flasher }: { flasher: GlizzyFlasher }) {
       pickBoard: (id) => flasher.pickBoard(id),
       continueFromPick: () => flasher.continueFromPick(),
       chooseMode: (m) => flasher.chooseMode(m),
+      setName: (v) => flasher.setName(v),
       go: () => flasher.go(),
       confirmErase: () => flasher.confirmErase(),
       cancelErase: () => flasher.cancelErase(),
