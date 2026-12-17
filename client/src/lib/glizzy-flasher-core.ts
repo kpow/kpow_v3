@@ -37,7 +37,7 @@ export function boardForPsramCap(m: GlizzyManifest, cap: number): GlizzyBoard | 
 /** "Glizzy medallion" + "Waveshare ESP32-S3-Touch-AMOLED-1.75C" -> short names the copy uses */
 export function boardShort(b: GlizzyBoard): string {
   if (/1\.28/.test(b.board)) return "1.28 pendant";
-  if (/1\.75/.test(b.board)) return "1.75 medallion";
+  if (/1\.75/.test(b.board)) return "1.75C medallion";
   return b.name;
 }
 export function boardChipName(b: GlizzyBoard): string {
