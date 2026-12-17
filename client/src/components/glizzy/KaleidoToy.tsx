@@ -65,9 +65,8 @@ const PlayIcon = () => (
 
 function Ctl({ c, p, onSet }: { c: Control; p: ToyParams; onSet: (k: ParamKey, v: number) => void }) {
   const head = (
-    <span className="nm">
+    <span className="nm" title={c.hint}>
       <b>{c.name}</b>
-      <small>{c.hint}</small>
     </span>
   );
   if (c.kind === "seg") {
@@ -315,7 +314,7 @@ export const KaleidoToy = forwardRef<KaleidoToyHandle>(function KaleidoToy(_prop
       <img src={u} alt="" />
     </a>
   ));
-  const tile = (i: number, name: string, note: string, thumb?: string) => (
+  const tile = (i: number, name: string, thumb?: string) => (
     <button
       key={i}
       className="tile"
@@ -328,7 +327,6 @@ export const KaleidoToy = forwardRef<KaleidoToyHandle>(function KaleidoToy(_prop
     >
       <span className="th">{thumb ? <img src={thumb} alt="" /> : null}</span>
       <span className="tn">{name}</span>
-      <span className="ts">{p.pic === i ? "On screen" : note}</span>
     </button>
   );
 
@@ -413,12 +411,14 @@ export const KaleidoToy = forwardRef<KaleidoToyHandle>(function KaleidoToy(_prop
                   Pattern
                 </button>
               </div>
-              <div className="strip">
-                <h3>
-                  Captures <span className="mono">{n || ""}</span>
-                </h3>
-                <div className="film">{n ? capLinks : <span className="none">Nothing yet. Press the round button to keep what's on the screen.</span>}</div>
-              </div>
+              {n ? (
+                <div className="strip">
+                  <h3>
+                    Captures <span className="mono">{n}</span>
+                  </h3>
+                  <div className="film">{capLinks}</div>
+                </div>
+              ) : null}
             </>
           )}
         </section>
@@ -439,30 +439,32 @@ export const KaleidoToy = forwardRef<KaleidoToyHandle>(function KaleidoToy(_prop
                 <h2>Picture</h2>
                 <p>Drag the painting under the slice.</p>
               </div>
-              <h3>
-                The slice <span className="r">the mirrors copy only this</span>
-              </h3>
               <div className="slice" ref={sliceRef}>
                 <canvas ref={sliceCanvasRef} width={256} height={256} aria-label="The picture unfolded, with the slice the mirrors copy outlined in cyan" />
                 <span>Drag to move the painting</span>
               </div>
-              <h3>Built in</h3>
-              <div className="tiles">{PICS.map(([name, note], i) => tile(i, name, note, picThumbs[i]))}</div>
-              <h3>Your images</h3>
               <div className="tiles">
-                {mine ? tile(3, mine.name, "Your image · this tab only", mine.thumb) : null}
+                {PICS.map(([name], i) => tile(i, name, picThumbs[i]))}
+                {mine ? tile(3, mine.name, mine.thumb) : null}
                 <button className="tile add" type="button" onClick={() => fileRef.current?.click()}>
                   <span className="th">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 5v14M5 12h14" />
                     </svg>
                   </span>
-                  <span className="tn">Add yours</span>
-                  <span className="ts">A photo from this device</span>
+                  <span className="tn">Yours</span>
                 </button>
                 <input ref={fileRef} type="file" accept="image/*" hidden tabIndex={-1} aria-hidden="true" onChange={onFile} />
               </div>
-              <p className="small">Your picture stays in this browser tab. Nothing is uploaded.</p>
+              <p className="small">Your photo stays in this tab. Nothing is uploaded.</p>
+              <div className="gh">
+                <h2>Colour</h2>
+              </div>
+              <div className="ctl">
+                {COLOUR.filter((c) => c.kind === "seg").map((c) => (
+                  <Ctl key={c.key} c={c} p={p} onSet={set} />
+                ))}
+              </div>
             </aside>
 
             <aside className={"panel" + (tab === "tPat" ? " on" : "")} id="tPat" aria-label="Pattern">
@@ -470,9 +472,6 @@ export const KaleidoToy = forwardRef<KaleidoToyHandle>(function KaleidoToy(_prop
                 <h2>Pattern</h2>
                 <p>How the mirrors fold the picture.</p>
               </div>
-              <h3>
-                Presets <span className="r">web sketches of the looks</span>
-              </h3>
               <div className="looks">
                 {LOOKS.map((l, i) => (
                   <button key={l[0]} className="look" type="button" aria-pressed={p.look === i && !p.edited} onClick={() => look(i)}>
@@ -493,10 +492,10 @@ export const KaleidoToy = forwardRef<KaleidoToyHandle>(function KaleidoToy(_prop
                 ))}
               </div>
               <div className="gh">
-                <h2>Colour</h2>
+                <h2>Tone</h2>
               </div>
               <div className="ctl">
-                {COLOUR.map((c) => (
+                {COLOUR.filter((c) => c.kind !== "seg").map((c) => (
                   <Ctl key={c.key} c={c} p={p} onSet={set} />
                 ))}
               </div>
