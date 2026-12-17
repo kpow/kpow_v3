@@ -1,6 +1,6 @@
 {
   "product": "glizzy",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "released": "2026-12-17",
   "notes": "Adds Wavy, a second mode, picked at power-on. First release for the 1.75C. You can name your Glizzy here or on its Web UI page.",
   "boards": [
@@ -16,29 +16,30 @@
       "usb": "CH343 USB-serial bridge (UART0)",
       "usb_vid": "0x1a86",
       "install": {
-        "file": "glizzy128-v1.1.0-install.bin",
+        "file": "glizzy128-v1.1.1-install.bin",
         "offset": 0,
         "erase": true,
-        "size": 1851424,
-        "sha256": "b8a67e2196111e948ac71c1781fa1fec01bed3ab69dcccd1b78c481d3a2dabe6",
-        "md5": "7a5e3fd7387171c961aa861a5e4ce0c6"
+        "size": 1851712,
+        "sha256": "59e459638488a10def76d2c16c3bccdf8c00585fb90ad57abdb1ee9eed5f5346",
+        "md5": "84c828a35a1e50bd8c27ba0b6e29de19"
       },
       "update": {
-        "file": "glizzy128-v1.1.0-update.bin",
+        "file": "glizzy128-v1.1.1-update.bin",
         "offset": 65536,
         "erase": false,
-        "size": 1785888,
-        "sha256": "7294b10e39b9c0b7d3f8e42a96c081ff49408b09afc7aac59d4acb62ebcf4ddd",
-        "md5": "f358340ffaba4fa041f434412f0ae915"
+        "size": 1786176,
+        "sha256": "fc0b09587e974680ccf52993acaae4d13969bfa8beac53d2910d3de40834d345",
+        "md5": "8a259242807bec557c7e28697689ed81"
       },
       "otadata": {
         "offset": 57344,
         "size": 8192
       },
-      "app_elf_sha256": "115590c65e35c848541da71fb2e81aa38d5bd3a13c5fc130fb523e1d828107a3",
+      "app_elf_sha256": "e09c9e4cc15c586c54203b61fc33e7387680713b01da0bfc888a99c8aaafc493",
       "known_apps": {
         "fcc8c586b69399bcc1d16dc6803ad9a2a243b0601cfc6e11d40c2151f85a9881": "1.0.0",
-        "115590c65e35c848541da71fb2e81aa38d5bd3a13c5fc130fb523e1d828107a3": "1.1.0"
+        "115590c65e35c848541da71fb2e81aa38d5bd3a13c5fc130fb523e1d828107a3": "1.1.0",
+        "e09c9e4cc15c586c54203b61fc33e7387680713b01da0bfc888a99c8aaafc493": "1.1.1"
       },
       "partitions_sha256": "bd0f7954aca2ef7d925ee21aaa1f3dc8822d1d6ce5cbbd26a135e5886bfff6ce",
       "install_only": false,
@@ -56,28 +57,29 @@
       "usb": "native USB (USB-Serial/JTAG)",
       "usb_vid": "0x303a",
       "install": {
-        "file": "glizzy175-v1.1.0-install.bin",
+        "file": "glizzy175-v1.1.1-install.bin",
         "offset": 0,
         "erase": true,
-        "size": 2082080,
-        "sha256": "ddf3215abdb92281f75e299bd731315e541732327d43830624493f15a635d80e",
-        "md5": "33e7d6c75364ceb008aac5eaf3bd2ed1"
+        "size": 2082400,
+        "sha256": "f21fa2e06d935d7d93b69af25d010fd51ec6794168adfccdf3daa32e025e3fbb",
+        "md5": "154cdd5a23de9ac96b23f2cdc782e824"
       },
       "update": {
-        "file": "glizzy175-v1.1.0-update.bin",
+        "file": "glizzy175-v1.1.1-update.bin",
         "offset": 65536,
         "erase": false,
-        "size": 2016544,
-        "sha256": "ad292da4f668ef286659af9bb6fbe8fe81620c3dd77ccb409e8a83c40368c828",
-        "md5": "b83ee2e3a7f325f5a5ab5496afd12a0b"
+        "size": 2016864,
+        "sha256": "1a4aa97a627e6d10f31c7b764be6583ebcae17ca703d92957ff2f45144d97df3",
+        "md5": "9f608b83e3818088f95595265cde0a25"
       },
       "otadata": {
         "offset": 57344,
         "size": 8192
       },
-      "app_elf_sha256": "1f3067b86f8310dc6ed6e9cee86be4eebf03ed4248c9d31f92df69d723a600ea",
+      "app_elf_sha256": "2525a3b0db700922e9de557f7321160520d68f5b315a5c0643dd95afe4759532",
       "known_apps": {
-        "1f3067b86f8310dc6ed6e9cee86be4eebf03ed4248c9d31f92df69d723a600ea": "1.1.0"
+        "1f3067b86f8310dc6ed6e9cee86be4eebf03ed4248c9d31f92df69d723a600ea": "1.1.0",
+        "2525a3b0db700922e9de557f7321160520d68f5b315a5c0643dd95afe4759532": "1.1.1"
       },
       "partitions_sha256": "bd0f7954aca2ef7d925ee21aaa1f3dc8822d1d6ce5cbbd26a135e5886bfff6ce",
       "install_only": false,

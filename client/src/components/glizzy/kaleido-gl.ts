@@ -23,7 +23,8 @@ export const PALS: [name: string, ramp: number[] | null][] = [
   ["Drift", [0x000000, 0x1c1650, 0x788dff, 0xca64f4, 0xff6da6, 0xffa44b]],
 ];
 export const SYM = ["Radial", "Tunnel"];
-export const LINES = ["Off", "Rosette", "Web", "Spiral"];
+/** Sacred-geometry plates, in the device's order (glizzy ko_lines.c). */
+export const LINES = ["Off", "Flower of Life", "Seed of Life", "Metatron's Cube", "Golden Wheel", "Fibonacci Spiral"];
 export const MORPH = ["Off", "Slow", "Medium", "Fast"];
 const MORPH_S = [0, 30, 15, 8];
 
@@ -32,10 +33,10 @@ const MORPH_S = [0, 30, 15, 8];
 type Look = [string, number, number, number, number, number, number, number, number, number, number];
 export const LOOKS: Look[] = [
   ["Rose Window", 8, 0, 1.1, 20, 1, 1, 2, 0, 110, 110],
-  ["Ember", 10, 0, 1.3, -15, 1, 2, 3, 0, 120, 115],
-  ["Ice", 12, 0, 0.9, 10, 0.8, 1, 4, 0, 100, 105],
+  ["Ember", 10, 0, 1.3, -15, 1, 4, 3, 0, 120, 115],
+  ["Ice", 12, 0, 0.9, 10, 0.8, 3, 4, 0, 100, 105],
   ["Bloom", 5, 0, 1.2, 25, 1, 0, 0, 0, 120, 100],
-  ["Tidepool", 7, 0, 1.5, -20, 0.7, 3, 5, 0, 110, 110],
+  ["Tidepool", 7, 0, 1.5, -20, 0.7, 5, 5, 0, 110, 110],
   ["Tunnel", 9, 1, 1.0, 10, 1, 0, 1, 0, 120, 110],
 ];
 
@@ -75,7 +76,7 @@ export const SHAPE: Control[] = [
   { kind: "range", key: "zoom", name: "Zoom", hint: "How close the mirrors look", min: 0.5, max: 3, step: 0.05, fmt: x },
   { kind: "range", key: "spin", name: "Spin", hint: "Turn speed and direction", min: -100, max: 100, step: 5, fmt: (v) => (v > 0 ? "+" : "") + v + "%" },
   { kind: "range", key: "speed", name: "Speed", hint: "How fast everything moves", min: 0.25, max: 3, step: 0.05, fmt: x },
-  { kind: "seg", key: "lines", name: "Lines", hint: "Fine lines that glow in the dark gaps", opts: LINES },
+  { kind: "seg", key: "lines", name: "Geometry", hint: "Sacred geometry that glows in the dark gaps", opts: LINES, cols: 2 },
 ];
 export const COLOUR: Control[] = [
   { kind: "seg", key: "pal", name: "Palette", hint: "Starting colours (Morph moves on from it)", opts: PALS.map((p) => p[0]), cols: 3 },
@@ -116,6 +117,10 @@ vec3 grade(vec3 c){float l=smoothstep(.05,.92,dot(c,vec3(.3,.5,.2)));l=clamp((l-
  float h=Hue,cs=cos(h),sn=sin(h);vec3 k=vec3(.57735);c=c*cs+cross(k,c)*sn+k*dot(k,c)*(1.-cs);
  return mix(clamp(c,0.,1.),1.-clamp(c,0.,1.),Inv);}
 vec3 drift(float t){return clamp(vec3(.58,.73,.55)+vec3(.5,.35,.53)*cos(6.2831*(vec3(.42,.5,.44)*t+vec3(.61,.21,.89))),0.,1.);}
+float seg(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;return length(pa-ba*clamp(dot(pa,ba)/dot(ba,ba),0.,1.));}
+float fol(vec2 p){float k=.29,d=abs(length(p)-3.*k);for(int i=0;i<5;i++)for(int j=0;j<5;j++){float fi=float(i)-2.,fj=float(j)-2.;if(abs(fi+fj)>2.5)continue;vec2 c=k*(fi*vec2(1.,0.)+fj*vec2(.5,.8660254));d=min(d,abs(length(p-c)-k));}return d;}
+vec2 mcc(float k){if(k<.5)return vec2(0.);float a=mod(k-1.,6.)*1.0471976+.5235988;return (k<6.5?.4:.8)*vec2(cos(a),sin(a));}
+float meta(vec2 p){float d=1.;for(int i=0;i<13;i++){vec2 a=mcc(float(i));d=min(d,abs(length(p-a)-.2));for(int j=0;j<13;j++){if(j<=i)continue;d=min(d,seg(p,a,mcc(float(j))));}}return d;}
 vec3 shade(vec2 p,vec3 S){float N=S.x,r=length(p),a0=atan(p.y,p.x),w=6.2831853/N,h=w*.5,a=mod(a0,w);a=min(a,w-a);
  vec2 q=r*vec2(cos(a),sin(a));
  if(S.y>.5){q=vec2(-log(max(r,.002))*.6+T*.05,(a/h)*.9-.15);}
@@ -123,9 +128,12 @@ vec3 shade(vec2 p,vec3 S){float N=S.x,r=length(p),a0=atan(p.y,p.x),w=6.2831853/N
  vec3 c=grade(src(s));
  if(S.y>.5)c*=smoothstep(.0,.22,r);
  float px=2.5/R.x,d=1.;
- if(S.z>.5&&S.z<1.5){d=min(abs(length(q-vec2(.5,0.))-.5),abs(r-.97));}
- else if(S.z<2.5&&S.z>1.5){d=min(abs(fract(r*5.)-.5)/5.,r*sin(a));d=min(d,abs(length(q-vec2(.6,.6*tan(h)*.5))-.18));}
- else if(S.z>2.5){float sp=fract((a0/6.2831853)*N*.5-log(max(r,.01))*1.4+T*.02);d=abs(sp-.5)*r*.6;}
+ float gt=T*.03;vec2 g=mat2(cos(gt),sin(gt),-sin(gt),cos(gt))*p;
+ if(S.z>.5&&S.z<1.5){d=fol(g);}
+ else if(S.z>1.5&&S.z<2.5){d=min(abs(length(q-vec2(.5,0.))-.5),abs(r-.97));}
+ else if(S.z>2.5&&S.z<3.5){d=meta(g);}
+ else if(S.z>3.5&&S.z<4.5){d=min(abs(fract(r*5.)-.5)/5.,r*sin(a));d=min(d,abs(length(q-vec2(.6,.6*tan(h)*.5))-.18));}
+ else if(S.z>4.5){float sp=fract((a0/6.2831853)*N*.5-log(max(r,.01))*1.4+T*.02);d=abs(sp-.5)*r*.6;}
  if(S.z>.5){float ln=.8*smoothstep(px*1.2,0.,d)+.22*exp(-d/(px*4.));float L=dot(c,vec3(.3,.5,.2));c+=drift(r*.8+T*.01)*ln*(1.-smoothstep(.12,.55,L))*.9;}
  return c;}
 void main(){vec2 uv=(gl_FragCoord.xy-V.xy)/V.zw;vec2 p=uv*2.-1.;float r=length(p);vec3 c;

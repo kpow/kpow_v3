@@ -66,7 +66,7 @@ export const PLAY = {
     rolly: [
       ["paint", "Drag in the middle", "Paints. With Smudge off, it slides the picture."],
       ["turn", "Drag round the edge", "Turns the picture."],
-      ["circle", "Circle your finger", "Twirls the line plate."],
+      ["circle", "Circle your finger", "Twirls the sacred geometry."],
       ["pinch", "Pinch", "Zooms. Medallion only."],
       ["shake", "Shake it hard", "A new colour, a new picture, or both. The look stays."],
     ],
@@ -157,7 +157,7 @@ export const HOW = {
     { n: "1 · picture", h: "It paints.", p: "A moving picture on a square canvas, or one of your images.", beat: "paint" },
     { n: "2 · shape", h: "It folds.", p: "A slice of the canvas is mirrored round the centre. Move the slice and everything changes.", beat: "fold" },
     { n: "3 · colour", h: "It colours.", p: "Brightness maps to a palette, which slowly shifts to the next.", beat: "colour" },
-    { n: "4 · lines", h: "It glows.", p: "Fine geometric lines fill the dark gaps behind the picture.", beat: "glow" },
+    { n: "4 · geometry", h: "It glows.", p: "Sacred geometry glows in the dark gaps: Flower of Life, Metatron's Cube and more.", beat: "glow" },
   ] as { n: string; h: string; p: string; beat: Beat }[],
   showMe: "Show me →",
   toyCap: ["A web sketch of Rolly. The real looks are richer.", "Same tabs as Rolly's phone page."],

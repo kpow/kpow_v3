@@ -463,7 +463,7 @@ export function HowItWorks() {
     }
     if (k === "glow") {
       t.tab("tPat");
-      t.set("lines", 1);
+      t.set("lines", 3);
       t.set("pal", 8);
     }
     t.root()?.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "start" });
