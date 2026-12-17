@@ -98,7 +98,7 @@ export const PLAY = {
         board: "1.75C medallion",
         rows: [
           ["BOOT", "Everything new", "Next look"],
-          ["Hold BOOT", "The next picture", ""],
+          ["Hold BOOT", "The next picture", "Next look"],
           ["PWR", "A new picture", "A new figure"],
           ["Hold PWR briefly", "Back through earlier mixes", "A new figure"],
           ["Keep holding PWR", "Off", "Off"],
