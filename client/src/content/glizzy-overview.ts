@@ -61,7 +61,10 @@ export const MODES = {
   lead: "Pick one at power-on.",
   rolly: { title: "Rolly", p: "A kaleidoscope. One finger paints, turns and twirls it.", img: MEDIA + "/disc-ember.jpg", alt: "Rolly: an orange and violet mandala" },
   wavy: { title: "Wavy", p: "Chladni figures, the patterns sand makes on a vibrating plate. They morph on their own.", img: MEDIA + "/wavy-mock.jpg", alt: "A mock-up of Wavy: the glowing lines of a Chladni figure" },
-  controls: { label: "All the controls →", href: "/glizzy/help#controls" },
+  links: [
+    { label: "How it works →", href: "/glizzy/how" },
+    { label: "All the controls →", href: "/glizzy/help#controls" },
+  ],
 };
 
 export const STATUS = {
@@ -171,6 +174,9 @@ export const PHONE = {
   fpo: { b: "phone-pair · 21:9 band", span: "A phone in one hand showing the round preview, the pendant in the other showing the same look. Status bar cropped." },
 };
 
+/** /glizzy/how */
+export const HOWPAGE = { eyebrow: "how it works", title: "Inside the two modes", lead: "Nothing is pre-recorded. The chip behind the screen makes every frame." };
+
 export type Beat = "paint" | "fold" | "colour" | "glow";
 export const HOW = {
   eyebrow: "how Rolly works",
@@ -199,7 +205,7 @@ export const SMUDGE = {
 
 export const WAVY = {
   eyebrow: "how Wavy works",
-  title: "Wavy",
+  title: "Figures that breathe",
   lead: "Chladni figures: the patterns sand makes on a vibrating plate. Each figure is a pair of whole numbers, shown like 4 · 5.",
   body: "It moves on its own: one figure morphs into the next, and Breath swells it slowly. In Tune, Hold sets how long a figure stays and Morph how long the change takes.",
   styles: { label: "Styles", items: ["Sand", "Neon", "Aurora", "Ember", "Jewel", "Duo", "Triad", "Prism"] },

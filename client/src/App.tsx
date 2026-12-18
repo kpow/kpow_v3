@@ -57,6 +57,7 @@ import GlizzyBuild from "@/pages/GlizzyBuild";
 // the flasher pulls in esptool-js: load it only on /glizzy/flash
 const GlizzyFlash = lazy(() => import("@/pages/GlizzyFlash"));
 import GlizzyHelp from "@/pages/GlizzyHelp";
+import GlizzyHow from "@/pages/GlizzyHow";
 import VizMacController from "@/pages/VizMacController";
 
 function Router() {
@@ -133,6 +134,7 @@ function Router() {
           </Suspense>
         </Route>
         <Route path="/glizzy/help" component={GlizzyHelp} />
+        <Route path="/glizzy/how" component={GlizzyHow} />
         {/* the try-it sheet: the overview with the toy over it (same component, so it stays mounted) */}
         <Route path="/glizzy/try" component={Glizzy} />
         <Route path="/glizzy" component={Glizzy} />

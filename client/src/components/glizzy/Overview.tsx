@@ -8,7 +8,7 @@ import { Link } from "wouter";
 import { Draw } from "./art";
 import { useMedallionLive } from "./GlizzyShell";
 import { useOpenTry, usePickPhoto } from "./TrySheet";
-import { ASK, EXPLORE, FINE, GET, HERO, HOW, MODES, SIZES, SMUDGE, STATUS, WILD, type AskAbout } from "@/content/glizzy-overview";
+import { ASK, EXPLORE, FINE, GET, HERO, HOW, MODES, SIZES, SMUDGE, STATUS, WAVY, WILD, type AskAbout } from "@/content/glizzy-overview";
 import "./overview.css";
 
 /* ---------------------------------------------------------------- bits */
@@ -299,15 +299,17 @@ export function Modes() {
         </div>
       </div>
       <div className="foot-links">
-        <Link href={MODES.controls.href} className="go">
-          {MODES.controls.label}
-        </Link>
+        {MODES.links.map((l) => (
+          <Link key={l.href} href={l.href} className="go">
+            {l.label}
+          </Link>
+        ))}
       </div>
     </section>
   );
 }
 
-/* ---------------------------------------------------------------- 5. how Rolly works */
+/* ---------------------------------------------------------------- how Rolly works (on /glizzy/how) */
 
 export function HowItWorks() {
   const openTry = useOpenTry();
@@ -317,8 +319,6 @@ export function HowItWorks() {
       <h2 className="h-sec" id="h-how">
         {HOW.title}
       </h2>
-      <p className="lead">{HOW.lead}</p>
-
       <ol className="beats">
         {HOW.beats.map((b) => (
           <li className="card" key={b.beat}>
@@ -349,6 +349,43 @@ export function HowItWorks() {
               <figcaption className="cap">{f.cap}</figcaption>
             </figure>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- how Wavy works (on /glizzy/how) */
+
+export function HowWavyWorks() {
+  return (
+    <section className="sec" id="wavy" aria-labelledby="h-wavy">
+      <div className="card wavy">
+        <div className="wavy-disc">
+          <div className="disc">
+            <img src={WAVY.still.src} alt={WAVY.still.alt} loading="lazy" decoding="async" />
+          </div>
+          <p className="cap mock-cap">{WAVY.still.cap}</p>
+        </div>
+        <div>
+          <p className="eyebrow">{WAVY.eyebrow}</p>
+          <h2 className="h-sec" id="h-wavy">
+            {WAVY.title}
+          </h2>
+          <p className="lead">{WAVY.lead}</p>
+          <p className="body" style={{ marginTop: 12 }}>
+            {WAVY.body}
+          </p>
+          <p className="cap" style={{ marginTop: 16 }}>
+            {WAVY.styles.label}
+          </p>
+          <div className="tags">
+            {WAVY.styles.items.map((t) => (
+              <span className="tag" key={t}>
+                {t}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>
