@@ -38,6 +38,12 @@ export function registerRoutes(app: Express): Server {
     next();
   });
 
+  // Glizzy's flasher became the installer (2026-12-18): keep /glizzy/flash links and QR codes working.
+  app.get("/glizzy/flash", (req, res) => {
+    const q = req.originalUrl.indexOf("?");
+    res.redirect(301, "/glizzy/install" + (q >= 0 ? req.originalUrl.slice(q) : ""));
+  });
+
   // Health check endpoint for Digital Ocean
   router.get('/api/health', (req, res) => {
     res.status(200).json({ 

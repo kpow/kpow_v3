@@ -159,7 +159,7 @@ export function LogDetails({ log, open, copy }: { log: readonly string[]; open?:
   return (
     <details open={open}>
       <summary>{T.details}</summary>
-      <div className="log" ref={ref} tabIndex={0} aria-label="Flasher log">
+      <div className="log" ref={ref} tabIndex={0} aria-label="Installer log">
         {log.join("\n") || "…"}
       </div>
       <button

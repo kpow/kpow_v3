@@ -13,7 +13,7 @@ import "./glizzy.css";
 const TABS = [
   { name: "overview", href: "/glizzy" },
   { name: "build", href: "/glizzy/build" },
-  { name: "flash", href: "/glizzy/flash" },
+  { name: "install", href: "/glizzy/install" },
   { name: "how to glizzy", href: "/glizzy/help" },
 ];
 
@@ -23,7 +23,7 @@ function VersionChip() {
   // one live board: name it; both: the version alone
   const which = live.length === 1 ? (/1\.75/.test(live[0].board) ? " · medallion" : " · pendant") : live.length ? "" : " · firmware";
   return (
-    <Link href="/glizzy/flash" className="chip-fw">
+    <Link href="/glizzy/install" className="chip-fw">
       <i aria-hidden="true" />
       {(data?.version ?? DOC_VERSION) + which}
     </Link>

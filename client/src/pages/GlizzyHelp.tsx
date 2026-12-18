@@ -15,8 +15,8 @@ import "@/components/glizzy/help.css";
 
 const TOC: TocItem[] = [
   { id: "controls", label: "Controls" },
-  { id: "flashing", label: "Flashing" },
-  { id: "after", label: "After flashing" },
+  { id: "flashing", label: "Installing" },
+  { id: "after", label: "After installing" },
   { id: "using", label: "Using it" },
   { id: "phone", label: "Phone page" },
   { id: "stuck", label: "Still stuck" },
@@ -45,7 +45,7 @@ function WrongBoard() {
         </p>
       ) : (
         <p>
-          This site flashes the <b>Waveshare ESP32-S3-Touch-LCD-1.28</b>. A 1.75C runs Glizzy too, but this site can't flash it yet.
+          This site installs Glizzy on the <b>Waveshare ESP32-S3-Touch-LCD-1.28</b>. A 1.75C runs Glizzy too, but this site can't install it there yet.
         </p>
       )}
       <p>The non-touch 1.28, the 1.75 without the C, other round boards and other ESP32s won't work.</p>
@@ -57,7 +57,7 @@ function WrongBoard() {
 const GROUPS: { id: string; title: string; qs: Q[] }[] = [
   {
     id: "flashing",
-    title: "Flashing",
+    title: "Installing",
     qs: [
       {
         id: "empty-list",
@@ -93,7 +93,7 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
                   <Tbc>official link</Tbc>
                 </>,
                 "Run it, then unplug and replug the board.",
-                "Close every Chrome or Edge window, then reopen the flasher.",
+                "Close every Chrome or Edge window, then reopen the installer.",
               ]}
             />
             <p>Macs and Linux don't need it, and neither does the 1.75C: it uses its chip's own USB.</p>
@@ -120,14 +120,14 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
       {
         id: "busy",
         q: '"Something else is using the board"',
-        a: <p>Close any serial monitor, Arduino IDE, PlatformIO, Thonny or other flasher tab, then press Connect.</p>,
+        a: <p>Close any serial monitor, Arduino IDE, PlatformIO, Thonny or other installer tab, then press Connect.</p>,
       },
       {
         id: "no-answer",
         q: '"The board isn\'t answering"',
         a: (
           <>
-            <p>Start it in flashing mode by hand:</p>
+            <p>Start it in install mode by hand:</p>
             <Steps
               items={[
                 "Unplug the cable.",
@@ -137,7 +137,7 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
                 "Plug in, then let go. Press Connect.",
               ]}
             />
-            <p>Easier on a bare board: flash first, close it up after.</p>
+            <p>Easier on a bare board: install first, close it up after.</p>
             <Fpo id="H2" ratio="1:1 · 4 s" className="r11" style={{ maxWidth: 260 }}>
               The back of the pendant: holding the button while plugging in.
             </Fpo>
@@ -158,10 +158,10 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
       },
       {
         id: "partway",
-        q: "Flashing stopped partway",
+        q: "Install stopped partway",
         a: (
           <>
-            <p>Nothing is broken. The chip's loader can't be overwritten, so you can always flash again.</p>
+            <p>Nothing is broken. The chip's loader can't be overwritten, so you can always install again.</p>
             <p>
               Plug straight into the computer, swap the cable if you can, and run <b>Install</b>.
             </p>
@@ -172,7 +172,7 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
   },
   {
     id: "after",
-    title: "After flashing",
+    title: "After installing",
     qs: [
       {
         id: "dark-after-flash",
@@ -416,7 +416,7 @@ function StillStuck() {
             Still stuck?
           </h2>
           <p className="body" style={{ marginTop: 8 }}>
-            Write to me with your computer, browser, board and what the flasher said. A screenshot helps.
+            Write to me with your computer, browser, board and what the installer said. A screenshot helps.
           </p>
         </div>
         <Dialog>
@@ -428,7 +428,7 @@ function StillStuck() {
           <DialogContent className="sm:max-w-[500px]">
             <DialogHeader>
               <DialogTitle>Still stuck?</DialogTitle>
-              <DialogDescription>Your computer, browser, board and what the flasher said.</DialogDescription>
+              <DialogDescription>Your computer, browser, board and what the installer said.</DialogDescription>
             </DialogHeader>
             <ContactForm />
           </DialogContent>

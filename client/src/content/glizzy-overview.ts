@@ -229,7 +229,7 @@ export const SIZES = {
     tags: ["touch", "one button", "battery", "phone remote"],
     cta: [
       { label: "Build it", href: "/glizzy/build", pri: true },
-      { label: "Flash it", href: "/glizzy/flash", pri: false },
+      { label: "Install it", href: "/glizzy/install", pri: false },
     ],
   },
   medallion: {
@@ -240,7 +240,7 @@ export const SIZES = {
     board: "Waveshare ESP32-S3-Touch-AMOLED-1.75C",
     p: "The big one, with an AMOLED screen. No case yet: it's the bare board.",
     tags: ["touch", "pinch to zoom", "two buttons", "phone remote"],
-    cta: [{ label: "Flash it", href: "/glizzy/flash?board=glizzy175", pri: true }],
+    cta: [{ label: "Install it", href: "/glizzy/install?board=glizzy175", pri: true }],
     soon: "Soon",
   },
 };
@@ -252,10 +252,10 @@ export const GET = {
   steps: [
     { title: "Get the parts", go: "Parts list →", href: "/glizzy/build#parts" },
     { title: "Print the case", go: "Print files →", href: "/glizzy/build#print" },
-    { title: "Flash the board", go: "Open the flasher →", href: "/glizzy/flash", hot: true },
+    { title: "Install Glizzy", go: "Open the installer →", href: "/glizzy/install", hot: true },
     { title: "Close it up", go: "Assembly →", href: "/glizzy/build#assemble" },
   ],
-  note: "Flash before you close it up.",
+  note: "Install before you close it up.",
   links: [
     { label: "How to Glizzy →", href: "/glizzy/help" },
     { label: "Build log →", href: "/builds/glizzy" },
@@ -291,7 +291,7 @@ export const FINE = {
     items: [
       { text: "**Free for personal use.** Build one, wear it, make one for a friend.", tbc: "gifts?" },
       { text: "**No resale.** Don't sell the firmware, boards with it on, or the case files, printed or not. Custom orders come from me." },
-      { text: "**No warranty.** A hobby project, provided as is. Flashing is at your own risk." },
+      { text: "**No warranty.** A hobby project, provided as is. Installing is at your own risk." },
       { text: "**LiPo care.** Use a cell with protection, don't puncture or squash it, and don't leave it charging unattended." },
       { text: "**Not affiliated** with Waveshare or Espressif. Product names belong to their owners." },
     ] as { text: string; tbc?: string }[],
@@ -305,7 +305,7 @@ export const FINE = {
         tbc: "holder",
       },
       { text: "**Slackey** typeface by Sideshow, under the Apache License 2.0.", license: APACHE },
-      { text: "**esptool-js** by Espressif runs the flasher, under the Apache License 2.0.", license: APACHE },
+      { text: "**esptool-js** by Espressif runs the installer, under the Apache License 2.0.", license: APACHE },
     ] as { text: string; license: string; tbc?: string }[],
   },
 };
