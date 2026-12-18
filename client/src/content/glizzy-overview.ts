@@ -214,6 +214,7 @@ export const SIZES = {
   pendant: {
     screen: MEDIA + "/disc-ember.jpg",
     title: "The pendant",
+    fpo: { b: "FPO · 1:1", span: "The pendant on its cord, screen lit." },
     board: "Waveshare ESP32-S3-Touch-LCD-1.28",
     p: "The small one, on a cord.",
     tags: ["touch", "one button", "battery", "phone remote"],
@@ -226,6 +227,7 @@ export const SIZES = {
     // TODO(asset): disc-teal.jpg is Rolly on the pendant; replace with a capture of the 1.75C's screen.
     screen: MEDIA + "/disc-teal.jpg",
     title: "The medallion",
+    fpo: { b: "FPO · 1:1", span: "The medallion in a hand, screen lit." },
     board: "Waveshare ESP32-S3-Touch-AMOLED-1.75C",
     p: "The big one, with an AMOLED screen. No case yet: it's the bare board.",
     tags: ["touch", "pinch to zoom", "two buttons", "phone remote"],

@@ -280,16 +280,22 @@ export function Modes() {
       </div>
       <div className="sizes2" id="sizes">
         <div className="card">
-          <StatusPill board="pendant" />
-          <h3>{p.title}</h3>
-          <p className="body">{p.p}</p>
-          <p className="board">{p.board}</p>
+          <Fpo className="r11 shot" {...p.fpo} />
+          <div>
+            <StatusPill board="pendant" />
+            <h3>{p.title}</h3>
+            <p className="body">{p.p}</p>
+            <p className="board">{p.board}</p>
+          </div>
         </div>
         <div className="card">
-          <StatusPill board="medallion" soon={!medLive} />
-          <h3>{m.title}</h3>
-          <p className="body">{m.p}</p>
-          <p className="board">{m.board}</p>
+          <Fpo className="r11 shot" {...m.fpo} />
+          <div>
+            <StatusPill board="medallion" soon={!medLive} />
+            <h3>{m.title}</h3>
+            <p className="body">{m.p}</p>
+            <p className="board">{m.board}</p>
+          </div>
         </div>
       </div>
       <div className="foot-links">

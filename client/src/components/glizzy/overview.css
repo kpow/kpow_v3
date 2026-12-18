@@ -267,3 +267,8 @@
 @media (min-width: 900px) { .glizzy .wild-strip { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); overflow: visible; } }
 /* help's column is narrower than the overview: gestures three across */
 @media (min-width: 900px) { .glizzy .controls-ref .gest-row { grid-template-columns: 1fr; } .glizzy .controls-ref .gest-group .gest { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+/* size cards: a photo beside the words */
+.glizzy .sizes2 .card { display: grid; grid-template-columns: 112px minmax(0,1fr); gap: 18px; align-items: center; }
+@media (min-width: 1100px) { .glizzy .sizes2 .card { grid-template-columns: 150px minmax(0,1fr); gap: 22px; } }
+.glizzy .sizes2 .shot { aspect-ratio: 1; padding: 10px; gap: 4px; border-radius: 14px; font-size: 12px; line-height: 1.35; }
+.glizzy .sizes2 .shot b { font: 500 11px var(--mono); }
