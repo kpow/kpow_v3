@@ -72,11 +72,11 @@ export function StatusDisc({ v = 0, col = "#3DE8FF", glow, track, breathe, lace,
 }
 
 /* ------------------------------------------------------------------ stepper */
-export function Stepper({ cur, kind = "", sums = [], body, allDone }: { cur: number; kind?: "" | "err" | "warn"; sums?: ReactNode[]; body: ReactNode; allDone?: boolean }) {
+export function Stepper({ cur, kind = "", sums = [], body, allDone, steps = STEPS }: { cur: number; kind?: "" | "err" | "warn"; sums?: ReactNode[]; body: ReactNode; allDone?: boolean; steps?: string[] }) {
   return (
     <ol className="stp">
-      {STEPS.map((s, i) =>
-        i < cur || (allDone && i < STEPS.length - 1) ? (
+      {steps.map((s, i) =>
+        i < cur || (allDone && i < steps.length - 1) ? (
           <li key={s} className="done">
             <span>
               <span className="lbl">{s}</span> <span className="sum">· {sums[i] ?? "done"}</span>

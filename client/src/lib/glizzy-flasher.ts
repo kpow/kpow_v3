@@ -8,7 +8,7 @@
 // - every raw open releases DTR/RTS at once; every exit releases them and closes the port;
 // - writes are MD5-verified by esptool-js (calculateMD5Hash); success only after that passes.
 import { ESPLoader, type IEspLoaderTerminal } from "esptool-js";
-import { FIRMWARE_BASE, MANIFEST_URL, type GlizzyBoard, type GlizzyImage, type GlizzyManifest } from "./glizzy";
+import { MANIFEST_URL, PREVIOUS_MANIFEST_URL, asPrevious, firmwareBase, type GlizzyBoard, type GlizzyImage, type GlizzyManifest, type Release } from "./glizzy";
 import {
   APP_HEADER_READ,
   PENDING_KEY,
@@ -113,6 +113,8 @@ export interface Detected {
 
 export interface Snapshot {
   state: FlashState;
+  /** "previous" = /glizzy/install?release=previous: the release before the current one, install only */
+  release: Release;
   manifest: GlizzyManifest | null;
   board: GlizzyBoard | null;
   /** ?board= asked for a board that isn't out yet */
@@ -141,6 +143,8 @@ export type LoaderLike = Pick<ESPLoader, "main" | "chip" | "detectFlashSize" | "
 export interface FlasherOptions {
   env?: EnvInfo;
   boardParam?: string | null;
+  /** which release to offer (default current) */
+  release?: Release;
   storage?: Storage | null;
   /** tests only: a fake navigator.serial and loader */
   serial?: GzSerial | null;
@@ -159,6 +163,7 @@ const MAC_RE = /\b([0-9a-f]{2}:){5}[0-9a-f]{2}\b/gi;
 export function blankSnapshot(): Snapshot {
   return {
     state: "LOAD",
+    release: "current",
     manifest: null,
     board: null,
     fellBack: null,
@@ -195,6 +200,8 @@ export class GlizzyFlasher {
   private serial: GzSerial | null;
   private storage: Storage | null;
   private boardParam: string | null;
+  /** the release this flasher offers (one flasher per release: see getFlasher) */
+  readonly channel: Release;
 
   private port: GzSerialPort | null = null;
   private transport: GlizzyTransport | null = null;
@@ -224,6 +231,7 @@ export class GlizzyFlasher {
     this.createLoader = opts.createLoader ?? ((o) => new ESPLoader({ ...o, debugLogging: false }));
     this.storage = opts.storage !== undefined ? opts.storage : typeof localStorage !== "undefined" ? localStorage : null;
     this.boardParam = opts.boardParam ?? null;
+    this.channel = opts.release ?? "current";
     const env: EnvInfo = opts.env ?? {
       ua: typeof navigator !== "undefined" ? navigator.userAgent : "",
       hasSerial: !!this.serial,
@@ -233,6 +241,7 @@ export class GlizzyFlasher {
     this.baud = startBaud(this.read(BAUD_KEY));
     this.snap = {
       ...blankSnapshot(),
+      release: this.channel,
       unsupported: unsupportedReason(env),
       windows: platformOf(env.ua) === "windows",
     };
@@ -337,12 +346,14 @@ export class GlizzyFlasher {
 
   /* ---------------------------------------------------------------- LOAD */
 
-  async init(fetchManifest: () => Promise<GlizzyManifest> = defaultFetchManifest) {
-    this.line(`Glizzy flasher · esptool-js 0.7.1 · ${this.snap.unsupported ? "no Web Serial (" + this.snap.unsupported + ")" : "Web Serial ok"}`);
+  async init(fetchManifest: () => Promise<GlizzyManifest | null> = () => defaultFetchManifest(this.channel)) {
+    this.line(`Glizzy flasher · esptool-js 0.7.1 · ${this.snap.unsupported ? "no Web Serial (" + this.snap.unsupported + ")" : "Web Serial ok"}${this.channel === "previous" ? " · previous release" : ""}`);
     let m: GlizzyManifest;
     try {
-      m = await fetchManifest();
-      if (!m || !Array.isArray(m.boards)) throw new Error("manifest: bad shape");
+      const got = await fetchManifest();
+      if (!got || !Array.isArray(got.boards)) throw new Error("manifest: bad shape");
+      // Going back is install only (erase): Update is off on every board, whatever the board has.
+      m = this.channel === "previous" ? asPrevious(got) : got;
     } catch (e) {
       this.line(`manifest: ${errText(e)}`);
       if (this.snap.unsupported) return this.set({ state: "UNSUPPORTED" });
@@ -764,7 +775,7 @@ export class GlizzyFlasher {
   private downloadError = "network";
 
   private async fetchImage(img: GlizzyImage, reload: boolean, onBytes: (n: number) => void): Promise<Uint8Array> {
-    const url = FIRMWARE_BASE + img.file;
+    const url = firmwareBase(this.channel) + img.file;
     this.line(`download: ${img.file} (${img.size} B)`);
     const res = await fetch(url, { cache: reload ? "reload" : "default" });
     if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} for ${img.file}`), { variant: "network" });
@@ -1129,8 +1140,8 @@ export class GlizzyFlasher {
   }
 }
 
-async function defaultFetchManifest(): Promise<GlizzyManifest> {
-  const res = await fetch(MANIFEST_URL, { cache: "no-store" });
+async function defaultFetchManifest(release: Release): Promise<GlizzyManifest> {
+  const res = await fetch(release === "previous" ? PREVIOUS_MANIFEST_URL : MANIFEST_URL, { cache: "no-store" });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }
@@ -1138,7 +1149,11 @@ async function defaultFetchManifest(): Promise<GlizzyManifest> {
 /* One flasher per tab: it outlives the page while a write is running (SPA navigation). */
 let current: GlizzyFlasher | null = null;
 export function getFlasher(opts: FlasherOptions): { flasher: GlizzyFlasher; fresh: boolean } {
-  if (current && !current.isDisposed) return { flasher: current, fresh: false };
+  const release = opts.release ?? "current";
+  // Reuse it for the same release, and for the other one while a write runs (it must finish, and
+  // this page shows its progress). Otherwise the other release's flasher goes and this page gets its own.
+  if (current && !current.isDisposed && (current.channel === release || current.busy)) return { flasher: current, fresh: false };
+  current?.dispose();
   current = new GlizzyFlasher(opts);
   return { flasher: current, fresh: true };
 }

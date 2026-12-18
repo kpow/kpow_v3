@@ -1,16 +1,28 @@
 import { lazy, Suspense, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { Link, useSearch } from "wouter";
 import { SEO } from "@/components/global/SEO";
 import { GlizzyShell } from "@/components/glizzy/GlizzyShell";
 import { FlashFrame, type FlashActions } from "@/components/glizzy/flash/FlashFrame";
 import { Unsupported } from "@/components/glizzy/flash/Unsupported";
-import { MANIFEST_URL, shortDate, useGlizzyManifest, type GlizzyManifest } from "@/lib/glizzy";
+import {
+  MANIFEST_URL,
+  PREVIOUS_INSTALL_URL,
+  PREVIOUS_MANIFEST_URL,
+  fetchPreviousManifest,
+  releaseFromSearch,
+  shortDate,
+  useGlizzyManifest,
+  usePreviousManifest,
+  type GlizzyManifest,
+  type Release,
+} from "@/lib/glizzy";
 import { blankSnapshot, getFlasher, type GlizzyFlasher } from "@/lib/glizzy-flasher";
 import { boardShort, isFlashable, mb, selectBoard } from "@/lib/glizzy-flasher-core";
 import { T } from "@/content/glizzy-flash";
 import "@/components/glizzy/flash/flash.css";
 
-// /glizzy/flash: the web flasher. Design: docs/comps/glizzy-section/comp-flash.html (FlashFrame),
+// /glizzy/install: the web flasher (?release=previous: the release before the current one, install only). Design: docs/comps/glizzy-section/comp-flash.html (FlashFrame),
 // behaviour: FLASHER_FLOW.md, words: content/glizzy-flash.ts. The state machine and all Web Serial /
 // esptool-js code live in lib/glizzy-flasher*.ts; this page only renders snapshots.
 
@@ -18,19 +30,27 @@ import "@/components/glizzy/flash/flash.css";
 const DevStates = import.meta.env.DEV ? lazy(() => import("@/components/glizzy/flash/DevStates")) : null;
 
 export default function GlizzyFlash() {
-  const devState = DevStates ? new URLSearchParams(window.location.search).get("state") : null;
+  const search = useSearch();
+  const release = releaseFromSearch(search);
+  const devState = DevStates ? new URLSearchParams(search).get("state") : null;
+  const prevQ = usePreviousManifest();
   return (
     <>
       <SEO />
       <GlizzyShell>
-        <FlashHeader />
+        <FlashHeader release={release} />
         <section className="sec live" style={{ marginTop: 28 }} aria-label="Flasher">
           {DevStates && devState ? (
             <Suspense fallback={null}>
-              <DevStates which={devState} />
+              <DevStates which={devState} release={release} />
             </Suspense>
+          ) : release === "previous" && prevQ.data === null ? (
+            <NoPrevious />
+          ) : release === "previous" && prevQ.isPending ? (
+            <FlashFrame snap={SKELETON} actions={NOOP} />
           ) : (
-            <LiveFlasher />
+            // keyed: switching release (?release=previous and back) starts a fresh flasher
+            <LiveFlasher key={release} release={release} />
           )}
         </section>
       </GlizzyShell>
@@ -38,8 +58,11 @@ export default function GlizzyFlash() {
   );
 }
 
-function FlashHeader() {
-  const { data } = useGlizzyManifest();
+function FlashHeader({ release }: { release: Release }) {
+  const { data: latest } = useGlizzyManifest();
+  const { data: previous } = usePreviousManifest();
+  const goingBack = release === "previous";
+  const data = goingBack ? previous : latest;
   const [open, setOpen] = useState(false);
   const board = data ? selectBoard(data, null)?.board : undefined;
   const live = data?.boards.filter(isFlashable) ?? [];
@@ -48,8 +71,16 @@ function FlashHeader() {
       <header className="fhead">
         <div>
           <p className="eyebrow">{T.eyebrow}</p>
-          <h1>{T.title}</h1>
-          <p className="lead">{T.lead}</p>
+          <h1>{goingBack ? T.prevTitle : T.title}</h1>
+          {!goingBack && <p className="lead">{T.lead}</p>}
+          {goingBack && previous && <p className="lead">{T.prevLead(previous.version)}</p>}
+          {goingBack && previous !== null && (
+            <p className="lead" style={{ marginTop: 10 }}>
+              <Link className="link" href="/glizzy/install">
+                {latest ? T.prevBack(latest.version) : T.prevBackPlain}
+              </Link>
+            </p>
+          )}
         </div>
         {data && board?.install && (
           <p className="rel">
@@ -61,6 +92,11 @@ function FlashHeader() {
             <button className="link" type="button" aria-expanded={open} aria-controls="gz-notes" onClick={() => setOpen((o) => !o)}>
               {T.whatsNew}
             </button>
+            {!goingBack && previous && (
+              <Link className="link" href={PREVIOUS_INSTALL_URL} style={{ color: "var(--gz-text-3)", textDecorationColor: "rgba(255,255,255,.25)" }}>
+                {T.previousLink}
+              </Link>
+            )}
           </p>
         )}
       </header>
@@ -71,6 +107,21 @@ function FlashHeader() {
         </div>
       )}
     </>
+  );
+}
+
+/** ?release=previous when the site keeps no previous release. */
+function NoPrevious() {
+  return (
+    <div className="notes" style={{ marginTop: 0 }}>
+      <h2>{T.noPrevTitle}</h2>
+      <p>{T.noPrevBody}</p>
+      <p style={{ marginTop: 14 }}>
+        <Link className="btn btn-pri" href="/glizzy/install">
+          {T.noPrevGo}
+        </Link>
+      </p>
+    </div>
   );
 }
 
@@ -86,18 +137,23 @@ const NOOP: FlashActions = {
 };
 const SKELETON = blankSnapshot();
 
-function LiveFlasher() {
+function LiveFlasher({ release }: { release: Release }) {
   const qc = useQueryClient();
   const [flasher, setFlasher] = useState<GlizzyFlasher | null>(null);
   useEffect(() => {
     const boardParam = new URLSearchParams(window.location.search).get("board");
-    const { flasher: f, fresh } = getFlasher({ boardParam });
-    if (fresh) void f.init(() => qc.fetchQuery({ queryKey: [MANIFEST_URL], queryFn: fetchManifestNoStore, staleTime: 60_000 }));
+    const { flasher: f, fresh } = getFlasher({ boardParam, release });
+    if (fresh)
+      void f.init(() =>
+        release === "previous"
+          ? qc.fetchQuery({ queryKey: [PREVIOUS_MANIFEST_URL], queryFn: fetchPreviousManifest, staleTime: 60_000 })
+          : qc.fetchQuery({ queryKey: [MANIFEST_URL], queryFn: fetchManifestNoStore, staleTime: 60_000 }),
+      );
     else f.retain();
     setFlasher(f);
     // Unmount: close the port and release DTR/RTS, unless a write is running (then it finishes first).
     return () => f.release();
-  }, [qc]);
+  }, [qc, release]);
   if (!flasher) return <FlashFrame snap={SKELETON} actions={NOOP} />;
   return <Bound flasher={flasher} />;
 }

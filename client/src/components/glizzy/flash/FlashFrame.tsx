@@ -6,7 +6,7 @@ import { Draw, MEDIA } from "@/components/glizzy/art";
 import { shortDate } from "@/lib/glizzy";
 import { boardChipName, boardShort, cleanName, hasNaming, mb, nameFits, roundEta, type FlashMode } from "@/lib/glizzy-flasher-core";
 import type { FlashState, Snapshot } from "@/lib/glizzy-flasher";
-import { HELP, PORT_NAMES, PORT_NAMES_175, T } from "@/content/glizzy-flash";
+import { HELP, PORT_NAMES, PORT_NAMES_175, STEPS_PREVIOUS, T } from "@/content/glizzy-flash";
 import { EraseDialog, I, LogDetails, RadioCards, StatusDisc, Stepper, useElapsed, type DiscProps } from "./parts";
 
 export interface FlashActions {
@@ -66,6 +66,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
   }, [s]);
 
   const v = snap.manifest?.version ?? "";
+  const goingBack = snap.release === "previous";
   const b = snap.board;
   const short = b ? boardShort(b) : "1.28 pendant";
   const med = is175(b);
@@ -140,7 +141,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
                   <span className="art">{is175(x) ? <Draw kind="medallion" soon={x.status !== "live"} screen={x.status === "live" ? MED_SCREEN : undefined} /> : pendantFaceOf(boardShort(x))}</span>
                   <b>
                     {boardShort(x)}
-                    {x.status !== "live" && (
+                    {x.status !== "live" && !goingBack && (
                       <span className="pill soon">
                         <i />
                         <b>{T.soon}</b>
@@ -148,7 +149,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
                     )}
                   </b>
                   <span>{x.board}</span>
-                  {x.status !== "live" && <span className="why">{T.notOut}</span>}
+                  {x.status !== "live" && <span className="why">{goingBack ? T.prevNotHere : T.notOut}</span>}
                 </>
               ),
             }))}
@@ -174,7 +175,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
               {T.change}
             </button>
           </p>
-          {snap.fellBack && b && <p className="note-line">{T.fellBack(boardShort(snap.fellBack), short)}</p>}
+          {snap.fellBack && b && <p className="note-line">{(goingBack ? T.prevFellBack : T.fellBack)(boardShort(snap.fellBack), short)}</p>}
           {p.pending && (
             <div className="callout warn flash">
               <span className="ic">{I.warn}</span>
@@ -305,8 +306,8 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
         : f.kind === "none" ? `ESP32-S3 · ${snap.detected!.psramMb} MB PSRAM · ${snap.detected!.flashMb ?? b?.flash_mb} MB flash · ${T.noGlizzy}`
         : f.kind === "unsure" ? T.unsure
         : f.kind === "unknown" ? T.unknownVersion
-        : d.relation === "newer" ? T.newer(f.version, v)
-        : d.relation === "same" ? T.latest(v)
+        : d.relation === "newer" ? (goingBack ? T.prevNewer(f.version, v) : T.newer(f.version, v))
+        : d.relation === "same" ? (goingBack ? T.isOn(v) : T.latest(v))
         : `${T.isOn(f.version)} ${T.thisPageHas(v)}`;
       const installCard = {
         key: "install" as const,
@@ -329,7 +330,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
               {d.updateDisabled === "installOnly" && <span className="pill" style={{ minHeight: 24, padding: "0 8px", marginLeft: 6 }}>{T.installOnlyChip}</span>}
             </b>
             <span>{T.keepsLooksLine}</span>
-            <span className="why">{d.updateDisabled === "none" ? T.whyNone : d.updateDisabled === "installOnly" ? T.whyInstallOnly : d.updateDisabled === "layout" ? T.whyLayout : T.whyTooOld(installed ?? "")}</span>
+            <span className="why">{d.updateDisabled === "none" ? T.whyNone : d.updateDisabled === "installOnly" ? (goingBack ? T.whyPrevious : T.whyInstallOnly) : d.updateDisabled === "layout" ? T.whyLayout : T.whyTooOld(installed ?? "")}</span>
           </>
         ) : (
           <>
@@ -378,7 +379,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
               {label}
             </button>
           </div>
-          {d.preselect === "install" && <p className="trust">{T.firstTime}</p>}
+          {d.preselect === "install" && !goingBack && <p className="trust">{T.firstTime}</p>}
           {trust}
           {log}
         </>
@@ -552,7 +553,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
         line = <p>{T.flashSizeBody(e.needMb ?? 16, e.foundMb ?? 0)}</p>;
       } else if (other) {
         title = T.thatsA(boardChipName(other));
-        line = <p>{other.status === "live" ? T.pickThat(boardShort(other), short) : T.notOutFor(boardShort(other))}</p>;
+        line = <p>{other.status === "live" ? T.pickThat(boardShort(other), short) : goingBack ? T.prevNoneFor(boardShort(other)) : T.notOutFor(boardShort(other))}</p>;
         primary = T.disconnect;
         disc = {
           track: WARN_TRACK,
@@ -668,7 +669,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
             ))}
           </ol>
         ) : (
-          <Stepper cur={cur} kind={kind} sums={sums} body={body} allDone={allDone} />
+          <Stepper cur={cur} kind={kind} sums={sums} body={body} allDone={allDone} steps={goingBack ? STEPS_PREVIOUS : undefined} />
         )}
         {busy && <span className="sr">{T.dontUnplug}</span>}
       </div>

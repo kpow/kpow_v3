@@ -1,7 +1,8 @@
 // DEV ONLY (lazy-loaded behind import.meta.env.DEV): every flasher state without hardware.
-// /glizzy/flash?state=all stacks them; ?state=<name> shows one live-sized frame.
+// /glizzy/install?state=all stacks them; ?state=<name> shows one live-sized frame.
+// &release=previous: the same states for the previous release (install only).
 import { useState } from "react";
-import { useGlizzyManifest, type GlizzyManifest } from "@/lib/glizzy";
+import { useGlizzyManifest, usePreviousManifest, type GlizzyManifest, type Release } from "@/lib/glizzy";
 import { blankSnapshot, type Snapshot } from "@/lib/glizzy-flasher";
 import { decideMode, selectBoard, type Found, type Layout, type PendingRecord } from "@/lib/glizzy-flasher-core";
 import { FlashFrame, type FlashActions } from "./FlashFrame";
@@ -101,13 +102,13 @@ const NOOP: FlashActions = {
   go() {}, confirmErase() {}, cancelErase() {}, retry() {}, startOver() {}, flashAnother() {}, retryLoad() {}, logText: () => LOG.join("\n"),
 };
 
-function Frame({ name, m, inline }: { name: string; m: GlizzyManifest; inline?: boolean }) {
+function Frame({ name, m, inline, release }: { name: string; m: GlizzyManifest; inline?: boolean; release: Release }) {
   const fx = FX[name];
   const [mode, setMode] = useState<"install" | "update" | null>(null);
   const made = fx.make(m);
   if (typeof made === "string") return <Unsupported why={made} />;
   const board = selectBoard(m, null)!.board;
-  const snap: Snapshot = { ...blankSnapshot(), manifest: m, board, log: LOG, ...made };
+  const snap: Snapshot = { ...blankSnapshot(), release, manifest: m, board, log: LOG, ...made };
   if (mode) snap.mode = mode;
   return <FlashFrame snap={snap} actions={{ ...NOOP, chooseMode: (x) => setMode(x) }} inlineDialog={inline} />;
 }
@@ -120,11 +121,13 @@ function asMedallionLive(m: GlizzyManifest): GlizzyManifest {
   return { ...m, boards: [...boards.filter(med), ...boards.filter((x) => !med(x))] };
 }
 
-export default function DevStates({ which }: { which: string }) {
-  const { data: raw } = useGlizzyManifest();
+export default function DevStates({ which, release = "current" }: { which: string; release?: Release }) {
+  const { data: latest } = useGlizzyManifest();
+  const { data: previous } = usePreviousManifest();
+  const raw = release === "previous" ? previous ?? undefined : latest;
   const data = raw && new URLSearchParams(window.location.search).has("med") ? asMedallionLive(raw) : raw;
   if (!data) return null;
-  if (which !== "all" && FX[which]) return <Frame name={which} m={data} />;
+  if (which !== "all" && FX[which]) return <Frame name={which} m={data} release={release} />;
   const names = which === "all" ? Object.keys(FX) : [];
   return (
     <div className="devboard">
@@ -133,10 +136,10 @@ export default function DevStates({ which }: { which: string }) {
         <div key={k}>
           <p className="label">
             <b>{FX[k].tag}</b>
-            <a href={`?state=${k}`}>?state={k}</a>
+            <a href={`?state=${k}${release === "previous" ? "&release=previous" : ""}`}>?state={k}</a>
             <span className="cap">{FX[k].note}</span>
           </p>
-          <Frame name={k} m={data} inline />
+          <Frame name={k} m={data} inline release={release} />
         </div>
       ))}
     </div>
