@@ -169,7 +169,7 @@ export function FinePrint({ extra }: { extra?: ReactNode }) {
       </div>
       <div>
         <h3>Stuck?</h3>
-        <ul>{extra ?? <li><Link href="/glizzy/help">Help</Link></li>}</ul>
+        <ul>{extra ?? <li><Link href="/glizzy/help">How to Glizzy</Link></li>}</ul>
       </div>
     </footer>
   );

@@ -427,7 +427,7 @@ function StillStuck() {
           </DialogTrigger>
           <DialogContent className="sm:max-w-[500px]">
             <DialogHeader>
-              <DialogTitle>Glizzy help</DialogTitle>
+              <DialogTitle>Still stuck?</DialogTitle>
               <DialogDescription>Your computer, browser, board and what the flasher said.</DialogDescription>
             </DialogHeader>
             <ContactForm />
@@ -448,7 +448,7 @@ export default function GlizzyHelp() {
         <header className="doc-hero" style={{ gridTemplateColumns: "minmax(0,1fr)" }}>
           <div>
             <p className="eyebrow">help</p>
-            <h1>Help</h1>
+            <h1>How to Glizzy</h1>
             <p className="lead">How to play it, then how to fix it. Most problems are the cable.</p>
             <nav className="jchips" aria-label="Jump to">
               {TOC.map((t) => (
