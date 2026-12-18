@@ -451,7 +451,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
           <div
             className="sr"
             role="progressbar"
-            aria-label="Flashing"
+            aria-label="Installing"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={phase === "writing" ? pct : phase === "getting" ? Math.round(dl * 100) : undefined}

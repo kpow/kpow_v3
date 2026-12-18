@@ -14,7 +14,7 @@ const CASE = `${MEDIA}/case`;
 const TOC: TocItem[] = [
   { id: "parts", label: "What to buy" },
   { id: "print", label: "Print the case" },
-  { id: "first", label: "Flash it first" },
+  { id: "first", label: "Install it first" },
   { id: "assemble", label: "Put it together" },
   { id: "charge", label: "Charging" },
 ];
@@ -134,7 +134,7 @@ export default function GlizzyBuild() {
             <div className="chips">
               <span className="tag">~2 h print</span>
               <span className="tag">~10 min assembly</span>
-              <span className="tag">~5 min to flash</span>
+              <span className="tag">~5 min to install</span>
               <span className="tag">no soldering</span>
             </div>
           </div>
@@ -240,13 +240,13 @@ export default function GlizzyBuild() {
             <section className="dsec" id="first" aria-labelledby="h-first">
               <div className="callout" style={{ padding: 22, display: "grid", gap: 14, gridTemplateColumns: "minmax(0,1fr)" }}>
                 <h2 id="h-first" style={{ fontSize: 26 }}>
-                  Flash it first
+                  Install it first
                 </h2>
                 <p className="body">Before it goes in the case, while every button is in reach.</p>
                 <div>
-                  {/* new tab: the build steps stay open while you flash */}
-                  <a href="/glizzy/flash" className="btn btn-pri" target="_blank" rel="noopener">
-                    Open the flasher {icons.external}
+                  {/* new tab: the build steps stay open while you install */}
+                  <a href="/glizzy/install" className="btn btn-pri" target="_blank" rel="noopener">
+                    Open the installer {icons.external}
                   </a>
                 </div>
               </div>

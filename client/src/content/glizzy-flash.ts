@@ -19,7 +19,7 @@ export const STEPS = ["Plug in", "Connect", "Check board", "Install or Update", 
 
 export const T = {
   eyebrow: "put Glizzy on a board",
-  title: "Flash Glizzy from your browser",
+  title: "Install Glizzy from your browser",
   lead: "Plug the board in and press Connect. On Windows, the 1.28 may need a small driver.",
   whatsNew: "What's new",
   /** mb only when one board is live (the sizes differ per board) */
@@ -36,7 +36,7 @@ export const T = {
 
   // F-02
   phoneTitle: "Open this on a computer",
-  phoneBody: ["Flashing needs a USB cable and a computer.", "Open the link in Chrome or Edge on a Mac, PC, Linux or Chromebook."],
+  phoneBody: ["Installing needs a USB cable and a computer.", "Open the link in Chrome or Edge on a Mac, PC, Linux or Chromebook."],
   browserTitle: "This needs Chrome or Edge",
   browserBody: "Safari and Firefox can't reach USB devices. Use Chrome, Edge or Opera.",
   blockedTitle: "Your browser has USB access turned off",
@@ -61,7 +61,7 @@ export const T = {
   // F-03
   plugSay: "Plug in your Glizzy",
   plugTitle: "Three things first",
-  pendingBanner: "Last flash didn't finish. Plug in that board and we'll finish it.",
+  pendingBanner: "Last install didn't finish. Plug in that board and we'll finish it.",
   unplugged: "Board unplugged. Plug it back in.",
   cancelledTitle: "No board picked",
   cancelledBody: "The list closed without a choice. Press Connect and pick the board this time.",
@@ -158,7 +158,7 @@ export const T = {
   closeCaseRest: " if it's a bare board.",
   darkLink: "Screen stayed dark?",
   howToPlay: "How you play it",
-  another: "Flash another board",
+  another: "Install on another board",
 
   // errors
   busyTitle: "Something else is using the board",
@@ -168,7 +168,7 @@ export const T = {
   tryAgain: "Try again",
   moreHelp: "More help →",
   noSyncTitle: "The board isn't answering",
-  noSyncBody: "Start it in flashing mode by hand:",
+  noSyncBody: "Start it in install mode by hand:",
   noSyncSteps: ["Unplug the cable.", "@BOOT", "Plug the cable back in, then let go."],
   noSyncSay: "Hold the flap while you plug in",
   noSyncSayBare: "Hold BOOT while you plug in",
@@ -185,7 +185,7 @@ export const T = {
   tryAnother: "Try another board",
   whatToBuy: "What to buy →",
   flashSizeTitle: "Its storage is too small",
-  flashSizeBody: (need: number, found: number) => `Glizzy needs ${need} MB of flash. This board has ${found} MB.`,
+  flashSizeBody: (need: number, found: number) => `Glizzy needs ${need} MB of storage. This board has ${found} MB.`,
   dlTitle: "Couldn't get the file",
   dlBody: "The page couldn't download Glizzy from kpow.xyz. Check you're online and try again in a minute.",
   dlDamagedTitle: "The download got damaged",

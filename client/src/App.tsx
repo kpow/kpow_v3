@@ -60,7 +60,7 @@ import TinyFunRedirect from "@/pages/TinyFunRedirect";
 import TinyFunBuild from "@/pages/TinyFunBuild";
 import Glizzy from "@/pages/Glizzy";
 import GlizzyBuild from "@/pages/GlizzyBuild";
-// the flasher pulls in esptool-js: load it only on /glizzy/flash
+// the flasher pulls in esptool-js: load it only on /glizzy/install
 const GlizzyFlash = lazy(() => import("@/pages/GlizzyFlash"));
 import GlizzyHelp from "@/pages/GlizzyHelp";
 import GlizzyHow from "@/pages/GlizzyHow";
@@ -143,7 +143,9 @@ function Router() {
         <Route path="/tinyfun" component={TinyFun} />
         {/* specific /glizzy/* routes before /glizzy, as above */}
         <Route path="/glizzy/build" component={GlizzyBuild} />
-        <Route path="/glizzy/flash">
+        {/* renamed 2026-12-18: old links and QR codes keep working (the server 301s too) */}
+        <Route path="/glizzy/flash">{() => <Redirect to={"/glizzy/install" + window.location.search} />}</Route>
+        <Route path="/glizzy/install">
           <Suspense fallback={<div className="min-h-[60vh]" />}>
             <GlizzyFlash />
           </Suspense>
