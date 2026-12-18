@@ -37,6 +37,7 @@ import {
   quarter,
   roundEta,
   selectBoard,
+  isFlashable,
   sha256Hex,
   startBaud,
   unsupportedReason,
@@ -349,7 +350,9 @@ export class GlizzyFlasher {
       this.alert("Couldn't load the firmware info.");
       return;
     }
-    const choice = selectBoard(m, this.boardParam);
+    // No ?board=: preselect the board an unfinished write was on, so "finish it" is one click on.
+    const pendingBoard = this.boardParam ? null : this.pending()?.board;
+    const choice = selectBoard(m, this.boardParam ?? pendingBoard);
     this.set({ manifest: m, board: choice?.board ?? null, fellBack: choice?.fellBack ?? null });
     if (this.snap.unsupported) return this.set({ state: "UNSUPPORTED" });
     if (!choice) {
@@ -360,7 +363,15 @@ export class GlizzyFlasher {
       this.serial.addEventListener("disconnect", this.onSerialDisconnect);
       this.serial.addEventListener("connect", this.onSerialConnect);
     }
-    this.toPlugIn({});
+    this.toStart();
+  }
+
+  /** Every visit starts at Which board? (you may be back with a different board); ?board= only
+   *  preselects. With one installable board there's nothing to ask, so it goes to Plug in. */
+  private toStart() {
+    const live = this.snap.manifest?.boards.filter(isFlashable).length ?? 0;
+    if (live > 1) this.set({ state: "PICK_BOARD", detected: null, error: null, result: null });
+    else this.toPlugIn({});
   }
 
   retryLoad() {
@@ -1052,7 +1063,7 @@ export class GlizzyFlasher {
     this.probe = null;
     this.header = null;
     this.set({ name: "" }); // a name is one unit's
-    this.toPlugIn({});
+    this.toStart(); // the next board may be the other kind
   }
 
   /* ---------------------------------------------------------------- teardown */
