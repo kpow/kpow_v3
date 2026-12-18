@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>tinyradar share cards, 1200 × 630</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<script src="art.js"></script>
+<!--
+Share cards (og:image), 1200×630, built from the same drawings as the pages.
+Render each .og to PNG at build time (or keep as the FPO for ogPair until the
+hero-pair photo is reshot, Q5). Demo sky only: no real map anywhere.
+-->
+<style>
+  body { background: #e4e4e7; }
+  .wrap { padding: 18px 12px 40px; display: grid; gap: 26px; justify-items: start; }
+  .wrap > p { font: 500 12.5px var(--mono); color: #3f3f46; }
+  .frame { max-width: 100%; overflow-x: auto; border-radius: 6px; box-shadow: 0 0 0 1px #a1a1aa; }
+  .og { position: relative; width: 1200px; height: 630px; overflow: hidden; color: #fff;
+    background: radial-gradient(circle at 70% 110%, rgba(29,255,134,.16), transparent 55%), radial-gradient(1.2px 1.2px at 12% 18%, #fff8, transparent), radial-gradient(1px 1px at 33% 9%, #fff6, transparent), radial-gradient(1.4px 1.4px at 58% 22%, #fff7, transparent), radial-gradient(1px 1px at 82% 12%, #fff6, transparent), radial-gradient(1.2px 1.2px at 92% 34%, #fff5, transparent), #0b1018; }
+  .og .eb { position: absolute; left: 72px; top: 64px; font: 600 18px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #1DFF86; }
+  .og h1 { position: absolute; left: 72px; top: 104px; width: 480px; font: 400 66px/1.02 var(--display); letter-spacing: -.01em; }
+  .og .sub { position: absolute; left: 72px; top: 410px; width: 460px; font: 400 25px/1.4 var(--body); color: #cfd5de; }
+  .og .url { position: absolute; left: 72px; bottom: 56px; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px; border-radius: 999px; background: #1DFF86; color: #0b1018; font: 600 22px var(--mono); }
+  .og .url .tr-mark { width: 30px; height: 26px; }
+  .og .desk { position: absolute; right: 56px; bottom: 72px; display: flex; align-items: flex-end; gap: 16px; }
+  .og .desk .tr-dev { height: 300px; width: auto; }
+  .og .shelf { position: absolute; right: 36px; bottom: 62px; width: 640px; height: 14px; border-radius: 7px; background: #1a2433; }
+  .og .tick { position: absolute; right: 64px; top: 56px; padding: 8px 14px; border-radius: 12px; background: #FFF7EF; color: #182431; font: 800 20px var(--screen); }
+  .og .tick b { font-weight: 900; }
+  .og .solo { position: absolute; right: 90px; top: 50%; transform: translateY(-50%); }
+  .og .solo .tr-dev { height: 440px; width: auto; }
+</style>
+</head>
+<body>
+<div class="comp-bar"><b>Share cards</b><span>1200 × 630</span><a href="a-overview.html">A</a><a href="index.html">all directions</a></div>
+<div class="wrap">
+  <p>/tinyradar</p>
+  <div class="frame"><div class="og">
+    <h1>tinyradar</h1>
+    <p class="sub">Shows the planes flying around your home right now. It comes in two kinds, round and touch.</p>
+    <p class="url"><span data-tr="mark" data-o='{"id":"round"}'></span>kpow.xyz/tinyradar</p>
+    <p class="tick"><b>Southwest 2614</b> · Chicago → Denver · 34,000 ft</p>
+    <div class="shelf"></div>
+    <div class="desk">
+      <div data-tr="round" data-label="tinyradar round" data-o='{"scope":{"look":"dusk"}}'></div>
+      <div data-tr="touch" data-label="tinyradar touch" data-o='{"win":{"theme":"dusk","sel":"SWA2614"}}'></div>
+    </div>
+  </div></div>
+
+  <p>/tinyradar/round</p>
+  <div class="frame"><div class="og">
+    <h1>tinyradar round</h1>
+    <p class="sub">How to set it up, use it, fix it and update it.</p>
+    <p class="url"><span data-tr="mark" data-o='{"id":"round"}'></span>kpow.xyz/tinyradar/round</p>
+    <div class="solo"><div data-tr="round" data-label="tinyradar round" data-o='{"case":"black","trim":"lime","cap":"green","scope":{"look":"green"}}'></div></div>
+  </div></div>
+
+  <p>/tinyradar/touch</p>
+  <div class="frame"><div class="og">
+    <h1>tinyradar touch</h1>
+    <p class="sub">How to set it up, use it, fix it and update it.</p>
+    <p class="url"><span data-tr="mark" data-o='{"id":"touch"}'></span>kpow.xyz/tinyradar/touch</p>
+    <div class="solo" style="right:56px"><div data-tr="touch" data-label="tinyradar touch" data-o='{"win":{"theme":"light","sel":"SWA2614"}}'></div></div>
+  </div></div>
+</div>
+<script>TR.mount();</script>
+</body>
+</html>

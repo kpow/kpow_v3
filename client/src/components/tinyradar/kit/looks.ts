@@ -1,7 +1,7 @@
 // The seven looks as scope colours, from the content file's LOOKS swatches.
 // Day and Dusk get the made-up map and colour planes by height, like the radar.
 
-import { LOOKS } from "@/content/tinyradar";
+import { LOOKS } from "@/content/tinyradar-round";
 import type { Look } from "./ring";
 
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16)).join(",");

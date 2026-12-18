@@ -1,43 +1,496 @@
-/* tinyradar section (/tinyradar, /tinyradar/guide, /tinyradar/update).
-   The shared building blocks come from ../vizbot/vizbot.css, scoped to
-   :is(.vizbot, .vizmac, .labz, .tinyradar). This file sets the same --vb-*
-   variables to tinyradar's accent, the green of the radar's own web page and
-   setup hotspot (#1DFF86). Everything stays under .tinyradar, so the rest of
-   kpow.xyz keeps its blue. */
+/* tinyradar section: direction A, "Same sky" (docs/comps/tinyradar-section/a.css
+   + the drawing rules of kit.css, ported under .tinyradar).
+
+   TYPE (three voices, each with one job; docs/comps/tinyradar-section/type.html#a)
+   - Slackey 400 ........ the brand: H1, H2, card names, step numbers. Sentence case.
+   - Roboto 400/500/700 . Kevin talking: leads, body, buttons.
+   - Roboto Mono 500/600  labels: eyebrows, chips, captions, addresses.
+   - Nunito 800 ......... the radar talking: any word the touch screen shows (.say),
+                          on the ticket's paper colour. Round-screen words: .say.rd.
+   Numbers that change (heights, versions, counts) always .tnum, never Slackey.
+   Scale (phone → ≥900px): H1 40 → 54, H2 28 → 38, H3 20 → 22, lead 16.5 → 18, body 16.
+
+   The --vb-* bridge lets vizBot's shared blocks (vizbot.css) pick up the green.
+   Everything stays under .tinyradar, so the rest of kpow.xyz keeps its blue. */
 
 .tinyradar {
-  --vb-yellow: #1dff86;      /* the accent: fills only, always with ink text on it */
-  --vb-accent-hi: #5cffa8;   /* primary button hover */
-  --vb-yellow-ink: #166534;  /* green-800: accent text on white */
-  --vb-tint: #f0fdf4;        /* green-50 */
-  --vb-tint-border: #bbf7d0; /* green-200 */
+  --vb-yellow: #1dff86;
+  --vb-accent-hi: #5cffa8;
+  --vb-yellow-ink: #166534;
+  --vb-tint: #f0fdf4;
+  --vb-tint-border: #bbf7d0;
   --vb-ink: #0a0a0a;
   --vb-stage: #0e1014;
   --vb-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  color: var(--vb-ink);
+  /* kit.css :root, scoped */
+  --ink: #0a0a0a;
+  --g9: #111827; --g7: #374151; --g6: #4b5563; --g5: #6b7280; --line: #e5e7eb; --wash: #f9fafb;
+  /* tinyradar green: fill only, always with ink text (14.8:1). Text green on white is #166534 (7.1:1). */
+  --tr: #1DFF86; --tr-hi: #5CFFA8; --tr-ink: #166534; --tr-tint: #F0FDF4; --tr-line: #BBF7D0;
+  --sel: #FFC300;
+  --mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --display: "Slackey", system-ui, sans-serif;
+  --body: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --screen: "Nunito", ui-rounded, system-ui, sans-serif;
+  color: var(--ink);
+  font-family: var(--body);
+}
+.tinyradar p { margin: 0; }
+.tinyradar h1, .tinyradar h2, .tinyradar h3, .tinyradar h4 { margin: 0; font-weight: 400; text-wrap: balance; }
+.tinyradar button { font: inherit; color: inherit; cursor: pointer; }
+.tinyradar .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tinyradar .nw { white-space: nowrap; }
+/* the drawings arrive as a span round an <svg>: the svg lays out as the child */
+.tinyradar .tr-art { display: contents; }
+.tinyradar .tr-dmw { display: inline-flex; flex: none; }
+
+.tinyradar {
+  --stage: #0b1018; --stage-2: #121a26; --stage-line: rgba(255,255,255,.1);
+  --dk-body: #cfd5de; --dk-mute: #9aa6b5;            /* 12.9:1 and 7.7:1 on the stage */
+  --paper: #FFF7EF; --paper-edge: #D6CBB5;            /* the touch ticket */
+  --night: #080b12;
+  /* scale */
+  --fs-h1: 40px; --fs-h2: 28px; --fs-h3: 20px; --fs-lead: 16.5px; --fs-body: 16px; --fs-small: 14.5px;
+  max-width: 1152px; margin: 0 auto; padding: 8px; font-size: var(--fs-body); line-height: 1.55;
+}
+@media (min-width: 640px) { .tinyradar { padding: 16px; } }
+@media (min-width: 900px) { .tinyradar { --fs-h1: 54px; --fs-h2: 38px; --fs-h3: 22px; --fs-lead: 18px; } }
+.tinyradar h1, .tinyradar h2, .tinyradar h3 { font-family: var(--display); letter-spacing: -.01em; }
+.tinyradar .tnum { font-variant-numeric: tabular-nums; }
+.tinyradar code { font: 600 .86em var(--mono); background: #f3f4f6; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; white-space: nowrap; color: var(--g9); }
+.tinyradar :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+.tinyradar .stage :focus-visible, .tinyradar .night :focus-visible { outline-color: var(--tr); }
+
+/* ---- the radar's own words */
+.tinyradar .say { display: inline-block; padding: 0 .4em; border-radius: .45em; background: var(--paper); box-shadow: inset 0 0 0 1px var(--paper-edge); font: 800 .95em/1.45 var(--screen); color: #182431; white-space: nowrap; }
+.tinyradar .say.rd { background: #06140d; box-shadow: none; color: #1DFF86; font: 700 .9em/1.5 var(--body); }
+.tinyradar .crumb { font: 800 .95em var(--screen); color: #182431; white-space: nowrap; }
+.tinyradar .night .crumb { color: #fff; }
+
+/* ---- sub-nav */
+.tinyradar .subnav { margin-bottom: 20px; }
+.tinyradar .subnav .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; }
+.tinyradar .subnav .tabs { order: 3; width: 100%; }
+.tinyradar .brand { display: flex; align-items: center; gap: 9px; min-height: 44px; text-decoration: none; }
+.tinyradar .brand b { font: 400 22px/1 var(--display); }
+.tinyradar .scope-mark { position: relative; width: 24px; height: 24px; border-radius: 50%; flex: none; box-shadow: 0 0 0 1.5px var(--ink);
+  background: radial-gradient(circle, transparent 31%, rgba(29,255,134,.45) 32%, transparent 34%), radial-gradient(circle, transparent 63%, rgba(29,255,134,.45) 64%, transparent 66%), conic-gradient(from 0deg, rgba(29,255,134,.75), transparent 22%), #030605; }
+.tinyradar .scope-mark::after { content: ""; position: absolute; left: 62%; top: 30%; width: 14%; height: 14%; border-radius: 50%; background: var(--tr); }
+.tinyradar .tabs { display: flex; gap: 3px; padding: 3px; margin-top: 10px; border-radius: 10px; background: #f3f4f6; }
+.tinyradar .tabs a { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 0 6px; border-radius: 7px; font: 500 14px var(--body); color: var(--g6); text-decoration: none; white-space: nowrap; }
+.tinyradar .tabs a .tr-dm { width: 18px; height: 15px; }
+.tinyradar .tabs a[aria-current="page"] { background: var(--ink); color: #fff; }
+.tinyradar .tabs .wide-only { display: none; }
+.tinyradar .chip-up { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--tr-line); background: var(--tr-tint); color: var(--tr-ink); font: 500 12px var(--mono); text-decoration: none; white-space: nowrap; }
+.tinyradar .chip-up::after { content: ""; position: absolute; inset: -6px -2px; }
+.tinyradar .chip-up i { width: 8px; height: 8px; border-radius: 50%; background: var(--tr); box-shadow: 0 0 0 1.5px var(--ink); }
+@media (max-width: 420px) { .tinyradar .chip-up .lbl { display: none; } }
+@media (min-width: 768px) {
+  .tinyradar .subnav { margin-bottom: 28px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .tinyradar .subnav .row { flex-wrap: nowrap; justify-content: flex-start; gap: 28px; }
+  .tinyradar .subnav .tabs { order: 0; width: auto; margin: 0; padding: 0; gap: 2px; background: none; }
+  .tinyradar .tabs a { flex: none; min-height: 36px; padding: 0 12px; }
+  .tinyradar .tabs a:not([aria-current]):hover { background: #f3f4f6; color: var(--ink); }
+  .tinyradar .tabs .wide-only { display: flex; }
+  .tinyradar .subnav .chip-up { margin-left: auto; }
 }
 
-/* The brand mark: a tiny round scope with a sweep, like the radar's screen. */
-.tinyradar .tr-scope {
-  position: relative;
-  display: inline-block;
-  flex: none;
-  border-radius: 9999px;
-  background:
-    radial-gradient(circle, transparent 31%, rgba(29, 255, 134, 0.45) 32%, transparent 34%),
-    radial-gradient(circle, transparent 63%, rgba(29, 255, 134, 0.45) 64%, transparent 66%),
-    conic-gradient(from 0deg, rgba(29, 255, 134, 0.75), transparent 22%),
-    #030605;
-  box-shadow: 0 0 0 1.5px #0a0a0a;
-}
-.tinyradar .tr-scope::after {
-  content: "";
-  position: absolute;
-  left: 62%;
-  top: 30%;
-  width: 14%;
-  height: 14%;
-  border-radius: 9999px;
-  background: #1dff86;
+/* ---- atoms */
+.tinyradar .eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; font: 500 11.5px/1.45 var(--mono); letter-spacing: .13em; text-transform: uppercase; color: var(--tr-ink); }
+.tinyradar .eyebrow .tr-dm { width: 20px; height: 17px; }
+.tinyradar .eyebrow.dk { color: var(--tr); }
+.tinyradar .h-sec { margin-top: 8px; font-size: var(--fs-h2); line-height: 1.08; }
+.tinyradar .lead { margin-top: 10px; max-width: 58ch; font-size: var(--fs-lead); line-height: 1.55; color: var(--g7); text-wrap: pretty; }
+.tinyradar .lead.dk { color: var(--dk-body); }
+.tinyradar .sec { margin-top: 56px; scroll-margin-top: 132px; }
+@media (min-width: 768px) { .tinyradar .sec { margin-top: 84px; } }
+.tinyradar .sec-hd.center { text-align: center; display: grid; justify-items: center; }
+.tinyradar .sec-hd.center .eyebrow { justify-content: center; }
+.tinyradar .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 12px; font: 700 15.5px var(--body); text-decoration: none; border: 1.5px solid var(--ink); white-space: nowrap; }
+.tinyradar .btn svg { width: 17px; height: 17px; flex: none; }
+.tinyradar .btn-acc { background: var(--tr); color: var(--ink); box-shadow: 3px 3px 0 #000; border-color: #000; }
+.tinyradar .btn-acc:hover { background: var(--tr-hi); }
+.tinyradar .btn-acc:active { transform: translate(3px, 3px); box-shadow: none; }
+.tinyradar .btn-ghost-dk { color: #fff; border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.06); }
+.tinyradar .btn-ghost-dk:hover { border-color: #fff; }
+.tinyradar .btn-dark { background: var(--ink); color: #fff; }
+.tinyradar .link-dk { display: inline-flex; align-items: center; min-height: 44px; color: var(--tr); font-weight: 600; text-decoration: none; }
+.tinyradar .link-dk:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tinyradar .more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 12px; font-weight: 700; color: var(--tr-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #86efac; }
+.tinyradar .more svg { width: 16px; height: 16px; }
+.tinyradar .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; }
+.tinyradar .chips li { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 9px; border-radius: 7px; background: #f3f4f6; font: 500 12px var(--mono); color: var(--g7); white-space: nowrap; }
+.tinyradar .chips.big li { height: 32px; padding: 0 11px; font-size: 12.5px; }
+.tinyradar .chips b { font: 400 16px var(--display); color: var(--ink); }
+.tinyradar .bl { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.tinyradar .bl li { position: relative; padding-left: 22px; color: var(--g7); }
+.tinyradar .bl li::before { content: ""; position: absolute; left: 3px; top: .6em; width: 9px; height: 9px; border-radius: 50%; background: var(--tr); box-shadow: 0 0 0 1.5px var(--ink); }
+.tinyradar .bl b { color: var(--g9); }
+.tinyradar .cap { margin-top: 8px; font: 500 11.5px/1.45 var(--mono); color: var(--g6); }
+.tinyradar .r32 { aspect-ratio: 3 / 2; }
+.tinyradar .kicker { font: 500 11.5px var(--mono); letter-spacing: .13em; text-transform: uppercase; color: var(--g6); }
+
+/* ================================================================ 1. hero: the stage */
+.tinyradar .stage { position: relative; isolation: isolate; overflow: hidden; border-radius: 20px; background: var(--stage); color: #fff; }
+.tinyradar .stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background:
+  radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%), radial-gradient(1px 1px at 72% 12%, #fff6 50%, transparent 51%), radial-gradient(1.4px 1.4px at 38% 8%, #fff8 50%, transparent 51%), radial-gradient(1px 1px at 88% 30%, #fff5 50%, transparent 51%), radial-gradient(1px 1px at 55% 26%, #fff6 50%, transparent 51%),
+  radial-gradient(700px 360px at 70% 110%, rgba(29,255,134,.10), transparent 70%); }
+.tinyradar .hero { padding: 26px 16px 18px; }
+@media (min-width: 768px) { .tinyradar .hero { padding: 44px 40px 26px; } }
+.tinyradar .hero-grid { display: grid; gap: 26px; }
+@media (min-width: 1100px) { .tinyradar .hero-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px; align-items: center; } }
+.tinyradar .hero h1 { margin-top: 12px; font-size: var(--fs-h1); line-height: 1.04; max-width: 15ch; }
+.tinyradar .hero .lead { margin-top: 14px; max-width: 44ch; }
+.tinyradar .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.tinyradar .cta .btn { flex: 1 1 170px; }
+@media (min-width: 600px) { .tinyradar .cta .btn { flex: none; } }
+.tinyradar .hero .link-dk { margin-top: 6px; }
+.tinyradar .hstats { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--stage-line); font: 500 12.5px var(--mono); color: var(--dk-mute); }
+.tinyradar .hstats b { font: 600 15px var(--mono); color: #fff; }
+
+/* the desk: both radars, same height, one floor */
+.tinyradar .sky { display: grid; gap: 12px; }
+.tinyradar .desk { position: relative; display: grid; grid-template-columns: 200fr 320fr; align-items: end; gap: clamp(10px, 3vw, 26px); max-width: 620px; width: 100%; margin: 0 auto; padding: 8px 0 14px; }
+.tinyradar .desk::after { content: ""; position: absolute; left: -16px; right: -16px; bottom: 10px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent); }
+.tinyradar .dev { margin: 0; min-width: 0; }
+.tinyradar .dev .tr-dev { width: 100%; height: auto; }
+.tinyradar .sky-toy { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--stage-line); }
+.tinyradar .sky-h { font: 700 15px var(--body); color: #fff; }
+.tinyradar .sky-sub { font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dk-mute); margin-left: 4px; }
+.tinyradar .flights { display: grid; gap: 6px; grid-template-columns: 1fr; }
+@media (min-width: 520px) { .tinyradar .flights { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tinyradar .flights button { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 12px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: #fff; text-align: left; }
+.tinyradar .flights button:hover { border-color: rgba(255,255,255,.4); }
+.tinyradar .flights button[aria-checked="true"] { border-color: #FFC300; background: rgba(255,195,0,.12); box-shadow: inset 0 0 0 1px #FFC300; }
+.tinyradar .flights i { width: 12px; height: 12px; border-radius: 4px; flex: none; background: var(--c); box-shadow: 0 0 0 1.5px #000; }
+.tinyradar .flights span { font: 800 15px var(--screen); flex: 1; }
+.tinyradar .flights b { font: 500 12px var(--mono); color: var(--dk-mute); }
+.tinyradar .flights button[aria-checked="true"] b { color: #ffe08a; }
+@media (min-width: 520px) { .tinyradar .flights button { flex-direction: column; align-items: flex-start; gap: 2px; } .tinyradar .flights i { position: absolute; } .tinyradar .flights button { position: relative; padding-left: 30px; } .tinyradar .flights i { left: 11px; top: 15px; } }
+.tinyradar .sky-said { min-height: 3em; font-size: 14.5px; line-height: 1.5; color: var(--dk-body); }
+.tinyradar .sky-said b { color: #fff; }
+.tinyradar .drawn { font: 500 11.5px var(--mono); color: var(--dk-mute); }
+
+/* ================================================================ 2. the picker */
+.tinyradar .greet { margin: 14px auto 0; width: fit-content; padding: 8px 14px; border-radius: 999px; background: var(--tr-tint); border: 1px solid var(--tr-line); font-size: 14px; color: var(--tr-ink); }
+.tinyradar .pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+@media (min-width: 768px) { .tinyradar .pick { gap: 20px; margin-top: 30px; } }
+.tinyradar .pcard { position: relative; display: flex; flex-direction: column; border-radius: 18px; border: 1.5px solid var(--ink); background: #fff; text-decoration: none; overflow: hidden; transition: transform .15s, box-shadow .15s; }
+.tinyradar .pcard:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+.tinyradar .pcard.mine { box-shadow: 4px 4px 0 var(--tr), 4px 4px 0 1.5px var(--ink); }
+.tinyradar .pcard.mine::before { content: "yours"; position: absolute; top: 10px; right: 10px; z-index: 1; padding: 3px 8px; border-radius: 999px; background: var(--tr); box-shadow: 0 0 0 1.5px var(--ink); font: 600 11px var(--mono); }
+/* both drawings get the same height: equal presence, the touch one is just wider */
+.tinyradar .pdraw { display: flex; align-items: flex-end; justify-content: center; height: clamp(116px, 31vw, 250px); padding: 14px 8px 10px; background: linear-gradient(#f6f7f5, #eceee9); border-bottom: 1.5px solid var(--ink); }
+.tinyradar .pdraw .tr-dev { height: 100%; width: auto; max-width: 100%; }
+@media (max-width: 599px) { .tinyradar .pcard .chips { display: none; } }
+.tinyradar .pbody { display: flex; flex-direction: column; flex: 1; padding: 14px 12px 14px; }
+@media (min-width: 768px) { .tinyradar .pbody { padding: 20px 22px 22px; } }
+.tinyradar .pkind { display: flex; align-items: center; gap: 6px; font: 500 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--g6); }
+.tinyradar .pname { margin-top: 2px; font-size: 32px; line-height: 1; }
+@media (min-width: 768px) { .tinyradar .pname { font-size: 44px; } }
+.tinyradar .pline { margin-top: 10px; font-size: 14.5px; line-height: 1.5; color: var(--g7); flex: 1; }
+@media (min-width: 768px) { .tinyradar .pline { font-size: 16px; } }
+.tinyradar .pcard .chips li { height: 24px; font-size: 11.5px; padding: 0 7px; }
+.tinyradar .pgo { margin-top: 14px; width: 100%; }
+@media (min-width: 768px) { .tinyradar .pgo { width: auto; align-self: flex-start; } }
+.tinyradar .both { list-style: none; margin: 20px auto 0; padding: 0; display: grid; border-radius: 14px; background: var(--wash); border: 1px solid var(--line); max-width: 760px; }
+.tinyradar .both li { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 18px; font-size: 15px; line-height: 1.4; color: var(--g7); text-align: left; }
+.tinyradar .both li + li { border-top: 1px solid var(--line); }
+.tinyradar .both svg { width: 22px; height: 22px; flex: none; color: var(--tr-ink); }
+.tinyradar .both b { color: var(--g9); }
+@media (min-width: 768px) { .tinyradar .both { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tinyradar .both li + li { border-top: 0; border-left: 1px solid var(--line); } }
+.tinyradar .heights { margin-top: 22px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); }
+.tinyradar .heights-h { font-size: 14.5px; color: var(--g7); }
+.tinyradar .heights-h b { color: var(--g9); }
+.tinyradar .ramp { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+@media (min-width: 640px) { .tinyradar .ramp { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .tinyradar .ramp { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.tinyradar .ramp li { display: flex; align-items: center; gap: 8px; font: 500 12px var(--mono); color: var(--g7); }
+.tinyradar .ramp li::before { content: ""; width: 22px; height: 8px; border-radius: 4px; flex: none; background: var(--c); box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+
+/* ---- jump bar */
+.tinyradar .jump { position: sticky; top: 64px; z-index: 20; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 40px -8px 0; padding: 8px; background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-block: 1px solid var(--line); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.tinyradar .jump::-webkit-scrollbar { display: none; }
+.tinyradar .jump a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: 500 14px var(--body); color: var(--g7); text-decoration: none; white-space: nowrap; }
+.tinyradar .jump a .tr-dm { width: 18px; height: 15px; }
+.tinyradar .jump a:hover { border-color: #d1d5db; color: var(--ink); }
+@media (min-width: 900px) { .tinyradar .jump { justify-content: center; -webkit-mask-image: none; mask-image: none; } }
+
+/* ================================================================ spreads */
+.tinyradar .spread { display: grid; gap: 22px; }
+@media (min-width: 900px) { .tinyradar .spread { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 52px; align-items: center; } .tinyradar .spread.flip > .media { order: 2; } }
+.tinyradar .scope-big { max-width: 360px; margin: 0 auto; padding: 10px; border-radius: 50%; background: #111316; box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 9px #C6D63A, 0 0 0 10.5px var(--ink), 0 18px 40px -18px rgba(0,0,0,.5); }
+.tinyradar .scope-big .tr-scr { border-radius: 50%; }
+.tinyradar .spread .media .cap { text-align: center; margin-top: 18px; }
+.tinyradar .scr-frame.big { padding: 8px; border-radius: 18px; }
+.tinyradar .themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.tinyradar .themes figure { margin: 0; }
+.tinyradar .themes .scr-frame { padding: 3px; border-radius: 9px; }
+.tinyradar .themes .scr-frame .tr-scr { border-radius: 6px; }
+.tinyradar .themes figcaption { margin-top: 6px; text-align: center; font-size: 13px; }
+.tinyradar .onebtn { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 18px; padding: 14px; border-radius: 14px; background: var(--wash); border: 1px solid var(--line); }
+.tinyradar .onebtn h3 { font-size: var(--fs-h3); }
+.tinyradar .press { margin: 8px 0 0; display: grid; gap: 6px; }
+.tinyradar .press div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; font-size: 14.5px; line-height: 1.45; }
+.tinyradar .press dt { font: 600 11.5px/1.9 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tr-ink); }
+.tinyradar .press dd { margin: 0; color: var(--g7); }
+
+/* ---- bedtime: a night band */
+.tinyradar .night { padding: 26px 16px; border-radius: 20px; background: radial-gradient(500px 260px at 85% 0%, rgba(255,182,90,.10), transparent 70%), var(--night); color: #fff; }
+@media (min-width: 768px) { .tinyradar .night { padding: 40px; } }
+.tinyradar .night .h-sec { color: #fff; }
+.tinyradar .sleep2 { display: grid; gap: 14px; margin-top: 22px; }
+@media (min-width: 768px) { .tinyradar .sleep2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+.tinyradar .sl-draw, .tinyradar .onebtn-draw { min-width: 0; }
+.tinyradar .sl { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
+.tinyradar .sl:last-child { grid-template-columns: 140px minmax(0, 1fr); }
+@media (max-width: 400px) { .tinyradar .sl, .tinyradar .sl:last-child { grid-template-columns: 1fr; } .tinyradar .sl-draw { max-width: 150px; } }
+.tinyradar .sl h3 { display: flex; align-items: center; gap: 8px; font-size: var(--fs-h3); color: #fff; }
+.tinyradar .sl p { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--dk-body); }
+.tinyradar .sl p b { color: #fff; }
+
+
+/* ---- go deeper + latest band */
+.tinyradar .deep { display: grid; gap: 10px; margin-top: 12px; }
+@media (min-width: 768px) { .tinyradar .deep { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .tinyradar .deep { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.tinyradar .deep a { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); text-decoration: none; }
+.tinyradar .deep a:hover { background: var(--wash); border-color: #d1d5db; }
+.tinyradar .deep a > svg { width: 30px; height: 26px; flex: none; color: var(--tr-ink); }
+.tinyradar .deep .tr-dm { width: 30px; height: 26px; }
+.tinyradar .deep b { display: block; font-size: 15.5px; color: var(--g9); }
+.tinyradar .deep span span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--g6); }
+.tinyradar .latest { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: center; margin-top: 18px; padding: 16px 18px; border-radius: 16px; background: var(--tr); border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); text-decoration: none; color: var(--ink); }
+@media (min-width: 768px) { .tinyradar .latest { grid-template-columns: auto auto minmax(0, 1fr) auto; } }
+.tinyradar .lt-k { font: 600 11.5px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+.tinyradar .lt-v { font: 600 22px var(--mono); }
+.tinyradar .lt-n { grid-column: 1 / -1; font-size: 15px; }
+@media (min-width: 768px) { .tinyradar .lt-n { grid-column: auto; } }
+.tinyradar .lt-go { grid-column: 1 / -1; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 768px) { .tinyradar .lt-go { grid-column: auto; } }
+
+/* ================================================================ guide (DocHero, TOC, steps) */
+.tinyradar .devswitch { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: #f3f4f6; }
+.tinyradar .devswitch a { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 12px; border-radius: 999px; font: 600 13.5px var(--body); color: var(--g6); text-decoration: none; position: relative; }
+.tinyradar .devswitch a::after { content: ""; position: absolute; inset: -3px 0; }
+.tinyradar .devswitch a .tr-dm { width: 18px; height: 15px; }
+.tinyradar .devswitch a[aria-current] { background: #fff; color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+.tinyradar .doc-hero { display: grid; gap: 22px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+@media (min-width: 1000px) { .tinyradar .doc-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-bottom: 40px; } }
+.tinyradar .doc-hero h1 { margin-top: 10px; font-size: calc(var(--fs-h1) * .82); line-height: 1.05; }
+.tinyradar .doc-hero .other { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 8px; font-size: 14.5px; color: var(--g6); }
+.tinyradar .doc-hero .other a { color: var(--tr-ink); font-weight: 700; }
+.tinyradar .rail { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; counter-reset: r; }
+@media (min-width: 600px) { .tinyradar .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tinyradar .rail a { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); background: #fff; text-decoration: none; }
+.tinyradar .rail a:hover { background: var(--wash); border-color: #d1d5db; }
+.tinyradar .rail b { display: block; font-size: 15.5px; color: var(--g9); }
+.tinyradar .rail small { display: block; font-size: 13.5px; color: var(--g6); }
+.tinyradar .num { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--tr); border: 1.5px solid var(--ink); font: 400 14px/1 var(--display); color: var(--ink); }
+.tinyradar .hero-dev { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 12px 14px; border-radius: 20px; background: var(--stage); }
+.tinyradar .hero-dev .tr-dev { height: clamp(170px, 46vw, 290px); width: auto; max-width: 100%; }
+.tinyradar .hero-dev p { font: 500 11.5px var(--mono); color: var(--dk-mute); }
+.tinyradar .doc { margin-top: 26px; }
+@media (min-width: 1024px) { .tinyradar .doc { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 48px; margin-top: 36px; } }
+.tinyradar .toc { display: none; }
+@media (min-width: 1024px) { .tinyradar .toc { display: block; position: sticky; top: 88px; align-self: start; } }
+.tinyradar .toc p { margin: 0 0 8px 8px; font: 500 11px var(--mono); letter-spacing: .13em; text-transform: uppercase; color: var(--g6); }
+.tinyradar .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.tinyradar .toc a { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 8px; border-radius: 9px; font-size: 14.5px; color: var(--g6); text-decoration: none; }
+.tinyradar .toc a:hover { background: var(--wash); color: var(--g9); }
+.tinyradar .toc a i { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 7px; background: #f3f4f6; font: 400 12px var(--display); font-style: normal; }
+.tinyradar .toc a[aria-current] { background: var(--tr-tint); color: var(--ink); font-weight: 600; }
+.tinyradar .toc a[aria-current] i { background: var(--tr); box-shadow: 0 0 0 1.5px var(--ink); }
+.tinyradar .toc .side { margin-top: 18px; padding: 14px; border-radius: 12px; border: 1px solid var(--line); font-size: 13.5px; line-height: 1.45; color: var(--g6); }
+.tinyradar .toc .side b { display: block; color: var(--g9); }
+.tinyradar .jumpsel { position: sticky; top: 64px; z-index: 20; margin: 18px -8px 0; padding: 8px; display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-block: 1px solid var(--line); }
+.tinyradar .jumpsel label { flex: none; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--g6); }
+.tinyradar .jumpsel select { flex: 1; min-width: 0; height: 44px; border-radius: 10px; border: 1px solid #d1d5db; background: #fff; padding: 0 10px; font: 500 16px var(--body); color: var(--ink); }
+@media (min-width: 1024px) { .tinyradar .jumpsel { display: none; } }
+.tinyradar .dsec { scroll-margin-top: 132px; margin-top: 48px; }
+.tinyradar .dsec:first-child { margin-top: 0; }
+.tinyradar .dsec > h2 { display: flex; align-items: center; gap: 12px; font-size: calc(var(--fs-h2) * .86); line-height: 1.1; }
+.tinyradar .dsec > h2 .num { width: 36px; height: 36px; font-size: 17px; border-radius: 10px; }
+.tinyradar .cards3 { display: grid; gap: 10px; margin-top: 18px; }
+@media (min-width: 700px) { .tinyradar .cards3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tinyradar .c3 { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
+@media (min-width: 700px) { .tinyradar .c3 { grid-template-columns: 1fr; align-items: start; } }
+.tinyradar .c3-draw { display: flex; align-items: center; justify-content: center; padding: 10px; border-radius: 12px; background: var(--stage); aspect-ratio: 4 / 3; }
+.tinyradar .c3-draw .tr-dev { height: 100%; width: auto; max-width: 100%; }
+.tinyradar .c3 b { display: block; font-size: 16px; color: var(--g9); }
+.tinyradar .c3 p { margin-top: 3px; font-size: 14.5px; line-height: 1.5; color: var(--g7); }
+.tinyradar .callout { display: flex; gap: 12px; margin-top: 14px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--tr-line); background: var(--tr-tint); font-size: 15px; line-height: 1.5; color: var(--g7); }
+.tinyradar .callout svg { width: 22px; height: 22px; flex: none; color: var(--tr-ink); }
+.tinyradar .callout b { color: var(--g9); }
+.tinyradar .steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
+.tinyradar .step { display: grid; gap: 12px; padding: 14px; border-radius: 16px; border: 1px solid var(--line); }
+@media (min-width: 760px) { .tinyradar .step { grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: center; padding: 16px 18px; } }
+.tinyradar .step-t { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; color: var(--g7); }
+.tinyradar .step-t::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--tr); border: 1.5px solid var(--ink); font: 400 14px/1 var(--display); color: var(--ink); }
+.tinyradar .step-t b { color: var(--g9); }
+.tinyradar .step-t .alt { display: block; margin-top: 4px; font-size: 14px; color: var(--g6); }
+.tinyradar .step-v { display: flex; gap: 10px; align-items: flex-end; justify-content: center; padding: 12px; border-radius: 12px; background: #f4f5f3; }
+.tinyradar .step-v .scr-frame { flex: 1 1 0; min-width: 0; padding: 4px; border-radius: 10px; }
+.tinyradar .step-v .scr-frame .tr-scr { border-radius: 6px; }
+.tinyradar .step-v .ph { width: 74px; flex: none; }
+.tinyradar .step-v .lbl { display: block; margin-top: 4px; text-align: center; font: 500 10.5px var(--mono); color: var(--g6); }
+.tinyradar .step-v > div { min-width: 0; }
+.tinyradar .skey { margin-top: 18px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.tinyradar .skey h3 { padding: 12px 16px; font: 700 15px var(--body); background: var(--wash); border-bottom: 1px solid var(--line); font-family: var(--body); letter-spacing: 0; }
+.tinyradar .skey-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); }
+.tinyradar .skey-row:first-of-type { border-top: 0; }
+.tinyradar .skey-row .scr-frame { padding: 3px; border-radius: 8px; }
+.tinyradar .skey-row .scr-frame .tr-scr { border-radius: 5px; }
+.tinyradar .skey-row p { font-size: 14.5px; line-height: 1.5; color: var(--g7); }
+.tinyradar .skey-row p .say { margin-bottom: 4px; }
+.tinyradar .skey-row.bad { background: #fffbeb; }
+
+/* ================================================================ drawings (art.js) */
+.tinyradar .tr-dev, .tinyradar .tr-scr, .tinyradar .tr-phone { display: block; width: 100%; height: auto; overflow: visible; --ring: var(--ink); }
+.tinyradar .tr-dev .ring, .tinyradar .tr-scr .ring { fill: none; stroke: transparent; stroke-width: 3; }
+.tinyradar .tr-scr .ring { stroke-width: 5; }
+.tinyradar .tr-dev .part.hl .ring, .tinyradar .tr-scr .part.hl .ring { stroke: var(--ring); stroke-dasharray: 6 5; animation: tr-ring 1.6s linear infinite; }
+.tinyradar .tr-scr .part.hl .ring { stroke-dasharray: 12 9; }
+@keyframes tr-ring { to { stroke-dashoffset: -22; } }
+.tinyradar .tr-anno { stroke: var(--sel); }
+.tinyradar .tr-dm { width: 24px; height: 20px; max-width: none; flex: none; display: inline-block; vertical-align: middle; }
+/* a screen drawn alone gets a hairline frame so it reads as a screen */
+.tinyradar .scr-frame { border-radius: 14px; padding: 6px; background: #111316; box-shadow: 0 0 0 1.5px var(--ink); }
+.tinyradar .scr-frame .tr-scr { border-radius: 9px; }
+.tinyradar .scr-frame.round { border-radius: 50%; padding: 7px; }
+.tinyradar .slot { display: grid; align-content: center; gap: 4px; padding: 18px; text-align: center; border: 1.5px dashed #86efac; border-radius: 14px; background: repeating-linear-gradient(135deg, #f0fdf4 0 12px, #e7fbee 12px 24px); color: #166534; font: 500 12.5px/1.45 var(--mono); }
+.tinyradar .slot b { font: 600 13px var(--mono); color: var(--ink); }
+
+/* ================================================================ beyond the comps
+   Built from the comps' parts for the sections and pages copy.md has words for
+   but no comp: #how, #gift, #cases, help, use and update pages. */
+
+.tinyradar .sec-lead { margin-top: 10px; }
+.tinyradar .h3 { font: 400 var(--fs-h3)/1.15 var(--display); }
+.tinyradar .sub { margin-top: 34px; scroll-margin-top: 132px; font-size: var(--fs-h3); line-height: 1.15; }
+.tinyradar .body { margin-top: 10px; max-width: 64ch; color: var(--g7); }
+.tinyradar .body b { color: var(--g9); }
+.tinyradar .mt { margin-top: 18px; }
+.tinyradar a.inl { color: var(--tr-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #86efac; }
+
+/* how it knows: four boxes in a row, arrows between */
+.tinyradar .flow { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; counter-reset: f; }
+@media (min-width: 900px) { .tinyradar .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; } }
+.tinyradar .flow li { position: relative; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--stage-line); background: rgba(255,255,255,.04); }
+.tinyradar .flow li:last-child { background: rgba(29,255,134,.08); border-color: rgba(29,255,134,.4); }
+.tinyradar .flow b { display: block; font: 700 15.5px var(--body); color: #fff; }
+.tinyradar .flow span { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.45; color: var(--dk-body); }
+.tinyradar .flow li + li::before { content: ""; position: absolute; left: 50%; top: -10px; width: 2px; height: 10px; background: var(--tr); }
+@media (min-width: 900px) { .tinyradar .flow li + li::before { left: -26px; top: 50%; width: 26px; height: 2px; } }
+.tinyradar .flow-side { display: grid; gap: 10px; margin-top: 12px; }
+@media (min-width: 900px) { .tinyradar .flow-side { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tinyradar .flow-side p { padding: 12px 16px; border-radius: 14px; border: 1px dashed rgba(255,255,255,.22); font-size: 14.5px; line-height: 1.5; color: var(--dk-body); }
+.tinyradar .flow-side b { color: #fff; }
+.tinyradar .facts { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
+@media (min-width: 900px) { .tinyradar .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tinyradar .facts li { font-size: 14.5px; line-height: 1.5; color: var(--dk-body); }
+.tinyradar .facts b { color: #fff; }
+.tinyradar .credit { margin-top: 18px; font: 500 11.5px/1.5 var(--mono); color: var(--dk-mute); }
+
+/* features */
+.tinyradar .feats { display: grid; gap: 10px; margin-top: 22px; }
+@media (min-width: 700px) { .tinyradar .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .tinyradar .feats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+.tinyradar .feat { display: flex; flex-direction: column; padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
+.tinyradar .feat > svg { width: 26px; height: 26px; color: var(--tr-ink); }
+.tinyradar .feat h3 { margin-top: 10px; font-size: var(--fs-h3); line-height: 1.15; }
+.tinyradar .feat p { margin-top: 6px; flex: 1; font-size: 15px; line-height: 1.5; color: var(--g7); }
+
+/* cases */
+.tinyradar .cases { display: grid; gap: 14px; margin-top: 22px; }
+@media (min-width: 900px) { .tinyradar .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+.tinyradar .case { border-radius: 16px; border: 1px solid var(--line); overflow: hidden; background: #fff; }
+.tinyradar .case img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--line); }
+.tinyradar .case h3 { display: flex; align-items: center; gap: 8px; padding: 14px 16px 0; font-size: var(--fs-h3); }
+.tinyradar .case dl { margin: 8px 0 0; padding: 0 16px 14px; display: grid; }
+.tinyradar .case dl div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.45; }
+.tinyradar .case dl div:first-child { border-top: 0; }
+.tinyradar .case dt { font: 600 11.5px/1.9 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tr-ink); }
+.tinyradar .case dd { margin: 0; color: var(--g7); }
+
+/* the latest band without a version yet (manifest still loading or unreachable) */
+.tinyradar .latest.quiet { background: var(--tr-tint); box-shadow: none; border-color: var(--tr-line); }
+
+/* doc pages: a plain list of steps (no picture beside them) */
+.tinyradar .ol { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; counter-reset: o; max-width: 68ch; }
+.tinyradar .ol li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; color: var(--g7); }
+.tinyradar .ol li::before { counter-increment: o; content: counter(o); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--tr); border: 1.5px solid var(--ink); font: 400 14px/1 var(--display); color: var(--ink); }
+.tinyradar .ol li > span { padding-top: 3px; overflow-wrap: anywhere; }
+.tinyradar .ol b { color: var(--g9); }
+
+/* question and answer rows */
+.tinyradar .fixes { margin: 16px 0 0; display: grid; gap: 10px; }
+.tinyradar .fix { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: #fff; scroll-margin-top: 132px; }
+.tinyradar .fix dt { font: 700 15.5px/1.4 var(--body); color: var(--g9); }
+.tinyradar .fix dd { margin: 4px 0 0; font-size: 15px; line-height: 1.55; color: var(--g7); }
+.tinyradar .fix dd b { color: var(--g9); }
+
+/* screen key rows with a ticket (touch) */
+.tinyradar .skey-row .scr-frame.round { width: 88px; justify-self: center; }
+
+/* two columns: words + a capture or drawing */
+.tinyradar .two { display: grid; gap: 22px; margin-top: 18px; }
+@media (min-width: 900px) { .tinyradar .two { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 40px; align-items: start; } .tinyradar .two.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .tinyradar .two.flip > :first-child { order: 2; } }
+
+/* a capture of the radar's own page */
+.tinyradar .shot { margin: 0; }
+.tinyradar .shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1.5px solid var(--ink); background: #030605; }
+.tinyradar .shot figcaption, .tinyradar figure > figcaption.cap { margin-top: 8px; font: 500 11.5px/1.45 var(--mono); color: var(--g6); }
+
+/* marks laid over a drawing */
+.tinyradar .marked { position: relative; }
+.tinyradar .pin { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--tr); border: 1.5px solid var(--ink); box-shadow: 1.5px 1.5px 0 var(--ink); font: 400 12.5px/1 var(--display); color: var(--ink); pointer-events: none; }
+.tinyradar .marks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.tinyradar .marks li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 15px; line-height: 1.5; color: var(--g7); }
+.tinyradar .marks li > .num { width: 26px; height: 26px; font-size: 12.5px; }
+.tinyradar .marks b { color: var(--g9); }
+
+/* a definition list of short rows */
+.tinyradar .rows { margin: 14px 0 0; display: grid; border-radius: 14px; border: 1px solid var(--line); overflow: hidden; }
+.tinyradar .rows div { display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); gap: 12px; padding: 11px 14px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+.tinyradar .rows div:first-child { border-top: 0; }
+.tinyradar .rows dt { font-weight: 700; color: var(--g9); }
+.tinyradar .rows dd { margin: 0; color: var(--g7); }
+
+/* update pages */
+.tinyradar .file { margin-top: 18px; padding: 18px; border-radius: 16px; border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); background: #fff; }
+.tinyradar .file-v { font: 600 26px/1.1 var(--mono); }
+.tinyradar .file-meta { margin-top: 6px; font: 500 12px/1.6 var(--mono); color: var(--g6); overflow-wrap: anywhere; }
+.tinyradar .file .btn { margin-top: 14px; }
+.tinyradar .notes { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--g7); white-space: pre-line; }
+.tinyradar .uptodate { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 18px; padding: 18px; border-radius: 16px; border: 1px solid var(--tr-line); background: var(--tr-tint); }
+.tinyradar .uptodate > svg { width: 40px; height: 40px; }
+.tinyradar .uptodate h3 { font-size: var(--fs-h3); }
+.tinyradar .uptodate p { margin-top: 6px; color: var(--g7); }
+.tinyradar details.maker { margin-top: 22px; border-radius: 14px; border: 1px solid var(--line); }
+.tinyradar details.maker > summary { display: flex; align-items: center; min-height: 48px; padding: 0 16px; cursor: pointer; font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--g6); }
+.tinyradar details.maker > div { padding: 0 16px 16px; }
+.tinyradar .choose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+@media (min-width: 768px) { .tinyradar .choose { gap: 20px; } }
+.tinyradar .choose .pv { margin-top: 8px; font: 500 12px/1.4 var(--mono); color: var(--g6); }
+
+/* the round radar's reading and range pictures (canvas Scope, kit/RingDevice) */
+.tinyradar .scope-card { display: grid; place-items: center; padding: 16px; border-radius: 20px; background: var(--stage); }
+.tinyradar .frames { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.tinyradar .frames figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.tinyradar .frames figcaption { font: 500 11.5px var(--mono); color: var(--g6); }
+.tinyradar .looks { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 640px) { .tinyradar .looks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .tinyradar .looks { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+.tinyradar .looks li { display: grid; justify-items: center; gap: 4px; padding: 12px 8px; border-radius: 14px; border: 1px solid var(--line); text-align: center; }
+.tinyradar .looks b { margin-top: 4px; font-size: 14.5px; color: var(--g9); }
+.tinyradar .looks span { font-size: 12.5px; color: var(--g6); }
+.tinyradar .key-dark { margin-top: 16px; padding: 14px; border-radius: 14px; background: var(--stage); }
+.tinyradar .key-dark .heights-h { color: var(--dk-body); }
+.tinyradar .key-dark .ramp li { color: var(--dk-body); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tinyradar .tr-dev .part.hl .ring, .tinyradar .tr-scr .part.hl .ring { animation: none; }
+  .tinyradar .pcard { transition: none; }
 }

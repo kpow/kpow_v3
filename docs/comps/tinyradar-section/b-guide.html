@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B: Boarding pass, touch set-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Roboto+Mono:wght@500;600&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<link rel="stylesheet" href="b.css" />
+<script src="art.js"></script>
+<!--
+Direction B · "Boarding pass". /tinyradar/touch set it up, top half.
+The four steps are an itinerary (four stops on a dashed route); each step is a
+"leg" card with a perforated stub holding its number. Copy: copy.md §5.1.
+-->
+</head>
+<body>
+<div class="comp-bar"><b>Direction B: Boarding pass</b><span>/tinyradar/touch set-up</span><a href="b-overview.html">← B overview</a><a href="a-guide.html">A</a><a href="c-guide.html">C</a><a href="type.html#b">type</a><a href="index.html">all directions</a></div>
+<header class="site-hd"><div class="in">
+  <div class="logo"><span class="skull"><img src="img/skull-white.svg" alt="" /></span>kpow</div>
+  <span class="burger" aria-hidden="true"><i></i></span>
+</div></header>
+
+<main class="site-main bg-pattern"><div class="site-card"><div class="tinyradar dir-b">
+
+  <div class="b-nav">
+    <a class="b-brand" href="b-overview.html"><span data-tr="mark" data-o='{"id":"touch"}'></span>tinyradar <span class="lab" style="font-family:var(--nun)">touch</span></a>
+    <nav class="b-tabs" aria-label="tinyradar touch">
+      <a href="b-guide.html" aria-current="page">set up</a>
+      <a href="#">use</a>
+      <a href="#">help</a>
+      <a href="#">updates</a>
+      <a href="#"><span data-tr="mark" data-o='{"id":"round"}'></span>round ⇄</a>
+    </nav>
+  </div>
+
+  <!-- ============================================== hero: the itinerary -->
+  <section class="pass nn b-hero" aria-labelledby="h1">
+    <div class="pass-main">
+      <h1 id="h1" style="font-size:calc(var(--fs-h1)*.85)">Set up tinyradar touch</h1>
+      <p class="lead">Follow these four steps, then <a href="#" style="color:var(--go);font-weight:800">make it yours</a> or <a href="#" style="color:var(--go);font-weight:800">fix something</a>.</p>
+      <ol class="itin" aria-label="Four steps">
+        <li class="now"><a href="#plugin"><span class="dot">1</span><small>Plug it in</small></a></li>
+        <li><a href="#wifi"><span class="dot">2</span><small>Wi-Fi</small></a></li>
+        <li><a href="#location"><span class="dot">3</span><small>Location</small></a></li>
+        <li><a href="#done"><span class="dot">4</span><small>Done</small></a></li>
+      </ol>
+      <p class="cap-b" style="margin-top:14px">Got the round one? <a href="#" style="color:var(--go);font-weight:800">Its set-up page →</a></p>
+    </div>
+  </section>
+
+  <!-- ============================================== leg 1 -->
+  <section class="b-sec" id="plugin" aria-labelledby="plugin-h" style="margin-top:40px">
+    <span class="lab">step 1 of 4</span>
+    <h2 id="plugin-h">Plug it in</h2>
+    <p class="lead">You need the radar, a USB-C cable, a USB charger and your phone.</p>
+    <div class="bag">
+      <div class="tag"><div class="dr" data-tr="touch" data-label="The radar with a cable going into its left side" data-o='{"cable":true,"hl":["usb"],"win":{"state":"asleep"}}'></div><b>Cable in the side.</b><p>USB-C goes into the left side, the other end into any USB charger.</p></div>
+      <div class="tag"><div class="dr" data-tr="touch" data-label="The screen waking up" data-o='{"win":{"state":"boot"}}'></div><b>It wakes up.</b><p>A beam paints <span class="say">tinyradar</span> across the screen.</p></div>
+      <div class="tag"><div class="dr" data-tr="touch" data-label="Two square codes on the screen" data-o='{"win":{"state":"setup"}}'></div><b>Two codes mean setup.</b><p>The first time, it shows <span class="say">Join Wi-Fi</span> and <span class="say">Open setup</span>.</p></div>
+    </div>
+    <div class="b-note"><span class="lab">no switch</span><p>There's no power switch and no button. Leave it plugged in. It remembers your Wi-Fi, location, map and settings when it's unplugged.</p></div>
+  </section>
+
+  <!-- ============================================== leg 2 -->
+  <section class="b-sec" id="wifi" aria-labelledby="wifi-h">
+    <span class="lab">step 2 of 4</span>
+    <h2 id="wifi-h">Wi-Fi from your phone</h2>
+    <p class="lead">Your phone joins the radar's own Wi-Fi network for a minute to tell it your home Wi-Fi.</p>
+    <ol style="list-style:none;margin:0;padding:0">
+      <li class="legstep"><div class="n"><span>step</span><b>1</b></div><div class="c"><p><b>Scan code 1, Join Wi-Fi,</b> with your phone's camera. It joins <span class="say">TinyRadar-Setup</span>. It has no password.<span class="alt">Or use Settings › Wi-Fi on your phone.</span></p><div class="vis" aria-hidden="true"><div class="scr-frame" data-tr="win" data-label="" data-o='{"state":"setup","hl":["code1"]}'></div><div class="ph"><div data-tr="phone" data-o='{"state":"camera","label":""}'></div></div></div></div></li>
+      <li class="legstep"><div class="n"><span>step</span><b>2</b></div><div class="c"><p><b>Scan code 2, Open setup.</b> The setup page opens.<span class="alt">Or go to <span class="addr">192.168.4.1</span>.</span></p><div class="vis" aria-hidden="true"><div class="scr-frame" data-tr="win" data-label="" data-o='{"state":"setup","hl":["code2"]}'></div><div class="ph"><div data-tr="phone" data-o='{"state":"pick","label":""}'></div></div></div></div></li>
+      <li class="legstep"><div class="n"><span>step</span><b>3</b></div><div class="c"><p><b>Pick your home Wi-Fi,</b> type its password, tap <span class="say">Connect my radar</span>. It says <span class="say">Saved!</span></p><div class="vis" aria-hidden="true"><div class="ph" style="width:86px"><div data-tr="phone" data-o='{"state":"saved","label":""}'></div></div></div></div></li>
+      <li class="legstep"><div class="n"><span>step</span><b>4</b></div><div class="c"><p><b>Put your phone back on your home Wi-Fi.</b> The radar says <span class="say">Connecting to</span> your network, with three ticks: <span class="say">Wi-Fi</span> <span class="say">Location</span> <span class="say">Planes</span>.</p><div class="vis" aria-hidden="true"><div class="scr-frame" data-tr="win" data-label="" data-o='{"state":"connecting"}'></div></div></div></li>
+      <li class="legstep"><div class="n"><span>step</span><b>5</b></div><div class="c"><p><b>About a minute later,</b> the screen shows <span class="say">Set your location</span>, <span class="addr">tinyradar.local</span> and a code to scan.</p><div class="vis" aria-hidden="true"><div class="scr-frame" data-tr="win" data-label="" data-o='{"state":"address"}'></div></div></div></li>
+    </ol>
+    <div class="b-note"><span class="lab">2.4 GHz</span><p>It needs a <b>2.4 GHz</b> home Wi-Fi: 5 GHz-only networks won't show up.</p></div>
+    <span id="done"></span>
+  </section>
+
+</div></div></main>
+<footer class="site-ft">© kpow</footer>
+<script>TR.mount();</script>
+</body>
+</html>

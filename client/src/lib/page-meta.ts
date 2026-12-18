@@ -57,7 +57,10 @@ export const CARDS = {
   // drawn: the fleet (scripts/og-cards/vizmac-svgs.tsx), from the site's FleetArt drawings
   vizmac: card("vizmac", "vizMac, drawn: a MacBook running vizMac, a keyboard lit key by key, the desk controller and vizMac mini"),
   labz: card("8x8", "8x8 labz: a handheld for drawing 8×8 pixel icons, with its LED matrix lit"),
-  tinyradar: card("tinyradar", "tinyradar: a small black cabinet with a round radar screen showing planes, and a green range button"),
+  // drawn: both radars under one made-up sky (scripts/og-cards/tinyradar-svgs.tsx, from RadarArt)
+  tinyradar: card("tinyradar", "tinyradar round and tinyradar touch, drawn side by side, showing the same planes: a round radar screen in a ring of lights, and a wide map with a ticket for Southwest 2614"),
+  tinyradarRound: card("tinyradar-round", "tinyradar round, drawn: a cabinet with a round radar screen inside a ring of eight lights, a range button and a tiny keyboard"),
+  tinyradarTouch: card("tinyradar-touch", "tinyradar touch, drawn: a wide cabinet with a map of planes and a ticket for Southwest 2614, Chicago to Denver"),
   // tinyfun 1.0: a build-log photo (scripts/og-cards can make a proper 1200x630 one).
   tinyfun: { src: "/buildlog/kfun/media/tinyfun-v2-three.jpg", w: 1600, h: 1200, alt: "Three tinyfun 1.0 handhelds: a little screen over L, OK and R buttons" },
   // Drawn, not photographed: there's no finished photo of tinyfun 2.0 yet.
@@ -188,28 +191,53 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
     CARDS.labz,
   ),
   "/tinyradar": page(
-    "tinyradar: the sky over your house, on your desk",
-    "A little cabinet with a round radar screen that shows the planes flying around your home right now, on a map of your town. Set up from a phone, updates over Wi-Fi.",
+    "tinyradar",
+    "tinyradar shows the planes flying around your home, live, on a map of your town. Two kinds: a round radar with a light ring, and a touch radar that shows where each flight is going and can watch ships.",
     CARDS.tinyradar,
   ),
-  "/tinyradar/guide": page(
-    "Set up tinyradar",
-    "From the box to the planes in about five minutes: plug it in, Wi-Fi from your phone, then tell it where it is on tinyradar.local.",
-    CARDS.tinyradar,
+  "/tinyradar/round": page(
+    "Set up tinyradar round",
+    "Plug it in, join it to your Wi-Fi from your phone, then tell it where it is on tinyradar.local.",
+    CARDS.tinyradarRound,
   ),
-  "/tinyradar/use": page(
-    "Make tinyradar yours",
-    "Reading tinyradar's round screen, the range button, its seven looks, the new light ring (try every effect here) and its web page at tinyradar.local.",
-    CARDS.tinyradar,
+  "/tinyradar/round/use": page(
+    "Make tinyradar round yours",
+    "Reading the round screen, the range button, its seven looks, the light ring (try every effect here), sleep and its web page at tinyradar.local.",
+    CARDS.tinyradarRound,
   ),
-  "/tinyradar/help": page(
-    "tinyradar help",
-    "Short fixes for tinyradar: the setup network, tinyradar.local, no planes, no map, a new router, restart and factory reset.",
-    CARDS.tinyradar,
+  "/tinyradar/round/help": page(
+    "tinyradar round help",
+    "Short fixes for tinyradar round: the setup network, tinyradar.local, no planes, no map, a dark screen, a new router, restart and factory reset.",
+    CARDS.tinyradarRound,
+  ),
+  "/tinyradar/round/update": page(
+    "Update tinyradar round",
+    "The newest version for tinyradar round, and how to install it from the radar's own web page in about 2 minutes.",
+    CARDS.tinyradarRound,
+  ),
+  "/tinyradar/touch": page(
+    "Set up tinyradar touch",
+    "Plug it in, scan the code on its screen, pick your Wi-Fi, then tell it where it is.",
+    CARDS.tinyradarTouch,
+  ),
+  "/tinyradar/touch/use": page(
+    "Make tinyradar touch yours",
+    "Reading the map and the ticket, the flight card, settings on the screen, themes, sleep, ships and its web page.",
+    CARDS.tinyradarTouch,
+  ),
+  "/tinyradar/touch/help": page(
+    "tinyradar touch help",
+    "Short fixes for tinyradar touch: the setup network, tinyradar.local, no planes, ships, the screen, a new router, restart and factory reset.",
+    CARDS.tinyradarTouch,
+  ),
+  "/tinyradar/touch/update": page(
+    "Update tinyradar touch",
+    "How updates reach tinyradar touch from its own web page, and the newest version when there is one.",
+    CARDS.tinyradarTouch,
   ),
   "/tinyradar/update": page(
     "tinyradar updates",
-    "The newest tinyradar firmware, what's in it, and how to install it from the radar's own web page in about 2 minutes.",
+    "Which tinyradar are you updating? Each one has its own update.",
     CARDS.tinyradar,
   ),
   "/glizzy": page(
@@ -333,6 +361,17 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
   ),
   "/auth": page("sign in", "Sign in to kpow.xyz.", CARDS.home, { noindex: true }),
 };
+
+// The guide's URLs before the touch radar (pages/TinyRadarRedirect.tsx
+// forwards them in the browser, to the round pages: every one meant the round
+// radar). Crawlers get the new page's card and canonical.
+for (const [old, now] of [
+  ["/tinyradar/guide", "/tinyradar/round"],
+  ["/tinyradar/use", "/tinyradar/round/use"],
+  ["/tinyradar/help", "/tinyradar/round/help"],
+] as const) {
+  STATIC_PAGES[old] = { ...STATIC_PAGES[now], path: now };
+}
 
 // The device pages' URLs before the 1.0 / 2.0 names (pages/TinyFunRedirect.tsx
 // forwards them in the browser). Crawlers get the new page's card and canonical.

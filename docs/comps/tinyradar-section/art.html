@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>tinyradar drawings · comp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<script src="art.js"></script>
+<!-- Every drawing in art.js, every state. ?still=1 freezes the sweep and the ring for renders.
+     One sky, one town (both made up): the round scope and the touch window show the same planes. -->
+<style>
+body { background: #f4f4f2; }
+main { max-width: 1200px; margin: 0 auto; padding: 28px 16px 60px; }
+h1 { font: 400 30px var(--display); }
+h2 { font: 400 20px var(--display); margin: 36px 0 12px; }
+p.k { font: 500 12px/1.5 var(--mono); color: var(--g6); margin-top: 6px; max-width: 90ch; }
+.row { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); align-items: end; }
+.row.wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+figure { margin: 0; }
+figcaption { margin-top: 6px; font: 500 11.5px/1.4 var(--mono); color: var(--g6); }
+.pair { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; }
+.pair > div { height: 300px; }
+.pair > div svg { height: 100%; width: auto; }
+.dark { background: #0b1018; border-radius: 16px; padding: 20px; }
+.dark figcaption { color: #9aa6b5; }
+.marks { display: flex; gap: 16px; align-items: center; font: 500 13px var(--mono); }
+.marks svg { width: 48px; height: 40px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>tinyradar · the drawings</h1>
+  <p class="k">art.js → kit/RadarArt.tsx. Faithful to radar repo main 1753cd1: touch geometry from window_screen.cpp / status_cyd.cpp (480×320, ×4/3 of the 2.8″), themes from theme.cpp, plane + house from marks.cpp, Nunito sizes from type_scale.h. Cases from enclosure/round-v2 and enclosure/cyd35. Demo town and sky are invented.</p>
+
+  <h2>The pair, same height, same sky</h2>
+  <div class="pair">
+    <div data-tr="round" data-o='{"scope":{"look":"dusk","sel":"SWA2614"}}'></div>
+    <div data-tr="touch" data-o='{"win":{"theme":"light","sel":"SWA2614"}}'></div>
+  </div>
+  <div class="pair dark" style="margin-top:16px">
+    <div data-tr="round" data-o='{"case":"black","trim":"lime","cap":"green","scope":{"look":"green"}}'></div>
+    <div data-tr="touch" data-o='{"case":"black","trim":"lime","win":{"theme":"dusk","sel":"DAL455"}}'></div>
+    <div data-tr="round" data-o='{"case":"grey","trim":"lime","cap":"orange","scope":{"look":"day"}}'></div>
+    <div data-tr="round" data-o='{"case":"white","trim":"blue","cap":"blue","leds":["#3E63D4","#3E63D4","#7C4DFF","#7C4DFF","#3E63D4","#3E63D4","#7C4DFF","#7C4DFF"],"scope":{"look":"amber"}}'></div>
+  </div>
+
+  <h2>Touch screen: the Window, three themes</h2>
+  <div class="row wide">
+    <figure><div class="scr-frame" data-tr="win" data-o='{"theme":"light","sel":"SWA2614"}'></div><figcaption>Light, with a plane picked</figcaption></figure>
+    <figure><div class="scr-frame" data-tr="win" data-o='{"theme":"dusk","sel":"SWA2614"}'></div><figcaption>Dusk</figcaption></figure>
+    <figure><div class="scr-frame" data-tr="win" data-o='{"theme":"night","sel":"SWA2614"}'></div><figcaption>Night, all in amber</figcaption></figure>
+  </div>
+
+  <h2>Touch screen: the ticket's states</h2>
+  <div class="row wide">
+    <figure><div class="scr-frame" data-tr="win" data-o='{"ticket":"plane"}'></div><figcaption>Nearest plane, when none is picked</figcaption></figure>
+    <figure><div class="scr-frame" data-tr="win" data-o='{"ticket":"quiet"}'></div><figcaption>Quiet skies</figcaption></figure>
+    <figure><div class="scr-frame" data-tr="win" data-o='{"ticket":"looking"}'></div><figcaption>Looking for planes</figcaption></figure>
+    <figure><div class="scr-frame" data-tr="win" data-o='{"ticket":"setloc"}'></div><figcaption>Set your location</figcaption></figure>
+    <figure><div class="scr-frame" data-tr="win" data-o='{"ticket":"feed"}'></div><figcaption>Can't reach plane data, so the planes turn grey</figcaption></figure>
+    <figure><div class="scr-frame" data-tr="win" data-o='{"ticket":"wifi"}'></div><figcaption>Wi-Fi lost</figcaption></figure>
+  </div>
+
+  <h2>Touch screen: setup and parts</h2>
+  <div class="row wide">
+    <figure><div class="scr-frame" data-tr="win" data-o='{"state":"boot"}'></div><figcaption>Start-up: a beam paints tinyradar</figcaption></figure>
+    <figure><div class="scr-frame" data-tr="win" data-o='{"state":"setup"}'></div><figcaption>Setup: Join Wi-Fi and Open setup</figcaption></figure>
+    <figure><div class="scr-frame" data-tr="win" data-o='{"state":"connecting"}'></div><figcaption>Connecting: Wi-Fi, Location, Planes</figcaption></figure>
+    <figure><div class="scr-frame" data-tr="win" data-o='{"state":"address"}'></div><figcaption>Set your location</figcaption></figure>
+    <figure><div class="scr-frame" data-tr="win" data-o='{"sel":"SWA2614","hl":["pill","gear","zoom"]}'></div><figcaption>The plane count, the gear and + and −</figcaption></figure>
+    <figure><div class="scr-frame" data-tr="win" data-o='{"sel":"SWA2614","hl":["ticket","ring","house"]}'></div><figcaption>The ticket, the ring label and your house</figcaption></figure>
+  </div>
+
+  <h2>Round screen</h2>
+  <div class="row">
+    <figure><div class="scr-frame round" data-tr="scope" data-o='{"look":"dusk"}'></div><figcaption>Dusk, with the map</figcaption></figure>
+    <figure><div class="scr-frame round" data-tr="scope" data-o='{"look":"day"}'></div><figcaption>Day, with the map</figcaption></figure>
+    <figure><div class="scr-frame round" data-tr="scope" data-o='{"look":"green"}'></div><figcaption>Green</figcaption></figure>
+    <figure><div class="scr-frame round" data-tr="scope" data-o='{"look":"amber"}'></div><figcaption>Amber</figcaption></figure>
+    <figure><div class="scr-frame round" data-tr="scope" data-o='{"state":"setup"}'></div><figcaption>Wi-Fi setup</figcaption></figure>
+    <figure><div class="scr-frame round" data-tr="scope" data-o='{"state":"connecting"}'></div><figcaption>Connecting</figcaption></figure>
+    <figure><div class="scr-frame round" data-tr="scope" data-o='{"state":"address"}'></div><figcaption>Set your location</figcaption></figure>
+    <figure><div class="scr-frame round" data-tr="scope" data-o='{"state":"boot"}'></div><figcaption>Start-up</figcaption></figure>
+  </div>
+
+  <h2>Parts, ringed</h2>
+  <div class="pair">
+    <div data-tr="round" data-o='{"hl":["button"],"cable":true}'></div>
+    <div data-tr="round" data-o='{"hl":["ring"],"leds":"glow"}'></div>
+    <div data-tr="touch" data-o='{"hl":["usb"],"cable":true,"win":{"state":"boot"}}'></div>
+    <div data-tr="touch" data-o='{"hl":["screen"],"win":{"state":"setup"}}'></div>
+  </div>
+
+  <h2>Phone (the radar's setup page) and marks</h2>
+  <div class="pair">
+    <div style="height:260px" data-tr="phone" data-o='{"state":"camera"}'></div>
+    <div style="height:260px" data-tr="phone" data-o='{"state":"pick"}'></div>
+    <div style="height:260px" data-tr="phone" data-o='{"state":"saved"}'></div>
+    <div class="marks"><span data-tr="mark" data-o='{"id":"round"}'></span> round <span data-tr="mark" data-o='{"id":"touch"}'></span> touch</div>
+  </div>
+</main>
+<script>TR.mount();</script>
+</body>
+</html>

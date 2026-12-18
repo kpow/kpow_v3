@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A: Same sky, touch set-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<link rel="stylesheet" href="a.css" />
+<script src="art.js"></script>
+<!--
+Direction A · "Same sky". /tinyradar/touch, set it up: the top half (hero, #plugin, #wifi).
+Copy: copy.md §5.1. The round set-up page (/tinyradar/round) is the same layout with the
+round drawings and RoundScreen states; only the copy and the pictures change.
+Every step pairs its words with the two screens the owner is looking at: the radar's
+and the phone's. Drawn from status_cyd.cpp and wifi_setup.cpp; no real Wi-Fi names.
+-->
+</head>
+<body>
+<div class="comp-bar"><b>Direction A: Same sky</b><span>/tinyradar/touch set-up</span><a href="a-overview.html">← A overview</a><a href="b-guide.html">B</a><a href="c-guide.html">C</a><a href="type.html#a">type</a><a href="index.html">all directions</a></div>
+<header class="site-hd"><div class="in">
+  <div class="logo"><span class="skull"><img src="img/skull-white.svg" alt="" /></span>kpow</div>
+  <span class="burger" aria-hidden="true"><i></i></span>
+</div></header>
+
+<main class="site-main bg-pattern"><div class="site-card"><div class="tinyradar dir-a">
+
+  <!-- ============================================== sub-nav, scoped to this radar -->
+  <div class="subnav">
+    <div class="row">
+      <a class="brand" href="a-overview.html"><span class="scope-mark" aria-hidden="true"></span><b>tinyradar</b></a>
+      <nav class="tabs" aria-label="tinyradar touch">
+        <a class="wide-only" href="a-overview.html">overview</a>
+        <a href="a-guide.html" aria-current="page">set up</a>
+        <a href="#">use</a>
+        <a href="#">help</a>
+        <a href="#">updates</a>
+      </nav>
+      <nav class="devswitch" aria-label="Which radar">
+        <a href="#"><span data-tr="mark" data-o='{"id":"round"}'></span>round</a>
+        <a href="a-guide.html" aria-current="page"><span data-tr="mark" data-o='{"id":"touch"}'></span>touch</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ============================================== DocHero -->
+  <header class="doc-hero">
+    <div>
+      <h1>Set up tinyradar touch</h1>
+      <p class="lead">Follow these four steps, then <a class="more" style="margin:0;min-height:0" href="#">make it yours</a> or <a class="more" style="margin:0;min-height:0" href="#">fix something</a>.</p>
+      <p class="other"><span data-tr="mark" data-o='{"id":"round"}'></span>Got the round one? <a href="#">Its set-up page →</a></p>
+      <ol class="rail">
+        <li><a href="#plugin"><span class="num">1</span><span><b>Plug it in</b><small>a cable and a charger</small></span></a></li>
+        <li><a href="#wifi"><span class="num">2</span><span><b>Wi-Fi from your phone</b><small>scan two codes</small></span></a></li>
+        <li><a href="#location"><span class="num">3</span><span><b>Tell it where it is</b><small>on tinyradar.local</small></span></a></li>
+        <li><a href="#done"><span class="num">4</span><span><b>You're done</b><small>planes fill the map</small></span></a></li>
+      </ol>
+    </div>
+    <figure class="hero-dev" style="margin:0">
+      <div data-tr="touch" data-label="tinyradar touch showing its set-up screen: two square codes, Join Wi-Fi and Open setup" data-o='{"case":"white","trim":"grey","win":{"state":"setup"}}'></div>
+      <p>The first time, it shows two codes.</p>
+    </figure>
+  </header>
+
+  <label class="jumpsel"><span>Jump to</span>
+    <select onchange="location.hash=this.value" aria-label="Jump to a step">
+      <option value="plugin">1. Plug it in</option><option value="wifi">2. Wi-Fi from your phone</option><option value="location">3. Tell it where it is</option><option value="done">4. You're done</option>
+    </select>
+  </label>
+
+  <div class="doc">
+    <aside class="toc" aria-label="Steps">
+      <p>set it up</p>
+      <ol>
+        <li><a href="#plugin" aria-current="true"><i>1</i>Plug it in</a></li>
+        <li><a href="#wifi"><i>2</i>Wi-Fi from your phone</a></li>
+        <li><a href="#location"><i>3</i>Tell it where it is</a></li>
+        <li><a href="#done"><i>4</i>You're done</a></li>
+      </ol>
+      <div class="side"><b>Still stuck?</b>Text Kevin a photo of the screen.</div>
+    </aside>
+
+    <div>
+      <!-- ========================================== 1. plug it in -->
+      <section class="dsec" id="plugin" aria-labelledby="plugin-h">
+        <h2 id="plugin-h"><span class="num">1</span>Plug it in</h2>
+        <p class="lead">You need the radar, a USB-C cable, a USB charger and your phone.</p>
+        <div class="cards3">
+          <div class="c3">
+            <div class="c3-draw" data-tr="touch" data-label="The radar with a cable going into its left side" data-o='{"cable":true,"hl":["usb"],"win":{"state":"asleep"}}'></div>
+            <div><b>Cable in the side.</b><p>USB-C goes into the left side, the other end into any USB charger.</p></div>
+          </div>
+          <div class="c3">
+            <div class="c3-draw" data-tr="touch" data-label="The screen waking up with the tinyradar wordmark" data-o='{"win":{"state":"boot"}}'></div>
+            <div><b>It wakes up.</b><p>A beam paints <span class="say">tinyradar</span> across the screen.</p></div>
+          </div>
+          <div class="c3">
+            <div class="c3-draw" data-tr="touch" data-label="Two square codes on the screen: Join Wi-Fi and Open setup" data-o='{"win":{"state":"setup"}}'></div>
+            <div><b>Two codes mean setup.</b><p>The first time, it shows two square codes: <span class="say">Join Wi-Fi</span> and <span class="say">Open setup</span>.</p></div>
+          </div>
+        </div>
+        <div class="callout"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><p><b>There's no power switch and no button.</b> Leave it plugged in. It remembers your Wi-Fi, location, map and settings when it's unplugged.</p></div>
+      </section>
+
+      <!-- ========================================== 2. Wi-Fi -->
+      <section class="dsec" id="wifi" aria-labelledby="wifi-h">
+        <h2 id="wifi-h"><span class="num">2</span>Wi-Fi from your phone</h2>
+        <p class="lead">Your phone joins the radar's own Wi-Fi network for a minute to tell it your home Wi-Fi.</p>
+        <ol class="steps">
+          <li class="step">
+            <p class="step-t"><span><b>Scan code 1, Join Wi-Fi,</b> with your phone's camera. It joins <span class="say">TinyRadar-Setup</span>. It has no password.<span class="alt">Or use Settings › Wi-Fi on your phone.</span></span></p>
+            <div class="step-v" aria-hidden="true">
+              <div class="scr-frame" data-tr="win" data-label="" data-o='{"state":"setup","hl":["code1"]}'></div>
+              <div class="ph"><div data-tr="phone" data-o='{"state":"camera","label":""}'></div><span class="lbl">your phone</span></div>
+            </div>
+          </li>
+          <li class="step">
+            <p class="step-t"><span><b>Scan code 2, Open setup.</b> The setup page opens.<span class="alt">Or go to <code>192.168.4.1</code>.</span></span></p>
+            <div class="step-v" aria-hidden="true">
+              <div class="scr-frame" data-tr="win" data-label="" data-o='{"state":"setup","hl":["code2"]}'></div>
+              <div class="ph"><div data-tr="phone" data-o='{"state":"pick","label":""}'></div><span class="lbl">setup page</span></div>
+            </div>
+          </li>
+          <li class="step">
+            <p class="step-t"><span><b>Pick your home Wi-Fi,</b> type its password, tap <span class="say">Connect my radar</span>. It says <span class="say">Saved!</span></span></p>
+            <div class="step-v" aria-hidden="true">
+              <div class="ph" style="width:90px"><div data-tr="phone" data-o='{"state":"saved","label":""}'></div></div>
+            </div>
+          </li>
+          <li class="step">
+            <p class="step-t"><span><b>Put your phone back on your home Wi-Fi.</b> The radar says <span class="say">Connecting to</span> your network, with three ticks: <span class="say">Wi-Fi</span> <span class="say">Location</span> <span class="say">Planes</span>.</span></p>
+            <div class="step-v" aria-hidden="true">
+              <div class="scr-frame" data-tr="win" data-label="" data-o='{"state":"connecting"}'></div>
+            </div>
+          </li>
+          <li class="step">
+            <p class="step-t"><span><b>About a minute later,</b> the screen shows <span class="say">Set your location</span>, <code>tinyradar.local</code> and a code to scan. Then go to step 3.</span></p>
+            <div class="step-v" aria-hidden="true">
+              <div class="scr-frame" data-tr="win" data-label="" data-o='{"state":"address"}'></div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="skey" aria-labelledby="skey-h">
+          <h3 id="skey-h">What the screen is saying</h3>
+          <div class="skey-row"><div class="scr-frame" data-tr="win" data-label="" data-o='{"state":"setup"}'></div><p><span class="say">Join Wi-Fi</span> <span class="say">Open setup</span><br />Waiting for you to join <b>TinyRadar-Setup</b>.</p></div>
+          <div class="skey-row"><div class="scr-frame" data-tr="win" data-label="" data-o='{"state":"connecting"}'></div><p><span class="say">Connecting to …</span><br />Joining your Wi-Fi.</p></div>
+          <div class="skey-row"><div class="scr-frame" data-tr="win" data-label="" data-o='{"state":"address"}'></div><p><span class="say">Set your location</span><br />Online. Next: open <code>tinyradar.local</code>, or scan the code.</p></div>
+          <div class="skey-row bad"><div class="slot" style="padding:8px;font-size:10px;border-radius:8px">Photo</div><p><span class="say">Couldn't connect</span><br />Usually the password. Unplug, plug back in, then join <b>TinyRadar-Setup</b> again.</p></div>
+        </div>
+        <div class="callout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a13 13 0 0 1 18 0M6.5 12.5a8 8 0 0 1 11 0M10 16a3 3 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.4" fill="currentColor"/></svg><p>It needs a <b>2.4 GHz</b> home Wi-Fi: 5 GHz-only networks won't show up.</p></div>
+      </section>
+
+    </div>
+  </div>
+
+</div></div></main>
+<footer class="site-ft">© kpow</footer>
+<script>
+TR.mount();
+/* TOC follows the reader */
+const links = [...document.querySelectorAll(".toc a")];
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-30% 0px -60% 0px" });
+document.querySelectorAll(".dsec").forEach((s) => io.observe(s));
+</script>
+</body>
+</html>

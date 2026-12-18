@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>tinyradar section</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<script src="art.js"></script>
+<style>
+  body { background: #f4f4f5; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 22px 14px 48px; }
+  h1 { font: 400 38px/1.05 var(--display); }
+  .wrap > p { margin-top: 8px; max-width: 70ch; color: #374151; }
+  .pair { display: grid; grid-template-columns: 200fr 320fr; gap: 12px; max-width: 360px; margin-top: 18px; }
+  .pair .tr-dev { width: 100%; height: auto; }
+  .dirs { display: grid; gap: 14px; margin-top: 24px; }
+  @media (min-width: 900px) { .dirs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .dir { display: grid; align-content: start; gap: 8px; padding: 16px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px #e4e4e7; }
+  .dir.rec { box-shadow: 0 0 0 2.5px #1DFF86, 0 0 0 4px #0b1018; }
+  .dir h2 { font: 400 24px/1.1 var(--display); }
+  .dir .k { font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #166534; }
+  .dir p { font-size: 15px; color: #374151; }
+  .dir .sw { display: flex; gap: 6px; }
+  .dir .sw i { width: 28px; height: 28px; border-radius: 8px; box-shadow: inset 0 0 0 1px #0002; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; background: #0b1018; color: #fff; font: 600 13px var(--mono); text-decoration: none; }
+  .links a.l2 { background: #fff; color: #0b1018; box-shadow: inset 0 0 0 1.5px #0b1018; }
+  table { width: 100%; margin-top: 12px; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px #e4e4e7; font-size: 14.5px; }
+  th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-top: 1px solid #f0f0f0; }
+  th { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #166534; background: #f0fdf4; }
+  td:first-child { font: 600 12px var(--mono); white-space: nowrap; }
+  .scroll { overflow-x: auto; margin-top: 8px; }
+  h3 { margin-top: 34px; font: 400 24px var(--display); }
+  ul.more { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+  ul.more a { font-weight: 700; color: #166534; }
+</style>
+</head>
+<body>
+<div class="comp-bar"><b>tinyradar section</b><span>three directions</span><a href="spec.md">spec.md</a></div>
+<div class="wrap">
+  <h1>tinyradar: three directions</h1>
+  <p>Three directions for the tinyradar redo. All three use the same <a href="art.html">drawings</a>, the same words and the same green. Add <code>?still=1</code> to any page to stop the motion.</p>
+  <div class="pair" aria-hidden="true"><div data-tr="round" data-o='{"scope":{"look":"dusk"}}'></div><div data-tr="touch" data-o='{"win":{"theme":"light","sel":"SWA2614"}}'></div></div>
+
+  <div class="dirs">
+    <article class="dir rec">
+      <p class="k">A: recommended</p>
+      <h2>Same sky</h2>
+      <div class="sw" aria-hidden="true"><i style="background:#0b1018"></i><i style="background:#1DFF86"></i><i style="background:#fff"></i><i style="background:#FFF7EF"></i><i style="background:#166534"></i></div>
+      <p>The site's own white card and Slackey, with a night-sky hero. Both radars stand on one desk at the same height and show the same planes. Pick a flight and both screens point to it. Nunito chips quote the screens' own words.</p>
+      <div class="links"><a href="a-overview.html">overview</a><a class="l2" href="a-guide.html">touch guide</a></div>
+    </article>
+    <article class="dir">
+      <p class="k">B</p>
+      <h2>Boarding pass</h2>
+      <div class="sw" aria-hidden="true"><i style="background:#FFF7EF"></i><i style="background:#182431"></i><i style="background:#0A6E3F"></i><i style="background:#FFC300"></i><i style="background:#FFCB42"></i></div>
+      <p>The touch radar's ticket becomes the whole language: warm paper, perforated passes for the picker, field labels, an itinerary for the steps and a departures board for updates. Nunito everywhere.</p>
+      <div class="links"><a href="b-overview.html">overview</a><a class="l2" href="b-guide.html">touch guide</a></div>
+    </article>
+    <article class="dir">
+      <p class="k">C</p>
+      <h2>Radar room</h2>
+      <div class="sw" aria-hidden="true"><i style="background:#030605"></i><i style="background:#08100C"></i><i style="background:#1DFF86"></i><i style="background:#EAFFF3"></i><i style="background:#FFC24A"></i></div>
+      <p>The section looks like the radar's own web page: near-black, phosphor green and B612, a cockpit-screen typeface. The hero is a scope with both radars on it. Tap one to pick it. The guide is a checklist you can tick.</p>
+      <div class="links"><a href="c-overview.html">overview</a><a class="l2" href="c-guide.html">touch guide</a></div>
+    </article>
+  </div>
+
+  <h3>Side by side</h3>
+  <div class="scroll"><table>
+    <tr><th></th><th>A: Same sky</th><th>B: Boarding pass</th><th>C: Radar room</th></tr>
+    <tr><td>both equal?</td><td><b>Yes, literally:</b> same height, same sky, one picker</td><td>Mostly. The ticket comes from the touch radar, so the round one is a guest</td><td>Yes: both on one scope, one table</td></tr>
+    <tr><td>fits kpow.xyz</td><td><b>Closest:</b> white card, Slackey H2s like vizBot and tinyfun</td><td>Drifts: Nunito H2s, warm paper</td><td>Breaks: a dark section in a white site</td></tr>
+    <tr><td>owner on a phone</td><td>Calm white guide, big drawings</td><td>Friendly, warm, very readable</td><td>Long reading on dark. The checklist is fun</td></tr>
+    <tr><td>type</td><td>Slackey, Roboto, Roboto Mono, and Nunito for screen words</td><td>Nunito, with Slackey for the H1 only</td><td>Slackey, B612, B612 Mono</td></tr>
+    <tr><td>without photos</td><td>Works fully on the drawings</td><td>Works</td><td>Works best, because the drawings glow</td></tr>
+    <tr><td>build cost</td><td>Lowest: today's shell + tokens</td><td>Medium: pass + board pieces</td><td>Medium: a second theme for the site card</td></tr>
+  </table></div>
+
+  <h3>Also here</h3>
+  <ul class="more">
+    <li><a href="type.html">type.html</a>: a type specimen and scale for each direction.</li>
+    <li><a href="art.html">art.html</a>: every drawing and screen state (round, touch, scope, window, phone, marks).</li>
+    <li><a href="og.html">og.html</a>: share cards, 1200 × 630, for /tinyradar, /round and /touch.</li>
+    <li><a href="spec.md">spec.md</a>: page map, components, rules, media, build notes.</li>
+  </ul>
+
+  <h3>Open questions</h3>
+  <ul class="more">
+    <li>Names: are "tinyradar round" and "tinyradar touch" right, and did a printed card or QR go out with another link?</li>
+    <li>Updates: tag v1.2.0 and publish the touch radar's file before the redo ships?</li>
+    <li>Touch radar's web page: make Look and Sleep work on the touch screen, or hide them?</li>
+    <li>Eye mode: one row on the round help page and nothing on the overview?</li>
+    <li>Photos: reshoot the hero, round and touch photos on a demo location?</li>
+    <li>How many touch radars are out there, and is any of them the smaller 2.8-inch one?</li>
+  </ul>
+</div>
+<script>TR.mount();</script>
+</body>
+</html>

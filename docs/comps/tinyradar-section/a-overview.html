@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A: Same sky, overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<link rel="stylesheet" href="a.css" />
+<script src="art.js"></script>
+<!--
+Direction A · "Same sky". /tinyradar (overview + picker). Comp only.
+Copy: copy.md §3. Spec: spec.md §3.
+Both radars stand on one desk under one made-up sky (art.js SKY + TOWN), so the
+hero shows the same planes on the round scope and the touch window at once. Pick
+a flight: the touch radar puts it on its ticket, the round one tags it on its scope.
+?still=1 freezes the sweep for renders. ?pick=round|touch greets a returning owner.
+-->
+</head>
+<body>
+<div class="comp-bar"><b>Direction A: Same sky</b><span>/tinyradar overview + picker</span><a href="a-guide.html">A guide →</a><a href="b-overview.html">B</a><a href="c-overview.html">C</a><a href="type.html#a">type</a><a href="index.html">all directions</a></div>
+<header class="site-hd"><div class="in">
+  <div class="logo"><span class="skull"><img src="img/skull-white.svg" alt="" /></span>kpow</div>
+  <span class="burger" aria-hidden="true"><i></i></span>
+</div></header>
+
+<main class="site-main bg-pattern"><div class="site-card"><div class="tinyradar dir-a">
+
+  <!-- ============================================== sub-nav (TinyRadarShell) -->
+  <div class="subnav">
+    <div class="row">
+      <a class="brand" href="a-overview.html"><span class="scope-mark" aria-hidden="true"></span><b>tinyradar</b></a>
+      <nav class="tabs" aria-label="tinyradar">
+        <a href="a-overview.html" aria-current="page">overview</a>
+        <a href="#"><span data-tr="mark" data-o='{"id":"round"}'></span>round</a>
+        <a href="a-guide.html"><span data-tr="mark" data-o='{"id":"touch"}'></span>touch</a>
+        <a href="#">updates</a>
+        <a class="wide-only" href="#">build log ↗</a>
+      </nav>
+      <a class="chip-up" href="#" aria-label="Latest version: v1.2.0. Updates"><i></i><span class="lbl">latest </span><span class="tnum">v1.2.0</span></a>
+    </div>
+  </div>
+
+  <!-- ============================================== 1. hero: one sky, two radars -->
+  <section class="stage hero" id="top" aria-labelledby="h1">
+    <div class="hero-grid">
+      <div class="hero-txt">
+        <h1 id="h1">About tinyradar</h1>
+        <p class="lead dk">tinyradar shows the planes flying around your home right now, on a map of your town, with no antenna and no app.</p>
+        <div class="cta">
+          <a class="btn btn-acc" href="#which">Which one do you have? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-ghost-dk" href="#">Updates</a>
+        </div>
+        <a class="link-dk" href="#">How it got built →</a>
+      </div>
+
+      <div class="sky" aria-labelledby="sky-h">
+        <div class="desk">
+          <figure class="dev round" id="hero-round"></figure>
+          <figure class="dev touch" id="hero-touch"></figure>
+        </div>
+        <div class="sky-toy">
+          <p class="sky-h" id="sky-h">Both radars show the same planes. <span class="sky-sub">Pick a flight:</span></p>
+          <div class="flights" role="radiogroup" aria-labelledby="sky-h">
+            <button role="radio" aria-checked="true" data-cs="SWA2614"><i style="--c:#006DFF"></i><span>Southwest 2614</span><b class="tnum">34,000 ft</b></button>
+            <button role="radio" aria-checked="false" data-cs="DAL455"><i style="--c:#FF00FF"></i><span>Delta 455</span><b class="tnum">41,000 ft</b></button>
+            <button role="radio" aria-checked="false" data-cs="N512PA"><i style="--c:#FFB600"></i><span>A Cessna</span><b class="tnum">2,400 ft</b></button>
+          </div>
+          <p class="sky-said" aria-live="polite" id="sky-said"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== 2. which one is yours? -->
+  <section class="sec" id="which" aria-labelledby="which-h">
+    <div class="sec-hd center">
+      <h2 class="h-sec" id="which-h">Which tinyradar do you have?</h2>
+    </div>
+    <p class="greet" id="greet" hidden></p>
+    <div class="pick">
+      <a class="pcard" href="#" data-dev="round" aria-labelledby="pr-n pr-l">
+        <div class="pdraw" data-tr="round" data-label="" data-o='{"scope":{"look":"dusk","tags":false}}'></div>
+        <div class="pbody">
+          <p class="pkind"><span data-tr="mark" data-o='{"id":"round"}'></span>tinyradar</p>
+          <h3 class="pname" id="pr-n">round</h3>
+          <p class="pline" id="pr-l">A round radar screen with a range button and a ring of lights.</p>
+          <ul class="chips"><li>round screen</li><li>one button</li><li>light ring</li></ul>
+          <span class="btn btn-dark pgo">Set it up <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+      <a class="pcard" href="a-guide.html" data-dev="touch" aria-labelledby="pt-n pt-l">
+        <div class="pdraw" data-tr="touch" data-label="" data-o='{"win":{"theme":"light","sel":"SWA2614"}}'></div>
+        <div class="pbody">
+          <p class="pkind"><span data-tr="mark" data-o='{"id":"touch"}'></span>tinyradar</p>
+          <h3 class="pname" id="pt-n">touch</h3>
+          <p class="pline" id="pt-l">A wide screen you tap, with a map of your town and a ticket that shows where the nearest flight is from and where it's going.</p>
+          <ul class="chips"><li>touch screen</li><li>flight routes</li><li>ships too</li></ul>
+          <span class="btn btn-dark pgo">Set it up <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+    </div>
+    <ul class="both">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v8a5 5 0 0 1-10 0z M10 4V1M14 4V1M12 17v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Both plug in with <b>USB-C</b> and set up <b>from your phone</b>.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Each has its web page at <code>tinyradar.local</code>.</span></li>
+    </ul>
+
+    <!-- plane colours -->
+    <div class="heights" aria-labelledby="ht-h">
+      <p class="heights-h" id="ht-h"><b>Plane colours.</b> On both radars, a plane's colour shows its height in feet.</p>
+      <ol class="ramp">
+        <li style="--c:#FF4900"><span class="tnum">under 2,000</span></li>
+        <li style="--c:#FFB600"><span class="tnum">2,000–10,000</span></li>
+        <li style="--c:#52DB00"><span class="tnum">10,000–20,000</span></li>
+        <li style="--c:#00DBDE"><span class="tnum">20,000–30,000</span></li>
+        <li style="--c:#006DFF"><span class="tnum">30,000–40,000</span></li>
+        <li style="--c:#FF00FF"><span class="tnum">above 40,000</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================== jump bar -->
+  <nav class="jump" aria-label="On this page">
+    <a href="#round"><span data-tr="mark" data-o='{"id":"round"}'></span>Round</a>
+    <a href="#touch"><span data-tr="mark" data-o='{"id":"touch"}'></span>Touch</a>
+    <a href="#ships">Ships</a>
+    <a href="#sleep">Sleep</a>
+  </nav>
+
+  <!-- ============================================== 3. the round radar -->
+  <section class="sec spread" id="round" aria-labelledby="round-h">
+    <div class="media">
+      <div class="scope-big" data-tr="scope" data-label="The round screen: rings, north at the top, the house in the middle and planes with their call signs" data-o='{"look":"dusk"}'></div>
+      <p class="cap">The round screen: rings, north at the top and your house in the middle.</p>
+    </div>
+    <div class="txt">
+      <p class="eyebrow"><span data-tr="mark" data-o='{"id":"round"}'></span> tinyradar round</p>
+      <h2 class="h-sec" id="round-h">The round radar</h2>
+      <p class="lead">The round screen shows the planes the way a radar does, with rings, a compass, and each plane's call sign and height.</p>
+      <div class="onebtn">
+        <div class="onebtn-draw" data-tr="round" data-label="" data-o='{"hl":["button"],"scope":{"look":"green","tags":false}}'></div>
+        <div>
+          <h3>One button.</h3>
+          <dl class="press">
+            <div><dt>Press</dt><dd>Shows the next range, farther or closer.</dd></div>
+            <div><dt>Press and hold</dt><dd>Shows its web address.</dd></div>
+            <div><dt>Asleep</dt><dd>Any press only wakes it.</dd></div>
+          </dl>
+        </div>
+      </div>
+      <a class="more" href="#">The round guide <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============================================== 4. the touch radar -->
+  <section class="sec spread flip" id="touch" aria-labelledby="touch-h">
+    <div class="media">
+      <div class="scr-frame big" data-tr="win" data-label="The touch screen: a map of a town with planes, the house in the middle, and a ticket along the bottom for Southwest 2614, Chicago to Denver, 34,000 feet" data-o='{"theme":"light","sel":"SWA2614","hl":["ticket"]}'></div>
+      <div class="themes" role="group" aria-label="Three themes">
+        <figure><div class="scr-frame" data-tr="win" data-label="" data-o='{"theme":"light","sel":"SWA2614"}'></div><figcaption><span class="say">Light</span></figcaption></figure>
+        <figure><div class="scr-frame" data-tr="win" data-label="" data-o='{"theme":"dusk","sel":"SWA2614"}'></div><figcaption><span class="say">Dusk</span></figcaption></figure>
+        <figure><div class="scr-frame" data-tr="win" data-label="" data-o='{"theme":"night","sel":"SWA2614"}'></div><figcaption><span class="say">Night</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="txt">
+      <p class="eyebrow"><span data-tr="mark" data-o='{"id":"touch"}'></span> tinyradar touch</p>
+      <h2 class="h-sec" id="touch-h">The touch radar</h2>
+      <p class="lead">A map of your town fills the screen, and a ticket along the bottom shows the nearest flight: who it is, where it's from and going, and how high.</p>
+      <ul class="bl">
+        <li><b>Tap a plane</b> to put it on the ticket. <b>Tap the ticket</b> for its full card: route, height, speed, distance.</li>
+        <li><b>+ and −</b> on the map look closer or farther. The ranges match the round radar.</li>
+        <li><b>Light, Dusk or Night.</b> Pick a theme on the screen. Night is soft amber for a dark room.</li>
+        <li><b>Pick which planes</b> to show: airliners, cargo, light planes, helicopters, military, gliders.</li>
+        <li><b>Ships too.</b> Switch it to watch boats near the coast.</li>
+      </ul>
+      <a class="more" href="a-guide.html">The touch guide <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============================================== 5. ships -->
+  <section class="sec spread" id="ships" aria-labelledby="ships-h">
+    <div class="media">
+      <div class="slot r32">Photo</div>
+    </div>
+    <div class="txt">
+      <p class="eyebrow"><span data-tr="mark" data-o='{"id":"touch"}'></span> touch radar only</p>
+      <h2 class="h-sec" id="ships-h">Ships</h2>
+      <p class="lead">Tap the plane count in the corner and pick <span class="say">Ships</span> to see a sea chart of the ships nearby, with their names and where they're bound.</p>
+      <ul class="bl">
+        <li><b>Distances are in nautical miles.</b></li>
+        <li><b>Tap the ship</b> on the strip for its card: speed, course, where it's bound and when it's due.</li>
+        <li><b>Inland?</b> With no ships in range it says <span class="say">Calm water</span>, how far the nearest one is, and offers to go back to planes.</li>
+        <li><b>Switching restarts the radar.</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================== 6. sleep -->
+  <section class="sec" id="sleep" aria-labelledby="sleep-h">
+    <div class="night">
+      <div class="sec-hd">
+        <p class="eyebrow dk">both radars</p>
+        <h2 class="h-sec" id="sleep-h">Sleep</h2>
+      </div>
+      <div class="sleep2">
+        <div class="sl">
+          <div class="sl-draw" data-tr="round" data-label="" data-o='{"case":"black","trim":"lime","cap":"green","leds":"off","scope":{"state":"asleep"}}'></div>
+          <div>
+            <h3><span data-tr="mark" data-o='{"id":"round"}'></span> Round</h3>
+            <p>It goes dark from <b class="tnum">11 PM</b> to <b class="tnum">8 AM</b>, with the screen, ring and lights off. Press its button to wake it. Change the hours on its web page.</p>
+          </div>
+        </div>
+        <div class="sl">
+          <div class="sl-draw" data-tr="touch" data-label="" data-o='{"case":"black","trim":"lime","win":{"theme":"night","sel":"SWA2614"}}'></div>
+          <div>
+            <h3><span data-tr="mark" data-o='{"id":"touch"}'></span> Touch</h3>
+            <p>Sleep is off until you turn it on in <span class="crumb">Settings › Sleep</span> on the screen. Tap the dark screen to wake it for a minute.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== go deeper + latest -->
+  <section class="sec" aria-labelledby="deep-h">
+    <h2 class="kicker" id="deep-h">Guides and updates</h2>
+    <div class="deep">
+      <a href="#"><span data-tr="mark" data-o='{"id":"round"}'></span><span><b>The round guide</b><span>How to set it up, read the screen and use the light ring.</span></span></a>
+      <a href="a-guide.html"><span data-tr="mark" data-o='{"id":"touch"}'></span><span><b>The touch guide</b><span>How to set it up, read the ticket and switch to ships.</span></span></a>
+      <a href="#"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M12 3v10M7 8.5 12 13.5 17 8.5M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Updates</b><span>The newest version for each radar and how to install it.</span></span></a>
+      <a href="#"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M5 2h11l3 3v13H5z M8 8h8M8 11.5h8M8 15h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><b>Build log</b><span>How Kevin built it, from a breadboard to two radars and a ship chart.</span></span></a>
+    </div>
+    <a class="latest" href="#">
+      <span class="lt-k">latest</span>
+      <span class="lt-v tnum">v1.2.0</span>
+      <span class="lt-go">What's new →</span>
+    </a>
+  </section>
+
+</div></div></main>
+<footer class="site-ft">© kpow</footer>
+
+<script>
+TR.mount();
+/* ---- the same-sky toy: one flight, two radars */
+const FL = { SWA2614: "Southwest 2614", DAL455: "Delta 455", N512PA: "a Cessna 172" };
+function sky(cs) {
+  const p = TR.byCs(cs);
+  document.getElementById("hero-round").innerHTML = TR.round({ case: "black", trim: "lime", cap: "green", scope: { look: "dusk", sel: cs }, label: `tinyradar round. ${FL[cs]} is tagged on its scope, ${p.mi} miles ${TR.dir(p.brg)}.` });
+  document.getElementById("hero-touch").innerHTML = TR.touch({ case: "white", trim: "grey", win: { theme: "light", sel: cs }, label: `tinyradar touch. ${FL[cs]} is on its ticket.` });
+  document.querySelectorAll(".flights button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.cs === cs)));
+  const where = `${p.mi.toFixed(1)} mi ${TR.dir(p.brg)}`;
+  document.getElementById("sky-said").innerHTML = `<b>${FL[cs][0].toUpperCase() + FL[cs].slice(1)}</b>, <span class="tnum">${p.alt.toLocaleString("en-US")} ft</span>, <span class="tnum">${where}</span>. The round radar tags it on the scope. The touch radar puts it on the ticket${p.from ? `: ${p.from} → ${p.to}` : ""}.`;
+}
+sky("SWA2614");
+const btns = [...document.querySelectorAll(".flights button")];
+btns.forEach((b, i) => {
+  b.addEventListener("click", () => sky(b.dataset.cs));
+  b.addEventListener("keydown", (e) => {
+    const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const nb = btns[(i + d + btns.length) % btns.length];
+    nb.focus(); sky(nb.dataset.cs);
+  });
+});
+/* roving tabindex for the radio group */
+const rove = () => btns.forEach((b) => (b.tabIndex = b.getAttribute("aria-checked") === "true" ? 0 : -1));
+rove(); btns.forEach((b) => b.addEventListener("click", rove)); btns.forEach((b) => b.addEventListener("keydown", () => setTimeout(rove)));
+
+/* ---- remember the last radar looked at: greet + reorder, never hide (tinyfun rule) */
+const q = new URLSearchParams(location.search).get("pick") || localStorage.getItem("tr-device");
+if (q === "round" || q === "touch") {
+  const g = document.getElementById("greet");
+  g.hidden = false;
+  g.innerHTML = `Welcome back. Last time you looked at <b>tinyradar ${q}</b>.`;
+  document.querySelector(`.pcard[data-dev="${q}"]`).classList.add("mine");
+}
+document.querySelectorAll(".pcard").forEach((c) => c.addEventListener("click", () => localStorage.setItem("tr-device", c.dataset.dev)));
+</script>
+</body>
+</html>

@@ -40,10 +40,16 @@ import VizMacGuide from "@/pages/VizMacGuide";
 import EightByEight from "@/pages/EightByEight";
 import EightByEightGuide from "@/pages/EightByEightGuide";
 import TinyRadar from "@/pages/TinyRadar";
-import TinyRadarGuide from "@/pages/TinyRadarGuide";
-import TinyRadarHelp from "@/pages/TinyRadarHelp";
-import TinyRadarUse from "@/pages/TinyRadarUse";
+import TinyRadarRound from "@/pages/TinyRadarRound";
+import TinyRadarRoundUse from "@/pages/TinyRadarRoundUse";
+import TinyRadarRoundHelp from "@/pages/TinyRadarRoundHelp";
+import TinyRadarRoundUpdate from "@/pages/TinyRadarRoundUpdate";
+import TinyRadarTouch from "@/pages/TinyRadarTouch";
+import TinyRadarTouchUse from "@/pages/TinyRadarTouchUse";
+import TinyRadarTouchHelp from "@/pages/TinyRadarTouchHelp";
+import TinyRadarTouchUpdate from "@/pages/TinyRadarTouchUpdate";
 import TinyRadarUpdate from "@/pages/TinyRadarUpdate";
+import TinyRadarRedirect from "@/pages/TinyRadarRedirect";
 import TinyFun from "@/pages/TinyFun";
 import TinyFunUpdate from "@/pages/TinyFunUpdate";
 import TinyFun1 from "@/pages/TinyFun1";
@@ -108,10 +114,19 @@ function Router() {
         <Route path="/8x8/guide" component={EightByEightGuide} />
         <Route path="/8x8" component={EightByEight} />
         {/* specific /tinyradar/* routes before /tinyradar, as above. Plane Radar was its old name. */}
-        <Route path="/tinyradar/guide" component={TinyRadarGuide} />
-        <Route path="/tinyradar/use" component={TinyRadarUse} />
-        <Route path="/tinyradar/help" component={TinyRadarHelp} />
+        <Route path="/tinyradar/round/use" component={TinyRadarRoundUse} />
+        <Route path="/tinyradar/round/help" component={TinyRadarRoundHelp} />
+        <Route path="/tinyradar/round/update" component={TinyRadarRoundUpdate} />
+        <Route path="/tinyradar/round" component={TinyRadarRound} />
+        <Route path="/tinyradar/touch/use" component={TinyRadarTouchUse} />
+        <Route path="/tinyradar/touch/help" component={TinyRadarTouchHelp} />
+        <Route path="/tinyradar/touch/update" component={TinyRadarTouchUpdate} />
+        <Route path="/tinyradar/touch" component={TinyRadarTouch} />
         <Route path="/tinyradar/update" component={TinyRadarUpdate} />
+        {/* the old guide URLs: every one meant the round radar */}
+        <Route path="/tinyradar/guide" component={TinyRadarRedirect} />
+        <Route path="/tinyradar/use" component={TinyRadarRedirect} />
+        <Route path="/tinyradar/help" component={TinyRadarRedirect} />
         <Route path="/tinyradar" component={TinyRadar} />
         <Route path="/plane-radar">{() => <Redirect to="/tinyradar" />}</Route>
         <Route path="/tinyfun/1/update" component={TinyFunUpdate1} />

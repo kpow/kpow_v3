@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C: Radar room, touch set-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&family=Nunito:wght@700;800;900&family=Roboto+Mono:wght@500;600&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<link rel="stylesheet" href="c.css" />
+<script src="art.js"></script>
+<!--
+Direction C · "Radar room". /tinyradar/touch set it up, top half.
+The guide is a pre-flight checklist: each step is a 44 px checkbox the owner can
+tick, saved in localStorage (tr-touch-setup), with a progress bar up top.
+Copy: copy.md §5.1.
+-->
+</head>
+<body>
+<div class="comp-bar"><b>Direction C: Radar room</b><span>/tinyradar/touch set-up</span><a href="c-overview.html">← C overview</a><a href="a-guide.html">A</a><a href="b-guide.html">B</a><a href="type.html#c">type</a><a href="index.html">all directions</a></div>
+<header class="site-hd"><div class="in">
+  <div class="logo"><span class="skull"><img src="img/skull-white.svg" alt="" /></span>kpow</div>
+  <span class="burger" aria-hidden="true"><i></i></span>
+</div></header>
+
+<main class="site-main bg-pattern"><div class="site-card"><div class="tinyradar dir-c">
+
+  <div class="c-nav">
+    <a class="c-brand" href="c-overview.html"><span data-tr="mark" data-o='{"id":"touch"}'></span><span>tiny<b>radar</b></span></a>
+    <nav class="c-tabs" aria-label="tinyradar touch">
+      <a href="c-guide.html" aria-current="page">set up</a>
+      <a href="#">use</a>
+      <a href="#">help</a>
+      <a href="#">updates</a>
+      <a href="#" aria-label="Switch to tinyradar round"><span data-tr="mark" data-o='{"id":"round"}'></span>round ⇄</a>
+    </nav>
+  </div>
+
+  <section class="c-dh" aria-labelledby="h1">
+    <div>
+      <h1 id="h1">Set up tinyradar touch</h1>
+      <p class="lead">Follow these four steps, then <a href="#">make it yours</a> or <a href="#">fix something</a>. Got the round one? <a href="#">Its set-up page</a>.</p>
+      <div class="progress" aria-live="polite"><p><span>progress</span><b id="pf-n">0 of 8 done</b></p><div class="bar"><i id="pf-bar"></i></div></div>
+    </div>
+    <div class="c-devbox">
+      <div data-tr="touch" data-label="tinyradar touch showing the two setup codes" data-o='{"case":"black","trim":"lime","win":{"theme":"dusk","state":"setup"}}'></div>
+    </div>
+  </section>
+
+  <section class="c-sec" id="plugin" aria-labelledby="plugin-h" style="margin-top:40px">
+    <h2 id="plugin-h">Plug it in</h2>
+    <p class="lead">You need the radar, a USB-C cable, a USB charger and your phone.</p>
+    <div class="panels">
+      <div class="panel"><div class="dr" data-tr="touch" data-label="The radar with a cable going into its left side" data-o='{"case":"black","trim":"lime","cable":true,"hl":["usb"],"win":{"state":"asleep"}}'></div><b>Cable in the side.</b><p>USB-C goes into the left side, the other end into any USB charger.</p></div>
+      <div class="panel"><div class="dr" data-tr="touch" data-label="The screen waking up" data-o='{"case":"black","trim":"lime","win":{"state":"boot"}}'></div><b>It wakes up.</b><p>A beam paints <span class="say">tinyradar</span> across the screen.</p></div>
+      <div class="panel"><div class="dr" data-tr="touch" data-label="Two square codes on the screen" data-o='{"case":"black","trim":"lime","win":{"theme":"dusk","state":"setup"}}'></div><b>Two codes mean setup.</b><p>The first time, it shows <span class="say">Join Wi-Fi</span> and <span class="say">Open setup</span>.</p></div>
+    </div>
+    <ol class="chk" aria-label="Plug it in checklist">
+      <li><label><input type="checkbox" data-k="cable" /><span class="t"><span class="n">check 1</span><b>Cable in, charger plugged in.</b></span></label></li>
+      <li><label><input type="checkbox" data-k="codes" /><span class="t"><span class="n">check 2</span><b>Two codes on the screen.</b></span></label></li>
+    </ol>
+    <div class="c-note"><span class="ml">no switch</span><p>There's no power switch and no button. Leave it plugged in. It remembers your Wi-Fi, location, map and settings when it's unplugged.</p></div>
+  </section>
+
+  <section class="c-sec" id="wifi" aria-labelledby="wifi-h">
+    <h2 id="wifi-h">Wi-Fi from your phone</h2>
+    <p class="lead">Your phone joins the radar's own Wi-Fi network for a minute to tell it your home Wi-Fi.</p>
+    <ol class="chk" aria-label="Wi-Fi checklist">
+      <li><label><input type="checkbox" data-k="join" /><span class="t"><span class="n">check 3</span><b>Scan code 1, Join Wi-Fi,</b> with your phone's camera. It joins <span class="say">TinyRadar-Setup</span>. It has no password.<span class="alt">Or use Settings › Wi-Fi on your phone.</span></span></label><div class="v" aria-hidden="true"><div class="scr-frame" data-tr="win" data-label="" data-o='{"theme":"dusk","state":"setup","hl":["code1"]}'></div><div class="ph"><div data-tr="phone" data-o='{"state":"camera","label":""}'></div></div></div></li>
+      <li><label><input type="checkbox" data-k="open" /><span class="t"><span class="n">check 4</span><b>Scan code 2, Open setup.</b> The setup page opens.<span class="alt">Or go to <code>192.168.4.1</code>.</span></span></label><div class="v" aria-hidden="true"><div class="scr-frame" data-tr="win" data-label="" data-o='{"theme":"dusk","state":"setup","hl":["code2"]}'></div><div class="ph"><div data-tr="phone" data-o='{"state":"pick","label":""}'></div></div></div></li>
+      <li><label><input type="checkbox" data-k="pick" /><span class="t"><span class="n">check 5</span><b>Pick your home Wi-Fi,</b> type its password, tap <span class="say">Connect my radar</span>. It says <span class="say">Saved!</span></span></label><div class="v" aria-hidden="true"><div class="ph" style="width:86px"><div data-tr="phone" data-o='{"state":"saved","label":""}'></div></div></div></li>
+      <li><label><input type="checkbox" data-k="back" /><span class="t"><span class="n">check 6</span><b>Put your phone back on your home Wi-Fi.</b> The radar says <span class="say">Connecting to</span> your network, with three ticks.</span></label><div class="v" aria-hidden="true"><div class="scr-frame" data-tr="win" data-label="" data-o='{"theme":"dusk","state":"connecting"}'></div></div></li>
+      <li><label><input type="checkbox" data-k="addr" /><span class="t"><span class="n">check 7</span><b>About a minute later,</b> the screen shows <span class="say">Set your location</span>, <code>tinyradar.local</code> and a code to scan.</span></label><div class="v" aria-hidden="true"><div class="scr-frame" data-tr="win" data-label="" data-o='{"theme":"dusk","state":"address"}'></div></div></li>
+    </ol>
+    <div class="c-note"><span class="ml">2.4 GHz</span><p>It needs a <b>2.4 GHz</b> home Wi-Fi: 5 GHz-only networks won't show up.</p></div>
+  </section>
+
+</div></div></main>
+<footer class="site-ft">© kpow</footer>
+<script>
+TR.mount();
+const KEY = "tr-touch-setup", TOTAL = 8;
+const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+const boxes = [...document.querySelectorAll(".chk input")];
+function paint() {
+  const n = boxes.filter((b) => b.checked).length;
+  document.getElementById("pf-n").textContent = n + " of " + TOTAL + " done";
+  document.getElementById("pf-bar").style.width = (n / TOTAL) * 100 + "%";
+  boxes.forEach((b) => b.closest("li").classList.toggle("done", b.checked));
+}
+boxes.forEach((b) => { b.checked = !!saved[b.dataset.k]; b.addEventListener("change", () => { saved[b.dataset.k] = b.checked; localStorage.setItem(KEY, JSON.stringify(saved)); paint(); }); });
+paint();
+</script>
+</body>
+</html>

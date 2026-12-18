@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B: Boarding pass, overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Roboto+Mono:wght@500;600&family=Slackey&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="kit.css" />
+<link rel="stylesheet" href="b.css" />
+<script src="art.js"></script>
+<!--
+Direction B · "Boarding pass". /tinyradar (overview + picker). Comp only.
+The touch radar's ticket is the whole section's language: warm ticket paper,
+field labels, perforated stubs, a departures board for updates.
+Nunito everywhere (Slackey only for H1 and the wordmark). Copy: copy.md §3.
+-->
+</head>
+<body>
+<div class="comp-bar"><b>Direction B: Boarding pass</b><span>/tinyradar overview + picker</span><a href="b-guide.html">B guide →</a><a href="a-overview.html">A</a><a href="c-overview.html">C</a><a href="type.html#b">type</a><a href="index.html">all directions</a></div>
+<header class="site-hd"><div class="in">
+  <div class="logo"><span class="skull"><img src="img/skull-white.svg" alt="" /></span>kpow</div>
+  <span class="burger" aria-hidden="true"><i></i></span>
+</div></header>
+
+<main class="site-main bg-pattern"><div class="site-card"><div class="tinyradar dir-b">
+
+  <div class="b-nav">
+    <a class="b-brand" href="b-overview.html"><span data-tr="mark" data-o='{"id":"round"}'></span>tinyradar</a>
+    <nav class="b-tabs" aria-label="tinyradar">
+      <a href="b-overview.html" aria-current="page">overview</a>
+      <a href="#"><span data-tr="mark" data-o='{"id":"round"}'></span>round</a>
+      <a href="b-guide.html"><span data-tr="mark" data-o='{"id":"touch"}'></span>touch</a>
+      <a href="#updates">updates</a>
+    </nav>
+    <a class="b-ver" href="#updates"><span class="lab">latest</span>v1.2.0</a>
+  </div>
+
+  <!-- ============================================== hero: one big pass -->
+  <section class="pass h b-hero" aria-labelledby="h1">
+    <div class="pass-main">
+      <h1 id="h1">About tinyradar</h1>
+      <p class="lead">tinyradar shows the planes flying around your home right now, on a map of your town, with no antenna and no app.</p>
+      <div class="cta">
+        <a class="btn-b btn-go" href="#which">Which one do you have? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn-b btn-ghost" href="#updates">Updates</a>
+      </div>
+      <a class="built" href="#">How it got built →</a>
+    </div>
+    <div class="pass-stub">
+      <div>
+        <div class="b-pair">
+          <div data-tr="round" data-label="tinyradar round" data-o='{"case":"white","trim":"blue","cap":"blue","scope":{"look":"day"}}'></div>
+          <div data-tr="touch" data-label="tinyradar touch" data-o='{"win":{"theme":"light","sel":"SWA2614"}}'></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== which one is yours? two passes -->
+  <section class="b-sec" id="which" aria-labelledby="which-h">
+    <span class="lab">two kinds</span>
+    <h2 id="which-h">Which tinyradar do you have?</h2>
+    <div class="passes">
+      <a class="pass h" href="#" aria-labelledby="r-n">
+        <div class="pass-main">
+          <div class="pass-top"><p class="pname" id="r-n"><span data-tr="mark" data-o='{"id":"round"}'></span><span><small>tinyradar</small><br />round</span></p></div>
+          <div class="fields">
+            <div><p class="lab">screen</p><p class="val">round</p></div>
+            <div><p class="lab">controls</p><p class="val">one button</p></div>
+            <div><p class="lab">lights</p><p class="val">a ring</p></div>
+          </div>
+          <p class="pline">A round radar screen with a range button and a ring of lights.</p>
+          <div class="pass-cta"><span class="btn-b btn-go">Set it up →</span></div>
+        </div>
+        <div class="pass-stub"><div class="pdraw" data-tr="round" data-label="" data-o='{"scope":{"look":"dusk","tags":false}}'></div></div>
+      </a>
+      <a class="pass h" href="b-guide.html" aria-labelledby="t-n">
+        <div class="pass-main">
+          <div class="pass-top"><p class="pname" id="t-n"><span data-tr="mark" data-o='{"id":"touch"}'></span><span><small>tinyradar</small><br />touch</span></p></div>
+          <div class="fields">
+            <div><p class="lab">screen</p><p class="val">wide, touch</p></div>
+            <div><p class="lab">shows</p><p class="val">routes</p></div>
+            <div><p class="lab">also</p><p class="val">ships</p></div>
+          </div>
+          <p class="pline">A wide screen you tap, with a map of your town and a ticket that shows where the nearest flight is from and where it's going.</p>
+          <div class="pass-cta"><span class="btn-b btn-go">Set it up →</span></div>
+        </div>
+        <div class="pass-stub"><div class="pdraw" data-tr="touch" data-label="" data-o='{"win":{"theme":"light","sel":"SWA2614"}}'></div></div>
+      </a>
+    </div>
+    <div class="both-b">
+      <p>Both plug in with <b>USB-C</b> and set up <b>from your phone</b>.</p>
+      <p>Each has its web page at <span class="addr">tinyradar.local</span>.</p>
+    </div>
+  </section>
+
+  <!-- ============================================== the two radars, as legs -->
+  <section class="b-sec" id="round" aria-labelledby="legs-h">
+    <span class="lab">the two radars</span>
+    <h2 id="legs-h">What each radar does</h2>
+    <div class="legs">
+      <article class="leg" id="round-leg">
+        <h3><span data-tr="mark" data-o='{"id":"round"}'></span>The round radar</h3>
+        <p>The round screen shows the planes the way a radar does, with rings, a compass, and each plane's call sign and height.</p>
+        <div class="scr" style="max-width:240px;margin-inline:auto"><div class="scr-frame round" data-tr="scope" data-label="The round screen" data-o='{"look":"dusk"}'></div></div>
+        <ul><li><b>One button.</b> Press it for the next range. Press and hold it to see its web address.</li></ul>
+        <a class="more-b" href="#">The round guide →</a>
+      </article>
+      <article class="leg" id="touch">
+        <h3><span data-tr="mark" data-o='{"id":"touch"}'></span>The touch radar</h3>
+        <p>A map of your town fills the screen, and a ticket along the bottom shows the nearest flight: who it is, where it's from and going, and how high.</p>
+        <div class="scr"><div class="scr-frame" data-tr="win" data-label="The touch screen with a ticket for Southwest 2614" data-o='{"theme":"light","sel":"SWA2614","hl":["ticket"]}'></div></div>
+        <ul><li><b>Tap a plane</b> to put it on the ticket. <b>Tap the ticket</b> for its full card.</li><li><b>Light, Dusk or Night</b> themes, and <b>ships</b> near the coast.</li></ul>
+        <a class="more-b" href="b-guide.html">The touch guide →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================== departures board: updates -->
+  <section class="b-sec" id="updates" aria-labelledby="up-h">
+    <span class="lab">updates</span>
+    <h2 id="up-h">Each radar has its own update.</h2>
+    <div class="dep" role="table" aria-label="Latest version for each radar">
+      <div class="dep-hd" role="row"><span role="columnheader">radar</span><span role="columnheader">latest</span><span role="columnheader">status</span></div>
+      <a class="dep-row" href="#" role="row"><span class="nm" role="cell"><span data-tr="mark" data-o='{"id":"round"}'></span>tinyradar round</span><span class="v" role="cell">v1.2.0</span><span role="cell"><span class="st ok">ready</span></span></a>
+      <a class="dep-row" href="#" role="row"><span class="nm" role="cell"><span data-tr="mark" data-o='{"id":"touch"}'></span>tinyradar touch</span><span class="v" role="cell">v1.2.0</span><span role="cell"><span class="st soon">soon</span></span></a>
+    </div>
+  </section>
+
+</div></div></main>
+<footer class="site-ft">© kpow</footer>
+<script>TR.mount();</script>
+</body>
+</html>
