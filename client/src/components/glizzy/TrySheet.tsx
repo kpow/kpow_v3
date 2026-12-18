@@ -9,9 +9,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation, useSearch } from "wouter";
 import { KaleidoToy, type KaleidoToyHandle } from "./KaleidoToy";
+import { WavyToy } from "./WavyToy";
 import { TRY } from "@/content/glizzy-overview";
 
-export type TryWith = "yours" | "geometry" | "looks" | "paint" | "fold" | "colour" | "glow";
+export type TryWith = "wavy" | "yours" | "geometry" | "looks" | "paint" | "fold" | "colour" | "glow";
 
 let pending: File | null = null;
 let fromPage = false;
@@ -55,6 +56,11 @@ export function TrySheet() {
   // read once per sheet, not in the effect: dev StrictMode runs effects twice
   const [file] = useState(() => pending);
   const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [mode, setMode] = useState<"rolly" | "wavy">(w === "wavy" ? "wavy" : "rolly");
+  const pickMode = (m: "rolly" | "wavy") => {
+    setMode(m);
+    navigate("/glizzy/try" + (m === "wavy" ? "?with=wavy" : ""), { replace: true });
+  };
 
   const close = useCallback(() => {
     if (fromPage && window.history.length > 1) window.history.back();
@@ -119,13 +125,20 @@ export function TrySheet() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const head = TRY.heads[w as keyof typeof TRY.heads] ?? TRY.heads.default;
+  const head = mode === "wavy" ? TRY.heads.wavy : (TRY.heads[w as keyof typeof TRY.heads] ?? TRY.heads.default);
   return createPortal(
     <div className="glizzy try-sheet" ref={sheet} role="dialog" aria-modal="true" aria-labelledby="try-h">
       <header className="try-head">
         <div>
           <h2 id="try-h">{head}</h2>
-          <p className="cap">{TRY.note}</p>
+          <p className="cap">{mode === "wavy" ? TRY.noteWavy : TRY.note}</p>
+        </div>
+        <div className="try-modes" role="group" aria-label="Mode">
+          {TRY.modes.map(([m, label]) => (
+            <button key={m} type="button" aria-pressed={mode === m} onClick={() => pickMode(m)}>
+              {label}
+            </button>
+          ))}
         </div>
         <button ref={closeRef} type="button" className="try-x" aria-label="Close" onClick={close}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -133,7 +146,7 @@ export function TrySheet() {
           </svg>
         </button>
       </header>
-      <KaleidoToy ref={toy} />
+      {mode === "wavy" ? <WavyToy /> : <KaleidoToy ref={toy} />}
     </div>,
     document.body,
   );

@@ -362,6 +362,7 @@ export function HowItWorks() {
 /* ---------------------------------------------------------------- how Wavy works (on /glizzy/how) */
 
 export function HowWavyWorks() {
+  const openTry = useOpenTry();
   return (
     <section className="sec" id="wavy" aria-labelledby="h-wavy">
       <div className="card wavy">
@@ -390,6 +391,9 @@ export function HowWavyWorks() {
               </span>
             ))}
           </div>
+          <button className="go" type="button" style={{ marginTop: 18 }} onClick={() => openTry("wavy")}>
+            {WAVY.showMe}
+          </button>
         </div>
       </div>
     </section>
