@@ -17,6 +17,14 @@ npm run check        # TypeScript type checking
 npm run db:push      # Update database schema using Drizzle Kit
 ```
 
+## Git routine
+- One branch per change, cut from a fresh `origin/main`. Open a PR, then
+  `gh pr merge <n> --merge --delete-branch`: merging to main redeploys kpow.xyz.
+- No CI here: run `npm run build` before merging.
+- A worktree (`.worktrees/<name>`) goes as soon as its PR merges (`git worktree remove`).
+- Nothing stays only on the Mac: push the branch the day it's made, and close a PR
+  you won't merge rather than leaving it open.
+
 ## Architecture Overview
 
 This is a full-stack personal digital footprint platform that aggregates data from multiple APIs:
