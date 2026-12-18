@@ -6,13 +6,15 @@ import { MEDIA } from "@/components/glizzy/art";
 import { Fpo, Tbc, Toc, type TocItem } from "@/components/glizzy/doc";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ContactForm } from "@/components/ContactForm";
+import { ControlsReference } from "@/components/glizzy/Controls";
 import "@/components/glizzy/help.css";
 
-// /glizzy/help: troubleshooting first, then contact. Design: docs/comps/glizzy-section/
+// /glizzy/help: the controls reference (Controls.tsx), troubleshooting, then contact. Design: docs/comps/glizzy-section/
 // comp-help.html (words: COPY.md §4). Every question has an id so the flasher's error
 // screens can link straight to it (FLASHER_FLOW.md: /glizzy/help#<id> opens it).
 
 const TOC: TocItem[] = [
+  { id: "controls", label: "Controls" },
   { id: "flashing", label: "Flashing" },
   { id: "after", label: "After flashing" },
   { id: "using", label: "Using it" },
@@ -446,8 +448,8 @@ export default function GlizzyHelp() {
         <header className="doc-hero" style={{ gridTemplateColumns: "minmax(0,1fr)" }}>
           <div>
             <p className="eyebrow">help</p>
-            <h1>Fix it</h1>
-            <p className="lead">Most problems are the cable.</p>
+            <h1>Help</h1>
+            <p className="lead">How to play it, then how to fix it. Most problems are the cable.</p>
             <nav className="jchips" aria-label="Jump to">
               {TOC.map((t) => (
                 <a key={t.id} href={`#${t.id}`}>
@@ -461,6 +463,10 @@ export default function GlizzyHelp() {
         <div className="doc">
           <Toc items={TOC} />
           <div>
+            <section className="dsec" id="controls" aria-labelledby="h-controls">
+              <h2 id="h-controls">Controls</h2>
+              <ControlsReference />
+            </section>
             {GROUPS.map((g, gi) => (
               <section key={g.id} className="dsec" id={g.id} aria-labelledby={`h-${g.id}`}>
                 <h2 id={`h-${g.id}`}>{g.title}</h2>

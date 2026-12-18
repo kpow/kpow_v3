@@ -104,3 +104,19 @@
 .glizzy .toy .segs button { font-size: 12px; gap: 5px; padding: 5px 2px; }
 .glizzy .toy .segs .sw { width: 10px; height: 10px; }
 }
+
+/* ================================================================ the /glizzy/try sheet */
+.try-sheet.glizzy { position: fixed; inset: 0; z-index: 1000; overflow-y: auto; overscroll-behavior: contain; background: #000; padding: 12px 12px 24px; animation: gz-sheet .5s var(--ease, cubic-bezier(.2,.7,.2,1)) both; }
+@media (min-width: 768px) { .try-sheet.glizzy { padding: 18px 28px 32px; } }
+@keyframes gz-sheet { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .try-sheet.glizzy { animation: none; } }
+.try-sheet .try-head { display: flex; align-items: center; gap: 16px; max-width: 1320px; margin: 0 auto; }
+.try-sheet .try-head > div { flex: 1; min-width: 0; }
+.try-sheet .try-head h2 { font-size: 28px; line-height: 1.1; color: var(--gz-text); }
+.try-sheet .try-head .cap { margin-top: 4px; }
+.try-sheet .try-x { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.25); color: var(--gz-text); cursor: pointer; }
+.try-sheet .try-x:hover { border-color: var(--gz-cyan); }
+.try-sheet .try-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.try-sheet .toy { max-width: 1320px; margin: 14px auto 0; }
+/* the sheet's own header names it: drop the toy's brand bar */
+.try-sheet .toy .top { display: none; }

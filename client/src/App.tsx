@@ -133,6 +133,8 @@ function Router() {
           </Suspense>
         </Route>
         <Route path="/glizzy/help" component={GlizzyHelp} />
+        {/* the try-it sheet: the overview with the toy over it (same component, so it stays mounted) */}
+        <Route path="/glizzy/try" component={Glizzy} />
         <Route path="/glizzy" component={Glizzy} />
         <Route path="/auth" component={AuthPage} />
         <ProtectedRoute path="/admin" component={AdminPage} />

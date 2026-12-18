@@ -3,12 +3,12 @@
 // overview.css. Everything bright behaves like the device: round, soft,
 // drifting, no pops; prefers-reduced-motion stops it all (hero = poster + Play).
 
-import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type DragEvent, type FormEvent, type ReactNode } from "react";
 import { Link } from "wouter";
 import { Draw } from "./art";
 import { useMedallionLive } from "./GlizzyShell";
-import { KaleidoToy, type KaleidoToyHandle } from "./KaleidoToy";
-import { FINE, GET, HERO, HOW, PHONE, PLAY, SHOW, SIZES, SMUDGE, STATUS, WAVY, WHAT, type Beat } from "@/content/glizzy-overview";
+import { useOpenTry, usePickPhoto } from "./TrySheet";
+import { ASK, EXPLORE, FINE, GET, HERO, HOW, MODES, SIZES, SMUDGE, STATUS, WILD, type AskAbout } from "@/content/glizzy-overview";
 import "./overview.css";
 
 /* ---------------------------------------------------------------- bits */
@@ -39,7 +39,7 @@ const fade = (d: string) => ({ "--d": d }) as CSSProperties;
 
 export const Marker = () => <Draw kind="marker" className="marker" />;
 
-function Fpo({ b, span, small, className, style }: { b: string; span: string; small?: string; className: string; style?: CSSProperties }) {
+export function Fpo({ b, span, small, className, style }: { b: string; span: string; small?: string; className: string; style?: CSSProperties }) {
   return (
     <div className={"fpo " + className} style={style} role="note" aria-label={`Photo to come: ${span}`}>
       <b>{b}</b>
@@ -50,6 +50,8 @@ function Fpo({ b, span, small, className, style }: { b: string; span: string; sm
 }
 
 function Btn({ href, pri, children }: { href: string; pri: boolean; children: ReactNode }) {
+  // in-page anchors stay plain links (wouter would treat "#make" as a route)
+  if (href.startsWith("#")) return <a href={href} className={"btn " + (pri ? "btn-pri" : "btn-sec")}>{children}</a>;
   return (
     <Link href={href} className={"btn " + (pri ? "btn-pri" : "btn-sec")}>
       {children}
@@ -70,12 +72,15 @@ const PlayIcon = () => (
 
 /* ---------------------------------------------------------------- 1. hero */
 
-/** The real pendant loop: muted, round-masked, counter-rotating lace behind,
- *  44 px Pause / Play, pauses off-screen. Reduced motion: poster + Play. */
+/** The real pendant loop, and the door to the try-it sheet: tap it to play,
+ *  drop a photo on it to fold that. Muted, round-masked, counter-rotating lace
+ *  behind, 44 px Pause / Play, pauses off-screen. Reduced motion: poster + Play. */
 export function HeroDisc() {
   const rm = useReducedMotion();
   const ref = useRef<HTMLVideoElement>(null);
   const [want, setWant] = useState(!rm);
+  const [over, setOver] = useState(false);
+  const openTry = useOpenTry();
   useEffect(() => setWant(!rm), [rm]);
   useEffect(() => {
     const v = ref.current;
@@ -93,29 +98,46 @@ export function HeroDisc() {
     io.observe(v);
     return () => io.disconnect();
   }, [want]);
+  const onDragOver = (e: DragEvent) => {
+    if (!e.dataTransfer.types.includes("Files")) return;
+    e.preventDefault();
+    setOver(true);
+  };
+  const onDrop = (e: DragEvent) => {
+    setOver(false);
+    const f = e.dataTransfer.files[0];
+    if (!f) return;
+    e.preventDefault();
+    openTry("yours", f);
+  };
   const v = HERO.video;
   return (
     <figure className="hero-disc" style={{ margin: 0 }}>
-      <div className="stagewrap">
+      <div className={"stagewrap" + (over ? " over" : "")} onDragOver={onDragOver} onDragLeave={() => setOver(false)} onDrop={onDrop}>
         <div className="spill" />
         <Draw kind="lace" plate="rosette" className="lace turn ccw" />
-        <div className="disc">
+        <button type="button" className="disc door" aria-label="Play with it" onClick={() => openTry()}>
           <video ref={ref} autoPlay={!rm} muted loop playsInline preload="metadata" poster={v.poster} aria-label={v.alt}>
             <source src={v.webm} type="video/webm" />
             <source src={v.mp4} type="video/mp4" />
           </video>
-        </div>
+          <span className="drop-ring" aria-hidden="true">
+            {HERO.drop}
+          </span>
+        </button>
         <button className="pp" type="button" aria-label={want ? "Pause" : "Play"} onClick={() => setWant(!want)}>
           {want ? <PauseIcon /> : <PlayIcon />}
         </button>
       </div>
-      <figcaption className="cap">{HERO.caption}</figcaption>
+      <figcaption className="cap">
+        {HERO.caption} <span className="door-hint">{HERO.door}</span>
+      </figcaption>
     </figure>
   );
 }
 
 export function Hero() {
-  const medLive = useMedallionLive();
+  const pick = usePickPhoto();
   return (
     <section className="hero" id="top" aria-labelledby="h1">
       <div className="hero-txt">
@@ -127,15 +149,12 @@ export function Hero() {
           {HERO.lead}
         </p>
         <div className="cta fade" style={fade("1.8s")}>
-          {HERO.cta.map((c) => (
-            <Btn key={c.href} href={c.href} pri={c.pri}>
-              {c.label}
-            </Btn>
-          ))}
-        </div>
-        <div className="status fade" style={fade("2.1s")}>
-          <StatusPill board="pendant" />
-          <StatusPill board="medallion" soon={!medLive} />
+          <button type="button" className="btn btn-pri" onClick={pick}>
+            {HERO.cta.photo}
+          </button>
+          <Btn href={HERO.cta.build.href} pri={false}>
+            {HERO.cta.build.label}
+          </Btn>
         </div>
       </div>
       <HeroDisc />
@@ -159,317 +178,135 @@ function StatusPill({ board, soon, style }: { board: "pendant" | "medallion"; so
   );
 }
 
-/* ---------------------------------------------------------------- 2. what it is, 3. at a show */
+/* ---------------------------------------------------------------- 2. in the wild */
 
-export function WhatItIs() {
+const askFor = (about: AskAbout) => {
+  window.dispatchEvent(new CustomEvent<AskAbout>("glizzy-ask", { detail: about }));
+  document.getElementById("ask")?.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
+export function InTheWild() {
+  const photos = WILD.photos;
   return (
-    <section className="sec" id="what" aria-labelledby="h-what" style={{ marginTop: 56 }}>
-      <div className="spread">
-        <div className="media">
-          <div className="dev-hold">
-            <Draw kind="lace" plate="web" className="lace" />
-            <Draw kind="pendant" screen={WHAT.pendant.screen} label={WHAT.pendant.label} />
-          </div>
-        </div>
-        <div>
-          <p className="eyebrow">{WHAT.eyebrow}</p>
-          <h2 className="h-sec" id="h-what">
-            {WHAT.title}
-          </h2>
-          <p className="lead">
-            {WHAT.lead}
-          </p>
-          <p className="lead" style={{ marginTop: 12 }}>
-            <Rich text={WHAT.modes} />
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Bullets({ items, className = "bl" }: { items: string[]; className?: string }) {
-  return (
-    <ul className={className}>
-      {items.map((t) => (
-        <li key={t}>
-          <Rich text={t} />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export function AtAShow() {
-  const f = SHOW.fpo;
-  return (
-    <section className="sec" id="show" aria-labelledby="h-show">
-      <div className="spread flip">
-        <div className="media">
-          <div className="mosaic">
-            <Fpo className="r45 big" {...f.big} />
-            <Fpo className="r45" {...f.a} />
-            <Fpo className="r45" {...f.b} />
-          </div>
-        </div>
-        <div>
-          <p className="eyebrow">{SHOW.eyebrow}</p>
-          <h2 className="h-sec" id="h-show">
-            {SHOW.title}
-          </h2>
-          <Bullets items={SHOW.bullets} />
-        </div>
-      </div>
-      <Fpo className="r219 macro" {...f.macro} />
-    </section>
-  );
-}
-
-/* ---------------------------------------------------------------- 4. how you play it */
-
-export function GestureCard({ kind, title, text }: { kind: string; title: string; text: string }) {
-  return (
-    <li className="card">
-      <Draw kind="gesture" gesture={kind} className="gs" />
-      <b>{title}</b>
-      <p>{text}</p>
-    </li>
-  );
-}
-
-/** The screen with the five control pills in a smile along its bottom edge. */
-export function ControlsDisc() {
-  const c = PLAY.controls;
-  return (
-    <div className="pills-disc">
-      <div className="disc">
-        <img src={c.disc.src} alt={c.disc.alt} loading="lazy" decoding="async" />
-      </div>
-      {c.pills.map((p, i) => {
-        const a = ((205 - i * 32.5) * Math.PI) / 180;
-        return (
-          <span key={p} className="pl" aria-hidden="true" style={{ left: (50 + 33 * Math.cos(a)).toFixed(1) + "%", top: (50 - 33 * Math.sin(a)).toFixed(1) + "%" }}>
-            {p}
-          </span>
-        );
-      })}
-    </div>
-  );
-}
-
-function CopyButton({ text }: { text: string }) {
-  const [done, setDone] = useState(false);
-  useEffect(() => {
-    if (!done) return;
-    const t = window.setTimeout(() => setDone(false), 1800);
-    return () => window.clearTimeout(t);
-  }, [done]);
-  return (
-    <button
-      className="cp"
-      type="button"
-      aria-label={done ? "Password copied" : "Copy the password"}
-      onClick={() => {
-        void navigator.clipboard?.writeText(text).catch(() => {});
-        setDone(true);
-      }}
-    >
-      {done ? "Copied" : "Copy"}
-    </button>
-  );
-}
-
-/** Settings → Web UI: network / password / address rows, and the shared password as a feature. */
-export function PhoneRemoteCard() {
-  return (
-    <>
-      <div className="card wifi" id="phone">
-        <div>
-          <h3 style={{ fontSize: 26, lineHeight: 1.1 }}>{PHONE.title}</h3>
-          <p className="body" style={{ marginTop: 10 }}>
-            <Rich text={PHONE.body} />
-          </p>
-          <ol className="steps">
-            {PHONE.steps.map((s) => (
-              <li key={s}>
-                <span>
-                  <Rich text={s} />
-                </span>
+    <section className="sec wild" id="wild" aria-labelledby="h-wild">
+      <p className="eyebrow">{WILD.eyebrow}</p>
+      <h2 className="h-sec" id="h-wild">
+        {WILD.title}
+      </h2>
+      <ul className="wild-strip">
+        {photos.length
+          ? photos.map((ph) => (
+              <li key={ph.src}>
+                <div className="disc">
+                  <img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" />
+                </div>
+                {ph.who || ph.where ? <p className="cap">{[ph.who, ph.where].filter(Boolean).join(" · ")}</p> : null}
+              </li>
+            ))
+          : WILD.fpo.map((f) => (
+              <li key={f.who}>
+                <div className="disc fpo-disc" role="note" aria-label={`Photo to come: ${f.who}, ${f.where}`}>
+                  <b>FPO</b>
+                </div>
+                <p className="cap">
+                  {f.who} · {f.where}
+                </p>
               </li>
             ))}
-          </ol>
-          <p className="cap" style={{ marginTop: 14 }}>
-            {PHONE.note}
-          </p>
-        </div>
-        <div className="net">
-          {PHONE.rows.map(([k, v]) => (
-            <div className="row" key={k}>
-              <span>{k}</span>
-              <b>{v}</b>
-              {v === PHONE.password ? <CopyButton text={v} /> : null}
+        <li>
+          <button type="button" className="disc send" onClick={() => askFor("photo")}>
+            <span>{WILD.send.lead}</span>
+            <b>{WILD.send.go}</b>
+          </button>
+        </li>
+      </ul>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- 3. explore */
+
+export function Explore() {
+  const openTry = useOpenTry();
+  const pick = usePickPhoto();
+  return (
+    <section className="sec" id="explore" aria-labelledby="h-explore">
+      <p className="eyebrow">{EXPLORE.eyebrow}</p>
+      <h2 className="h-sec" id="h-explore">
+        {EXPLORE.title}
+      </h2>
+      <ul className="explore">
+        {EXPLORE.cards.map((c) => (
+          <li key={c.with}>
+            <button type="button" className="card hov" onClick={() => (c.pick ? pick() : openTry(c.with))}>
+              <span className="disc">
+                <img src={c.img} alt="" loading="lazy" decoding="async" />
+              </span>
+              <b>{c.title}</b>
+              <span className="p">{c.p}</span>
+              <span className="go">{c.go}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- 4. two modes, two sizes */
+
+export function Modes() {
+  const medLive = useMedallionLive();
+  const p = SIZES.pendant, m = SIZES.medallion;
+  return (
+    <section className="sec" id="modes" aria-labelledby="h-modes">
+      <p className="eyebrow">{MODES.eyebrow}</p>
+      <h2 className="h-sec" id="h-modes">
+        {MODES.title}
+      </h2>
+      <p className="lead">{MODES.lead}</p>
+      <div className="modes2">
+        {[MODES.rolly, MODES.wavy].map((x) => (
+          <div className="mode" key={x.title}>
+            <div className="disc">
+              <img src={x.img} alt={x.alt} loading="lazy" decoding="async" />
             </div>
-          ))}
-          <div className="share">
-            <h3>{PHONE.share.title}</h3>
-            {PHONE.share.p.map((t) => (
-              <p key={t}>
-                <Rich text={t} />
-              </p>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="phone-row">
-        {PHONE.row.map((t) => (
-          <div className="card" key={t}>
-            <Rich text={t} />
+            <div>
+              <h3>{x.title}</h3>
+              <p className="body">{x.p}</p>
+            </div>
           </div>
         ))}
       </div>
-      <Fpo className="r219" style={{ marginTop: 12 }} {...PHONE.fpo} />
-    </>
-  );
-}
-
-/** What each button does, per board (row groups) and mode (columns). */
-function ButtonsTable() {
-  const b = PLAY.buttons;
-  return (
-    <div className="btns">
-      <h3 style={{ fontSize: 24 }}>{b.title}</h3>
-      <div className="tw">
-        <table>
-          <thead>
-            <tr>
-              {b.head.map((h, i) => (
-                <th key={i} scope="col">
-                  {h || <span className="sr">Button</span>}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          {b.boards.map((bd) => (
-            <tbody key={bd.board}>
-              <tr className="bd">
-                <th colSpan={3} scope="rowgroup">
-                  {bd.board}
-                </th>
-              </tr>
-              {bd.rows.map(([k, r, w]) => (
-                <tr key={k}>
-                  <th scope="row">{k}</th>
-                  <td>{r}</td>
-                  <td>{w}</td>
-                </tr>
-              ))}
-            </tbody>
-          ))}
-        </table>
-      </div>
-      {b.notes.map((t) => (
-        <p className="note" key={t}>
-          <Rich text={t} />
-        </p>
-      ))}
-    </div>
-  );
-}
-
-export function HowYouPlay() {
-  return (
-    <section className="sec" id="play" aria-labelledby="h-play" style={{ marginTop: 56 }}>
-      <p className="eyebrow">{PLAY.eyebrow}</p>
-      <h2 className="h-sec" id="h-play">
-        {PLAY.title}
-      </h2>
-
-      <div className="spread modes" id="modes" style={{ marginTop: 28 }}>
-        <div className="media">
-          <div className="launcher disc">
-            <img src={PLAY.modes.img.src} alt={PLAY.modes.img.alt} loading="lazy" decoding="async" />
-          </div>
-          <p className="cap mock-cap">{PLAY.modes.img.cap}</p>
+      <div className="sizes2" id="sizes">
+        <div className="card">
+          <StatusPill board="pendant" />
+          <h3>{p.title}</h3>
+          <p className="body">{p.p}</p>
+          <p className="board">{p.board}</p>
         </div>
-        <div>
-          <h3 style={{ fontSize: 24 }}>{PLAY.modes.title}</h3>
-          {PLAY.modes.p.map((t) => (
-            <p className="body" key={t} style={{ marginTop: 10 }}>
-              <Rich text={t} />
-            </p>
-          ))}
+        <div className="card">
+          <StatusPill board="medallion" soon={!medLive} />
+          <h3>{m.title}</h3>
+          <p className="body">{m.p}</p>
+          <p className="board">{m.board}</p>
         </div>
       </div>
-
-      {/* Rolly's row, then Wavy and Both side by side on wide screens */}
-      {[PLAY.groups.slice(0, 1), PLAY.groups.slice(1)].map((row, ri) => (
-        <div className="gest-row" key={ri} style={{ "--cols": row.map(([g]) => PLAY.gestures[g].length + "fr").join(" ") } as CSSProperties}>
-          {row.map(([g, label]) => (
-            <div className="gest-group" key={g} style={{ "--n": PLAY.gestures[g].length } as CSSProperties}>
-              <p className="eyebrow">{label}</p>
-              <ul className="gest">
-                {PLAY.gestures[g].map(([k, t, p]) => (
-                  <GestureCard key={k} kind={k} title={t} text={p} />
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      ))}
-
-      <ButtonsTable />
-
-      <div className="spread" style={{ marginTop: 56 }}>
-        <div className="media">
-          <ControlsDisc />
-        </div>
-        <div>
-          <h3 style={{ fontSize: 24 }}>{PLAY.controls.title}</h3>
-          <dl className="ctrl-list" style={{ margin: "18px 0 0" }}>
-            {PLAY.controls.list.map(([t, d]) => (
-              <div key={t}>
-                <dt>{t}</dt>
-                <dd style={{ margin: 0 }}>{d}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="body" style={{ marginTop: 18 }}>
-            <Rich text={PLAY.controls.wavy} />
-          </p>
-        </div>
+      <div className="foot-links">
+        <Link href={MODES.controls.href} className="go">
+          {MODES.controls.label}
+        </Link>
       </div>
-
-      <PhoneRemoteCard />
     </section>
   );
 }
 
-/* ---------------------------------------------------------------- 5. how it works + the try-it kaleidoscope */
+/* ---------------------------------------------------------------- 5. how Rolly works */
 
 export function HowItWorks() {
-  const toy = useRef<KaleidoToyHandle>(null);
-  const rm = useReducedMotion();
-  const show = (k: Beat) => {
-    const t = toy.current;
-    if (!t) return;
-    if (k === "paint") t.tab("tPic");
-    if (k === "fold") {
-      t.tab("tPic");
-      t.set("mirrors", 12);
-    }
-    if (k === "colour") {
-      t.tab("tPat");
-      t.set("morph", 3);
-    }
-    if (k === "glow") {
-      t.tab("tPat");
-      t.set("lines", 3);
-      t.set("pal", 8);
-    }
-    t.root()?.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "start" });
-  };
+  const openTry = useOpenTry();
   return (
-    <section className="sec" id="how" aria-labelledby="h-how" style={{ marginTop: 56 }}>
+    <section className="sec" id="how" aria-labelledby="h-how">
       <p className="eyebrow">{HOW.eyebrow}</p>
       <h2 className="h-sec" id="h-how">
         {HOW.title}
@@ -482,21 +319,12 @@ export function HowItWorks() {
             <span className="n">{b.n}</span>
             <h3>{b.h}</h3>
             <p>{b.p}</p>
-            <button className="go" type="button" onClick={() => show(b.beat)}>
+            <button className="go" type="button" onClick={() => openTry(b.beat)}>
               {HOW.showMe}
             </button>
           </li>
         ))}
       </ol>
-
-      <KaleidoToy ref={toy} />
-      <div className="toy-cap">
-        {HOW.toyCap.map((t) => (
-          <p className="cap" key={t}>
-            {t}
-          </p>
-        ))}
-      </div>
 
       <div className="card smudge">
         <div>
@@ -521,148 +349,131 @@ export function HowItWorks() {
   );
 }
 
-/* ---------------------------------------------------------------- 5b. how Wavy works */
+/* ---------------------------------------------------------------- 6. make your own + ask me */
 
-export function HowWavyWorks() {
-  return (
-    <section className="sec" id="wavy" aria-labelledby="h-wavy" style={{ marginTop: 56 }}>
-      <div className="card wavy">
-        <div className="wavy-disc">
-          <div className="disc">
-            <img src={WAVY.still.src} alt={WAVY.still.alt} loading="lazy" decoding="async" />
-          </div>
-          <p className="cap mock-cap">{WAVY.still.cap}</p>
-        </div>
-        <div>
-          <p className="eyebrow">{WAVY.eyebrow}</p>
-          <h2 className="h-sec" id="h-wavy">
-            {WAVY.title}
-          </h2>
-          <p className="lead">{WAVY.lead}</p>
-          <p className="body" style={{ marginTop: 12 }}>
-            {WAVY.body}
-          </p>
-          <p className="cap" style={{ marginTop: 16 }}>
-            {WAVY.styles.label}
-          </p>
-          <div className="tags">
-            {WAVY.styles.items.map((t) => (
-              <span className="tag" key={t}>
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------------------------------------------------------- 6. two sizes, 7. get one */
-
-export function TwoSizes() {
-  const p = SIZES.pendant, m = SIZES.medallion;
-  const medLive = useMedallionLive();
-  return (
-    <section className="sec" id="sizes" aria-labelledby="h-sizes" style={{ marginTop: 56 }}>
-      <p className="eyebrow">{SIZES.eyebrow}</p>
-      <h2 className="h-sec" id="h-sizes">
-        {SIZES.title}
-      </h2>
-      <div className="sizes">
-        <article className="card size hov">
-          <div className="art">
-            <Draw kind="lace" plate="rosette" className="lace" />
-            <Draw kind="pendant" screen={p.screen} />
-          </div>
-          <StatusPill board="pendant" style={{ alignSelf: "flex-start" }} />
-          <h3 style={{ marginTop: 12 }}>{p.title}</h3>
-          <p className="board">{p.board}</p>
-          <p>{p.p}</p>
-          <div className="tags">
-            {p.tags.map((t) => (
-              <span className="tag" key={t}>
-                {t}
-              </span>
-            ))}
-          </div>
-          <div className="cta">
-            {p.cta.map((c) => (
-              <Btn key={c.href} href={c.href} pri={c.pri}>
-                {c.label}
-              </Btn>
-            ))}
-          </div>
-        </article>
-        <article className={"card size " + (medLive ? "hov" : "soon")}>
-          <div className="art">
-            {medLive && <Draw kind="lace" plate="web" className="lace" />}
-            <Draw kind="medallion" screen={m.screen} soon={!medLive} />
-          </div>
-          <StatusPill board="medallion" soon={!medLive} style={{ alignSelf: "flex-start" }} />
-          <h3 style={{ marginTop: 12 }}>{m.title}</h3>
-          <p className="board">{m.board}</p>
-          <p>{m.p}</p>
-          <div className="tags">
-            {m.tags.map((t) => (
-              <span className="tag" key={t}>
-                {t}
-              </span>
-            ))}
-          </div>
-          <div className="cta">
-            {medLive ? (
-              m.cta.map((c) => (
-                <Btn key={c.href} href={c.href} pri={c.pri}>
-                  {c.label}
-                </Btn>
-              ))
-            ) : (
-              <span className="soonchip">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 7v5l3 2" />
-                </svg>
-                {m.soon}
-              </span>
-            )}
-          </div>
-        </article>
-      </div>
-    </section>
-  );
-}
-
-export function GetOne() {
-  return (
-    <section className="sec" id="get" aria-labelledby="h-get">
-      <p className="eyebrow">{GET.eyebrow}</p>
-      <h2 className="h-sec" id="h-get">
-        {GET.title}
-      </h2>
-      <p className="lead">{GET.lead}</p>
-      <ol className="get">
-        {GET.steps.map((s, i) => (
-          <li key={s.href}>
-            <Link href={s.href} className={"card" + (s.hot ? " hot" : "")}>
-              <span className="s">
-                <i>{i + 1}</i>
-                <b>{s.title}</b>
-              </span>
-              <span className="go">{s.go}</span>
-            </Link>
-          </li>
-        ))}
-      </ol>
-      <p className="body" style={{ marginTop: 14 }}>
-        {GET.note}
+/** Custom orders, special projects, community photos: one form, POST /api/contact. */
+function AskForm() {
+  const [about, setAbout] = useState<AskAbout>("order");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  useEffect(() => {
+    const on = (e: Event) => setAbout((e as CustomEvent<AskAbout>).detail);
+    window.addEventListener("glizzy-ask", on);
+    return () => window.removeEventListener("glizzy-ask", on);
+  }, []);
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const label = ASK.about.find(([k]) => k === about)?.[1] ?? "";
+    let message = String(fd.get("message") ?? "");
+    if (about === "photo") message += `\n\nPhoto: ${fd.get("link") ?? ""}\nOK to show it: ${fd.get("ok") ? "yes" : "no"}`;
+    setState("sending");
+    try {
+      const r = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: fd.get("name"), email: fd.get("email"), subject: "Glizzy: " + label, message }),
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      setState("sent");
+    } catch {
+      setState("error");
+    }
+  };
+  if (state === "sent")
+    return (
+      <p className="ask-sent" role="status">
+        {ASK.sent}
       </p>
-      <div className="foot-links">
-        {GET.links.map((l) => (
-          <Link key={l.href} href={l.href} className="go">
-            {l.label}
-          </Link>
+    );
+  return (
+    <form className="ask-form" onSubmit={submit}>
+      <div className="chips" role="radiogroup" aria-label="About">
+        {ASK.about.map(([k, label]) => (
+          <button key={k} type="button" role="radio" aria-checked={about === k} onClick={() => setAbout(k)}>
+            {label}
+          </button>
         ))}
+      </div>
+      <div className="two">
+        <label>
+          <span>{ASK.name}</span>
+          <input name="name" required autoComplete="name" />
+        </label>
+        <label>
+          <span>{ASK.email}</span>
+          <input name="email" type="email" required autoComplete="email" />
+        </label>
+      </div>
+      {about === "photo" ? (
+        <>
+          <label>
+            <span>{ASK.link}</span>
+            <input name="link" type="url" required placeholder="https://" />
+            <small>{ASK.linkHint}</small>
+          </label>
+          <label className="tick">
+            <input name="ok" type="checkbox" defaultChecked />
+            <span>{ASK.ok}</span>
+          </label>
+        </>
+      ) : null}
+      <label>
+        <span>{ASK.message[about]}</span>
+        <textarea name="message" rows={4} required={about !== "photo"} />
+      </label>
+      <div className="send-row">
+        <button type="submit" className="btn btn-pri" disabled={state === "sending"}>
+          {state === "sending" ? ASK.sending : ASK.send}
+        </button>
+        {state === "error" ? (
+          <p className="err" role="alert">
+            {ASK.error}
+          </p>
+        ) : null}
+      </div>
+    </form>
+  );
+}
+
+export function MakeYourOwn() {
+  return (
+    <section className="sec" id="make" aria-labelledby="h-make">
+      <div className="make">
+        <div>
+          <p className="eyebrow">{GET.eyebrow}</p>
+          <h2 className="h-sec" id="h-make">
+            {GET.title}
+          </h2>
+          <p className="lead">{GET.lead}</p>
+          <ol className="get">
+            {GET.steps.map((s, i) => (
+              <li key={s.href}>
+                <Link href={s.href} className={"card" + (s.hot ? " hot" : "")}>
+                  <span className="s">
+                    <i>{i + 1}</i>
+                    <b>{s.title}</b>
+                  </span>
+                  <span className="go">{s.go}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <p className="body" style={{ marginTop: 14 }}>
+            {GET.note}
+          </p>
+          <div className="foot-links">
+            {GET.links.map((l) => (
+              <Link key={l.href} href={l.href} className="go">
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div className="card ask" id="ask">
+          <h2 className="h-sec">{ASK.title}</h2>
+          <p className="body">{ASK.body}</p>
+          <AskForm />
+        </div>
       </div>
     </section>
   );
@@ -670,7 +481,9 @@ export function GetOne() {
 
 export function FinePrint() {
   return (
-    <footer className="fine" id="terms">
+    <details className="fine-wrap" id="terms">
+      <summary>{FINE.terms.title} · {FINE.credits.title.toLowerCase()}</summary>
+      <footer className="fine">
       <div>
         <h3>{FINE.terms.title}</h3>
         <ul>
@@ -696,6 +509,7 @@ export function FinePrint() {
           ))}
         </ul>
       </div>
-    </footer>
+      </footer>
+    </details>
   );
 }

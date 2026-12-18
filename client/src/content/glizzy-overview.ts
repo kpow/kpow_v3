@@ -8,11 +8,8 @@ import { MEDIA } from "@/components/glizzy/art";
 export const HERO = {
   wordmark: "Glizzy",
   title: "Something to stare into.",
-  lead: "A round screen you wear. You build it: hardware, firmware and pendant case, all here.",
-  cta: [
-    { label: "Build one", href: "/glizzy/build", pri: true },
-    { label: "Flash a board", href: "/glizzy/flash", pri: false },
-  ],
+  lead: "A round screen you wear. It folds any picture into a mandala, live on the chip. You build it yourself, free.",
+  cta: { photo: "Try your photo", build: { label: "Build one", href: "#make" } },
   video: {
     webm: MEDIA + "/hero.webm",
     mp4: MEDIA + "/hero.mp4",
@@ -20,6 +17,51 @@ export const HERO = {
     alt: "Glizzy's round screen: mandalas in earth, acid green, neon and sunset colours glide into each other.",
   },
   caption: "Rolly, from the pendant's own code.",
+  door: "Tap to play · drop a photo on it",
+  drop: "Drop it",
+};
+
+/** In the wild. Photos: crop square, centred on the Glizzy (it shows round). Until
+ *  `photos` has any, `fpo` slots hold the layout (the site is unlisted till then). */
+export const WILD = {
+  eyebrow: "in the wild",
+  title: "Out there",
+  photos: [] as { src: string; alt: string; who?: string; where?: string }[],
+  /** what each slot should become (shown on the FPO placeholders) */
+  fpo: [
+    { who: "Worn", where: "at a show" },
+    { who: "In a hand", where: "a friend twirling it" },
+    { who: "The medallion", where: "on stage" },
+    { who: "Close-up", where: "colour on a shirt" },
+    { who: "Glizzys", where: "a few together" },
+    { who: "Someone's own", where: "their case, their colours" },
+  ],
+  send: { lead: "Made one?", go: "Send a photo →" },
+};
+
+export const EXPLORE = {
+  eyebrow: "try it",
+  title: "Play with it here",
+  cards: [
+    { with: "yours", title: "Your picture", p: "Put a photo under the mirrors. On a Glizzy you send it from your phone.", go: "Fold a photo →", img: MEDIA + "/disc-rose.jpg", pick: true },
+    { with: "geometry", title: "Sacred geometry", p: "Flower of Life, Metatron's Cube and more, glowing in the dark gaps.", go: "Show me →", img: MEDIA + "/disc-teal.jpg" },
+    { with: "looks", title: "The looks", p: "Let it wander from look to look.", go: "Start the tour →", img: MEDIA + "/disc-ember.jpg" },
+  ] as { with: "yours" | "geometry" | "looks"; title: string; p: string; go: string; img: string; pick?: boolean }[],
+};
+
+/** The /glizzy/try sheet. */
+export const TRY = {
+  heads: { default: "Try it", yours: "Your picture", geometry: "Sacred geometry", looks: "The looks", paint: "It paints", fold: "It folds", colour: "It colours", glow: "It glows" },
+  note: "A web sketch of Rolly. The real looks are richer.",
+};
+
+export const MODES = {
+  eyebrow: "two modes",
+  title: "Rolly and Wavy",
+  lead: "Pick one at power-on.",
+  rolly: { title: "Rolly", p: "A kaleidoscope. One finger paints, turns and twirls it.", img: MEDIA + "/disc-ember.jpg", alt: "Rolly: an orange and violet mandala" },
+  wavy: { title: "Wavy", p: "Chladni figures, the patterns sand makes on a vibrating plate. They morph on their own.", img: MEDIA + "/wavy-mock.jpg", alt: "A mock-up of Wavy: the glowing lines of a Chladni figure" },
+  controls: { label: "All the controls →", href: "/glizzy/help#controls" },
 };
 
 export const STATUS = {
@@ -27,26 +69,6 @@ export const STATUS = {
   medallion: "1.75C medallion · available now",
   /** until the manifest lists the 1.75C as flashable */
   medallionSoon: ["1.75C medallion · ", "coming soon"] as const,
-};
-
-export const WHAT = {
-  eyebrow: "what it is",
-  title: "Board and battery",
-  lead: "The pendant: a Waveshare touch board and a small battery in a printed screw-back case, on a cord.",
-  modes: "It has two modes: **Rolly**, a kaleidoscope, and **Wavy**, Chladni figures.",
-  pendant: { screen: MEDIA + "/disc-rose.jpg", label: "Glizzy pendant: a lime round case on a cord, its screen showing a pink and teal mandala" },
-};
-
-export const SHOW = {
-  eyebrow: "at a show",
-  title: "Pass it around",
-  bullets: ["**One finger plays it.** The controls stay hidden until you want them.", "**Low battery:** the pendant saves your looks, then switches itself off."],
-  fpo: {
-    big: { b: "G2 · 4:5", span: "Pendant worn on the chest at a show. The screen is the brightest thing in frame; crowd and stage light as bokeh.", small: "photo · shoot A" },
-    a: { b: "G3 · 4:5", span: "Tight on the pendant, colour spilling onto shirt and chin." },
-    b: { b: "G4 · 4:5", span: "A friend's hand reaching in to twirl it." },
-    macro: { b: "G11 · 21:9 full width", span: "Extreme close-up of the screen: single pixels, a glowing line crossing a bold shape. Photo or a 6 s loop.", small: "shoot B · G5 over-the-shoulder wide is the alternate" },
-  },
 };
 
 export const PLAY = {
@@ -108,6 +130,7 @@ export const PLAY = {
     notes: [
       "**To turn it on:** hold **BOOT** about 1 s on the pendant, press **PWR** on the medallion.",
       "On the pendant, BOOT is the flap on the back.",
+      "**Low battery:** it saves your looks, then switches itself off.",
     ],
   },
   controls: {
@@ -212,9 +235,9 @@ export const SIZES = {
 };
 
 export const GET = {
-  eyebrow: "get one",
-  title: "Build your own",
-  lead: "It isn't sold. Free for your own use.",
+  eyebrow: "make your own",
+  title: "Build one",
+  lead: "That's what this site is for. It isn't sold, and it's free for personal use.",
   steps: [
     { title: "Get the parts", go: "Parts list →", href: "/glizzy/build#parts" },
     { title: "Print the case", go: "Print files →", href: "/glizzy/build#print" },
@@ -228,13 +251,35 @@ export const GET = {
   ],
 };
 
+export type AskAbout = "order" | "project" | "photo" | "hi";
+export const ASK = {
+  title: "Or ask me",
+  body: "I'm starting to take custom orders and special projects: a Glizzy made for you, or something bigger for a show or a space.",
+  about: [
+    ["order", "Custom order"],
+    ["project", "Special project"],
+    ["photo", "A photo of mine"],
+    ["hi", "Just hi"],
+  ] as [AskAbout, string][],
+  name: "Name",
+  email: "Email",
+  message: { order: "What you have in mind", project: "What you have in mind", photo: "Who's in it, and where", hi: "Message" } as Record<AskAbout, string>,
+  link: "Link to the photo",
+  linkHint: "Google Photos, Instagram, Dropbox: anything I can open.",
+  ok: "OK to show it on this page",
+  send: "Send",
+  sending: "Sending…",
+  sent: "Got it. I'll write back.",
+  error: "That didn't send. Try again in a minute.",
+};
+
 const APACHE = "https://www.apache.org/licenses/LICENSE-2.0";
 export const FINE = {
   terms: {
     title: "The fine print",
     items: [
       { text: "**Free for personal use.** Build one, wear it, make one for a friend.", tbc: "gifts?" },
-      { text: "**No resale.** Don't sell the firmware, boards with it on, or the case files, printed or not." },
+      { text: "**No resale.** Don't sell the firmware, boards with it on, or the case files, printed or not. Custom orders come from me." },
       { text: "**No warranty.** A hobby project, provided as is. Flashing is at your own risk." },
       { text: "**LiPo care.** Use a cell with protection, don't puncture or squash it, and don't leave it charging unattended." },
       { text: "**Not affiliated** with Waveshare or Espressif. Product names belong to their owners." },

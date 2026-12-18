@@ -1,4 +1,4 @@
-// The try-it kaleidoscope on /glizzy "How it works": same structure and names as
+// The try-it kaleidoscope, in the /glizzy/try sheet (TrySheet.tsx): same structure and names as
 // the pendant's phone page (live disc, Pattern ‹ Capture Tour Pattern ›, tabs
 // Picture / Pattern / Captures; three columns from 1024 px). Port of
 // docs/comps/glizzy-section/toy.js; the WebGL side is kaleido-gl.ts.
@@ -40,6 +40,9 @@ export interface KaleidoToyHandle {
   set: (key: ParamKey, v: number) => void;
   look: (i: number) => void;
   root: () => HTMLElement | null;
+  /** fold a picture the visitor chose (the overview's picker or a drop on the hero disc) */
+  addFile: (f: File) => void;
+  tour: (on: boolean) => void;
 }
 
 const TABS: [ToyTab, string][] = [
@@ -303,7 +306,17 @@ export const KaleidoToy = forwardRef<KaleidoToyHandle>(function KaleidoToy(_prop
     }
   };
 
-  useImperativeHandle(ref, () => ({ tab: openTab, set, look, root: () => rootRef.current }), [openTab, set, look]);
+  // no deps: addImage and the tour toggle close over this render's state
+  useImperativeHandle(ref, () => ({
+    tab: openTab,
+    set,
+    look,
+    root: () => rootRef.current,
+    addFile: (f: File) => void addImage(f),
+    tour: (on: boolean) => {
+      if (on !== tour) toggleTour();
+    },
+  }));
 
   /* ---------------------------------------------------------------- view */
   const brand = useMemo(() => <Draw kind="mark" />, []);
