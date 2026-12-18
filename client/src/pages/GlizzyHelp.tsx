@@ -7,6 +7,7 @@ import { Fpo, Tbc, Toc, type TocItem } from "@/components/glizzy/doc";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ContactForm } from "@/components/ContactForm";
 import { ControlsReference } from "@/components/glizzy/Controls";
+import { PREVIOUS_INSTALL_URL } from "@/lib/glizzy";
 import "@/components/glizzy/help.css";
 
 // /glizzy/help: the controls reference (Controls.tsx), troubleshooting, then contact. Design: docs/comps/glizzy-section/
@@ -230,6 +231,28 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
           <p>
             Update keeps them; Install erases them. A release marked <b>Install only</b> has to start fresh.
           </p>
+        ),
+      },
+      {
+        id: "previous-version",
+        q: "A new version gave you trouble?",
+        a: (
+          <>
+            <p>
+              You can go back:{" "}
+              <Link href={PREVIOUS_INSTALL_URL} className="link">
+                install the previous version
+              </Link>
+              . It erases saved looks and settings.
+            </p>
+            <p>
+              Then tell me what went wrong with the{" "}
+              <a className="link" href="#stuck">
+                contact form
+              </a>{" "}
+              below.
+            </p>
+          </>
         ),
       },
     ],

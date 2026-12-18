@@ -6,6 +6,18 @@ import { useQuery } from "@tanstack/react-query";
 export const MANIFEST_URL = "/glizzy/firmware/manifest.json";
 export const FIRMWARE_BASE = "/glizzy/firmware/";
 
+/** The release before the current one (publish keeps one): /glizzy/install?release=previous. */
+export type Release = "current" | "previous";
+export const PREVIOUS_MANIFEST_URL = "/glizzy/firmware/previous/manifest.json";
+export const PREVIOUS_FIRMWARE_BASE = "/glizzy/firmware/previous/";
+export const PREVIOUS_INSTALL_URL = "/glizzy/install?release=previous";
+export const firmwareBase = (r: Release) => (r === "previous" ? PREVIOUS_FIRMWARE_BASE : FIRMWARE_BASE);
+
+/** ?release=previous -> "previous"; anything else is the current release. */
+export function releaseFromSearch(search: string): Release {
+  return new URLSearchParams(search).get("release") === "previous" ? "previous" : "current";
+}
+
 export interface GlizzyImage {
   file: string;
   offset: number;
@@ -55,6 +67,27 @@ async function fetchManifest(): Promise<GlizzyManifest> {
 
 export function useGlizzyManifest() {
   return useQuery({ queryKey: [MANIFEST_URL], queryFn: fetchManifest, staleTime: 60_000 });
+}
+
+/** The previous release's manifest, or null when the site has none (404). Install only, always. */
+export async function fetchPreviousManifest(): Promise<GlizzyManifest | null> {
+  const res = await fetch(PREVIOUS_MANIFEST_URL, { cache: "no-store" });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`previous manifest: HTTP ${res.status}`);
+  return asPrevious(await res.json());
+}
+
+export function usePreviousManifest() {
+  return useQuery({ queryKey: [PREVIOUS_MANIFEST_URL], queryFn: fetchPreviousManifest, staleTime: 60_000, retry: 1 });
+}
+
+/**
+ * Going back always erases: saved settings from a newer version may not load in an older one.
+ * The publish script already marks previous/ install_only; this holds even if a manifest didn't.
+ */
+export function asPrevious(m: GlizzyManifest): GlizzyManifest {
+  if (!m || !Array.isArray(m.boards)) return m;
+  return { ...m, boards: m.boards.map((b) => ({ ...b, install_only: true })) };
 }
 
 /** The version shown in the sub-nav chip before the manifest arrives. */

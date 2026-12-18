@@ -10,12 +10,15 @@ export const HELP = {
   wrongBoard: "/glizzy/help#wrong-board",
   partway: "/glizzy/help#partway",
   dark: "/glizzy/help#dark-after-flash",
+  previous: "/glizzy/help#previous-version",
   parts: "/glizzy/build#parts",
   assemble: "/glizzy/build#assemble",
   play: "/glizzy#play",
 };
 
 export const STEPS = ["Plug in", "Connect", "Check board", "Install or Update", "Done"];
+/** ?release=previous: going back is install only */
+export const STEPS_PREVIOUS = ["Plug in", "Connect", "Check board", "Install", "Done"];
 
 export const T = {
   eyebrow: "put Glizzy on a board",
@@ -203,6 +206,21 @@ export const T = {
   unexpectedTitle: "Something unexpected went wrong",
   unexpectedAfterWrite: "If it was writing, running this again fixes the board.",
   startOver: "Start over",
+
+  // ?release=previous: the release before the current one, install only
+  previousLink: "Previous version",
+  prevTitle: "Install the previous version",
+  prevLead: (v: string) => `This puts back Glizzy ${v}, the version before the latest. Installing it erases saved looks and settings.`,
+  prevBack: (v: string) => `Back to the latest (${v})`,
+  prevBackPlain: "Back to the latest",
+  noPrevTitle: "There's no previous version right now",
+  noPrevBody: "Only the latest is here at the moment.",
+  noPrevGo: "Install the latest",
+  prevNoneFor: (b: string) => `There's no previous version for the ${b}.`,
+  prevNotHere: "Not in this version.",
+  prevFellBack: (asked: string, using: string) => `There's no previous version for the ${asked}, so this is set up for the ${using}.`,
+  prevNewer: (have: string, offer: string) => `Glizzy ${have} is on it. This puts back ${offer}.`,
+  whyPrevious: "Going back starts fresh: saved looks from a newer version may not load.",
 };
 
 /** Mac / Windows / Linux port names for F-04 (verify on hardware: COPY §8). The 1.28 goes through
