@@ -278,7 +278,11 @@ export function Modes() {
           </div>
         ))}
       </div>
-      <div className="sizes2" id="sizes">
+      <div className="sizes-head" id="sizes">
+        <p className="eyebrow">{SIZES.eyebrow}</p>
+        <h2 className="h-sec">{SIZES.title}</h2>
+      </div>
+      <div className="sizes2">
         <div className="card">
           <Fpo className="r11 shot" {...p.fpo} />
           <div>

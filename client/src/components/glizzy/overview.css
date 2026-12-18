@@ -275,3 +275,7 @@
 /* /glizzy/how */
 .glizzy .how-page #how { margin-top: 28px; }
 .glizzy .how-page #wavy { margin-top: 56px; }
+/* two sizes gets its own head inside the modes section */
+.glizzy .sizes-head { margin-top: 56px; scroll-margin-top: 132px; }
+@media (min-width: 768px) { .glizzy .sizes-head { margin-top: 72px; } }
+.glizzy .sizes-head + .sizes2 { margin-top: 20px; }
