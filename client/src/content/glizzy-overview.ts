@@ -51,8 +51,10 @@ export const EXPLORE = {
 
 /** The /glizzy/try sheet. */
 export const TRY = {
-  heads: { default: "Try it", yours: "Your picture", geometry: "Sacred geometry", looks: "The looks", paint: "It paints", fold: "It folds", colour: "It colours", glow: "It glows" },
+  heads: { default: "Try it", wavy: "Wavy", yours: "Your picture", geometry: "Sacred geometry", looks: "The looks", paint: "It paints", fold: "It folds", colour: "It colours", glow: "It glows" },
   note: "A web sketch of Rolly. The real looks are richer.",
+  noteWavy: "The same maths as the screen.",
+  modes: [["rolly", "Rolly"], ["wavy", "Wavy"]] as ["rolly" | "wavy", string][],
 };
 
 export const MODES = {
@@ -209,6 +211,7 @@ export const WAVY = {
   lead: "Chladni figures: the patterns sand makes on a vibrating plate. Each figure is a pair of whole numbers, shown like 4 · 5.",
   body: "It moves on its own: one figure morphs into the next, and Breath swells it slowly. In Tune, Hold sets how long a figure stays and Morph how long the change takes.",
   styles: { label: "Styles", items: ["Sand", "Neon", "Aurora", "Ember", "Jewel", "Duo", "Triad", "Prism"] },
+  showMe: "Play with it →",
   // TODO(asset): a still cropped from the launcher mock (glizzy docs/design/launcher/mock_wavy_lit.png). Replace with a
   // round Wavy loop captured from the panel (webm + mp4 + poster, 480 px; figures with no six-pointed star).
   still: { src: MEDIA + "/wavy-mock.jpg", alt: "A mock-up of Wavy: the glowing lines of a Chladni figure", cap: "Mock-up, not the screen." },

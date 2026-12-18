@@ -120,3 +120,18 @@
 .try-sheet .toy { max-width: 1320px; margin: 14px auto 0; }
 /* the sheet's own header names it: drop the toy's brand bar */
 .try-sheet .toy .top { display: none; }
+
+/* ================================================================ Wavy in the sheet (WavyToy.tsx) */
+.glizzy .toy .tb.go .k { background: var(--gz-cyan); color: var(--gz-ink); }
+.glizzy .toy .tb.go { color: var(--gz-text); }
+.glizzy .toy.toy-wavy .screen canvas { touch-action: none; }
+@media (min-width: 1024px) {
+.glizzy .toy.toy-wavy .tbody { grid-template-columns: minmax(0,1fr) 340px; }
+.glizzy .toy.toy-wavy .stage { grid-column: 1; }
+.glizzy .toy.toy-wavy #wTune { grid-column: 2; grid-row: 1; border-left: 1px solid var(--gz-line); }
+}
+.try-sheet .try-head > .try-modes { flex: none; display: flex; gap: 2px; padding: 3px; border-radius: 99px; background: #12141B; }
+.try-sheet .try-modes button { min-height: 40px; padding: 0 16px; border-radius: 99px; font-weight: 500; font-size: 14px; color: var(--gz-text-2); cursor: pointer; }
+.try-sheet .try-modes button[aria-pressed="true"] { background: var(--gz-text); color: var(--gz-ink); }
+@media (max-width: 560px) { .glizzy .toy.toy-wavy .ctl { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 520px) { .try-sheet .try-head { flex-wrap: wrap; } .try-sheet .try-head > div:first-child { flex-basis: calc(100% - 64px); } .try-sheet .try-modes { order: 3; } }
