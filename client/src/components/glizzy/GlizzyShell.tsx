@@ -14,7 +14,7 @@ const TABS = [
   { name: "overview", href: "/glizzy" },
   { name: "build", href: "/glizzy/build" },
   { name: "flash", href: "/glizzy/flash" },
-  { name: "help", href: "/glizzy/help" },
+  { name: "how to glizzy", href: "/glizzy/help" },
 ];
 
 function VersionChip() {

@@ -257,7 +257,7 @@ export const GET = {
   ],
   note: "Flash before you close it up.",
   links: [
-    { label: "Help →", href: "/glizzy/help" },
+    { label: "How to Glizzy →", href: "/glizzy/help" },
     { label: "Build log →", href: "/builds/glizzy" },
   ],
 };
