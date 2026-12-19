@@ -2,7 +2,7 @@
   "screen": [128, 128],
   "card": [128, 70],
   "games": [
-    {"order": 0, "slug": "tetris", "name": "TETRIS", "title": "Tetris", "tint": "#00dfe7", "card": "tetris.png", "screen": "tetris-screen.png"},
+    {"order": 0, "slug": "tetrix", "name": "TETRIX", "title": "Tetrix", "tint": "#00dfe7", "card": "tetrix.png", "screen": "tetrix-screen.png"},
     {"order": 1, "slug": "breakout", "name": "BREAKOUT", "title": "Breakout", "tint": "#ff9610", "card": "breakout.png", "screen": "breakout-screen.png"},
     {"order": 2, "slug": "snake", "name": "SNAKE", "title": "Snake", "tint": "#39df42", "card": "snake.png", "screen": "snake-screen.png"},
     {"order": 3, "slug": "invaders", "name": "INVADERS", "title": "Invaders", "tint": "#e73cde", "card": "invaders.png", "screen": "invaders-screen.png"},
