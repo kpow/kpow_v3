@@ -68,7 +68,7 @@ export const CONTROLLER: Record<"menu" | "game" | "settings", Record<string, Doe
     screen: ["Each game's card, with your best score.", "A bright square screen. Change the brightness in Settings."],
     switch: ["On and off.", "Up, toward the screen, is on. It never switches itself off."],
     usb: ["Charging, with a USB-C cable.", "Keep playing while it charges. Settings → BATTERY shows it's charging."],
-    quit: ["Back to the title screen.", "Title music plays on the title and the games menu."],
+    quit: ["Back to the title screen.", "Music plays on the title, the games menu and each game's start screen: a shuffled mix, one song after another."],
   },
   game: {
     up: ["Usually the special move.", "Turn a piece, kick the ball, roll, boost. Each game's help says which."],
@@ -114,7 +114,7 @@ export const SETTINGS_INTRO = "Settings is the 10th card. From Tetrix, press {le
 
 export const SETTINGS: SettingRow[] = [
   { id: "volume", label: "VOLUME", value: "8", bars: [8, 10], title: "Volume", text: "0 to 10. Starts at 8. At 0 tinyfun is silent." },
-  { id: "music", label: "MUSIC", value: "NORMAL", title: "Music", text: "The title tune: off, low, normal or high. Game sounds stay on." },
+  { id: "music", label: "MUSIC", value: "NORMAL", title: "Music", text: "The music on the title, the menu and game start screens: off, low, normal or high. Game sounds stay on." },
   { id: "brightness", label: "BRIGHTNESS", value: "4", bars: [4, 5], title: "Brightness", text: "Five steps. Starts on step 4." },
   {
     id: "battery",
@@ -268,7 +268,7 @@ export const FIXES: Fix[] = [
   },
   { q: "Stuck in a game", a: "Hold **◀ + ▶** until the ring fills. You're back on the games, and the game waits for you." },
   { q: "I want to start a game over", a: "There's no shaking on this one: play to game over. Leaving with ◀ + ▶ keeps the game for later." },
-  { q: "No sound", a: "Open **Settings** and turn **VOLUME** up (0 is silent). MUSIC off only stops the tune." },
+  { q: "No sound", a: "Open **Settings** and turn **VOLUME** up (0 is silent). MUSIC off only stops the music." },
   { q: "Too dark or too bright", a: "Open **Settings** and change **BRIGHTNESS**." },
   { q: "Is it charging?", a: "Plug in, open **Settings** and press ▼ to **BATTERY**. Within a few minutes the line under the list turns green. Already full (about **4.20 V**)? Then it stays grey." },
   { q: "It was flat the next day", a: "tinyfun never switches itself off. Slide the switch down when you're done." },
