@@ -283,7 +283,7 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
   ),
   "/tinyfun/1": page(
     "tinyfun 1.0: six games in your pocket",
-    "How to use tinyfun 1.0, the tiny game console with L, OK and R buttons: turning it on, the buttons, and how to play Tetris, Breakout, Snake, Invaders, SkyGrid and Backgammon.",
+    "How to use tinyfun 1.0, the tiny game console with L, OK and R buttons: turning it on, the buttons, and how to play Tetrix, Breakout, Snake, Invaders, SkyGrid and Backgammon.",
     CARDS.tinyfun,
   ),
   "/tinyfun/2": page(

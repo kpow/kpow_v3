@@ -52,7 +52,7 @@ export const GOOD_TO_KNOW: string[] = [
 /** The controller diagram: what each part does, by where you are. */
 export const CONTROLLER: Record<"menu" | "game", Record<string, Does>> = {
   menu: {
-    l: ["Go to the game before.", "The games go round in a loop. From Tetris, one press reaches Update."],
+    l: ["Go to the game before.", "The games go round in a loop. From Tetrix, one press reaches Update."],
     r: ["Go to the next game.", "The games go round in a loop."],
     ok: ["Play this game.", "Hold it to see how to play. Any button goes back."],
     screen: ["Each game's card, with your best score.", "A small square colour screen."],
@@ -78,8 +78,8 @@ export const CONTROLLER: Record<"menu" | "game", Record<string, Does>> = {
 
 export const GAMES: GameCard[] = [
   {
-    name: "Tetris",
-    slug: "tetris",
+    name: "Tetrix",
+    slug: "tetrix",
     tint: "#00dce6",
     kind: "falling blocks",
     moves: [
@@ -145,7 +145,7 @@ export const GAMES: GameCard[] = [
       { keys: "hold OK", does: "undo" },
       { keys: "hold OK + R", does: "double" },
     ],
-    how: "You play the computer. First choose how long a match is, and Normal or Hard. Only moves that are allowed come up, so flick through and choose. Bear off all 15 to win.",
+    how: "You play the computer. First choose how long a match is, and Normal or Hard (Hard plays strong). Only moves that are allowed come up, so flick through and choose. Bear off all 15 to win.",
   },
 ];
 
@@ -168,7 +168,7 @@ export const FIXES: Fix[] = [
 /** The phone steps (tinyfun/OtaMode.cpp). {file} is the .bin's name. */
 export const UPDATE_STEPS: string[] = [
   "On your phone, tap **Download**. An iPhone saves it in **Files › Downloads**, Android in **Downloads**.",
-  "On tinyfun, press **L** or **R** until you see the **Update** card (a Wi-Fi fan). From Tetris it's one press of **L**. Press **OK**.",
+  "On tinyfun, press **L** or **R** until you see the **Update** card (a Wi-Fi fan). From Tetrix it's one press of **L**. Press **OK**.",
   "tinyfun shows a Wi-Fi name, `tinyfun-` and four letters or numbers, and an **8‑digit password**. Join that Wi-Fi on your phone. If the phone says **no internet**, stay connected.",
   "In your phone's browser, go to `192.168.4.1`.",
   "Tap **Choose File**, pick {file}, then tap **Upload**. A bar fills on the phone and on tinyfun.",
