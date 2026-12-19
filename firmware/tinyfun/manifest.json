@@ -1,11 +1,11 @@
 {
-  "version": "1.0.0",
-  "notes": "First release for owners: six games, backgammon match play, Wi-Fi updates",
+  "version": "1.1.0",
+  "notes": "Christmas fixes: Snake and Invaders start cleanly, Tetris is now Tetrix, stronger Hard backgammon.",
   "builds": {
     "s3": {
-      "url": "tinyfun-s3-v1.0.0.bin",
-      "size": 1517664,
-      "md5": "fdd45f921108b9eee64cf8b411a544f3"
+      "url": "tinyfun-s3-v1.1.0.bin",
+      "size": 1547008,
+      "md5": "8a8d7c9b96ab467714dd5fd42e0ad779"
     }
   }
 }
