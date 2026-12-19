@@ -66,6 +66,7 @@ export const IFS: { t: string; q: string; d: string }[] = [
 export const SOUND: string[] = [
   "**Speaking voice:** pick from a list, American, British or a mix. He says a sample line in it.",
   "**Talk through the Mac's speaker:** his voice plays on the Mac's sound output, like a Bluetooth speaker paired to the Mac. His mouth still moves.",
+  "**Your music pauses while he listens:** whatever the Mac is playing (Spotify, Music, a browser video) pauses when he starts listening, and plays again about two seconds after he's done. Needs vizbrain 1.5.0, and firmware 3.14.0 for a head tap.",
   "**Why not Bluetooth on him?** His chip only has Bluetooth Low Energy, which can't play audio to a speaker.",
 ];
 
