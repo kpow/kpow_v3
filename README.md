@@ -60,7 +60,7 @@ it's markdown in [kpow-buildlog](https://github.com/kpow/kpow-buildlog), baked i
 
 ### Everything else
 
-`/about`, `/privacy`, `/battle` (hero vs villain game), `/cube` (a static three.js toy),
+`/about`, `/privacy`, `/battle` (hero vs villain game), `/cube` (a static three.js toy), `/ledcube` (3D render of the 6x6x? LED cube build),
 `/pmonk` (a memorial page: please don't change its copy), `/auth`, and `/admin`.
 
 ### Admin
