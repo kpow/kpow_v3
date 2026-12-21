@@ -47,11 +47,11 @@ footer{padding:0 max(4vw,16px) 28px;color:var(--dim);font-size:13px}
   <div class="grp"><span>Pattern</span><div class="row" id="pats"></div></div>
   <div class="grp"><span>Case</span><div class="row" id="cases"></div></div>
   <div class="grp"><span>Height</span><div class="row" id="heights"></div></div>
-  <div class="grp"><span>Sticks</span><div class="row"><div class="row" id="sticks"></div><button id="b2b" aria-pressed="false">Back-to-back LEDs</button></div></div>
+  <div class="grp"><span>Sticks</span><div class="row"><div class="row" id="sticks"></div><button id="b2b" aria-pressed="true">Back-to-back LEDs</button></div></div>
   <div class="grp"><span>Stage</span><div class="row" id="stages"></div></div>
   <div class="grp"><span>View</span><div class="row">
     <button id="power" aria-pressed="true">Power on</button>
-    <button id="spin" aria-pressed="true">Auto-spin</button>
+    <button id="spin" aria-pressed="false">Auto-spin</button>
     <button id="rulers" aria-pressed="true">Rulers</button>
   </div></div>
 </section>
@@ -459,7 +459,7 @@ const PATTERNS = {
 };
 
 // ---------- state + UI ----------
-const S = { pat: 'Ripple', cas: 'tinted', stk: 'std', ny: 6, b2b: false, stage: 'lightbox', rulers: true, power: true, spin: !matchMedia('(prefers-reduced-motion: reduce)').matches };
+const S = { pat: 'Ripple', cas: 'tinted', stk: 'slim', ny: 10, b2b: true, stage: 'lightbox', rulers: true, power: true, spin: false };
 const STAGES = { lightbox: 'Lightbox', dark: 'Dark studio' };
 const $ = (id) => document.getElementById(id);
 $('pats').innerHTML = Object.keys(PATTERNS).map(p => `<button data-p="${p}">${p}</button>`).join('');
@@ -571,8 +571,8 @@ function start(data) {
   if (!PATTERNS[S.pat]) S.pat = 'Ripple';
   if (!CASE[S.cas]) S.cas = 'tinted';
   if (!STAGES[S.stage]) S.stage = 'lightbox';
-  if (!STICKS[S.stk]) S.stk = 'std';
-  if (![6, 8, 10, 12].includes(S.ny)) S.ny = 6;
+  if (!STICKS[S.stk]) S.stk = 'slim';
+  if (![6, 8, 10, 12].includes(S.ny)) S.ny = 10;
   setHeight(S.ny, true);
   apply(); size(); requestAnimationFrame(frame);
 }
