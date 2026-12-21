@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6x6x? LED cube render</title>
+<meta name="claude:search" content="An interactive 3D render of a 6x6x6 LED cube: 216 RGB LEDs glowing through a black acrylic case. Orbit it, pick from twelve light patterns, swap the case (black tinted, black diffused, frosted, none), and compare 7 mm black, 3 mm black and clear flex LED sticks, LEDs on one or both faces, and 6 to 12 LEDs tall. It sits in a photo lightbox on a 1 cm measuring mat with dimension lines in mm, or on a dark studio stage. A three.js product preview with bloom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050506;--ink:#f2f2f4;--dim:#9a9aa3;--line:#232328;--chip:#141417}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{padding:20px max(4vw,16px) 0;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}
+h1{font:600 clamp(28px,4.4vw,46px)/1.05 Unbounded,Inter,sans-serif;margin:0;letter-spacing:-.01em}
+header p{margin:0;color:var(--dim);max-width:60ch}
+#stage{position:relative;height:min(72vh,700px);min-height:360px;margin-top:8px}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);color:var(--dim);font-size:13px;pointer-events:none;white-space:nowrap}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
+.ctl{padding:8px max(4vw,16px) 20px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.grp{display:grid;gap:8px;align-content:start}
+.grp span{font-size:13px;color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 15px Inter,sans-serif;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+button:hover{border-color:#3a3a42}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:#08080a;border-color:var(--ink)}
+.specs{border-top:1px solid var(--line);padding:22px max(4vw,16px) 28px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.specs b{display:block;font:600 clamp(22px,3vw,30px)/1.1 Unbounded,Inter,sans-serif}
+.specs small{color:var(--dim);font-size:14px}
+footer{padding:0 max(4vw,16px) 28px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">6×6×6 LED cube</h1>
+  <p><span id="nleds2">216</span> RGB LEDs behind black LED acrylic. Solid black when off, light when on.</p>
+</header>
+
+<div id="stage"><div id="load">Loading the 3D view…</div><div id="hint">Drag to orbit · scroll or pinch to zoom</div></div>
+
+<section class="ctl">
+  <div class="grp"><span>Pattern</span><div class="row" id="pats"></div></div>
+  <div class="grp"><span>Case</span><div class="row" id="cases"></div></div>
+  <div class="grp"><span>Height</span><div class="row" id="heights"></div></div>
+  <div class="grp"><span>Sticks</span><div class="row"><div class="row" id="sticks"></div><button id="b2b" aria-pressed="false">Back-to-back LEDs</button></div></div>
+  <div class="grp"><span>Stage</span><div class="row" id="stages"></div></div>
+  <div class="grp"><span>View</span><div class="row">
+    <button id="power" aria-pressed="true">Power on</button>
+    <button id="spin" aria-pressed="true">Auto-spin</button>
+    <button id="rulers" aria-pressed="true">Rulers</button>
+  </div></div>
+</section>
+
+<section class="specs">
+  <div><b id="nleds">216</b><small>addressable RGB LEDs</small></div>
+  <div><b>20 mm</b><small>LED spacing</small></div>
+  <div><b>~12 cm</b><small>cube of light</small></div>
+  <div><b id="size">14×14×17 cm</b><small>overall size with base</small></div>
+  <div><b id="amps">13.0 A</b><small>if every LED ran full white</small></div>
+  <div><b id="psu">5V 5A</b><small>barrel jack, brightness capped in firmware</small></div>
+</section>
+<footer>Simulation for planning. How much the light spreads depends on the exact acrylic sheet, so a sample will decide the final look.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/GammaCorrectionShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/MaskPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const N = 6, P = 20, C = (N - 1) / 2, MAXY = 12, MAXC = N * N * MAXY;   // 6×6 footprint, up to 12 tall, 20 mm pitch
+let NY = 6, CY = (NY - 1) / 2, COUNT = N * N * NY, H = 142;                // current height in LEDs, LED count, case height (mm)
+const stage = document.getElementById('stage');
+document.getElementById('load').remove();
+
+// ---------- renderer / scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x050506);
+
+// Dark studio: black room with three softboxes, used only for reflections
+const studio = new THREE.Scene();
+studio.background = new THREE.Color(0x000000);
+const box = (w, h, x, y, z, i, s = studio) => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(i, i, i), side: THREE.DoubleSide }));
+  m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
+};
+box(6, 6, 0, 9, 0, 1.6);          // overhead
+box(2, 8, -9, 2, 4, 1.1);         // left strip
+box(2, 8, 8, 2, -6, 0.8);         // back right strip
+box(14, 2, 0, -1, 10, 0.25);      // low front fill
+// Lightbox: pale grey room with a big bright top diffuser, used for reflections in lightbox mode
+const lightRoom = new THREE.Scene();
+lightRoom.background = new THREE.Color().setScalar(0.32);
+box(9, 9, 0, 9, 0, 1.8, lightRoom);
+box(10, 6, -9, 3, 0, 0.7, lightRoom);
+box(10, 6, 9, 3, 0, 0.7, lightRoom);
+const pm = new THREE.PMREMGenerator(renderer);
+const darkEnv = pm.fromScene(studio, 0.02).texture, lightEnv = pm.fromScene(lightRoom, 0.04).texture;
+scene.environment = darkEnv;
+
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 3000);
+camera.position.set(300, 185, 380);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 58, 0);
+controls.enableDamping = true;
+controls.minDistance = 190; controls.maxDistance = 900;
+controls.maxPolarAngle = Math.PI * 0.53;
+controls.autoRotateSpeed = 0.9;
+
+// ---------- floor + spill light ----------
+const floor = new THREE.Mesh(new THREE.CircleGeometry(1200, 64),
+  new THREE.MeshStandardMaterial({ color: 0x08080a, roughness: 0.35, metalness: 0.3, envMapIntensity: 0.2, dithering: true }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -26;
+scene.add(floor);
+const spill = new THREE.PointLight(0xffffff, 0, 500, 1.8);
+spill.position.set(0, 60, 0);
+scene.add(spill);
+
+// ---------- lightbox: open-top box, walls you look through are culled ----------
+const FY = -26;                                        // floor height, mm
+const hemi = new THREE.HemisphereLight(0xffffff, 0x777777, 0); scene.add(hemi);
+const LB = { w: 560, h: 420 };
+const lbGeo = new THREE.BoxGeometry(LB.w, LB.h, LB.w);
+const lbP = lbGeo.attributes.position, lbC = new Float32Array(lbP.count * 3);
+for (let i = 0; i < lbP.count; i++) { const v = 0.4 + 0.2 * (lbP.getY(i) / LB.h + 0.5); lbC.set([v, v, v * 1.015], i * 3); }
+lbGeo.setAttribute('color', new THREE.BufferAttribute(lbC, 3));
+const wallMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide });
+const lightbox = new THREE.Mesh(lbGeo, [wallMat, wallMat, new THREE.MeshBasicMaterial({ visible: false }),
+  new THREE.MeshLambertMaterial({ color: new THREE.Color().setScalar(0.5), side: THREE.BackSide }), wallMat, wallMat]);
+lightbox.position.y = FY + LB.h / 2;
+scene.add(lightbox);
+
+// Measuring mat: 40 cm square, 1 cm grid, mm ruler with cm numbers on every edge
+const mat = (() => {
+  const M = 400, PX = 2048, s = PX / M, c = document.createElement('canvas'); c.width = c.height = PX;
+  const g = c.getContext('2d');
+  g.fillStyle = '#c2c4c7'; g.fillRect(0, 0, PX, PX);   // kept below the bloom threshold so it never glows
+  g.fillStyle = 'rgba(40,44,52,.3)';
+  for (let mm = 10; mm < M; mm += 10) { const p = mm * s, w = mm % 50 ? 2 : 4; g.fillRect(p - w / 2, 0, w, PX); g.fillRect(0, p - w / 2, PX, w); }
+  g.fillStyle = '#2a2d33'; g.font = `600 ${3.4 * s}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (let mm = 0; mm <= M; mm++) {
+    const L = (mm % 10 ? (mm % 5 ? 2 : 3.5) : 5) * s, p = mm * s, w = mm % 10 ? 2 : 3.5;
+    g.fillRect(p - w / 2, 0, w, L); g.fillRect(p - w / 2, PX - L, w, L); g.fillRect(0, p - w / 2, L, w); g.fillRect(PX - L, p - w / 2, L, w);
+    if (mm % 10 === 0 && mm > 0 && mm < M) { const n = mm / 10, q = 9 * s; g.fillText(n, p, q); g.fillText(n, p, PX - q); g.fillText(n, q, p); g.fillText(n, PX - q, p); }
+  }
+  g.lineWidth = 6; g.strokeStyle = '#2a2d33'; g.strokeRect(3, 3, PX - 6, PX - 6);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(M, M), new THREE.MeshLambertMaterial({ map: t }));
+  m.rotation.x = -Math.PI / 2; m.position.y = FY + 0.25; scene.add(m);
+  return m;
+})();
+
+// Soft contact shadow under the base, so the cube sits on the floor
+{
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 26; g.shadowOffsetX = 1000;
+  g.fillRect(128 - 70 - 1000, 128 - 70, 140, 140);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(256, 256), new THREE.MeshBasicMaterial({ color: 0x000000, map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.y = FY + 0.5; scene.add(m);
+}
+
+// ---------- LED colours live in a 216x1 texture so the case shader can read them ----------
+const ledData = new Uint8Array(MAXC * 4);
+const ledTex = new THREE.DataTexture(ledData, MAXC, 1, THREE.RGBAFormat);
+ledTex.magFilter = ledTex.minFilter = THREE.NearestFilter;
+const shared = { uLeds: { value: ledTex }, uOn: { value: 1 }, uNY: { value: 6 }, uB2B: { value: 0 } };
+
+// Acrylic glow, two parts:
+// 1. Wash: each LED lights the panel like a point source (tight bright spot when close,
+//    broad faint glow when far). Inner LEDs are partly blocked by the sticks in front (uK);
+//    SMD LEDs face +z, so the back only gets scattered fill (uFloor). uSig0 = panel blur, mm.
+// 2. Haze (uHalo): a soft halo around where you see each LED through the panel, like light
+//    scattering in lightly frosted or tinted acrylic. uHs = halo size in radians.
+const GLOW = `
+uniform sampler2D uLeds; uniform int uNY; uniform float uB2B, uOn, uGain, uSig0, uK, uFloor, uHalo, uHs;
+varying vec3 vWPos; varying vec3 vWN;
+vec3 ledGlow() {
+  vec3 n = normalize(vWN), wash = vec3(0.0), haze = vec3(0.0);
+  vec3 vd = vWPos - cameraPosition; float fd = length(vd); vd /= fd;
+  float e2 = uSig0 * uSig0, h2 = 2.0 * uHs * uHs;
+  for (int i = 0; i < ${MAXC}; i++) {
+    if (i >= 36 * uNY) break;
+    vec3 c = texelFetch(uLeds, ivec2(i, 0), 0).rgb;
+    if (c.r + c.g + c.b < 0.01) continue;
+    vec3 p = vec3((float(i / (6 * uNY)) - 2.5) * 20.0, 18.0 + float((i / 6) % uNY) * 20.0, (float(i % 6) - 2.5) * 20.0 + 2.5);
+    vec3 v = vWPos - p;
+    float r2 = dot(v, v), d = abs(dot(v, n)), r = sqrt(r2), blk = exp(-uK * r);
+    float beam = uFloor + (1.0 - uFloor) * max(v.z / r, -v.z / r * uB2B);
+    wash += c * beam * blk * d / pow(r2 + e2, 1.5);
+    if (uHalo > 0.0) {
+      vec3 ld = p - cameraPosition; float lr = length(ld); ld /= lr;
+      float face = uFloor + (1.0 - uFloor) * max(-ld.z, ld.z * uB2B);
+      float th2 = 2.0 * (1.0 - dot(vd, ld));
+      haze += c * face * blk * step(fd, lr) * exp(-th2 / h2);
+    }
+  }
+  vec3 x = (wash * uGain + haze * uHalo) * uOn;
+  return 3.0 * (1.0 - exp(-x / 3.0));
+}`;
+function glowMaterial(params, glow) {
+  const m = new THREE.MeshPhysicalMaterial(params);
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, shared, { uGain: { value: glow.gain }, uSig0: { value: glow.sig0 }, uK: { value: glow.k }, uFloor: { value: glow.floor }, uHalo: { value: glow.halo || 0 }, uHs: { value: glow.hs || 0.02 } });
+    m.userData.u = sh.uniforms;
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWPos; varying vec3 vWN;')
+      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = normalize(mat3(modelMatrix) * objectNormal);');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\n' + GLOW)
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += ledGlow();');
+  };
+  m.customProgramCacheKey = () => 'ledglow';
+  return m;
+}
+
+// ---------- base ----------
+const plinth = new THREE.Mesh(new THREE.BoxGeometry(140, 24, 140),
+  new THREE.MeshPhysicalMaterial({ color: 0x020203, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1 }));
+plinth.position.y = -14; scene.add(plinth);
+
+// ---------- internals: PCB, sockets, sticks, LED bodies ----------
+const inner = new THREE.Group(); scene.add(inner);
+const pos = (i) => (i - C) * P, ledY = (y) => 18 + y * P;
+const pcb = new THREE.Mesh(new THREE.BoxGeometry(128, 1.6, 128), new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.55, envMapIntensity: 0.6 }));
+pcb.position.y = -1.2; inner.add(pcb);
+// Stick styles to compare: w = stick width, t = board thickness, led = LED package size (5050 or 2020), all mm
+const STICKS = {
+  std:   { label: '7 mm black', w: 7, t: 1.6, led: 5,   bd: 1.6, die: 3.6, hdr: 6 },
+  slim:  { label: '3 mm black', w: 3, t: 0.8, led: 2.2, bd: 1,   die: 1.6, hdr: 4 },
+  clear: { label: 'Clear flex', w: 4, t: 1.2, led: 2.2, bd: 1,   die: 1.6, hdr: 4, clear: true }
+};
+const blackMask = new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.55, envMapIntensity: 0.6 });
+const clearFlex = new THREE.MeshPhysicalMaterial({ color: 0xf2f0e6, roughness: 0.08, clearcoat: 1, transparent: true, opacity: 0.16, depthWrite: false });
+const copper = new THREE.MeshStandardMaterial({ color: 0xb06a32, roughness: 0.35, metalness: 0.9 });
+const socketMat = new THREE.MeshStandardMaterial({ color: 0x111113, roughness: 0.5 });
+const bodyMat = new THREE.MeshStandardMaterial({ color: 0xd9d9d9, roughness: 0.35 });
+const m4 = new THREE.Matrix4(), coords = [], v3 = new THREE.Vector3(), q0 = new THREE.Quaternion(), sc = new THREE.Vector3();
+for (const [key, c] of Object.entries(STICKS)) {
+  const g = new THREE.Group(); g.name = key;
+  const sockets = new THREE.InstancedMesh(new THREE.BoxGeometry(c.hdr, 7, c.hdr), socketMat, N * N);
+  const sticks = new THREE.InstancedMesh(new THREE.BoxGeometry(c.w, 1, c.t), c.clear ? clearFlex : blackMask, N * N);
+  const bodies = new THREE.InstancedMesh(new THREE.BoxGeometry(c.led, c.led, c.bd), bodyMat, MAXC * 2);   // front LEDs, then back LEDs
+  const TR = [-1.35, -0.45, 0.45, 1.35];             // 5V, GND, data up, data back down
+  const traces = c.clear ? new THREE.InstancedMesh(new THREE.BoxGeometry(0.35, 1, 0.05), copper, N * N * TR.length) : null;
+  g.add(sockets, sticks, bodies); if (traces) g.add(traces);
+  c.parts = { sockets, sticks, bodies, traces, TR };
+  inner.add(g);
+}
+// Top guide: clear 3 mm acrylic plate with a slot per stick, keeps all 36 sticks straight and evenly spaced
+const guideCanvas = document.createElement('canvas'); guideCanvas.width = guideCanvas.height = 512;
+const guideTex = new THREE.CanvasTexture(guideCanvas);
+const guide = new THREE.Mesh(new THREE.BoxGeometry(128, 3, 128),
+  new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.22, alphaMap: guideTex, alphaTest: 0.05, depthWrite: false }));
+guide.add(new THREE.LineSegments(new THREE.EdgesGeometry(guide.geometry), new THREE.LineBasicMaterial({ color: 0x9a9aa3, transparent: true, opacity: 0.5 })));
+inner.add(guide);
+function cutGuide(c) {              // white = acrylic, black = slot
+  const g = guideCanvas.getContext('2d'), s = 512 / 128;
+  g.fillStyle = '#fff'; g.fillRect(0, 0, 512, 512); g.fillStyle = '#000';
+  for (let x = 0; x < N; x++) for (let z = 0; z < N; z++) g.fillRect((pos(x) + 64 - c.w / 2 - 0.3) * s, (pos(z) + 64 - c.t / 2 - 0.3) * s, (c.w + 0.6) * s, (c.t + 0.6) * s);
+  guideTex.needsUpdate = true;
+}
+function layoutSticks() {           // stick length: first LED 18 mm up, top 16 mm above the last LED
+  const L = 14 + NY * P;
+  for (const c of Object.values(STICKS)) {
+    const { sockets, sticks, bodies, traces, TR } = c.parts;
+    let k = 0, j = 0;
+    for (let x = 0; x < N; x++) for (let z = 0; z < N; z++) {
+      m4.makeTranslation(pos(x), 3, pos(z)); sockets.setMatrixAt(k, m4);
+      m4.compose(v3.set(pos(x), L / 2, pos(z)), q0, sc.set(1, L, 1)); sticks.setMatrixAt(k++, m4);
+      if (traces) for (const o of TR) { m4.compose(v3.set(pos(x) + o, L / 2, pos(z) + c.t / 2 + 0.03), q0, sc.set(1, L, 1)); traces.setMatrixAt(j++, m4); }
+    }
+    k = 0;
+    for (let x = 0; x < N; x++) for (let y = 0; y < NY; y++) for (let z = 0; z < N; z++) {
+      m4.makeTranslation(pos(x), ledY(y), pos(z) - (c.t + c.bd) / 2); bodies.setMatrixAt(k + COUNT, m4);
+      m4.makeTranslation(pos(x), ledY(y), pos(z) + (c.t + c.bd) / 2); bodies.setMatrixAt(k++, m4);
+    }
+    bodies.count = COUNT;
+    for (const m of [sockets, sticks, bodies, traces]) if (m) m.instanceMatrix.needsUpdate = true;
+  }
+  guide.position.y = L - 6;
+}
+const dies = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 0.4), new THREE.MeshBasicMaterial({ color: 0xffffff }), MAXC * 2);
+dies.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(MAXC * 6), 3);
+const glowPos = new Float32Array(MAXC * 6), glowCol = new Float32Array(MAXC * 6);   // index k = front LED, k + COUNT = its back twin
+function placeDies(c) {             // LED dies and halos sit on the front of whichever stick style is shown
+  coords.forEach(([x, y, z], k) => {
+    const dz = pos(z) + c.t / 2 + c.bd + 0.2;
+    m4.compose(v3.set(pos(x), ledY(y), dz), q0, sc.set(c.die, c.die, 1)); dies.setMatrixAt(k, m4);
+    glowPos.set([pos(x), ledY(y), dz + 0.5], k * 3);
+    const bz = 2 * pos(z) - dz;                    // mirror image on the back face
+    m4.compose(v3.set(pos(x), ledY(y), bz), q0, sc.set(c.die, c.die, 1)); dies.setMatrixAt(k + COUNT, m4);
+    glowPos.set([pos(x), ledY(y), bz - 0.5], (k + COUNT) * 3);
+  });
+  dies.instanceMatrix.needsUpdate = true; dies.count = COUNT;
+}
+scene.add(dies);
+
+// soft halo sprites around each LED (used when you can see the LEDs directly)
+const halo = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.2, 'rgba(255,255,255,.5)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+})();
+const glowGeo = new THREE.BufferGeometry();
+glowGeo.setAttribute('position', new THREE.BufferAttribute(glowPos, 3));
+glowGeo.setAttribute('color', new THREE.BufferAttribute(glowCol, 3));
+const sprites = new THREE.Points(glowGeo, new THREE.PointsMaterial({ size: 22, map: halo, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+scene.add(sprites);
+let placedStick = '';
+
+// ---------- case ----------
+const CASE = {
+  tinted: {
+    label: 'Black tinted',
+    mat: glowMaterial({ color: 0x030304, roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.78, depthWrite: false, envMapIntensity: 1 },
+                      { gain: 220, sig0: 4, k: 0.03, floor: 0.15, halo: 2.4, hs: 0.02 })
+  },
+  diffused: {
+    label: 'Black diffused',
+    mat: glowMaterial({ color: 0x030304, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1 },
+                      { gain: 750, sig0: 4, k: 0.04, floor: 0.15 })
+  },
+  frosted: {
+    label: 'Frosted white',
+    mat: glowMaterial({ color: 0x8a8a90, roughness: 0.9, envMapIntensity: 0.5 },
+                      { gain: 450, sig0: 7, k: 0.035, floor: 0.25 })
+  },
+  none: { label: 'No case' }
+};
+const W = 140, T = 3;
+const panels = new THREE.Group();
+const pan = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d)); m.position.set(x, y, z); panels.add(m); };
+function layoutCase() {
+  panels.children.forEach(m => m.geometry.dispose()); panels.clear();
+  pan(W, H, T, 0, H / 2, W / 2 - T / 2);
+  pan(W, H, T, 0, H / 2, -W / 2 + T / 2);
+  pan(T, H, W - 2 * T, W / 2 - T / 2, H / 2, 0);
+  pan(T, H, W - 2 * T, -W / 2 + T / 2, H / 2, 0);
+  pan(W, T, W, 0, H + T / 2, 0);
+}
+scene.add(panels);
+
+// ---------- dimension lines (mirrored each frame to the corner facing the camera) ----------
+const dims = new THREE.Group(); scene.add(dims);
+const dimMat = new THREE.MeshBasicMaterial({ color: 0xe0531f });
+const seg = (a, b) => {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, A.distanceTo(B)), dimMat);
+  m.position.copy(A).add(B).multiplyScalar(0.5); m.lookAt(B); dims.add(m);
+};
+const tag = (text, x, y, z) => {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 96;
+  const g = c.getContext('2d');
+  g.fillStyle = '#141418'; g.strokeStyle = '#e0531f'; g.lineWidth = 6;
+  g.beginPath(); g.roundRect(4, 4, 248, 88, 44); g.fill(); g.stroke();
+  g.fillStyle = '#d4d4d8'; g.font = '600 50px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, 128, 50);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
+  sp.scale.set(30, 11.25, 1); sp.position.set(x, y, z); sp.renderOrder = 10; dims.add(sp);
+};
+function layoutDims() {
+  dims.children.forEach(m => { m.geometry.dispose(); m.material.map?.dispose(); }); dims.clear();
+  const y0 = FY + 0.8, e = W / 2, o = e + 16, top = H + T, hc = e + 11;
+  seg([-e, y0, o], [e, y0, o]); seg([-e, y0, e + 2], [-e, y0, o + 5]); seg([e, y0, e + 2], [e, y0, o + 5]);     // width
+  seg([o, y0, -e], [o, y0, e]); seg([e + 2, y0, -e], [o + 5, y0, -e]); seg([e + 2, y0, e], [o + 5, y0, e]);     // depth
+  seg([hc, FY, hc], [hc, top, hc]); seg([e + 1, top, e + 1], [hc + 4, top, hc + 4]); seg([e + 1, FY + 0.8, e + 1], [hc + 4, FY + 0.8, hc + 4]); // height
+  tag(`${W} mm`, 0, FY + 7, o); tag(`${W} mm`, o, FY + 7, 0); tag(`${top - FY} mm`, hc + 2, (top + FY) / 2, hc + 2);
+}
+
+// ---------- post: bloom + gamma ----------
+const composer = new THREE.EffectComposer(renderer);
+composer.addPass(new THREE.RenderPass(scene, camera));
+const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(512, 512), 0.9, 0.5, 0.7);
+composer.addPass(bloom);
+composer.addPass(new THREE.ShaderPass(THREE.GammaCorrectionShader));
+
+// ---------- patterns: (x,y,z 0..5, t sec) -> [r,g,b] 0..1 ----------
+const col = new THREE.Color();
+const hsl = (h, s = 1, l = 0.5) => { col.setHSL(((h % 1) + 1) % 1, s, l); return [col.r, col.g, col.b]; };
+const dim = (c, b) => [c[0] * b, c[1] * b, c[2] * b];
+const drops = Array.from({ length: N * N }, () => ({ y: Math.random() * 12, v: 4 + Math.random() * 4, h: Math.random() }));
+const stars = Array.from({ length: MAXC }, () => [Math.random() * 6.3, 0.8 + Math.random() * 2.2, Math.random()]);
+let cometT = -1, cometP = [];
+const comet = (t) => {          // head + 13 tail points on a 3D Lissajous path, computed once per frame
+  if (t !== cometT) {
+    cometT = t;
+    cometP = Array.from({ length: 14 }, (_, k) => { const s = t * 1.1 - k * 0.13; return [C + 2.6 * Math.sin(1.3 * s), CY + (CY + 0.1) * Math.sin(1.7 * s + 1), C + 2.6 * Math.sin(2.3 * s + 2)]; });
+  }
+  return cometP;
+};
+const PATTERNS = {
+  Rainbow: (x, y, z, t) => hsl((x + y + z) / 15 - t * 0.15),
+  Plasma: (x, y, z, t) => {
+    const v = Math.sin(x * 0.9 + t) + Math.sin(y * 0.8 - t * 1.3) + Math.sin((x + z) * 0.6 + t * 0.7) + Math.sin(Math.hypot(x - C, z - C) * 1.2 - t);
+    return hsl(v / 8 + t * 0.04, 1, 0.45 + 0.1 * Math.sin(v));
+  },
+  Rain: (x, y, z) => {
+    const d = drops[x * N + z], dist = d.y - y;
+    return dist < 0 || dist > 3 ? [0, 0, 0] : dim(hsl(d.h, 0.9, 0.5), 1 - dist / 3);
+  },
+  Ripple: (x, y, z, t) => {
+    const d = Math.hypot(x - C, y - CY, z - C), r = (t * 2.4) % (CY + 3.5);
+    return dim(hsl(Math.floor(t * 2.4 / 6) * 0.17 + d * 0.04), Math.exp(-((d - r) ** 2) * 2.2));
+  },
+  Spiral: (x, y, z, t) => {
+    const a = Math.atan2(z - C, x - C) / (Math.PI * 2), v = (((a + y / 8 - t * 0.45) % 1) + 1) % 1;
+    return dim(hsl(y / 7 + t * 0.05), v < 0.3 ? 1 - v / 0.3 : 0);
+  },
+  Sweep: (x, y, z, t) => {
+    const ph = t * 0.9, axis = Math.floor(ph / 2) % 3, s = ph % 2, m = axis === 1 ? NY - 1 : N - 1, p = s < 1 ? s * m : (2 - s) * m;
+    return dim(hsl(t * 0.08 + axis / 3), Math.max(0, 1 - Math.abs([x, y, z][axis] - p) * 0.9));
+  },
+  Fire: (x, y, z, t) => {
+    const f = Math.sin(x * 1.7 + t * 7) * Math.sin(z * 1.3 - t * 5.3) * 0.5 + Math.sin((x + z) * 0.9 + t * 9.1) * 0.3;
+    const h = Math.min(1, 1.05 - y / (NY - 0.8) + f * 0.45);
+    return h <= 0 ? [0, 0, 0] : hsl(0.01 + 0.1 * h * h, 1, 0.5 * h);
+  },
+  Wave: (x, y, z, t) => {
+    const s = CY + NY * 0.38 * Math.sin(x * 0.9 + t * 2) * Math.cos(z * 0.7 - t * 1.4);
+    return dim(hsl(0.5 + s / 14 + t * 0.03), Math.max(0, 1 - Math.abs(y - s) * 1.1));
+  },
+  Shells: (x, y, z, t) => {
+    const d = Math.max(Math.abs(x - C), Math.abs(y - CY), Math.abs(z - C)), r = (t * 1.6) % (CY + 1);
+    return dim(hsl(d * 0.12 + t * 0.05), Math.exp(-((d - r) ** 2) * 6));
+  },
+  Bounce: (x, y, z, t) => {
+    const d = Math.hypot(x - C - 2.3 * Math.sin(t * 1.3), y - 0.3 - (NY - 1.2) * Math.abs(Math.sin(t * 1.9)), z - C - 2.3 * Math.sin(t * 0.9 + 1));
+    return dim(hsl(t * 0.1), Math.max(0, 1 - d / 1.7) ** 1.5);
+  },
+  Comet: (x, y, z, t) => {
+    let b = 0, kb = 0;
+    for (const [k, p] of comet(t).entries()) {
+      const v = (1 - k / 14) * Math.max(0, 1 - Math.hypot(x - p[0], y - p[1], z - p[2]) / 1.15);
+      if (v > b) { b = v; kb = k; }
+    }
+    return dim(hsl(0.55 + kb * 0.025 + t * 0.04), b);
+  },
+  Twinkle: (x, y, z, t, i) => {
+    const [p, s, h] = stars[i];
+    return dim(hsl(0.55 + h * 0.15, 0.5, 0.65), Math.max(0, Math.sin(t * s + p)) ** 14);
+  }
+};
+
+// ---------- state + UI ----------
+const S = { pat: 'Ripple', cas: 'tinted', stk: 'std', ny: 6, b2b: false, stage: 'lightbox', rulers: true, power: true, spin: !matchMedia('(prefers-reduced-motion: reduce)').matches };
+const STAGES = { lightbox: 'Lightbox', dark: 'Dark studio' };
+const $ = (id) => document.getElementById(id);
+$('pats').innerHTML = Object.keys(PATTERNS).map(p => `<button data-p="${p}">${p}</button>`).join('');
+$('cases').innerHTML = Object.entries(CASE).map(([k, v]) => `<button data-c="${k}">${v.label}</button>`).join('');
+$('heights').innerHTML = [6, 8, 10, 12].map(n => `<button data-n="${n}">${n} tall</button>`).join('');
+$('sticks').innerHTML = Object.entries(STICKS).map(([k, v]) => `<button data-k="${k}">${v.label}</button>`).join('');
+$('stages').innerHTML = Object.entries(STAGES).map(([k, v]) => `<button data-s="${k}">${v}</button>`).join('');
+
+// Change how many LEDs tall the cube is: rebuild sticks, case, size lines, and reframe the camera
+function setHeight(n, first) {
+  NY = n; CY = (NY - 1) / 2; COUNT = N * N * NY; H = 22 + NY * P; shared.uNY.value = NY;
+  coords.length = 0;
+  for (let x = 0; x < N; x++) for (let y = 0; y < NY; y++) for (let z = 0; z < N; z++) coords.push([x, y, z]);   // same order as the shader
+  ledData.fill(0); layoutSticks(); layoutCase(); layoutDims();
+  placeDies(STICKS[S.stk]); glowGeo.setDrawRange(0, COUNT); glowGeo.attributes.position.needsUpdate = true;
+  spill.position.y = H / 2;
+  const ty = (H + FY) / 2, d = Math.max(first ? 0 : camera.position.distanceTo(controls.target), 3 * (H - FY));
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  controls.target.y = ty; camera.position.copy(controls.target).addScaledVector(dir, d);
+  $('title').textContent = `6×6×${NY} LED cube`;
+  document.title = `6x6x${NY} LED cube render`;       // tab title follows the height
+  $('size').textContent = `14×14×${Math.round((H + T - FY) / 10)} cm`;
+}
+function apply() {
+  if (NY !== S.ny) setHeight(S.ny);       // first, so the rebuilt case panels get their material below
+  document.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === S.pat));
+  document.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === S.cas));
+  $('power').setAttribute('aria-pressed', S.power); $('power').textContent = S.power ? 'Power on' : 'Power off';
+  $('spin').setAttribute('aria-pressed', S.spin);
+  document.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === S.stage));
+  $('rulers').setAttribute('aria-pressed', S.rulers);
+  const lb = S.stage === 'lightbox';
+  lightbox.visible = lb; floor.visible = !lb; mat.visible = lb && S.rulers; dims.visible = S.rulers;
+  hemi.intensity = lb ? 1 : 0;
+  scene.environment = lb ? lightEnv : darkEnv;
+  controls.autoRotate = S.spin;
+  const c = CASE[S.cas], opaque = S.cas === 'diffused' || S.cas === 'frosted';
+  panels.visible = !!c.mat;
+  if (c.mat) panels.children.forEach(m => m.material = c.mat);
+  document.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === S.ny));
+  document.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === S.stk));
+  inner.children.forEach(g => { if (g.name) g.visible = g.name === S.stk; });
+  if (placedStick !== S.stk) { cutGuide(STICKS[S.stk]); placeDies(STICKS[S.stk]); glowGeo.attributes.position.needsUpdate = true; sprites.material.size = STICKS[S.stk].led > 3 ? 22 : 15; placedStick = S.stk; }
+  // Back-to-back: a twin LED on the back of each stick shows the same colour (one pixel, two LEDs)
+  const twins = S.b2b ? 2 : 1, leds = COUNT * twins, amps = leds * 0.06;
+  for (const c of Object.values(STICKS)) c.parts.bodies.count = leds;
+  dies.count = leds; glowGeo.setDrawRange(0, leds); shared.uB2B.value = S.b2b ? 1 : 0;
+  $('b2b').setAttribute('aria-pressed', S.b2b);
+  $('nleds').textContent = leds; $('nleds2').textContent = leds;
+  $('amps').textContent = `${amps.toFixed(1)} A`;
+  $('psu').textContent = amps <= 15 ? '5V 5A' : amps <= 30 ? '5V 10A' : '5V 20A';
+  const tint = S.cas === 'tinted';           // tinted: the real black boards show dimly through the smoked acrylic
+  inner.visible = tint || S.cas === 'none';  // diffused / frosted hide the inside
+
+  Object.assign(dies.material, { transparent: tint, depthWrite: !tint, blending: tint ? THREE.AdditiveBlending : THREE.NormalBlending, needsUpdate: true });
+  dies.visible = sprites.visible = !opaque;
+  shared.uOn.value = S.power ? 1 : 0;
+}
+$('pats').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { S.pat = b.dataset.p; apply(); } };
+$('cases').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { S.cas = b.dataset.c; apply(); } };
+$('power').onclick = () => { S.power = !S.power; apply(); };
+$('spin').onclick = () => { S.spin = !S.spin; apply(); };
+$('b2b').onclick = () => { S.b2b = !S.b2b; apply(); };
+$('rulers').onclick = () => { S.rulers = !S.rulers; apply(); };
+$('heights').onclick = e => { const b = e.target.closest('[data-n]'); if (b) { S.ny = +b.dataset.n; apply(); } };
+$('sticks').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { S.stk = b.dataset.k; apply(); } };
+$('stages').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { S.stage = b.dataset.s; apply(); } };
+window.claude?.hot?.snapshot?.(() => ({ ...S }));
+
+// ---------- resize ----------
+function size() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); composer.setSize(w, h);
+  camera.aspect = w / h; camera.fov = w < 560 ? 42 : 30;
+  camera.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(size); ro.observe(stage);
+
+// ---------- loop ----------
+const clock = new THREE.Clock();
+const dc = dies.instanceColor.array;
+let lastT = 0;
+function frame() {
+  const t = clock.getElapsedTime(), dt = Math.min(0.05, t - lastT); lastT = t;
+  if (S.pat === 'Rain') for (const d of drops) { d.y -= d.v * dt; if (d.y < -3) { d.y = NY + Math.random() * 10; d.v = 4 + Math.random() * 4; d.h = Math.random(); } }
+  const fn = PATTERNS[S.pat], on = S.power ? 1 : 0;
+  const dg = S.cas === 'tinted' ? 16 : 2.6, hg = S.cas === 'tinted' ? 2.5 : 0.7;
+  let sr = 0, sg = 0, sb = 0;
+  for (let i = 0; i < COUNT; i++) {
+    const [x, y, z] = coords[i], c = fn(x, y, z, t, i);
+    ledData[i * 4] = c[0] * 255 * on; ledData[i * 4 + 1] = c[1] * 255 * on; ledData[i * 4 + 2] = c[2] * 255 * on; ledData[i * 4 + 3] = 255;
+    for (let j = 0; j < 3; j++) { dc[i * 3 + j] = dc[(i + COUNT) * 3 + j] = c[j] * dg * on; glowCol[i * 3 + j] = glowCol[(i + COUNT) * 3 + j] = c[j] * hg * on; }
+    sr += c[0]; sg += c[1]; sb += c[2];
+  }
+  ledTex.needsUpdate = true; dies.instanceColor.needsUpdate = true; glowGeo.attributes.color.needsUpdate = true;
+  const m = Math.max(sr, sg, sb, 1e-6);
+  spill.color.setRGB(sr / m, sg / m, sb / m);
+  // Light the LEDs throw on the floor. In the lit lightbox it is faint (the tint passes ~20%, and the room light swamps it)
+  const thru = { tinted: 0.2, diffused: 0.3, frosted: 0.4, none: 1 }[S.cas];
+  spill.intensity = on * Math.min(1.6, (sr + sg + sb) / COUNT * 4) * (S.stage === 'lightbox' ? thru * 0.03 : S.cas === 'none' ? 1 : 0.6);   // dark studio unchanged
+  controls.update();
+  dims.scale.set(camera.position.x < 0 ? -1 : 1, 1, camera.position.z < 0 ? -1 : 1);
+  composer.render();
+  requestAnimationFrame(frame);
+}
+
+function start(data) {
+  for (const key of Object.keys(S)) if (data && key in data) S[key] = data[key];
+  if (!PATTERNS[S.pat]) S.pat = 'Ripple';
+  if (!CASE[S.cas]) S.cas = 'tinted';
+  if (!STAGES[S.stage]) S.stage = 'lightbox';
+  if (!STICKS[S.stk]) S.stk = 'std';
+  if (![6, 8, 10, 12].includes(S.ny)) S.ny = 6;
+  setHeight(S.ny, true);
+  apply(); size(); requestAnimationFrame(frame);
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

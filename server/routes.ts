@@ -95,6 +95,12 @@ export function registerRoutes(app: Express): Server {
     res.sendFile(path.join(process.cwd(), 'client', 'public', 'cube', 'index.html'));
   });
 
+  // 6x6x? LED cube render (one self-contained three.js page, from ~/projects/6x6x6/render).
+  // Plain sendFile, no static dir: /ledcube stays a 200 instead of a 301 to /ledcube/.
+  router.get('/ledcube', (req, res) => {
+    res.sendFile(path.join(process.cwd(), 'client', 'public', 'ledcube', 'index.html'));
+  });
+
   // Use the router
   app.use(router);
 
