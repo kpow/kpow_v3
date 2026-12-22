@@ -1,12 +1,13 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { SEO } from "@/components/global/SEO";
-import { GlizzyShell, useHashScroll, useMedallionLive } from "@/components/glizzy/GlizzyShell";
+import { GlizzyShell, useHashScroll, useLiveBoards } from "@/components/glizzy/GlizzyShell";
 import { MEDIA } from "@/components/glizzy/art";
 import { Fpo, Tbc, Toc, type TocItem } from "@/components/glizzy/doc";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ContactForm } from "@/components/ContactForm";
 import { ControlsReference } from "@/components/glizzy/Controls";
+import { SIZES, STATUS } from "@/content/glizzy-overview";
 import { PREVIOUS_INSTALL_URL } from "@/lib/glizzy";
 import "@/components/glizzy/help.css";
 
@@ -19,7 +20,7 @@ const TOC: TocItem[] = [
   { id: "flashing", label: "Installing" },
   { id: "after", label: "After installing" },
   { id: "using", label: "Using it" },
-  { id: "phone", label: "Phone page" },
+  { id: "phone-page", label: "Phone page" },
   { id: "stuck", label: "Still stuck" },
 ];
 
@@ -35,21 +36,36 @@ const Steps = ({ items }: { items: ReactNode[] }) => (
 
 type Q = { id: string; q: string; a: ReactNode };
 
-/** Which boards this site flashes follows the manifest: the 1.75C joins once its release is out. */
+/** Turning it on differs per board (glizzy docs/design/SITE_FACTS.md, "On and off"). */
+const TurnOn = () => (
+  <>
+    <p>
+      <b>1.28:</b> hold BOOT about 1 s. A quick press won't wake it.
+    </p>
+    <p>
+      <b>1.69:</b> hold PWR until the screen lights.
+    </p>
+    <p>
+      <b>1.75C:</b> hold PWR for 2 s.
+    </p>
+  </>
+);
+
+/** Which boards the installer takes follows the manifest. */
 function WrongBoard() {
-  const medLive = useMedallionLive();
+  const live = useLiveBoards();
   return (
     <>
-      {medLive ? (
-        <p>
-          Glizzy runs on two boards: the <b>Waveshare ESP32-S3-Touch-LCD-1.28</b> and the <b>Waveshare ESP32-S3-Touch-AMOLED-1.75C</b>.
+      <p>
+        Picked the wrong one? Press <b>Switch to the…</b> in the installer, then connect again. Glizzy is made for these three:
+      </p>
+      {SIZES.boards.map((b) => (
+        <p key={b.id}>
+          <b>{b.board}</b>
+          {live.size > 0 && !live.has(b.id) ? ` (${STATUS.soon})` : null}
         </p>
-      ) : (
-        <p>
-          This site installs Glizzy on the <b>Waveshare ESP32-S3-Touch-LCD-1.28</b>. A 1.75C runs Glizzy too, but this site can't install it there yet.
-        </p>
-      )}
-      <p>The non-touch 1.28, the 1.75 without the C, other round boards and other ESP32s won't work.</p>
+      ))}
+      <p>Versions without touch, the 1.75 without the C and other ESP32 boards aren't supported.</p>
       <p>Nothing was changed on your board.</p>
     </>
   );
@@ -97,7 +113,7 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
                 "Close every Chrome or Edge window, then reopen the installer.",
               ]}
             />
-            <p>Macs and Linux don't need it, and neither does the 1.75C: it uses its chip's own USB.</p>
+            <p>Only the 1.28 needs it, and only on Windows. The 1.69 and the 1.75C use their chip's own USB.</p>
             <Fpo id="H3a-b" ratio="16:10" className="r1610">
               Device Manager before (unknown device) and after (the serial port listed).
             </Fpo>
@@ -131,9 +147,10 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
             <p>Start it in install mode by hand:</p>
             <Steps
               items={[
-                "Unplug the cable.",
+                "Unplug the cable. If a battery is connected, unplug that too.",
                 <>
-                  Hold <b>BOOT</b>. On a bare 1.28 it's the button on the back; in the pendant case, the U-shaped flap on the lid.
+                  Hold <b>BOOT</b>. On a bare 1.28 it's the button on the back; in its case, the U-shaped flap on the lid. On the 1.69 and the 1.75C,
+                  PWR won't do it.
                 </>,
                 "Plug in, then let go. Press Connect.",
               ]}
@@ -152,7 +169,7 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
           <>
             <WrongBoard />
             <Fpo id="H4" ratio="3:2" className="r32">
-              Pendant and medallion side by side, same light. Drawings until then.
+              The three boards side by side, same light.
             </Fpo>
           </>
         ),
@@ -183,8 +200,14 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
             <Steps
               items={[
                 "Wait 5 s.",
-                "Pendant: unplug the cable. The computer can hold it in reset.",
-                "Still dark? It may be off. Hold BOOT about 1 s on the pendant; press PWR on the medallion.",
+                "On a 1.28, unplug the cable. The computer can hold it in reset.",
+                <>
+                  Still dark? It may be off.{" "}
+                  <a className="link" href="#wont-turn-on">
+                    Turn it on
+                  </a>
+                  .
+                </>,
                 "Still dark? Charge it for 10 minutes and try again.",
                 <>
                   Still dark? Run <b>Install</b> once more.
@@ -202,10 +225,9 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
               </figure>
               <figure>
                 <div className="disc">
-                  {/* TODO(asset): launcher-mock.jpg is the Python mock; replace with a capture of the real launcher */}
                   <img
-                    src={`${MEDIA}/launcher-mock.jpg`}
-                    alt="A mock-up of the launcher: the Glizzy wordmark over two overlapping round windows, Rolly lit and Wavy dim"
+                    src={`${MEDIA}/screen-launcher.png`}
+                    alt="The launcher: the glizzy wordmark over two overlapping round windows, Rolly lit in front and Wavy dim behind"
                     loading="lazy"
                   />
                 </div>
@@ -267,9 +289,9 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
         a: (
           <p>
             That's the launcher: tap Rolly or Wavy.{" "}
-            <Link href="/glizzy#modes" className="link">
-              How the two modes work
-            </Link>
+            <a href="#modes" className="link">
+              More on the launcher
+            </a>
           </p>
         ),
       },
@@ -278,10 +300,8 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
         q: "It won't turn on",
         a: (
           <>
-            <p>
-              Pendant: hold <b>BOOT</b> about 1 s. A quick press won't wake it. Medallion: press <b>PWR</b>.
-            </p>
-            <p>Nothing? Charge it with USB-C for 10 minutes.</p>
+            <TurnOn />
+            <p>Nothing? Charge it with USB-C for 10 minutes, then try again.</p>
           </>
         ),
       },
@@ -289,19 +309,17 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
         id: "switched-off",
         q: "It switched itself off",
         a: (
-          <p>
-            The pendant's battery ran out; your looks were saved. Charge it, then{" "}
-            <a className="link" href="#wont-turn-on">
-              turn it on
-            </a>
-            .
-          </p>
+          <>
+            <p>
+              Charge it, then{" "}
+              <a className="link" href="#wont-turn-on">
+                turn it on
+              </a>
+              . When the battery is empty it saves your looks and switches off.
+            </p>
+            <p>Holding BOOT for 2 s switches it off too. On the 1.69, so does PWR.</p>
+          </>
         ),
-      },
-      {
-        id: "battery-dashes",
-        q: 'The medallion says "Battery --"',
-        a: <p>The 1.75C doesn't read its battery yet, so it won't warn you or switch itself off.</p>,
       },
       {
         id: "touch",
@@ -310,9 +328,23 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
           <>
             <p>Peel off the screen's protective film, if it's still on.</p>
             <p>
-              The menu needs <b>three quick taps</b>. When a mode starts, the first tap only puts its title card away.
+              Tap three times. If it says <b>Locked</b>, touch lock is on: press BOOT twice, or PWR once on the 1.75C.
             </p>
           </>
+        ),
+      },
+      {
+        id: "menu",
+        q: "The menu won't open",
+        a: <p>Tap three times, quickly, on the same spot. Slow taps, or taps that wander, don't count.</p>,
+      },
+      {
+        id: "grey-row",
+        q: "Part of the menu is grey",
+        a: (
+          <p>
+            Read the line under it: it says what's in the way. <b>Not with Cathedral</b> means pick another look first.
+          </p>
         ),
       },
       {
@@ -320,19 +352,23 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
         q: "My finger smears the picture; I want to slide it",
         a: (
           <p>
-            Turn <b>Smudge</b> off in Rolly: tap three times, then the Smudge pill. Off, a drag slides the picture.
+            Turn <b>Smudge</b> off: in Rolly, tap three times, then tap Smudge. A drag then slides the picture.
           </p>
         ),
       },
       { id: "smudge-none", q: "Smudge does nothing on some looks", a: <p>Cathedral and Acid Bloom don't take it.</p> },
       { id: "empty", q: "The screen goes almost empty for a second", a: <p>Normal between some looks. It fills back in.</p> },
-      { id: "shake", q: "Shaking doesn't do anything", a: <p>In Rolly, it needs a hard shake: five quick back-and-forth swings.</p> },
+      {
+        id: "shake",
+        q: "Shaking doesn't do anything",
+        a: <p>Shake harder: it takes five quick back-and-forth swings. It does nothing while the menu is open or touch is locked.</p>,
+      },
       {
         id: "button",
         q: "The button feels stuck, or does nothing",
         a: (
           <p>
-            On the pendant, the flap on the lid presses the button. Loosen the ring and screw it back on. Lid crooked? Reseat it with the pin in the
+            In the 1.28's case, the flap on the lid presses the button. Loosen the ring and screw it back on. Lid crooked? Reseat it with the pin in the
             bigger hole.
           </p>
         ),
@@ -340,34 +376,44 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
     ],
   },
   {
-    id: "phone",
+    id: "phone-page", // "phone" is the card in the controls (Controls.tsx)
     title: "Phone page",
     qs: [
       {
         id: "no-network",
         q: "I can't find the glizzy network",
         a: (
-          <>
-            <Steps
-              items={[
-                <>
-                  Turn on <b>Web UI</b> in the menu and wait for the network name.{" "}
-                  <Link href="/glizzy#phone" className="link">
-                    Where it is
-                  </Link>
-                </>,
-                "If you named it, look for that name instead of glizzy-XXXX.",
-                "After a restart, turn Web UI on again.",
-                "Two phones at most. Disconnect one.",
-              ]}
-            />
-          </>
+          <Steps
+            items={[
+              <>
+                On Glizzy, open <b>Settings → Phone page</b> and wait for the code. Scan it to join.
+              </>,
+              "Joining by hand? If you named it, look for that name instead of glizzy-XXXX.",
+              "Turn it on again after a restart. Going into or out of Rolly is a restart too.",
+              "Two phones at most. Disconnect one.",
+            ]}
+          />
+        ),
+      },
+      {
+        id: "try-later",
+        q: 'Phone page says "Try again later"',
+        a: (
+          <p>
+            In Rolly, pick a look other than Cathedral or Acid Bloom, then turn it on again. Those two use memory the Wi-Fi needs. Still the same? Turn
+            Glizzy off and on, and try again.
+          </p>
         ),
       },
       {
         id: "rename",
         q: "I named it, but the network has the old name",
-        a: <p>The network takes the name the next time Web UI turns on. Turn the Glizzy off and on, then turn Web UI on again.</p>,
+        a: (
+          <p>
+            Turn the phone page off and on: <b>Settings → Phone page → Turn off</b>, then tap <b>Phone page</b> again. The network takes the new name
+            when it starts.
+          </p>
+        ),
       },
       {
         id: "no-internet",
@@ -383,9 +429,12 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
         id: "wont-open",
         q: "The page won't open",
         a: (
-          <p>
-            Type the whole address, with <code>http://</code>: <b>http://192.168.4.1</b>. Turn off a VPN if you use one.
-          </p>
+          <>
+            <p>
+              Type the whole address, with <code>http://</code>: <b>http://192.168.4.1</b>. The code on the screen only joins the Wi-Fi.
+            </p>
+            <p>Turn off a VPN if you use one.</p>
+          </>
         ),
       },
       {
@@ -393,19 +442,30 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
         q: "My photo won't load",
         a: (
           <>
-            <p>Use a JPEG. PNG and some "progressive" JPEGs won't load. A screenshot saved as JPEG works.</p>
             <p>
-              <b>Add by link</b> needs the internet, which Glizzy's network doesn't have. Upload from your phone instead.
+              Use <b>Choose a photo</b>, with a picture your phone can open. A pasted link needs the internet, which Glizzy's network doesn't have.
             </p>
+            <p>It holds 8 pictures. If it's full, remove one first.</p>
           </>
         ),
       },
       {
+        id: "photo-gone",
+        q: "My photos and captures are gone",
+        a: <p>Send the photo again. Photos and captures last until Glizzy restarts, so save the captures you want to your phone.</p>,
+      },
+      {
+        id: "slower",
+        q: "Rolly got slower after I used the phone page",
+        a: <p>On the 1.75C, some looks run slower once it has been on. Turn Glizzy off and on again.</p>,
+      },
+      {
         id: "snap",
-        q: "Snap doesn't do anything",
+        q: "I can't find Snap, or my snaps",
         a: (
           <p>
-            Snap needs the phone page. Turn on <b>Web UI</b> first; snaps show up there.
+            In Rolly, turn on <b>Settings → Phone page</b>, then open it again: Snap is in that list. Snaps land under <b>Captures</b> on the phone page.
+            Wavy has no Snap.
           </p>
         ),
       },

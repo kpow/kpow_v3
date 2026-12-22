@@ -51,13 +51,21 @@ class FakePort extends EventTarget {
 }
 class FakeSerial extends EventTarget { constructor(public port: FakePort) { super(); } async requestPort() { return this.port; } async getPorts() { return [this.port]; } }
 
-interface Board { cap: number; chip: string; flash: Map<number, Uint8Array>; noSync?: boolean; failWrite?: number; lose?: () => void; mac: string; fallback115?: boolean; readErr?: boolean }
+interface Board { cap: number; chip: string; flash: Map<number, Uint8Array>; noSync?: boolean; failWrite?: number; lose?: () => void; mac: string; fallback115?: boolean; readErr?: boolean; pins?: Record<number, 0 | 1> }
 const writes: any[] = [];
+/* Pins the board pulls up, as read on real ones. A board not told otherwise is a 1.75C. */
+const PINS_169 = { 10: 1, 11: 1, 13: 1, 14: 1 }, PINS_175 = { 11: 1, 14: 1, 15: 1 };
+const regs = new Map<number, number>();
 function makeLoader(b: Board) {
   return (o: any) => ({
     chip: { CHIP_NAME: b.chip, getPsramCap: async () => b.cap, readMac: async () => b.mac },
     main: async (mode: string) => { o.terminal.writeLine(`Connecting (${mode})… MAC: ${b.mac}`); if (b.noSync) throw new Error("Failed to connect with the device"); o.transport.baudrate = b.fallback115 ? 115200 : o.baudrate; return "ESP32-S3"; },
     detectFlashSize: async () => "16MB",
+    // a pin reads high when the board pulls it up, once it is an input with the pull-down on
+    readReg: async (a: number) => a === 0x6000403c
+      ? Object.entries(b.pins ?? PINS_175).reduce((v, [p, on]) => (on && regs.get(0x60009004 + 4 * +p) === 0x1a80 ? v | (1 << +p) : v), 0)
+      : regs.get(a) ?? 0x901,
+    writeReg: async (a: number, v: number) => { regs.set(a, v); },
     readFlash: async (addr: number, size: number) => { if (b.readErr) throw new Error("Timed out waiting for packet"); const d = b.flash.get(addr); return d ? d.slice(0, size) : new Uint8Array(size).fill(0xff); },
     writeFlash: async (opts: any) => {
       writes.push({ baud: o.transport.baudrate, erase: opts.eraseAll, files: opts.fileArray.map((f: any) => [f.address, f.data.length]) });
@@ -135,6 +143,35 @@ let n = 0; const ok = (s: string) => { n++; console.log("ok", s); };
   const t = setup({ cap: 0, chip: "ESP32-C3", flash: new Map(), mac: "11:22:33:44:55:66" });
   await start(t.f); t.f.connect(); assert.equal((await waitFor(t.f, ["E_WRONG_CHIP"])).error.chip, "ESP32-C3"); t.f.dispose();
   ok("ESP32-C3 -> E_WRONG_CHIP");
+}
+{ // 3b. the 1.69 and the 1.75C: same chip, memory and USB; the pins decide
+  writes.length = 0;
+  const m175 = manifest.boards.find((x: any) => x.id === "glizzy175"), saved = JSON.stringify(manifest);
+  for (const k of ["install", "update"]) files[m175[k].file] ??= new Uint8Array(readFileSync(W + "/firmware/glizzy/" + m175[k].file));
+  const b169 = { ...m175, id: "glizzy169", name: "Glizzy 1.69", board: "Waveshare ESP32-S3-Touch-LCD-1.69", pins: { high: [10, 11], low: [15] }, known_apps: {} };
+  const go = async (id: string, pins: any, status: string) => {
+    manifest.boards = [...JSON.parse(saved).boards.filter((x: any) => x.id !== "glizzy169"), { ...b169, status }]; regs.clear();
+    const t = setup({ cap: 1, chip: "ESP32-S3", flash: new Map(), mac: "11:22:33:44:55:69", pins });
+    t.port.app = null;
+    await t.f.init(); await waitFor(t.f, ["PICK_BOARD"]); t.f.pickBoard(id); t.f.continueFromPick(); await waitFor(t.f, ["PLUG_IN"]); t.f.connect();
+    const s = await waitFor(t.f, ["DETECTED", "E_WRONG_BOARD", "E_UNEXPECTED"]);
+    if (s.error?.foundBoard?.status === "live") { // "Switch to the …": the right board, ready to connect
+      const found = s.error.foundBoard.id; await t.f.startOver(found);
+      const p = await waitFor(t.f, ["PLUG_IN"]); assert.equal(p.board.id, found); t.f.connect();
+      const d = await waitFor(t.f, ["DETECTED", "E_WRONG_BOARD", "E_UNEXPECTED"]); assert.equal(d.state, "DETECTED"); assert.equal(d.board.id, found);
+    }
+    t.f.dispose();
+    assert.ok([...regs.values()].every((v) => v === 0x901), "pins put back");
+    return s;
+  };
+  let s = await go("glizzy175", PINS_169, "live"); assert.equal(s.state, "E_WRONG_BOARD"); assert.equal(s.error.foundBoard.id, "glizzy169");
+  s = await go("glizzy175", PINS_169, "soon"); assert.equal(s.state, "E_WRONG_BOARD"); assert.equal(s.error.foundBoard.status, "soon");
+  s = await go("glizzy169", PINS_175, "live"); assert.equal(s.state, "E_WRONG_BOARD"); assert.equal(s.error.foundBoard.id, "glizzy175");
+  s = await go("glizzy169", {}, "live"); assert.equal(s.state, "E_WRONG_BOARD"); assert.equal(s.error.foundBoard, null);
+  s = await go("glizzy169", PINS_169, "live"); assert.equal(s.state, "DETECTED"); assert.equal(s.board.id, "glizzy169");
+  s = await go("glizzy175", PINS_175, "live"); assert.equal(s.state, "DETECTED"); assert.equal(s.board.id, "glizzy175");
+  assert.equal(writes.length, 0); Object.assign(manifest, JSON.parse(saved));
+  ok("1.69 / 1.75C: each accepted as itself, refused as the other (also while the 1.69 is 'soon'), nothing written");
 }
 { // 4. write fails once -> retry at 460800
   writes.length = 0;

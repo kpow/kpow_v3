@@ -22,6 +22,7 @@ function useActiveSection(ids: string[]) {
         for (const e of entries) seen.set(e.target.id, e.isIntersecting);
         const first = ids.find((id) => seen.get(id));
         if (first) setActive(first);
+        else if (els[0].getBoundingClientRect().top > 0) setActive(ids[0]); // back above the first one
       },
       { rootMargin: "-120px 0px -55% 0px" },
     );

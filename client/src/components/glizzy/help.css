@@ -2,6 +2,8 @@
 .glizzy .jchips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .glizzy .jchips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: var(--gz-surface); color: var(--gz-text); font-size: 14.5px; font-weight: 500; text-decoration: none; }
 .glizzy .jchips a:hover { border-color: rgba(61,232,255,.5); }
+/* the side list takes over */
+@media (min-width: 1024px) { .glizzy .jchips { display: none; } }
 .glizzy .qa { display: grid; gap: 8px; margin-top: 16px; }
 .glizzy .qa details { border-radius: 16px; border: 1px solid var(--gz-line); background: var(--gz-surface); scroll-margin-top: 132px; transition: border-color .4s var(--ease); }
 .glizzy .qa details[open] { border-color: rgba(61,232,255,.3); }

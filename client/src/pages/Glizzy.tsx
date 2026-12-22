@@ -1,7 +1,7 @@
 import { useLocation } from "wouter";
 import { SEO } from "@/components/global/SEO";
 import { GlizzyShell, useHashScroll } from "@/components/glizzy/GlizzyShell";
-import { Explore, FinePrint, Hero, InTheWild, MakeYourOwn, Marker, Modes } from "@/components/glizzy/Overview";
+import { Explore, FinePrint, Hero, InTheWild, MakeYourOwn, Modes } from "@/components/glizzy/Overview";
 import { TrySheet } from "@/components/glizzy/TrySheet";
 
 // Glizzy overview, built around two goals: show how rad it is (hero, explore)
@@ -20,9 +20,7 @@ export default function Glizzy() {
         <Hero />
         <InTheWild />
         <Explore />
-        <Marker />
         <Modes />
-        <Marker />
         <MakeYourOwn />
         <FinePrint />
       </GlizzyShell>

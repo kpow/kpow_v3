@@ -39,7 +39,7 @@ export default function GlizzyFlash() {
       <SEO />
       <GlizzyShell>
         <FlashHeader release={release} />
-        <section className="sec live" style={{ marginTop: 28 }} aria-label="Flasher">
+        <section className="sec live" style={{ marginTop: 28 }} aria-label="Installer">
           {DevStates && devState ? (
             <Suspense fallback={null}>
               <DevStates which={devState} release={release} />
@@ -57,6 +57,9 @@ export default function GlizzyFlash() {
     </>
   );
 }
+
+/** "a and b", "a, b and c" */
+const listed = (x: string[]) => (x.length > 1 ? `${x.slice(0, -1).join(", ")} and ${x[x.length - 1]}` : x[0] ?? "");
 
 function FlashHeader({ release }: { release: Release }) {
   const { data: latest } = useGlizzyManifest();
@@ -86,7 +89,7 @@ function FlashHeader({ release }: { release: Release }) {
           <p className="rel">
             <span>
               {live.length > 1
-                ? T.release(data.version, live.map(boardShort).join(" and "), shortDate(data.released))
+                ? T.release(data.version, listed(live.map(boardShort)), shortDate(data.released))
                 : T.release(data.version, boardShort(board), shortDate(data.released), mb(board.install.size))}
             </span>
             <button className="link" type="button" aria-expanded={open} aria-controls="gz-notes" onClick={() => setOpen((o) => !o)}>
@@ -174,7 +177,7 @@ function Bound({ flasher }: { flasher: GlizzyFlasher }) {
       confirmErase: () => flasher.confirmErase(),
       cancelErase: () => flasher.cancelErase(),
       retry: () => flasher.retry(),
-      startOver: () => flasher.startOver(),
+      startOver: (id) => flasher.startOver(id),
       flashAnother: () => flasher.flashAnother(),
       retryLoad: () => flasher.retryLoad(),
       logText: () => flasher.logText(),

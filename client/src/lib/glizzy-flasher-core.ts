@@ -1,6 +1,6 @@
 // Glizzy flasher: pure logic. No DOM, no Web Serial, no React: everything here
 // runs in node for the unit checks. Spec: docs/comps/glizzy-section/FLASHER_FLOW.md.
-import { compareVersions, type GlizzyBoard, type GlizzyManifest } from "./glizzy";
+import { compareVersions, type BoardPins, type GlizzyBoard, type GlizzyManifest } from "./glizzy";
 
 export type FlashMode = "install" | "update";
 
@@ -29,20 +29,44 @@ export function isFlashable(b: GlizzyBoard): boolean {
   return b.status === "live" && !!b.install && !!b.update;
 }
 
-/** The manifest board a detected PSRAM cap belongs to (for "That's a 1.75C"). */
-export function boardForPsramCap(m: GlizzyManifest, cap: number): GlizzyBoard | undefined {
-  return m.boards.find((b) => b.chip === "ESP32-S3" && b.psram_cap === cap);
+/* The 1.69 and the 1.75C are the same chip with the same memory on the same USB. Their I2C
+   pull-ups sit on different pins, so the loader reads those (inputs, the chip's pull-down on).
+   Measured on both boards, 2026-12-21/22. */
+
+/** What the loader read: pin -> 1 when the board pulls it up. */
+export type PinLevels = Record<number, 0 | 1>;
+
+/** Manifests before 1.3.0 have no pins; the 1.75C is in some of those. */
+const PINS_175: BoardPins = { high: [14, 15], low: [10] };
+export function boardPins(b: GlizzyBoard): BoardPins | undefined {
+  return b.pins ?? (b.id === "glizzy175" ? PINS_175 : undefined);
+}
+/** The pins to read for a chip with this PSRAM cap (none when the cap alone names the board). */
+export function pinsToRead(m: GlizzyManifest, cap: number | null): number[] {
+  const all = m.boards.filter((b) => b.psram_cap === cap).flatMap((b) => [...(boardPins(b)?.high ?? []), ...(boardPins(b)?.low ?? [])]);
+  return Array.from(new Set(all)).sort((x, y) => x - y);
+}
+export function pinsMatch(b: GlizzyBoard, levels: PinLevels): boolean {
+  const p = boardPins(b);
+  return !p || (p.high.every((n) => levels[n] === 1) && p.low.every((n) => levels[n] === 0));
+}
+
+/** The manifest board that was plugged in (for "That's a 1.75C"), if it's one of them. */
+export function findBoard(m: GlizzyManifest, cap: number, levels: PinLevels): GlizzyBoard | undefined {
+  return m.boards.find((b) => b.chip === "ESP32-S3" && b.psram_cap === cap && pinsMatch(b, levels));
 }
 
 /** "Glizzy medallion" + "Waveshare ESP32-S3-Touch-AMOLED-1.75C" -> short names the copy uses */
 export function boardShort(b: GlizzyBoard): string {
   if (/1\.28/.test(b.board)) return "1.28 pendant";
+  if (/1\.69/.test(b.board)) return "1.69";
   if (/1\.75/.test(b.board)) return "1.75C medallion";
   return b.name;
 }
 export function boardChipName(b: GlizzyBoard): string {
   if (/1\.75C/.test(b.board)) return "1.75C";
   if (/1\.28/.test(b.board)) return "1.28";
+  if (/1\.69/.test(b.board)) return "1.69";
   return b.board;
 }
 
@@ -277,9 +301,9 @@ export function flashMb(s: string | undefined): number | undefined {
   return m[2].toUpperCase() === "MB" ? Number(m[1]) : Number(m[1]) / 1024;
 }
 
-export function guardBoard(board: GlizzyBoard, chipName: string, psramCap: number | null, flashSizeMb: number | undefined): Guard {
+export function guardBoard(board: GlizzyBoard, chipName: string, psramCap: number | null, flashSizeMb: number | undefined, levels: PinLevels): Guard {
   if (chipName !== board.chip) return { ok: false, code: "E_WRONG_CHIP", chip: chipName };
-  if (psramCap !== board.psram_cap) return { ok: false, code: "E_WRONG_BOARD", cap: psramCap ?? -1 };
+  if (psramCap !== board.psram_cap || !pinsMatch(board, levels)) return { ok: false, code: "E_WRONG_BOARD", cap: psramCap ?? -1 };
   if (flashSizeMb !== undefined && flashSizeMb < board.flash_mb)
     return { ok: false, code: "E_FLASH_SIZE", needMb: board.flash_mb, foundMb: flashSizeMb };
   return { ok: true };

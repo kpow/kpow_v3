@@ -94,10 +94,7 @@
 .glizzy .bl li { position: relative; padding-left: 24px; font-size: 16px; line-height: 1.55; color: var(--gz-text-2); }
 .glizzy .bl li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--gz-cyan); box-shadow: 0 0 6px rgba(61,232,255,.45); }
 .glizzy .bl b { color: var(--gz-text); font-weight: 500; }
-.glizzy .marker { display: flex; justify-content: center; margin: 64px 0 0; }
-.glizzy .marker svg { width: 28px; height: 28px; }
 @media (min-width: 768px) {
-.glizzy .marker { margin-top: 96px; }
 }
 .glizzy .fade { opacity: 0; animation: gz-in 1.2s var(--ease) forwards; animation-delay: var(--d, 0s); }
 @keyframes gz-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

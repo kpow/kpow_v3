@@ -27,6 +27,11 @@ export interface GlizzyImage {
   md5: string;
 }
 
+export interface BoardPins {
+  high: number[];
+  low: number[];
+}
+
 export interface GlizzyBoard {
   id: string;
   name: string;
@@ -34,8 +39,10 @@ export interface GlizzyBoard {
   status: "live" | "soon";
   chip: string;
   psram_mb: number;
-  /** esptool-js getPsramCap() eFuse value: 2 = 2 MB (1.28 pendant), 1 = 8 MB (1.75C) */
+  /** esptool-js getPsramCap() eFuse value: 2 = 2 MB (1.28), 1 = 8 MB (1.69, 1.75C) */
   psram_cap: number;
+  /** pins the board pulls up / doesn't: what tells the 1.69 from the 1.75C (from 1.3.0; see boardPins) */
+  pins?: BoardPins;
   flash_mb: number;
   usb: string;
   usb_vid: string;

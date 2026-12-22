@@ -1,4 +1,4 @@
-// Words for /glizzy/flash. Source: docs/comps/glizzy-section/comp-flash.html (visible text wins),
+// Words for /glizzy/install. Source: docs/comps/glizzy-section/comp-flash.html (visible text wins),
 // then COPY.md §3. Lines with {placeholders} are functions.
 
 export const HELP = {
@@ -13,7 +13,7 @@ export const HELP = {
   previous: "/glizzy/help#previous-version",
   parts: "/glizzy/build#parts",
   assemble: "/glizzy/build#assemble",
-  play: "/glizzy#play",
+  play: "/glizzy/help#controls",
 };
 
 export const STEPS = ["Plug in", "Connect", "Check board", "Install or Update", "Done"];
@@ -64,6 +64,8 @@ export const T = {
   // F-03
   plugSay: "Plug in your Glizzy",
   plugTitle: "Three things first",
+  /** the 1.69 and the 1.75C: [bold, rest] */
+  noDriver: (chip: string): [string, string] => ["No driver needed.", `The ${chip} uses its chip's own USB.`],
   pendingBanner: "Last install didn't finish. Plug in that board and we'll finish it.",
   unplugged: "Board unplugged. Plug it back in.",
   cancelledTitle: "No board picked",
@@ -125,7 +127,7 @@ export const T = {
   nameTooLong: "Too long: 32 bytes at most.",
   nameDash: 'A lone "-" clears the name. Type a name or leave it blank.',
   nameDone: (n: string) => `Its Wi-Fi network will be called ${n}.`,
-  nameFailed: "The name didn't take. Set it on its Web UI page.",
+  nameFailed: "The name didn't take. Set it on its phone page.",
   btnInstall: (v: string) => `Install Glizzy ${v}`,
   btnUpdate: (v: string) => `Update to ${v}`,
   btnReinstall: (v: string) => `Reinstall ${v} (keeps looks)`,
@@ -155,7 +157,8 @@ export const T = {
   looksThere: "Your saved looks are still there.",
   restartsItself: "It restarts by itself.",
   stillDark: "Still dark after 5 s? Unplug the cable. It starts on its battery, or when you plug it back in.",
-  stillDark175: "Still dark after 5 s? Press PWR.",
+  stillDark169: "Still dark after 5 s? Hold PWR until the screen lights.",
+  stillDark175: "Still dark after 5 s? Hold PWR for 2 s.",
   startMode: "It opens the launcher: tap Rolly or Wavy.",
   closeCase: "Close up the case",
   closeCaseRest: " if it's a bare board.",
@@ -172,21 +175,29 @@ export const T = {
   moreHelp: "More help →",
   noSyncTitle: "The board isn't answering",
   noSyncBody: "Start it in install mode by hand:",
-  noSyncSteps: ["Unplug the cable.", "@BOOT", "Plug the cable back in, then let go."],
+  noSyncUnplug: "Unplug the cable. If a battery is connected, unplug that too.",
   noSyncSay: "Hold the flap while you plug in",
   noSyncSayBare: "Hold BOOT while you plug in",
+  /** follows "Hold BOOT" on the bare boards, which have a PWR button too */
+  holdBootBare: ", not PWR.",
   connectAgain: "Connect again",
   wrongChipTitle: (chip: string) => `Wrong chip: this is an ${chip}`,
   wrongChipBody: "Glizzy runs on an ESP32-S3. This board has a different chip, so I stopped before writing anything.",
   thatsA: (b: string) => `That's a ${b}`,
   notOutFor: (b: string) => `Glizzy for the ${b} isn't out yet.`,
-  pickThat: (b: string, want: string) => `This page is set up for the ${want}. Press change and pick the ${b}.`,
+  pickThat: (b: string, want: string) => `This page is set up for the ${want}. Switch it to the ${b}, then connect again.`,
+  switchTo: (b: string) => `Switch to the ${b}`,
   notPendantTitle: (b: string) => `This isn't a ${b} board`,
-  notPendantBody: (board: string) => `It's an ESP32-S3, but not the one Glizzy is made for. Glizzy needs the ${board}.`,
+  notPendantBody: (board: string) => `It's an ESP32-S3, but not a board Glizzy runs on. This page is set up for the ${board}.`,
+  /** 8 MB like the 1.69 and the 1.75C, but the pins match neither */
+  cantTell: {
+    title: "I can't tell which board this is",
+    body: "It has the same chip and memory as the 1.69 and the 1.75C, but it doesn't match either, so I stopped before writing anything. If it is one of those two, unplug it, plug it back in and try again.",
+  },
   expectedFound: (want: string, found: string) => `Expected the ${want} · found a ${found}`,
   disconnect: "Disconnect",
   tryAnother: "Try another board",
-  whatToBuy: "What to buy →",
+  whatToBuy: "What to buy for a 1.28 →",
   flashSizeTitle: "Its storage is too small",
   flashSizeBody: (need: number, found: number) => `Glizzy needs ${need} MB of storage. This board has ${found} MB.`,
   dlTitle: "Couldn't get the file",
@@ -224,13 +235,13 @@ export const T = {
 };
 
 /** Mac / Windows / Linux port names for F-04 (verify on hardware: COPY §8). The 1.28 goes through
- *  its CH343 bridge; the 1.75C is the S3's own USB (names: verify on hardware). */
+ *  its CH343 bridge; the 1.69 and the 1.75C are the S3's own USB (names: verify on hardware). */
 export const PORT_NAMES: [string, string[]][] = [
   ["Mac", ["USB Single Serial", "usbmodem"]],
   ["Windows", ["USB-Enhanced-SERIAL CH343 (COM…)"]],
   ["Linux, Chromebook", ["USB Single Serial", "ttyACM"]],
 ];
-export const PORT_NAMES_175: [string, string[]][] = [
+export const PORT_NAMES_USB: [string, string[]][] = [
   ["Mac", ["USB JTAG/serial debug unit", "usbmodem"]],
   ["Windows", ["USB JTAG/serial debug unit", "USB Serial Device (COM…)"]],
   ["Linux, Chromebook", ["USB JTAG/serial debug unit", "ttyACM"]],

@@ -4,7 +4,7 @@
 //
 // Safety rules this file keeps:
 // - nothing is written before the image is downloaded, size + SHA-256 + MD5 checked, and the user confirmed;
-// - the board guard (chip, PSRAM cap, flash size) runs read-only before any write, no override;
+// - the board guard (chip, PSRAM cap, pins, flash size) runs before any write to flash, no override;
 // - every raw open releases DTR/RTS at once; every exit releases them and closes the port;
 // - writes are MD5-verified by esptool-js (calculateMD5Hash); success only after that passes.
 import { ESPLoader, type IEspLoaderTerminal } from "esptool-js";
@@ -13,7 +13,6 @@ import {
   APP_HEADER_READ,
   PENDING_KEY,
   ROM_BAUD,
-  boardForPsramCap,
   classifyOpenError,
   cleanName,
   nameFits,
@@ -21,6 +20,7 @@ import {
   combineSignals,
   decideMode,
   etaSeconds,
+  findBoard,
   flashMb,
   guardBoard,
   maskMac,
@@ -31,6 +31,7 @@ import {
   PARTITIONS_LEN,
   newestPending,
   parsePendingMap,
+  pinsToRead,
   withPending,
   withoutPending,
   platformOf,
@@ -47,6 +48,7 @@ import {
   type Layout,
   type ModeDecision,
   type PendingRecord,
+  type PinLevels,
   type Unsupported,
 } from "./glizzy-flasher-core";
 import { GlizzyTransport, RELEASED, RawSession, closeQuietly, getSerial, probeVersion, type GzSerial, type GzSerialPort } from "./glizzy-flasher-serial";
@@ -138,7 +140,7 @@ export interface Snapshot {
 }
 
 /** The slice of ESPLoader the flasher uses (a seam for the host tests). */
-export type LoaderLike = Pick<ESPLoader, "main" | "chip" | "detectFlashSize" | "readFlash" | "writeFlash">;
+export type LoaderLike = Pick<ESPLoader, "main" | "chip" | "detectFlashSize" | "readFlash" | "writeFlash" | "readReg" | "writeReg">;
 
 export interface FlasherOptions {
   env?: EnvInfo;
@@ -156,6 +158,11 @@ type Listener = () => void;
 const BUSY: FlashState[] = ["FLASHING", "RESTARTING", "VERIFY_BOOT"];
 const CONNECTED: FlashState[] = ["CONNECTING", "CHECKING_BOARD", "DETECTED", "CONFIRM_ERASE", "WAIT_FILE", "E_DOWNLOAD", "E_WRONG_CHIP", "E_WRONG_BOARD", "E_FLASH_SIZE"];
 const BAUD_KEY = "glizzy.flash.baud";
+/* ESP32-S3 registers: a pin's pad setup (+ 4 * pin), the levels of pins 0 to 31. */
+const IO_MUX = 0x60009004;
+const GPIO_IN = 0x6000403c;
+/** GPIO function, input on, pull-down on */
+const INPUT_PULLDOWN = (1 << 12) | (2 << 10) | (1 << 9) | (1 << 7);
 const LOG_MAX = 3000;
 const MAC_RE = /\b([0-9a-f]{2}:){5}[0-9a-f]{2}\b/gi;
 
@@ -576,13 +583,15 @@ export class GlizzyFlasher {
       const mac = await loader.chip.readMac(loader as ESPLoader);
       check();
       this.line(`guard: ${chip}, PSRAM cap ${cap}, flash ${fSize ?? "?"} MB`);
-      const guard = guardBoard(board, chip, cap, fSize);
+      const levels = chip === board.chip ? await this.readPins(loader, pinsToRead(this.snap.manifest!, cap)) : {};
+      check();
+      const guard = guardBoard(board, chip, cap, fSize, levels);
       if (!guard.ok) {
         await this.teardown();
         const m = this.snap.manifest!;
         if (guard.code === "E_WRONG_CHIP") this.set({ state: "E_WRONG_CHIP", error: { code: "E_WRONG_CHIP", chip } });
         else if (guard.code === "E_WRONG_BOARD") {
-          const other = boardForPsramCap(m, guard.cap);
+          const other = findBoard(m, guard.cap, levels);
           this.set({ state: "E_WRONG_BOARD", error: { code: "E_WRONG_BOARD", cap: guard.cap, foundBoard: other && other.id !== board.id ? other : null } });
         } else this.set({ state: "E_FLASH_SIZE", error: { code: "E_FLASH_SIZE", needMb: guard.needMb, foundMb: guard.foundMb } });
         this.alert("Wrong board. Nothing was changed on it.");
@@ -626,6 +635,20 @@ export class GlizzyFlasher {
       if (e instanceof Cancelled || g !== this.gen || this.disposed) return; // cancelled mid-step
       this.unexpected(e, false);
     }
+  }
+
+  /** Each pin as an input with the chip's pull-down on: 1 = the board pulls it up. Puts the pins back. */
+  private async readPins(loader: LoaderLike, pins: number[]): Promise<PinLevels> {
+    const levels: PinLevels = {};
+    if (!pins.length) return levels;
+    const old: number[] = [];
+    for (const p of pins) old.push(await loader.readReg(IO_MUX + 4 * p));
+    for (const p of pins) await loader.writeReg(IO_MUX + 4 * p, INPUT_PULLDOWN);
+    const v = await loader.readReg(GPIO_IN);
+    for (let i = 0; i < pins.length; i++) await loader.writeReg(IO_MUX + 4 * pins[i], old[i]);
+    for (const p of pins) levels[p] = ((v >>> p) & 1) as 0 | 1;
+    this.line(`pins: ${pins.map((p) => `${p}=${levels[p]}`).join(" ")}`);
+    return levels;
   }
 
   private async readLayout(loader: LoaderLike, board: GlizzyBoard): Promise<Layout> {
@@ -1059,11 +1082,12 @@ export class GlizzyFlasher {
     return this.startOver();
   }
 
-  /** Disconnect / Try another board / Start over. */
-  async startOver() {
+  /** Disconnect / Try another board / Start over. board: switch to this one ("Switch to the 1.69"). */
+  async startOver(board?: string) {
     if (this.busy) return;
     this.gen++;
     await this.teardown();
+    if (board) this.pickBoard(board);
     this.toPlugIn({});
   }
 
