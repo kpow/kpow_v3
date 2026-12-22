@@ -4,6 +4,7 @@ import { SEO } from "@/components/global/SEO";
 import { GlizzyShell, useHashScroll } from "@/components/glizzy/GlizzyShell";
 import { Draw, MEDIA } from "@/components/glizzy/art";
 import { Callout, FinePrint, Fpo, JumpSelect, StackTable, Tbc, Toc, icons, type TocItem } from "@/components/glizzy/doc";
+import cases from "@/content/glizzy-cases.json";
 import "@/components/glizzy/build.css";
 
 // /glizzy/build: parts, print files, assembly. Design: docs/comps/glizzy-section/
@@ -91,13 +92,43 @@ const PARTS: ReactNode[][] = [
   ],
 ];
 
-const FILES: [string, string, boolean?][] = [
-  ["glizzy128-pendant-v6.3mf", "All four parts on the plate, with my settings.", true],
-  ["glizzy128-case-v6.stl", "Front shell"],
-  ["glizzy128-carrier-v6.stl", "Holds the board"],
-  ["glizzy128-ring-v6.stl", "Threaded back ring"],
-  ["glizzy128-lid-v6.stl", "Back lid with the button flap"],
-];
+// Written by glizzy tools/builds.py release (boards by id: 128, 169, 175). Don't edit by hand.
+interface CaseFiles {
+  version: string;
+  zip: string;
+  files: { file: string; what: string; size: number }[];
+}
+const CASES = cases as Record<string, CaseFiles | undefined>;
+const PENDANT = CASES["128"]!;
+const OTHERS = ([["169", "1.69"], ["175", "1.75C"]] as const).filter(([id]) => CASES[id]);
+
+function CaseDownloads({ c }: { c: CaseFiles }) {
+  return (
+    <>
+      <div className="files">
+        {c.files.map(({ file, what }, i) => (
+          <div key={file} className={`card file${i === 0 ? " main" : ""}`}>
+            <span className="ic">{icons.cube}</span>
+            <span>
+              <code>{file}</code>
+              <p>{what}</p>
+            </span>
+            <a className={`btn ${i === 0 ? "btn-pri" : "btn-sec"}`} href={`${CASE}/${file}`} download aria-label={`Download ${file}`}>
+              Download
+            </a>
+          </div>
+        ))}
+      </div>
+      <div className="dlrow">
+        <a className="btn btn-pri" href={`${CASE}/${c.zip}`} download>
+          {icons.download}
+          Download all (.zip)
+        </a>
+        <span className="pill">case {c.version}</span>
+      </div>
+    </>
+  );
+}
 
 const ASM: [string, ReactNode, string, string][] = [
   ["Board in, glass first", "From the back, screen facing out. The flat tab goes in the pocket by the USB-C slot.", "B3", "the board sliding into the case, USB-C lined up with the slot"],
@@ -152,7 +183,7 @@ export default function GlizzyBuild() {
             <section className="dsec" id="parts" aria-labelledby="h-parts">
               <h2 id="h-parts">What to buy</h2>
               <Callout style={{ marginTop: 14 }}>
-                <b>Got a 1.69 or a 1.75C?</b> This page is for the 1.28. There's no parts list or case for the other two yet. To install you need only the board
+                <b>Got a 1.69 or a 1.75C?</b> This page is for the 1.28. {OTHERS.length ? "There's no parts list for the other two yet." : "There's no parts list or case for the other two yet."} To install you need only the board
                 and a USB-C data cable:{" "}
                 <Link href="/glizzy/install" className="link">
                   open the installer
@@ -171,27 +202,7 @@ export default function GlizzyBuild() {
               <Fpo id="B2" ratio="16:9 (cropped here)" className="r219" style={{ marginTop: 18 }} note="stand-in: SolidCraft render of glizzy128-pendant-v6">
                 The four printed parts exploded along one axis, labelled. A CAD render on black is fine.
               </Fpo>
-              <div className="files">
-                {FILES.map(([f, d, main]) => (
-                  <div key={f} className={`card file${main ? " main" : ""}`}>
-                    <span className="ic">{icons.cube}</span>
-                    <span>
-                      <code>{f}</code>
-                      <p>{d}</p>
-                    </span>
-                    <a className={`btn ${main ? "btn-pri" : "btn-sec"}`} href={`${CASE}/${f}`} download aria-label={`Download ${f}`}>
-                      Download
-                    </a>
-                  </div>
-                ))}
-              </div>
-              <div className="dlrow">
-                <a className="btn btn-pri" href={`${CASE}/glizzy128-case-v6.zip`} download>
-                  {icons.download}
-                  Download all (.zip)
-                </a>
-                <span className="pill">case v6</span>
-              </div>
+              <CaseDownloads c={PENDANT} />
 
               <h3 style={{ marginTop: 30, fontSize: 20 }}>
                 Settings <Tbc>confirm before publishing</Tbc>
@@ -243,6 +254,12 @@ export default function GlizzyBuild() {
               <Fpo id="printed-parts" ratio="21:9" className="r219" style={{ marginTop: 14 }}>
                 The four parts fresh off the plate, in assembly order, back sides up.
               </Fpo>
+              {OTHERS.map(([id, name]) => (
+                <div key={id} id={`print-${id}`}>
+                  <h3 style={{ marginTop: 30, fontSize: 20 }}>Case for the {name}</h3>
+                  <CaseDownloads c={CASES[id]!} />
+                </div>
+              ))}
             </section>
 
             <section className="dsec" id="first" aria-labelledby="h-first">

@@ -1,0 +1,33 @@
+{
+  "128": {
+    "version": "v6",
+    "zip": "glizzy128-case-v6.zip",
+    "files": [
+      {
+        "file": "glizzy128-pendant-v6.3mf",
+        "what": "All four parts on the plate, with my settings.",
+        "size": 589630
+      },
+      {
+        "file": "glizzy128-case-v6.stl",
+        "what": "Front shell",
+        "size": 1221384
+      },
+      {
+        "file": "glizzy128-carrier-v6.stl",
+        "what": "Holds the board",
+        "size": 77084
+      },
+      {
+        "file": "glizzy128-ring-v6.stl",
+        "what": "Threaded back ring",
+        "size": 428284
+      },
+      {
+        "file": "glizzy128-lid-v6.stl",
+        "what": "Back lid with the button flap",
+        "size": 196084
+      }
+    ]
+  }
+}
