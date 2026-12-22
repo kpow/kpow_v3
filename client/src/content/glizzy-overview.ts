@@ -4,6 +4,10 @@
 // TBC = owner question still open: shown as an orange .tbc tag until answered.
 
 import { MEDIA } from "@/components/glizzy/art";
+import cases from "./glizzy-cases.json";
+
+/** Turns by itself when glizzy's tools/builds.py releases that board's case. */
+const caseLine = (board: string) => (board in cases ? "The files for its case are here." : "The files for its case aren't here yet.");
 
 export const HERO = {
   wordmark: "Glizzy",
@@ -286,7 +290,7 @@ export const SIZES = {
       kind: "slab",
       title: "1.69",
       board: "Waveshare ESP32-S3-Touch-LCD-1.69",
-      p: "A tall screen with rounded corners, filled edge to edge. The files for its case aren't here yet.",
+      p: `A tall screen with rounded corners, filled edge to edge. ${caseLine("169")}`,
       tags: ["240 × 280 LCD", "one-finger touch", "no driver"],
       cta: [{ label: "Install it", href: "/glizzy/install?board=glizzy169", pri: true }],
     },
@@ -295,7 +299,7 @@ export const SIZES = {
       kind: "medallion",
       title: "1.75C medallion",
       board: "Waveshare ESP32-S3-Touch-AMOLED-1.75C",
-      p: "The big round one, with the sharpest screen. The files for its case aren't here yet.",
+      p: `The big round one, with the sharpest screen. ${caseLine("175")}`,
       tags: ["466 × 466 AMOLED", "pinch to zoom", "two buttons", "no driver"],
       cta: [{ label: "Install it", href: "/glizzy/install?board=glizzy175", pri: true }],
     },
