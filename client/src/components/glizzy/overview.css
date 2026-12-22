@@ -165,8 +165,6 @@
 .glizzy .wild-strip::-webkit-scrollbar { display: none; }
 .glizzy .wild-strip li { scroll-snap-align: start; min-width: 0; }
 .glizzy .wild-strip .cap { margin-top: 8px; text-align: center; }
-.glizzy .wild-strip .fpo-disc { display: grid; place-items: center; border: 1.5px dashed rgba(61,232,255,.40); background: repeating-linear-gradient(135deg, rgba(61,232,255,.05) 0 12px, transparent 12px 24px); }
-.glizzy .wild-strip .fpo-disc b { font: 500 12px var(--mono); letter-spacing: .14em; color: var(--gz-text-3); }
 .glizzy .wild-strip .send { width: 100%; display: grid; place-content: center; gap: 4px; padding: 12px; text-align: center; border: 1px solid rgba(61,232,255,.35); background: radial-gradient(closest-side, rgba(61,232,255,.10), transparent); cursor: pointer; transition: border-color .4s var(--ease); }
 .glizzy .wild-strip .send:hover { border-color: var(--gz-cyan); }
 .glizzy .wild-strip .send span { font-size: 14px; color: var(--gz-text-2); }

@@ -31,14 +31,14 @@ export const WILD = {
   eyebrow: "in the wild",
   title: "Out there",
   photos: [] as { src: string; alt: string; who?: string; where?: string }[],
-  /** what each slot should become (shown on the FPO placeholders) */
+  /** stand-in pictures (they say so) until the photos are in: glizzy-media/build/<img>.jpg */
   fpo: [
-    { who: "Worn", where: "at a show" },
-    { who: "In a hand", where: "a friend twirling it" },
-    { who: "The medallion", where: "on stage" },
-    { who: "Close-up", where: "colour on a shirt" },
-    { who: "Glizzys", where: "a few together" },
-    { who: "Someone's own", where: "their case, their colours" },
+    { img: "wild-worn", who: "Worn", where: "at a show" },
+    { img: "wild-hand", who: "In a hand", where: "a friend twirling it" },
+    { img: "wild-stage", who: "The medallion", where: "on stage" },
+    { img: "wild-closeup", who: "Close-up", where: "colour on a shirt" },
+    { img: "wild-together", who: "Glizzys", where: "a few together" },
+    { img: "wild-theirs", who: "Someone's own", where: "their case, their colours" },
   ],
   send: { lead: "Made one?", go: "Send a photo →" },
 };
@@ -281,7 +281,7 @@ export const SIZES = {
       p: "Small and round, on a cord. The files for its case are here.",
       tags: ["240 × 240 LCD", "one-finger touch", "one button"],
       cta: [
-        { label: "Build it", href: "/glizzy/build", pri: true },
+        { label: "Build it", href: "/glizzy/build?board=glizzy128", pri: true },
         { label: "Install it", href: "/glizzy/install?board=glizzy128", pri: false },
       ],
     },
@@ -292,7 +292,10 @@ export const SIZES = {
       board: "Waveshare ESP32-S3-Touch-LCD-1.69",
       p: `A tall screen with rounded corners, filled edge to edge. ${caseLine("169")}`,
       tags: ["240 × 280 LCD", "one-finger touch", "no driver"],
-      cta: [{ label: "Install it", href: "/glizzy/install?board=glizzy169", pri: true }],
+      cta: [
+        { label: "Build it", href: "/glizzy/build?board=glizzy169", pri: true },
+        { label: "Install it", href: "/glizzy/install?board=glizzy169", pri: false },
+      ],
     },
     {
       id: "glizzy175",
@@ -301,7 +304,10 @@ export const SIZES = {
       board: "Waveshare ESP32-S3-Touch-AMOLED-1.75C",
       p: `The big round one, with the sharpest screen. ${caseLine("175")}`,
       tags: ["466 × 466 AMOLED", "pinch to zoom", "two buttons", "no driver"],
-      cta: [{ label: "Install it", href: "/glizzy/install?board=glizzy175", pri: true }],
+      cta: [
+        { label: "Install it", href: "/glizzy/install?board=glizzy175", pri: true },
+        { label: "Parts", href: "/glizzy/build?board=glizzy175", pri: false },
+      ],
     },
   ] as SizeCard[],
 };
@@ -310,7 +316,7 @@ export const GET = {
   eyebrow: "make your own",
   title: "Build one",
   lead: "The software and the case files are free for personal use. You buy the parts.",
-  which: "The parts list, the case and the assembly are for the 1.28. For another board, go to step 3.",
+  which: "The 1.28 is complete. The other two have their parts listed; their case files come later.",
   steps: [
     { title: "Get the parts", go: "Parts list →", href: "/glizzy/build#parts" },
     { title: "Print the case", go: "Print files →", href: "/glizzy/build#print" },

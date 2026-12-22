@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { SEO } from "@/components/global/SEO";
 import { GlizzyShell, useHashScroll, useLiveBoards } from "@/components/glizzy/GlizzyShell";
 import { MEDIA } from "@/components/glizzy/art";
-import { Fpo, Tbc, Toc, type TocItem } from "@/components/glizzy/doc";
+import { Shot, Toc, type TocItem } from "@/components/glizzy/doc";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ContactForm } from "@/components/ContactForm";
 import { ControlsReference } from "@/components/glizzy/Controls";
@@ -89,9 +89,7 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
                 "Unplug, wait 3 s, plug back in, press Connect again.",
               ]}
             />
-            <Fpo id="H1" ratio="3:2" className="r32">
-              A data cable beside a charge-only cable, and how to tell them apart.
-            </Fpo>
+            <Shot src={`${MEDIA}/build/all-cable.jpg`} alt="A data cable, where the board shows up, beside a charge-only one, where nothing does" ratio="3 / 2" />
           </>
         ),
       },
@@ -104,19 +102,16 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
               items={[
                 <>
                   Get the CH343 driver from WCH, the chip's maker:{" "}
-                  <a className="link" href="#">
+                  <a className="link" href="https://www.wch-ic.com/downloads/CH343SER_ZIP.html" target="_blank" rel="noopener noreferrer">
                     CH343 driver
-                  </a>{" "}
-                  <Tbc>official link</Tbc>
+                  </a>
                 </>,
                 "Run it, then unplug and replug the board.",
                 "Close every Chrome or Edge window, then reopen the installer.",
               ]}
             />
             <p>Only the 1.28 needs it, and only on Windows. The 1.69 and the 1.75C use their chip's own USB.</p>
-            <Fpo id="H3a-b" ratio="16:10" className="r1610">
-              Device Manager before (unknown device) and after (the serial port listed).
-            </Fpo>
+            <Shot src={`${MEDIA}/build/all-windows.jpg`} alt="Device Manager before the driver, with an unknown device, and after, with a serial port" ratio="16 / 10" />
           </>
         ),
       },
@@ -156,9 +151,7 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
               ]}
             />
             <p>Easier on a bare board: install first, close it up after.</p>
-            <Fpo id="H2" ratio="1:1 · 4 s" className="r11" style={{ maxWidth: 260 }}>
-              The back of the pendant: holding the button while plugging in.
-            </Fpo>
+            <Shot src={`${MEDIA}/build/128-button-plug.jpg`} alt="A finger holding the flap on the back of the pendant while the cable goes in" ratio="1 / 1" style={{ maxWidth: 260 }} />
           </>
         ),
       },
@@ -168,9 +161,7 @@ const GROUPS: { id: string; title: string; qs: Q[] }[] = [
         a: (
           <>
             <WrongBoard />
-            <Fpo id="H4" ratio="3:2" className="r32">
-              The three boards side by side, same light.
-            </Fpo>
+            <Shot src={`${MEDIA}/build/all-three.jpg`} alt="The three boards side by side: 1.28, 1.69 and 1.75C" ratio="3 / 2" />
           </>
         ),
       },

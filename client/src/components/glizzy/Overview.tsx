@@ -41,16 +41,6 @@ export function Rich({ text }: { text: string }) {
 
 const fade = (d: string) => ({ "--d": d }) as CSSProperties;
 
-export function Fpo({ b, span, small, className, style }: { b: string; span: string; small?: string; className: string; style?: CSSProperties }) {
-  return (
-    <div className={"fpo " + className} style={style} role="note" aria-label={`Photo to come: ${span}`}>
-      <b>{b}</b>
-      <span>{span}</span>
-      {small ? <small>{small}</small> : null}
-    </div>
-  );
-}
-
 function Btn({ href, pri, children }: { href: string; pri: boolean; children: ReactNode }) {
   // in-page anchors stay plain links (wouter would treat "#make" as a route)
   if (href.startsWith("#")) return <a href={href} className={"btn " + (pri ? "btn-pri" : "btn-sec")}>{children}</a>;
@@ -191,8 +181,8 @@ export function InTheWild() {
             ))
           : WILD.fpo.map((f) => (
               <li key={f.who}>
-                <div className="disc fpo-disc" role="note" aria-label={`Photo to come: ${f.who}, ${f.where}`}>
-                  <b>FPO</b>
+                <div className="disc">
+                  <img src={`${MEDIA}/build/${f.img}.jpg`} alt={`${f.who}, ${f.where} (drawing)`} loading="lazy" decoding="async" />
                 </div>
                 <p className="cap">
                   {f.who} · {f.where}
