@@ -1,8 +1,8 @@
 {
   "product": "glizzy",
-  "version": "1.1.3",
+  "version": "1.2.0",
   "released": "2026-12-18",
-  "notes": "Rolly's phone page shows it live, and Choose a photo works on iPhone. The 1.75C's intro names the right buttons.",
+  "notes": "The 1.28's LED ring plays in the palette's colours. Rolly's phone page works on the 1.28.",
   "boards": [
     {
       "id": "glizzy128",
@@ -16,33 +16,34 @@
       "usb": "CH343 USB-serial bridge (UART0)",
       "usb_vid": "0x1a86",
       "install": {
-        "file": "glizzy128-v1.1.3-install.bin",
+        "file": "glizzy128-v1.2.0-install.bin",
         "offset": 0,
         "erase": true,
-        "size": 1876096,
-        "sha256": "a7766bf4c3a77b9e0ebb6ac6e4c9063f629e8a7f0d9e2e8758a8c97294094d88",
-        "md5": "141ce8ba59a835d67db7ca66ecd8971f"
+        "size": 1880784,
+        "sha256": "d56baa0841de30a8fdffec59631d67d73067649d8a6de7568892edaf1af348a0",
+        "md5": "0a113f0b08ea4c04168fefe8083b1d7b"
       },
       "update": {
-        "file": "glizzy128-v1.1.3-update.bin",
+        "file": "glizzy128-v1.2.0-update.bin",
         "offset": 65536,
         "erase": false,
-        "size": 1810560,
-        "sha256": "12b01252c77b39759ebc4a02ffe230784893d305d1536aca9323324a425ae5bc",
-        "md5": "3ab439cce0c14584cfe52cc4db71fb84"
+        "size": 1815248,
+        "sha256": "69ecc0c198933dfadb1f678ece00087b3b01cf2253d3da619d4f6b2527e10966",
+        "md5": "f48de5a1fb03d7a4e6fb58d9b6aa131d"
       },
       "otadata": {
         "offset": 57344,
         "size": 8192
       },
-      "app_elf_sha256": "9dc1dad2d79bb5dd4c2a9863d98648aad58ae59d0b4fa627d0b1233513c50e6a",
+      "app_elf_sha256": "0019f14ce58e420f318e21449e9a8ccb1624b047d6b34a638e805a3769dcf528",
       "known_apps": {
         "fcc8c586b69399bcc1d16dc6803ad9a2a243b0601cfc6e11d40c2151f85a9881": "1.0.0",
         "115590c65e35c848541da71fb2e81aa38d5bd3a13c5fc130fb523e1d828107a3": "1.1.0",
         "e09c9e4cc15c586c54203b61fc33e7387680713b01da0bfc888a99c8aaafc493": "1.1.1",
         "47bdb2d8ba19535ca2ea8dd0ec7a63b93eda9ab46ba33ed9b1ab6b1d81b8e0eb": "1.1.2",
         "9dc1dad2d79bb5dd4c2a9863d98648aad58ae59d0b4fa627d0b1233513c50e6a": "1.1.3",
-        "0019f14ce58e420f318e21449e9a8ccb1624b047d6b34a638e805a3769dcf528": "1.2.0"
+        "0019f14ce58e420f318e21449e9a8ccb1624b047d6b34a638e805a3769dcf528": "1.2.0",
+        "b9617ef444dd01c517e1bd5b998d0e432221c4eac2737283aa33b70bbbc430e7": "1.3.0"
       },
       "partitions_sha256": "bd0f7954aca2ef7d925ee21aaa1f3dc8822d1d6ce5cbbd26a135e5886bfff6ce",
       "install_only": true,
@@ -60,32 +61,33 @@
       "usb": "native USB (USB-Serial/JTAG)",
       "usb_vid": "0x303a",
       "install": {
-        "file": "glizzy175-v1.1.3-install.bin",
+        "file": "glizzy175-v1.2.0-install.bin",
         "offset": 0,
         "erase": true,
-        "size": 2098096,
-        "sha256": "eac2ddcf65159095cffe454c42caf349eb04ba3e431027b184fa8be182ef4c73",
-        "md5": "33057b75db0e5072925cb603be62d149"
+        "size": 2098608,
+        "sha256": "034d51aa6cb34177a7d7a4f78bdb7aa99ae8aea05475146286ce882821ee7962",
+        "md5": "bd0e275c7a8296b5538bce90c68d1c96"
       },
       "update": {
-        "file": "glizzy175-v1.1.3-update.bin",
+        "file": "glizzy175-v1.2.0-update.bin",
         "offset": 65536,
         "erase": false,
-        "size": 2032560,
-        "sha256": "116dba19abc68d8212edab7eb8031714777a9fd0293cef7dcdd67056393b8d3b",
-        "md5": "3909ee05a4e0d8c1b3c4c7ed607de2a3"
+        "size": 2033072,
+        "sha256": "bb6a72de52fa43e1101325f86a78b549593c2804a57f8f1da4f97fe8ecc3793e",
+        "md5": "dd85fa069ae5252263244f8801955f27"
       },
       "otadata": {
         "offset": 57344,
         "size": 8192
       },
-      "app_elf_sha256": "b64024e361bc1e61b8c913d3476cf9eddea93153f53d35aaa85ffb7f090ac17c",
+      "app_elf_sha256": "5518682d44e8309c80fe949ee00de588e50ebfb59f98575b65f7bd8d5c49e063",
       "known_apps": {
         "1f3067b86f8310dc6ed6e9cee86be4eebf03ed4248c9d31f92df69d723a600ea": "1.1.0",
         "2525a3b0db700922e9de557f7321160520d68f5b315a5c0643dd95afe4759532": "1.1.1",
         "b653993d452e9bdd5cc1b59de5767775e96a95d935d65b7391da27c4973483f1": "1.1.2",
         "b64024e361bc1e61b8c913d3476cf9eddea93153f53d35aaa85ffb7f090ac17c": "1.1.3",
-        "5518682d44e8309c80fe949ee00de588e50ebfb59f98575b65f7bd8d5c49e063": "1.2.0"
+        "5518682d44e8309c80fe949ee00de588e50ebfb59f98575b65f7bd8d5c49e063": "1.2.0",
+        "c41732ebd1cb4f2c55db9f888b8e0e58f677830334e401ea232c0884e881e52a": "1.3.0"
       },
       "partitions_sha256": "bd0f7954aca2ef7d925ee21aaa1f3dc8822d1d6ce5cbbd26a135e5886bfff6ce",
       "install_only": true,
