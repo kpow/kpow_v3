@@ -123,6 +123,7 @@
 .glizzy .r1610 { aspect-ratio: 16/10; }
 .glizzy .r11 { aspect-ratio: 1; }
 .glizzy .r219 { aspect-ratio: 21/9; }
+.glizzy .shot { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 20px; background: #000; }
 .glizzy .doc-hero { display: grid; gap: 22px; padding-bottom: 30px; border-bottom: 1px solid var(--gz-line); }
 @media (min-width: 960px) {
 .glizzy .doc-hero { grid-template-columns: minmax(0,1fr) minmax(0,.9fr); gap: 48px; align-items: center; }
@@ -182,7 +183,6 @@
 .glizzy .fine li b { color: var(--gz-text-2); font-weight: 500; }
 .glizzy .fine a { color: var(--gz-text-2); }
 
-/* Owner-facing "to be confirmed" marker (<Tbc>): open questions stay visible on
-   the page until answered. Launch checklist: no .tbc left (docs/comps/glizzy-section/README.md). */
+/* Owner-facing "to be confirmed" marker (Overview.tsx). Launch checklist: no .tbc left. */
 .glizzy .tbc { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; font: 600 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #fed7aa; background: rgba(251,146,60,.12); border: 1px dashed rgba(253,186,116,.55); border-radius: 4px; padding: 3px 5px; margin-left: 6px; white-space: normal; line-height: 1.3; }
 .glizzy h1 .tbc, .glizzy h2 .tbc, .glizzy h3 .tbc { font-size: 10px; }

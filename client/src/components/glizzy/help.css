@@ -16,7 +16,7 @@
 .glizzy .qa .a .steps { margin-top: 4px; }
 .glizzy .qa .a p + p { margin-top: 8px; }
 .glizzy .qa .a b { color: var(--gz-text); font-weight: 500; }
-.glizzy .qa .fpo { margin-top: 14px; max-width: 420px; }
+.glizzy .qa .shot { margin-top: 14px; max-width: 420px; }
 .glizzy .stuck { margin-top: 22px; padding: 24px; display: grid; gap: 16px; }
 @media (min-width: 760px) {
 .glizzy .stuck { grid-template-columns: minmax(0,1fr) auto; align-items: center; padding: 28px; }

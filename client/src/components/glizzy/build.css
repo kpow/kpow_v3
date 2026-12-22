@@ -1,7 +1,14 @@
 /* /glizzy/build page rules (from comp-build.html), scoped under .glizzy. */
 .glizzy .hero-media { position: relative; }
 .glizzy .hero-media .lace { inset: -10%; }
-.glizzy .thumb { width: 52px; height: 52px; border-radius: 50%; border: 1.5px dashed rgba(61,232,255,.4); background: repeating-linear-gradient(135deg, rgba(61,232,255,.06) 0 6px, transparent 6px 12px); display: grid; place-items: center; font: 500 9.5px var(--mono); color: var(--gz-text-3); flex: none; }
+.glizzy .thumb { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--gz-line); background: #000; object-fit: cover; flex: none; }
+.glizzy .hero-media.sq { max-width: 420px; width: 100%; margin-inline: auto; }
+.glizzy .btabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.glizzy .btabs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: var(--gz-surface); color: var(--gz-text-2); font-size: 15px; font-weight: 500; text-decoration: none; }
+.glizzy .btabs a:hover { border-color: rgba(61,232,255,.5); color: var(--gz-text); }
+.glizzy .btabs a[aria-current] { border-color: var(--gz-cyan); color: var(--gz-text); background: rgba(61,232,255,.08); }
+.glizzy .kv th { width: 30%; font: 500 15px/1.5 var(--body); letter-spacing: 0; text-transform: none; color: var(--gz-text); padding: 14px 16px; border: 0; border-top: 1px solid var(--gz-line); vertical-align: top; white-space: normal; }
+.glizzy .kv tr:first-child th { border-top: 0; }
 .glizzy .part { display: flex; align-items: center; gap: 12px; }
 .glizzy .files { display: grid; gap: 8px; margin-top: 18px; }
 .glizzy .file { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
@@ -17,7 +24,7 @@
 .glizzy .asm { grid-template-columns: 1fr 1fr; }
 }
 .glizzy .asm li { counter-increment: a; padding: 12px 12px 18px; }
-.glizzy .asm .fpo { border-radius: 14px; }
+.glizzy .asm .shot { border-radius: 14px; }
 .glizzy .asm h3 { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 20px; }
 .glizzy .asm h3::before { content: counter(a); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--gz-cyan); color: var(--gz-cyan); font: 500 14px/1 var(--mono); flex: none; }
 .glizzy .asm p { margin-top: 8px; padding-left: 42px; font-size: 15.5px; line-height: 1.55; color: var(--gz-text-2); }

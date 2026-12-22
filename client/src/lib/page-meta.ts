@@ -248,7 +248,7 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
   ),
   "/glizzy/build": page(
     "build a Glizzy",
-    "Parts, print files and assembly for the Glizzy pendant: a Waveshare 1.28 touch board, a small battery and a printed case.",
+    "Parts, print files and assembly for a Glizzy: a small Waveshare touch board, a battery and a printed case.",
     CARDS.glizzy,
     glizzyExtra,
   ),

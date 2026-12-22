@@ -2,7 +2,7 @@
 // (scroll-tracked), the phone "Jump to" select, stacked tables, callouts, FPO
 // slots and the fine print. Styles: glizzy.css ("doc pages") + each page's css.
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "wouter";
 
 export interface TocItem {
@@ -78,36 +78,29 @@ export function JumpSelect({ items }: { items: TocItem[] }) {
   );
 }
 
-/** Owner-facing "to be confirmed" marker: stays visible until the answer is in. */
-export function Tbc({ children }: { children: ReactNode }) {
-  return <span className="tbc">{children}</span>;
+/** Inline marks for text kept in content files: **bold**, `code`, [text](url). */
+export function Md({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/).map((s, i) => {
+        if (s.startsWith("**")) return <b key={i}>{s.slice(2, -2)}</b>;
+        if (s.startsWith("`")) return <code key={i}>{s.slice(1, -1)}</code>;
+        const a = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(s);
+        if (!a) return <Fragment key={i}>{s}</Fragment>;
+        const out = a[2].startsWith("http");
+        return (
+          <a key={i} className="link" href={a[2]} {...(out ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+            {a[1]}
+          </a>
+        );
+      })}
+    </>
+  );
 }
 
-/** A photo or clip slot waiting for the shoot. */
-export function Fpo({
-  id,
-  ratio,
-  children,
-  note,
-  className = "",
-  style,
-}: {
-  id: string;
-  ratio: string;
-  children: ReactNode;
-  note?: string;
-  className?: string;
-  style?: CSSProperties;
-}) {
-  return (
-    <div className={`fpo ${className}`} style={style}>
-      <b>
-        {id} · {ratio}
-      </b>
-      <span>{children}</span>
-      {note && <small>{note}</small>}
-    </div>
-  );
+/** A picture in a doc page, in its own shape from the start. */
+export function Shot({ src, alt, ratio, eager, className = "", style }: { src: string; alt: string; ratio: string; eager?: boolean; className?: string; style?: CSSProperties }) {
+  return <img className={`shot ${className}`} src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" style={{ aspectRatio: ratio, ...style }} />;
 }
 
 export function Callout({ children, style }: { children: ReactNode; style?: CSSProperties }) {
