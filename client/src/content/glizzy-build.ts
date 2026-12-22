@@ -179,7 +179,7 @@ export const BUILDS: BuildBoard[] = [
       noFiles: "The print files aren't up yet. The settings and the steps are ready.",
       settings: [
         ["Material", PETG],
-        ["Scale", "**PETG 100.4 %**, or the board won't go in. **PLA 100 %.** The 3MF is already set for PETG."],
+        ["Scale", "**PETG 100.4 %**, or the board won't go in. **PLA 100 %.** The 3MF is already set for PETG. The STLs are at 100 %."],
         ["Nozzle · layer", "**0.4 mm · 0.16 mm.** Fine layers show on something this small, and the lid slides better."],
         ["Walls · infill", "**2 · 15 %, grid**"],
         ["Supports", "**On, tree.** Only the cord loop needs them."],

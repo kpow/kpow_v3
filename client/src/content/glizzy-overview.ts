@@ -316,7 +316,7 @@ export const GET = {
   eyebrow: "make your own",
   title: "Build one",
   lead: "The software and the case files are free for personal use. You buy the parts.",
-  which: "The 1.28 is complete. The other two have their parts listed; their case files come later.",
+  which: "The 1.28 and the 1.69 are complete. The 1.75C has its parts listed; its case files come later.",
   steps: [
     { title: "Get the parts", go: "Parts list →", href: "/glizzy/build#parts" },
     { title: "Print the case", go: "Print files →", href: "/glizzy/build#print" },
