@@ -10,11 +10,12 @@ import { isFlashable } from "@/lib/glizzy-flasher-core";
 import { Draw } from "./art";
 import "./glizzy.css";
 
-const TABS = [
+const TABS: { name: string; more?: string; href: string }[] = [
   { name: "overview", href: "/glizzy" },
   { name: "build", href: "/glizzy/build" },
   { name: "install", href: "/glizzy/install" },
-  { name: "how to glizzy", href: "/glizzy/help" },
+  { name: "how to", more: " glizzy", href: "/glizzy/help" },
+  { name: "contact", href: "/glizzy/contact" },
 ];
 
 /** Ids of the boards this site can install today (live in the published manifest, with images). Empty while loading. */
@@ -56,6 +57,7 @@ function SubNav() {
         {TABS.map((t) => (
           <Link key={t.href} href={t.href} aria-current={path === t.href ? "page" : undefined}>
             {t.name}
+            {t.more ? <span className="more">{t.more}</span> : null}
           </Link>
         ))}
       </div>

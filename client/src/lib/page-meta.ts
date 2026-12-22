@@ -270,6 +270,12 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
     CARDS.glizzy,
     glizzyExtra,
   ),
+  "/glizzy/contact": page(
+    "Glizzy contact",
+    "Questions, comments and kind words about Glizzy.",
+    CARDS.glizzy,
+    glizzyExtra,
+  ),
   "/glizzy/help": page(
     "How to Glizzy",
     "The buttons, gestures and menus on each board, then fixes for installing, turning it on and the phone page.",
