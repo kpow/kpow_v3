@@ -421,9 +421,9 @@ export function HowWavyWorks() {
 
 /* ---------------------------------------------------------------- 6. make your own + ask me */
 
-/** Custom orders, special projects, community photos: one form, POST /api/contact. */
-function AskForm() {
-  const [about, setAbout] = useState<AskAbout>("order");
+/** One form for everything people send, POST /api/contact. The first topic is the one it opens on. */
+export function AskForm({ topics = ASK.about }: { topics?: [AskAbout, string][] }) {
+  const [about, setAbout] = useState<AskAbout>(topics[0][0]);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   useEffect(() => {
     const on = (e: Event) => setAbout((e as CustomEvent<AskAbout>).detail);
@@ -433,7 +433,7 @@ function AskForm() {
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    const label = ASK.about.find(([k]) => k === about)?.[1] ?? "";
+    const label = topics.find(([k]) => k === about)?.[1] ?? "";
     let message = String(fd.get("message") ?? "");
     if (about === "photo") message += `\n\nPhoto: ${fd.get("link") ?? ""}\nOK to show it: ${fd.get("ok") ? "yes" : "no"}`;
     setState("sending");
@@ -458,7 +458,7 @@ function AskForm() {
   return (
     <form className="ask-form" onSubmit={submit}>
       <div className="chips" role="radiogroup" aria-label="About">
-        {ASK.about.map(([k, label]) => (
+        {topics.map(([k, label]) => (
           <button key={k} type="button" role="radio" aria-checked={about === k} onClick={() => setAbout(k)}>
             {label}
           </button>
@@ -490,6 +490,7 @@ function AskForm() {
       <label>
         <span>{ASK.message[about]}</span>
         <textarea name="message" rows={4} required={about !== "photo"} />
+        {ASK.hint[about] ? <small>{ASK.hint[about]}</small> : null}
       </label>
       <div className="send-row">
         <button type="submit" className="btn btn-pri" disabled={state === "sending"}>

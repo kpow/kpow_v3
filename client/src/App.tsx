@@ -64,6 +64,7 @@ import GlizzyBuild from "@/pages/GlizzyBuild";
 const GlizzyFlash = lazy(() => import("@/pages/GlizzyFlash"));
 import GlizzyHelp from "@/pages/GlizzyHelp";
 import GlizzyHow from "@/pages/GlizzyHow";
+import GlizzyContact from "@/pages/GlizzyContact";
 import VizMacController from "@/pages/VizMacController";
 
 function Router() {
@@ -152,6 +153,7 @@ function Router() {
         </Route>
         <Route path="/glizzy/help" component={GlizzyHelp} />
         <Route path="/glizzy/how" component={GlizzyHow} />
+        <Route path="/glizzy/contact" component={GlizzyContact} />
         {/* the try-it sheet: the overview with the toy over it (same component, so it stays mounted) */}
         <Route path="/glizzy/try" component={Glizzy} />
         <Route path="/glizzy" component={Glizzy} />

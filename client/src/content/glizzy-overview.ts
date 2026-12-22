@@ -330,7 +330,7 @@ export const GET = {
   ],
 };
 
-export type AskAbout = "order" | "project" | "photo" | "hi";
+export type AskAbout = "order" | "project" | "photo" | "hi" | "question" | "comment" | "praise";
 export const ASK = {
   title: "Or ask me",
   body: "I'm starting to take custom orders and special projects: a Glizzy made for you, or something bigger for a show or a space.",
@@ -342,14 +342,39 @@ export const ASK = {
   ] as [AskAbout, string][],
   name: "Name",
   email: "Email",
-  message: { order: "What you have in mind", project: "What you have in mind", photo: "Who's in it, and where", hi: "Message" } as Record<AskAbout, string>,
+  message: {
+    order: "What you have in mind",
+    project: "What you have in mind",
+    photo: "Who's in it, and where",
+    hi: "Message",
+    question: "Your question",
+    comment: "Your comment",
+    praise: "Go on",
+  } as Record<AskAbout, string>,
+  hint: { question: "Something not working? Say which board, and what the screen or the installer said." } as Partial<Record<AskAbout, string>>,
   link: "Link to the photo",
   linkHint: "Google Photos, Instagram, Dropbox: anything I can open.",
-  ok: "OK to show it on this page",
+  ok: "OK to show it on the Glizzy page",
   send: "Send",
   sending: "Sending…",
   sent: "Got it. I'll write back.",
   error: "That didn't send. Try again in a minute.",
+};
+
+/** /glizzy/contact: the same form, with these topics. */
+export const CONTACT = {
+  eyebrow: "contact",
+  title: "Say something",
+  lead: "Questions, comments, kind words. It comes straight to me.",
+  about: [
+    ["question", "Question"],
+    ["comment", "Comment"],
+    ["praise", "Kind words"],
+    ["order", "Custom order"],
+    ["photo", "A photo of mine"],
+  ] as [AskAbout, string][],
+  fixes: "Stuck? The fix may be here already.",
+  fixesGo: "How to Glizzy →",
 };
 
 const APACHE = "https://www.apache.org/licenses/LICENSE-2.0";
