@@ -29,5 +29,56 @@
         "size": 428284
       }
     ]
+  },
+  "169": {
+    "version": "v4",
+    "zip": "glizzy169-case-v4.zip",
+    "files": [
+      {
+        "file": "glizzy169-case-v4.3mf",
+        "what": "Everything, with my settings, scaled for PETG. Plates 1 and 2 are one case. Plate 3 has the other sizes.",
+        "size": 657807
+      },
+      {
+        "file": "glizzy169-battery-frame-10mm-v4.stl",
+        "what": "Holds the battery, tall",
+        "size": 58084
+      },
+      {
+        "file": "glizzy169-battery-frame-7.2mm-v4.stl",
+        "what": "Holds the battery, short",
+        "size": 58084
+      },
+      {
+        "file": "glizzy169-battery-frame-9.2mm-v4.stl",
+        "what": "Holds the battery. Start with this one",
+        "size": 58084
+      },
+      {
+        "file": "glizzy169-body-v4.stl",
+        "what": "The shell, with the cord loop",
+        "size": 1852884
+      },
+      {
+        "file": "glizzy169-button-v4.stl",
+        "what": "Power button",
+        "size": 512284
+      },
+      {
+        "file": "glizzy169-lid-v4.stl",
+        "what": "Slides on at the back",
+        "size": 69684
+      },
+      {
+        "file": "glizzy169-retainer-10.1mm-v4.stl",
+        "what": "Holds the board. The usual one",
+        "size": 60784
+      },
+      {
+        "file": "glizzy169-retainer-7.6mm-v4.stl",
+        "what": "Holds the board. For the larger screen mount",
+        "size": 90084
+      }
+    ]
   }
 }
