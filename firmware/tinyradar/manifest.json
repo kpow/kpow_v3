@@ -1,11 +1,11 @@
 {
-  "version": "1.1.0",
-  "notes": "Light ring support: 8 lights round the radar with radar and ambient effects. Built for the 4 MB tinyradar board.",
+  "version": "1.2.0",
+  "notes": "Sleeps at night and wakes when you press the button. Planes load more reliably, and the radar restarts itself if it ever gets stuck. Your settings are kept.",
   "builds": {
     "s3-4mb": {
-      "url": "tinyradar-s3-4mb-v1.1.0.bin",
-      "size": 1602112,
-      "md5": "1547db66179b189b696d219e814a7dd0"
+      "url": "tinyradar-s3-4mb-v1.2.0.bin",
+      "size": 1690208,
+      "md5": "942e5c7b09530c5e9be3424437c0b6f2"
     }
   }
 }
