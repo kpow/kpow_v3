@@ -8,7 +8,7 @@ import { MEDIA } from "@/components/glizzy/art";
 export const HERO = {
   wordmark: "Glizzy",
   title: "Something to stare into.",
-  lead: "A round screen you wear. It folds any picture into a mandala, live on the chip. You build it yourself, free.",
+  lead: "A screen you wear. It folds any picture into a mandala, live on the chip. You build it yourself, free.",
   cta: { photo: "Try your photo", build: { label: "Build one", href: "#make" } },
   video: {
     webm: MEDIA + "/hero.webm",
@@ -16,7 +16,7 @@ export const HERO = {
     poster: MEDIA + "/poster.png",
     alt: "Glizzy's round screen: mandalas in earth, acid green, neon and sunset colours glide into each other.",
   },
-  caption: "Rolly, from the pendant's own code.",
+  caption: "Rolly, from Glizzy's own code.",
   door: "Tap to play · drop a photo on it",
   drop: "Drop it",
 };
@@ -62,19 +62,15 @@ export const MODES = {
   title: "Rolly and Wavy",
   lead: "Pick one at power-on.",
   rolly: { title: "Rolly", p: "A kaleidoscope. One finger paints, turns and twirls it.", img: MEDIA + "/disc-ember.jpg", alt: "Rolly: an orange and violet mandala" },
-  wavy: { title: "Wavy", p: "Chladni figures, the patterns sand makes on a vibrating plate. They morph on their own.", img: MEDIA + "/wavy-mock.jpg", alt: "A mock-up of Wavy: the glowing lines of a Chladni figure" },
+  wavy: { title: "Wavy", p: "Chladni figures, the patterns sand makes on a vibrating plate. They morph on their own.", img: MEDIA + "/screen-wavy.jpg", alt: "Wavy: curved bands of colour with bright edges, a Chladni figure" },
   links: [
     { label: "How it works →", href: "/glizzy/how" },
     { label: "All the controls →", href: "/glizzy/help#controls" },
   ],
 };
 
-export const STATUS = {
-  pendant: "1.28 pendant · available now",
-  medallion: "1.75C medallion · available now",
-  /** until the manifest lists the 1.75C as flashable */
-  medallionSoon: ["1.75C medallion · ", "coming soon"] as const,
-};
+/** Said by the manifest's status, never in the copy. The card supplies the board's name. */
+export const STATUS = { live: "available now", soon: "coming soon" };
 
 export const PLAY = {
   eyebrow: "how you play it",
@@ -82,27 +78,31 @@ export const PLAY = {
   modes: {
     title: "Rolly or Wavy",
     p: [
-      "Every power-on opens the launcher, with the last mode you used lit. Tap a window to start that mode. **BOOT** (or **PWR** on the 1.75C) lights the other one. Nothing starts on its own.",
-      "Each mode opens with a 5 s title card: its name and what your hands do. A tap or a button press puts it away.",
-      "To get back to the launcher: **Settings → Launcher** in Rolly, **Launcher** in Wavy's menu.",
+      "Every power-on opens the launcher, with the last mode you used lit. Tap a window to start that mode. Nothing starts on its own.",
+      "The gear opens Settings.",
+      "A mode opens with its name and one tip, for about 3 s.",
+      "To get back to the launcher: **Settings → Modes**, in either mode.",
     ],
-    // TODO(asset): launcher-mock.jpg is the Python mock (glizzy docs/design/launcher/mock_rolly_lit.png); replace with a capture of the real launcher.
-    img: { src: MEDIA + "/launcher-mock.jpg", alt: "A mock-up of the launcher: the Glizzy wordmark over two overlapping round windows, Rolly lit and Wavy dim", cap: "Mock-up" },
+    img: { src: MEDIA + "/screen-launcher.png", alt: "The launcher: the glizzy wordmark over two overlapping round windows, Rolly lit in front and Wavy dim behind, with a gear for Settings below" },
   },
   gestures: {
     rolly: [
       ["paint", "Drag in the middle", "Paints. With Smudge off, it slides the picture."],
       ["turn", "Drag round the edge", "Turns the picture."],
       ["circle", "Circle your finger", "Twirls the sacred geometry."],
-      ["pinch", "Pinch", "Zooms. Medallion only."],
+      ["pinch", "Pinch", "Zooms. 1.75C only."],
+      ["two", "Two fingers up or down", "Speed. 1.75C only."],
       ["shake", "Shake it hard", "A new colour, a new picture, or both. The look stays."],
     ],
     wavy: [
       ["stretch", "Drag in the middle", "Stretches the figure. It springs back."],
       ["spin", "Drag round the edge", "Spins it. Let go and it coasts."],
-      ["pinch-wavy", "Pinch", "More or fewer lines. Medallion only."],
+      ["tap", "Tap", "A soft swell."],
+      ["pinch-wavy", "Pinch", "Zooms. 1.75C only."],
+      ["two-wavy", "Two fingers up or down", "How fast it changes, with Auto on. 1.75C only."],
+      ["shake", "Shake it hard", "Another style."],
     ],
-    both: [["tap3", "Tap 3x", "The menu."]],
+    both: [["tap3", "Tap 3x", "The menu. Three quick taps on one spot."]],
   } as Record<"rolly" | "wavy" | "both", [kind: string, title: string, text: string][]>,
   groups: [
     ["rolly", "Rolly"],
@@ -114,50 +114,91 @@ export const PLAY = {
     head: ["", "Rolly", "Wavy"],
     boards: [
       {
-        board: "1.28 pendant",
+        board: "1.28 and 1.69 (on the 1.69, PWR does the same)",
         rows: [
-          ["BOOT", "Everything new", "Next look"],
+          ["BOOT", "A new look", "A new look"],
           ["BOOT twice", "A new picture", "A new figure"],
           ["Hold BOOT 2 s", "Off", "Off"],
         ],
       },
       {
-        board: "1.75C medallion",
+        board: "1.75C",
         rows: [
-          ["BOOT", "Everything new", "Next look"],
-          ["Hold BOOT", "The next picture", "Next look"],
+          ["BOOT", "A new look", "A new look"],
           ["PWR", "A new picture", "A new figure"],
-          ["Hold PWR briefly", "Back through earlier mixes", "A new figure"],
-          ["Keep holding PWR", "Off", "Off"],
+          ["Hold PWR", "Back to the last mix", "Back to the last mix"],
+          ["Hold BOOT 2 s", "Off", "Off"],
         ],
       },
     ] as { board: string; rows: [string, string, string][] }[],
     notes: [
-      "**To turn it on:** hold **BOOT** about 1 s on the pendant, press **PWR** on the medallion.",
-      "On the pendant, BOOT is the flap on the back.",
-      "**Low battery:** it saves your looks, then switches itself off.",
+      "**To turn it on:** hold **BOOT** about 1 s on the 1.28. On the 1.69, hold **PWR** until the screen lights. On the 1.75C, hold **PWR** 2 s.",
+      "In the 1.28's case, **BOOT** is the flap on the back.",
+      "**Low battery:** it warns you at 20 % and 15 %. When it's empty it saves your looks and switches itself off.",
     ],
   },
-  controls: {
-    title: "Rolly's menu",
-    disc: { src: MEDIA + "/disc-ember.jpg", alt: "The screen with five control pills in a smile along its bottom edge" },
-    pills: ["Source", "Look", "Smudge", "Tune", "Settings"],
-    list: [
-      ["Source", "The moving picture under the mirrors, or one of your images."],
-      ["Look", "Finished looks to jump to."],
-      ["Smudge", "Painting on or off."],
-      ["Tune", "One setting at a time. Changes stay with that look."],
-      ["Settings", "Web UI, Snap, Battery and Launcher. Snap sends the screen to the phone page."],
-    ] as [string, string][],
-    wavy: "**Wavy's menu:** Tune (Style, Figure, Breath and more), Web UI, Launcher, Reset all.",
+  /** Names exactly as on the glass (glizzy ports/glizzy/ui/gz_menus.c). */
+  menu: {
+    title: "The menu",
+    p: [
+      "Tap three times, quickly, on one spot. Six buttons open.",
+      "Tap the top of the screen to go back one. Any button on the board closes the menu, and so do 15 s without a touch.",
+    ],
+    tabs: [
+      {
+        key: "rolly",
+        label: "Rolly",
+        list: [
+          ["Looks", "Ten to jump to, from Rose Window to Acid Bloom."],
+          ["Colour", "Palette, hue, contrast and more. Cycle fades from palette to palette."],
+          ["Shape", "The picture under the mirrors, the sacred geometry, the symmetry and the zoom."],
+          ["Motion", "Speed and spin. Auto changes the look or the picture every 9 s. Last mix goes back one."],
+          ["Smudge", "Painting on or off."],
+          ["Settings", "The same list in both modes."],
+        ],
+      },
+      {
+        key: "wavy",
+        label: "Wavy",
+        list: [
+          ["Figure", "All 42, as small pictures."],
+          ["Colour", "The style, and how fast the hue drifts."],
+          ["Shape", "Zoom, Stretch, Line for sharper or softer edges, and Lace for finer detail over the figure."],
+          ["Motion", "Auto changes the figure by itself. Change every is how long one stays; Blend time is how long the change takes."],
+          ["Breath", "The slow swell, on or off."],
+          ["Settings", "The same list in both modes."],
+        ],
+      },
+      {
+        key: "settings",
+        label: "Settings",
+        list: [
+          ["Modes", "Back to the launcher."],
+          ["Phone page", "Turns on Glizzy's Wi-Fi and shows a code to join it. While it's on, Join code and Turn off are here, and Snap in Rolly."],
+          ["Brightness", "10 to 100 %."],
+          ["LEDs", "For an LED strip, if you've added one. Not on the 1.69."],
+          ["Touch lock", "Ignores touch and shaking. To unlock, press the button twice, or PWR on the 1.75C."],
+          ["Buttons", "What each button does on your board."],
+          ["About", "Network name, battery and version."],
+          ["Reset all", "Every look and setting back to new. The name stays."],
+          ["Power off", "The same as holding BOOT for 2 s."],
+        ],
+      },
+    ] as { key: "rolly" | "wavy" | "settings"; label: string; list: [name: string, what: string][] }[],
+    notes: [
+      "A grey row doesn't work with the look you're on. It says why.",
+      "Changes to one of the ten looks stay with it. A mix the button made isn't saved.",
+      "**Reset** puts one list back. For 5 s it reads **Undo**.",
+      "With a battery connected, its level is beside the Settings title.",
+    ],
   },
 };
 
 export const PHONE = {
   title: "Your phone as a remote",
-  body: "**Web UI** starts Glizzy's own Wi-Fi. It's in Rolly's Settings and in Wavy's menu. No app, no account.",
-  steps: ["Join **glizzy-XXXX**, or the name you gave it.", "Open **http://192.168.4.1**."],
-  note: "Wi-Fi switches off on every restart, to save battery.",
+  body: "The **phone page** runs on Glizzy's own Wi-Fi. No app, no account.",
+  steps: ["On Glizzy, open **Settings → Phone page** and wait for the code.", "Scan the code to join its Wi-Fi.", "Open **http://192.168.4.1** in your phone's browser."],
+  note: "It's off after every restart. Going into or out of Rolly is a restart too.",
   password: "glizzy-glow",
   rows: [
     ["Network", "glizzy-XXXX"],
@@ -166,11 +207,11 @@ export const PHONE = {
   ] as [string, string][],
   share: {
     title: "Same password on every Glizzy",
-    p: ["**glizzy-glow**, on purpose: if you see another Glizzy, ask its owner to turn on Web UI and join in."],
+    p: ["**glizzy-glow**, on purpose: if you see another Glizzy, ask its owner to turn on the phone page and join in."],
   },
   row: [
-    "**Rolly's page:** a live view, plus your own images under the mirrors.",
-    "**Wavy's page:** every Tune setting, live.",
+    "**Rolly's page:** a live view, your own pictures under the mirrors, and captures to save.",
+    "**Wavy's page:** a live view and its settings.",
     "**A name** for its network, set on either page.",
   ],
   fpo: { b: "phone-pair · 21:9 band", span: "A phone in one hand showing the round preview, the pendant in the other showing the same look. Status bar cropped." },
@@ -191,7 +232,6 @@ export const HOW = {
     { n: "4 · geometry", h: "It glows.", p: "Sacred geometry glows in the dark gaps: Flower of Life, Metatron's Cube and more.", beat: "glow" },
   ] as { n: string; h: string; p: string; beat: Beat }[],
   showMe: "Show me →",
-  toyCap: ["A web sketch of Rolly. The real looks are richer.", "Same tabs as Rolly's phone page."],
 };
 
 export const SMUDGE = {
@@ -208,47 +248,65 @@ export const SMUDGE = {
 export const WAVY = {
   eyebrow: "how Wavy works",
   title: "Figures that breathe",
-  lead: "Chladni figures: the patterns sand makes on a vibrating plate. Each figure is a pair of whole numbers, shown like 4 · 5.",
-  body: "It moves on its own: one figure morphs into the next, and Breath swells it slowly. In Tune, Hold sets how long a figure stays and Morph how long the change takes.",
+  lead: "Chladni figures: the patterns sand makes on a vibrating plate. There are 42.",
+  body: "It moves on its own: one figure morphs into the next, and Breath swells it slowly. In its menu, under Motion, **Change every** sets how long a figure stays and **Blend time** how long the change takes.",
   styles: { label: "Styles", items: ["Sand", "Neon", "Aurora", "Ember", "Jewel", "Duo", "Triad", "Prism"] },
   showMe: "Play with it →",
-  // TODO(asset): a still cropped from the launcher mock (glizzy docs/design/launcher/mock_wavy_lit.png). Replace with a
-  // round Wavy loop captured from the panel (webm + mp4 + poster, 480 px; figures with no six-pointed star).
-  still: { src: MEDIA + "/wavy-mock.jpg", alt: "A mock-up of Wavy: the glowing lines of a Chladni figure", cap: "Mock-up, not the screen." },
+  still: { src: MEDIA + "/screen-wavy.jpg", alt: "Wavy: curved bands of colour with bright edges, a Chladni figure" },
 };
 
+export type SizeCard = {
+  id: "glizzy128" | "glizzy169" | "glizzy175";
+  kind: "pendant" | "slab" | "medallion";
+  title: string;
+  board: string;
+  p: string;
+  tags: string[];
+  cta: { label: string; href: string; pri: boolean }[];
+};
 export const SIZES = {
-  eyebrow: "two sizes",
-  title: "Pendant or medallion",
-  pendant: {
-    screen: MEDIA + "/disc-ember.jpg",
-    title: "The pendant",
-    fpo: { b: "FPO · 1:1", span: "The pendant on its cord, screen lit." },
-    board: "Waveshare ESP32-S3-Touch-LCD-1.28",
-    p: "The small one, on a cord.",
-    tags: ["touch", "one button", "battery", "phone remote"],
-    cta: [
-      { label: "Build it", href: "/glizzy/build", pri: true },
-      { label: "Install it", href: "/glizzy/install", pri: false },
-    ],
-  },
-  medallion: {
-    // TODO(asset): disc-teal.jpg is Rolly on the pendant; replace with a capture of the 1.75C's screen.
-    screen: MEDIA + "/disc-teal.jpg",
-    title: "The medallion",
-    fpo: { b: "FPO · 1:1", span: "The medallion in a hand, screen lit." },
-    board: "Waveshare ESP32-S3-Touch-AMOLED-1.75C",
-    p: "The big one, with an AMOLED screen. No case yet: it's the bare board.",
-    tags: ["touch", "pinch to zoom", "two buttons", "phone remote"],
-    cta: [{ label: "Install it", href: "/glizzy/install?board=glizzy175", pri: true }],
-    soon: "Soon",
-  },
+  eyebrow: "pick a board",
+  title: "Three sizes",
+  lead: "Rolly and Wavy are the same on each. The screen, the buttons and the case differ.",
+  boards: [
+    {
+      id: "glizzy128",
+      kind: "pendant",
+      title: "1.28 pendant",
+      board: "Waveshare ESP32-S3-Touch-LCD-1.28",
+      p: "Small and round, on a cord. The files for its case are here.",
+      tags: ["240 × 240 LCD", "one-finger touch", "one button"],
+      cta: [
+        { label: "Build it", href: "/glizzy/build", pri: true },
+        { label: "Install it", href: "/glizzy/install?board=glizzy128", pri: false },
+      ],
+    },
+    {
+      id: "glizzy169",
+      kind: "slab",
+      title: "1.69",
+      board: "Waveshare ESP32-S3-Touch-LCD-1.69",
+      p: "A tall screen with rounded corners, filled edge to edge. The files for its case aren't here yet.",
+      tags: ["240 × 280 LCD", "one-finger touch", "no driver"],
+      cta: [{ label: "Install it", href: "/glizzy/install?board=glizzy169", pri: true }],
+    },
+    {
+      id: "glizzy175",
+      kind: "medallion",
+      title: "1.75C medallion",
+      board: "Waveshare ESP32-S3-Touch-AMOLED-1.75C",
+      p: "The big round one, with the sharpest screen. The files for its case aren't here yet.",
+      tags: ["466 × 466 AMOLED", "pinch to zoom", "two buttons", "no driver"],
+      cta: [{ label: "Install it", href: "/glizzy/install?board=glizzy175", pri: true }],
+    },
+  ] as SizeCard[],
 };
 
 export const GET = {
   eyebrow: "make your own",
   title: "Build one",
-  lead: "That's what this site is for. It isn't sold, and it's free for personal use.",
+  lead: "The software and the case files are free for personal use. You buy the parts.",
+  which: "The parts list, the case and the assembly are for the 1.28. For another board, go to step 3.",
   steps: [
     { title: "Get the parts", go: "Parts list →", href: "/glizzy/build#parts" },
     { title: "Print the case", go: "Print files →", href: "/glizzy/build#print" },
@@ -300,11 +358,13 @@ export const FINE = {
     title: "Credits",
     items: [
       {
-        text: "**esp-mosaico.** Rolly grew out of esp-mosaico's Kaleido app, used under the Apache License 2.0 and changed for the Waveshare round boards.",
+        text: "**esp-mosaico.** Rolly grew out of esp-mosaico's Kaleido app, used under the Apache License 2.0 and changed for these Waveshare boards.",
         license: APACHE,
         tbc: "holder",
       },
       { text: "**Slackey** typeface by Sideshow, under the Apache License 2.0.", license: APACHE },
+      { text: "**Figtree** typeface by the Figtree Project Authors, under the SIL Open Font License 1.1.", license: "https://openfontlicense.org" },
+      { text: "**Lucide** icons, under the ISC License.", license: "https://lucide.dev/license" },
       { text: "**esptool-js** by Espressif runs the installer, under the Apache License 2.0.", license: APACHE },
     ] as { text: string; license: string; tbc?: string }[],
   },

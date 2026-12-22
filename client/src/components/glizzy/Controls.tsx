@@ -1,40 +1,70 @@
-// The Glizzy controls reference: launcher, gestures, buttons, Rolly's menu and the
+// The Glizzy controls reference: launcher, gestures, buttons, the menus and the
 // phone remote. Lives on /glizzy/help#controls (it moved off the overview, which
 // now keeps one line per mode). Words: content/glizzy-overview.ts (PLAY, PHONE).
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { Draw } from "./art";
+import { Draw, MEDIA } from "./art";
 import { Rich } from "./Overview";
 import { PHONE, PLAY } from "@/content/glizzy-overview";
 import "./overview.css";
 
-export function GestureCard({ kind, title, text }: { kind: string; title: string; text: string }) {
+export function GestureCard({ kind, title, text, screen }: { kind: string; title: string; text: string; screen?: string }) {
   return (
     <li className="card">
-      <Draw kind="gesture" gesture={kind} className="gs" />
+      <Draw kind="gesture" gesture={kind} screen={screen} className="gs" />
       <b>{title}</b>
       <p>{text}</p>
     </li>
   );
 }
 
-/** The screen with the five control pills in a smile along its bottom edge. */
-export function ControlsDisc() {
-  const c = PLAY.controls;
+type MenuKey = (typeof PLAY.menu.tabs)[number]["key"];
+
+/** One menu on both shapes of glass, straight from the panels, at their true relative size. */
+function MenuShots({ of, label }: { of: MenuKey; label: string }) {
   return (
-    <div className="pills-disc">
-      <div className="disc">
-        <img src={c.disc.src} alt={c.disc.alt} loading="lazy" decoding="async" />
-      </div>
-      {c.pills.map((p, i) => {
-        const a = ((205 - i * 32.5) * Math.PI) / 180;
-        return (
-          <span key={p} className="pl" aria-hidden="true" style={{ left: (50 + 33 * Math.cos(a)).toFixed(1) + "%", top: (50 - 33 * Math.sin(a)).toFixed(1) + "%" }}>
-            {p}
-          </span>
-        );
-      })}
+    <div className="shots">
+      <img className="round" src={`${MEDIA}/menu-${of}-round.jpg`} alt={`${label} on round glass`} width={466} height={466} loading="lazy" decoding="async" />
+      <img className="slab" src={`${MEDIA}/menu-${of}-slab.jpg`} alt={`${label} on the 1.69`} width={480} height={560} loading="lazy" decoding="async" />
     </div>
+  );
+}
+
+/** The menus: each one's screen beside what its entries do. All open, so it can be skimmed. */
+function Menus() {
+  const m = PLAY.menu;
+  return (
+    <section className="menus" id="menu" aria-labelledby="h-menu">
+      <h3 id="h-menu">{m.title}</h3>
+      {m.p.map((t) => (
+        <p className="body" key={t}>
+          <Rich text={t} />
+        </p>
+      ))}
+      {m.tabs.map((t) => (
+        <div className="menu-row" key={t.key}>
+          <MenuShots of={t.key} label={`${t.label} menu`} />
+          <div>
+            <h4>{t.label}</h4>
+            <dl>
+              {t.list.map(([name, what]) => (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>
+                    <Rich text={what} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      ))}
+      {m.notes.map((t) => (
+        <p className="note" key={t}>
+          <Rich text={t} />
+        </p>
+      ))}
+    </section>
   );
 }
 
@@ -156,7 +186,7 @@ function ButtonsTable() {
   );
 }
 
-/** The whole controls reference: launcher, gestures, buttons, Rolly's menu, phone remote. */
+/** The whole controls reference: launcher, gestures, buttons, menus, phone remote. */
 export function ControlsReference() {
   return (
     <div className="controls-ref">
@@ -166,7 +196,6 @@ export function ControlsReference() {
           <div className="launcher disc">
             <img src={PLAY.modes.img.src} alt={PLAY.modes.img.alt} loading="lazy" decoding="async" />
           </div>
-          <p className="cap mock-cap">{PLAY.modes.img.cap}</p>
         </div>
         <div>
           <h3 style={{ fontSize: 24 }}>{PLAY.modes.title}</h3>
@@ -186,7 +215,7 @@ export function ControlsReference() {
               <p className="eyebrow">{label}</p>
               <ul className="gest">
                 {PLAY.gestures[g].map(([k, t, p]) => (
-                  <GestureCard key={k} kind={k} title={t} text={p} />
+                  <GestureCard key={k} kind={k} title={t} text={p} screen={g === "wavy" ? MEDIA + "/screen-wavy.jpg" : undefined} />
                 ))}
               </ul>
             </div>
@@ -196,25 +225,7 @@ export function ControlsReference() {
 
       <ButtonsTable />
 
-      <div className="spread" style={{ marginTop: 56 }}>
-        <div className="media">
-          <ControlsDisc />
-        </div>
-        <div>
-          <h3 style={{ fontSize: 24 }}>{PLAY.controls.title}</h3>
-          <dl className="ctrl-list" style={{ margin: "18px 0 0" }}>
-            {PLAY.controls.list.map(([t, d]) => (
-              <div key={t}>
-                <dt>{t}</dt>
-                <dd style={{ margin: 0 }}>{d}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="body" style={{ marginTop: 18 }}>
-            <Rich text={PLAY.controls.wavy} />
-          </p>
-        </div>
-      </div>
+      <Menus />
 
       <PhoneRemoteCard />
     </div>

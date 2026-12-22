@@ -3,10 +3,10 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { Link } from "wouter";
 import { Draw, MEDIA } from "@/components/glizzy/art";
-import { shortDate } from "@/lib/glizzy";
+import { shortDate, type GlizzyBoard } from "@/lib/glizzy";
 import { boardChipName, boardShort, cleanName, hasNaming, mb, nameFits, roundEta, type FlashMode } from "@/lib/glizzy-flasher-core";
 import type { FlashState, Snapshot } from "@/lib/glizzy-flasher";
-import { HELP, PORT_NAMES, PORT_NAMES_175, STEPS_PREVIOUS, T } from "@/content/glizzy-flash";
+import { HELP, PORT_NAMES, PORT_NAMES_USB, STEPS_PREVIOUS, T } from "@/content/glizzy-flash";
 import { EraseDialog, I, LogDetails, RadioCards, StatusDisc, Stepper, useElapsed, type DiscProps } from "./parts";
 
 export interface FlashActions {
@@ -21,7 +21,7 @@ export interface FlashActions {
   confirmErase(): void;
   cancelErase(): void;
   retry(): void | Promise<void>;
-  startOver(): void | Promise<void>;
+  startOver(board?: string): void | Promise<void>;
   flashAnother(): void | Promise<void>;
   retryLoad(): void;
   logText(): string;
@@ -39,10 +39,16 @@ const WARN: FlashState[] = ["E_WRONG_CHIP", "E_WRONG_BOARD", "E_FLASH_SIZE"];
 const ERR: FlashState[] = ["RELEASE_ERROR", "E_PORT_BUSY", "E_PERMISSION", "E_NO_SYNC", "E_DOWNLOAD", "E_WRITE_FAILED", "E_DISCONNECTED", "E_UNEXPECTED"];
 const WRITING: FlashState[] = ["WAIT_FILE", "FLASHING", "RESTARTING", "VERIFY_BOOT"];
 
-const pendantFaceOf = (label?: string) => <Draw kind="pendant" screen={`${MEDIA}/disc-ember.jpg`} label={label ?? "1.28 pendant"} />;
-// TODO(asset): Rolly on the pendant (as the overview's sizes card) until a capture of the 1.75C's screen exists
-const MED_SCREEN = `${MEDIA}/disc-teal.jpg`;
-const is175 = (b?: { board: string } | null) => !!b && /1\.75/.test(b.board);
+/** What differs per board on this page: its picture, its USB, its buttons. */
+type Kind = "pendant" | "slab" | "medallion";
+const kindOf = (b?: { board: string } | null): Kind => (b && /1\.75/.test(b.board) ? "medallion" : b && /1\.69/.test(b.board) ? "slab" : "pendant");
+/** The board, with a capture of its own screen. */
+const faceOf = (b: GlizzyBoard | null | undefined, soon = false) => {
+  const kind = kindOf(b);
+  const screen = `${MEDIA}/screen-${kind}.jpg`;
+  if (kind === "pendant") return <Draw kind="pendant" screen={screen} label={b ? boardShort(b) : "1.28 pendant"} />;
+  return <Draw kind={kind} screen={screen} soon={soon} />;
+};
 const mandala = (op: number) => <img src={`${MEDIA}/disc-rose.jpg`} alt="" style={{ opacity: op }} />;
 const lace = <Draw kind="lace" plate="web" className="lace" />;
 const OK_TRACK = "rgba(77,245,166,.55)";
@@ -69,9 +75,9 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
   const goingBack = snap.release === "previous";
   const b = snap.board;
   const short = b ? boardShort(b) : "1.28 pendant";
-  const med = is175(b);
-  // the picked board's face: the 1.75C has no case, so it's the plain medallion drawing
-  const pendantFace = (label?: string) => (med ? <Draw kind="medallion" screen={MED_SCREEN} /> : pendantFaceOf(label));
+  const shape = kindOf(b);
+  const usb = shape !== "pendant"; // the 1.69 and the 1.75C: the chip's own USB, no driver, a bare board here
+  const face = () => faceOf(b);
   const sizeMb = b?.install ? mb(b.install.size) : "";
   const date = snap.manifest ? shortDate(snap.manifest.released) : "";
   const trust = <p className="trust">{T.trust(v, date, sizeMb)}</p>;
@@ -126,11 +132,13 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
 
     case "PICK_BOARD": {
       const boards = snap.manifest?.boards ?? [];
+      disc = { face: face() };
       body = (
         <>
           {h(T.whichBoard)}
           <RadioCards
             label="Board"
+            rows={boards.length > 2}
             value={b?.id ?? ""}
             onChange={actions.pickBoard}
             options={boards.map((x) => ({
@@ -138,7 +146,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
               disabled: x.status !== "live",
               children: (
                 <>
-                  <span className="art">{is175(x) ? <Draw kind="medallion" soon={x.status !== "live"} screen={x.status === "live" ? MED_SCREEN : undefined} /> : pendantFaceOf(boardShort(x))}</span>
+                  <span className="art">{faceOf(x, x.status !== "live")}</span>
                   <b>
                     {boardShort(x)}
                     {x.status !== "live" && !goingBack && (
@@ -193,9 +201,9 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
             <li><i>2</i><span><b>Plug the board straight into the computer.</b> Skip hubs and keyboard ports for now.</span></li>
             <li>
               <i>3</i>
-              {med ? (
+              {usb ? (
                 <span>
-                  <b>No driver needed.</b> The 1.75C uses its chip's own USB.
+                  <b>{T.noDriver(b ? boardChipName(b) : "")[0]}</b> {T.noDriver(b ? boardChipName(b) : "")[1]}
                 </span>
               ) : (
                 <span>
@@ -244,7 +252,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
                 <tr><th>{T.computer}</th><th>{T.lookFor}</th></tr>
               </thead>
               <tbody>
-                {(med ? PORT_NAMES_175 : PORT_NAMES).map(([os, names]) => (
+                {(usb ? PORT_NAMES_USB : PORT_NAMES).map(([os, names]) => (
                   <tr key={os}>
                     <td>{os}</td>
                     <td>
@@ -269,7 +277,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
 
     case "CONNECTING":
     case "CHECKING_BOARD":
-      disc = { breathe: true, face: pendantFace(), dim: true, say: `${s === "CONNECTING" ? T.talking : T.checking(short)} ${elapsed} s` };
+      disc = { breathe: true, face: face(), dim: true, say: `${s === "CONNECTING" ? T.talking : T.checking(short)} ${elapsed} s` };
       body = (
         <>
           {h(s === "CONNECTING" ? T.talking : T.checking(short))}
@@ -291,7 +299,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
       const installed = f.kind === "version" ? f.version : null;
       disc = {
         track: OK_TRACK,
-        face: pendantFace(),
+        face: face(),
         say: installed ? (
           T.isOn(installed)
         ) : (
@@ -475,7 +483,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
           {upd && <p>{T.looksThere}</p>}
           {snap.result?.name ? <p>{T.nameDone(snap.result.name)}</p> : snap.result?.nameAsked ? <p>{T.nameFailed}</p> : null}
           <p>{T.restartsItself}</p>
-          <p>{med ? T.stillDark175 : T.stillDark}</p>
+          <p>{shape === "medallion" ? T.stillDark175 : shape === "slab" ? T.stillDark169 : T.stillDark}</p>
           {s === "SUCCESS_UNHEARD" && (
             <p>
               <Link className="link" href={HELP.dark}>{T.darkLink}</Link>
@@ -483,7 +491,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
           )}
           <ul className="chk">
             <li><i>1</i><span>{T.startMode}</span></li>
-            {!med && <li><i>2</i><span><Link className="link" href={HELP.assemble}>{T.closeCase}</Link>{T.closeCaseRest}</span></li>}
+            {!usb && <li><i>2</i><span><Link className="link" href={HELP.assemble}>{T.closeCase}</Link>{T.closeCaseRest}</span></li>}
           </ul>
           <div className="acts">
             <Link className="btn btn-pri" href={HELP.play}>{T.howToPlay}</Link>
@@ -499,7 +507,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
     case "E_PORT_BUSY":
     case "E_PERMISSION": {
       const busy = s === "E_PORT_BUSY";
-      disc = { track: ERR_TRACK, face: pendantFace() };
+      disc = { track: ERR_TRACK, face: face() };
       body = (
         <ErrorBody
           head={h(busy ? T.busyTitle : T.permTitle)}
@@ -513,8 +521,8 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
     }
 
     case "E_NO_SYNC":
-      disc = med
-        ? { track: ERR_TRACK, face: pendantFace(), say: T.noSyncSayBare }
+      disc = usb
+        ? { track: ERR_TRACK, face: face(), say: T.noSyncSayBare }
         : { track: ERR_TRACK, face: <Draw kind="pendant" back hl="button" label="The back of the pendant, the button flap ringed" />, say: T.noSyncSay };
       body = (
         <ErrorBody
@@ -523,8 +531,8 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
             <>
               <p>{T.noSyncBody}</p>
               <ul className="chk">
-                <li><i>1</i><span>Unplug the cable.</span></li>
-                <li><i>2</i><span>{med ? <>Hold <b>BOOT</b>.</> : <>Hold <b>BOOT</b>: the button on the back of a bare board, or the flap on the lid.</>}</span></li>
+                <li><i>1</i><span>{T.noSyncUnplug}</span></li>
+                <li><i>2</i><span>{usb ? <>Hold <b>BOOT</b>{T.holdBootBare}</> : <>Hold <b>BOOT</b>: the button on the back of a bare board, or the flap on the lid.</>}</span></li>
                 <li><i>3</i><span>Plug the cable back in, then let go.</span></li>
               </ul>
             </>
@@ -541,7 +549,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
     case "E_FLASH_SIZE": {
       const e = snap.error!;
       const other = e.foundBoard;
-      disc = { track: WARN_TRACK, face: pendantFace() };
+      disc = { track: WARN_TRACK, face: face() };
       let title = "";
       let line: ReactNode = null;
       let primary = T.tryAnother;
@@ -554,12 +562,15 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
       } else if (other) {
         title = T.thatsA(boardChipName(other));
         line = <p>{other.status === "live" ? T.pickThat(boardShort(other), short) : goingBack ? T.prevNoneFor(boardShort(other)) : T.notOutFor(boardShort(other))}</p>;
-        primary = T.disconnect;
+        primary = other.status === "live" ? T.switchTo(boardChipName(other)) : T.disconnect;
         disc = {
           track: WARN_TRACK,
-          face: <div className="pair">{pendantFaceOf()}<Draw kind="medallion" /></div>,
-          say: T.expectedFound(short.replace("1.28 ", ""), boardChipName(other)),
+          face: <div className="pair">{faceOf(b)}{faceOf(other)}</div>,
+          say: T.expectedFound(b ? boardChipName(b) : short, boardChipName(other)),
         };
+      } else if (e.cap === 1) {
+        title = T.cantTell.title;
+        line = <p>{T.cantTell.body}</p>;
       } else {
         title = T.notPendantTitle(short);
         line = <p>{T.notPendantBody(b?.board ?? "")}</p>;
@@ -570,7 +581,10 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
           head={h(title, { marginTop: 6 })}
           lines={line}
           ok={T.untouched}
-          acts={<><button className="btn btn-pri" type="button" onClick={actions.startOver}>{primary}</button><Link className="go" href={HELP.parts}>{T.whatToBuy}</Link></>}
+          acts={<>
+            <button className="btn btn-pri" type="button" onClick={() => actions.startOver(other?.status === "live" ? other.id : undefined)}>{primary}</button>
+            {other?.status === "live" ? null : <Link className="go" href={HELP.parts}>{T.whatToBuy}</Link>}
+          </>}
         />
       );
       break;
@@ -578,7 +592,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
 
     case "E_DOWNLOAD": {
       const vnt = snap.error?.variant;
-      disc = { track: ERR_TRACK, face: pendantFace() };
+      disc = { track: ERR_TRACK, face: face() };
       body = (
         <ErrorBody
           head={h(vnt === "broken" ? T.dlBrokenTitle : vnt === "damaged" ? T.dlDamagedTitle : T.dlTitle)}
@@ -586,7 +600,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
           ok={T.notTouched}
           acts={
             vnt === "broken" ? (
-              <button className="btn btn-pri" type="button" onClick={actions.startOver}>{T.disconnect}</button>
+              <button className="btn btn-pri" type="button" onClick={() => actions.startOver()}>{T.disconnect}</button>
             ) : (
               <button className="btn btn-pri" type="button" onClick={actions.retry}>{T.tryAgain}</button>
             )
@@ -601,7 +615,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
       const e = snap.error!;
       const m = e.mode ?? snap.mode;
       const md5 = e.variant === "md5";
-      disc = { track: ERR_TRACK, face: pendantFace() };
+      disc = { track: ERR_TRACK, face: face() };
       body = (
         <ErrorBody
           head={h(md5 ? T.md5Title : T.writeTitle)}
@@ -628,7 +642,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
 
     case "E_DISCONNECTED": {
       const m = snap.error?.mode ?? snap.mode;
-      disc = { track: ERR_TRACK, face: pendantFace(), dim: true, say: T.unplugged };
+      disc = { track: ERR_TRACK, face: face(), dim: true, say: T.unplugged };
       body = (
         <ErrorBody
           head={h(T.goneTitle)}
@@ -644,13 +658,13 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
     case "E_UNEXPECTED":
     default: {
       const e = snap.error;
-      disc = { track: ERR_TRACK, face: pendantFace() };
+      disc = { track: ERR_TRACK, face: face() };
       body = (
         <ErrorBody
           head={h(T.unexpectedTitle)}
           lines={<>{e?.name && <p className="trust">{e.name}</p>}{e?.afterWrite && <p>{T.unexpectedAfterWrite}</p>}</>}
           ok={e?.afterWrite ? undefined : T.untouched}
-          acts={<button className="btn btn-pri" type="button" onClick={actions.startOver}>{T.startOver}</button>}
+          acts={<button className="btn btn-pri" type="button" onClick={() => actions.startOver()}>{T.startOver}</button>}
           log={log}
         />
       );
@@ -660,7 +674,7 @@ export function FlashFrame({ snap, actions, inlineDialog }: { snap: Snapshot; ac
   return (
     <div className="frame" aria-busy={s === "LOAD" || undefined}>
       {modal}
-      <div>{s === "PICKING" ? <ChooserPicture med={med} /> : <StatusDisc {...disc} />}</div>
+      <div>{s === "PICKING" ? <ChooserPicture usb={usb} /> : <StatusDisc {...disc} />}</div>
       <div>
         {s === "LOAD" ? (
           <ol className="stp skel" aria-hidden="true">
@@ -695,9 +709,9 @@ function ErrorBody({ head, lines, ok, acts, log, warn }: { head: ReactNode; line
 }
 
 /** Stand-in for the F3 screenshots: the browser's chooser with the board's row ringed. */
-function ChooserPicture({ med }: { med?: boolean }) {
+function ChooserPicture({ usb }: { usb?: boolean }) {
   const host = typeof location !== "undefined" ? location.host : "kpow.xyz";
-  const port = med ? "USB JTAG/serial debug unit" : "USB Single Serial";
+  const port = usb ? "USB JTAG/serial debug unit" : "USB Single Serial";
   return (
     <div className="chooser" role="img" aria-label={`Your browser's port list, with the row named ${port} ringed. Choose it, then press Connect.`} style={{ marginTop: 8 }}>
       <div className="hd"><b>{host} wants to connect to a serial port</b></div>

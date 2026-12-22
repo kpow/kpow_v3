@@ -84,7 +84,9 @@ const FX: Record<string, Fx> = {
   nosync: { tag: "E_NO_SYNC · E-12", note: "Manual BOOT recipe.", make: () => ({ state: "E_NO_SYNC", error: { code: "E_NO_SYNC" } }) },
   busy: { tag: "E_PORT_BUSY · E-11", note: "Another app has the port.", make: () => ({ state: "E_PORT_BUSY", error: { code: "E_PORT_BUSY" } }) },
   permission: { tag: "E_PERMISSION", note: "Linux dialout.", make: () => ({ state: "E_PERMISSION", error: { code: "E_PERMISSION" } }) },
-  wrong: { tag: "E_WRONG_BOARD · E-01", note: "PSRAM cap 1: a 1.75C.", make: (m) => ({ state: "E_WRONG_BOARD", error: { code: "E_WRONG_BOARD", cap: 1, foundBoard: m.boards.find((b) => b.psram_cap === 1) } }) },
+  wrong: { tag: "E_WRONG_BOARD · E-01", note: "A 1.75C on another board's page.", make: (m) => ({ state: "E_WRONG_BOARD", error: { code: "E_WRONG_BOARD", cap: 1, foundBoard: m.boards.find((b) => b.id === "glizzy175") } }) },
+  "wrong-169": { tag: "E_WRONG_BOARD · a 1.69", note: "Its pins say 1.69 (live or soon).", make: (m) => ({ state: "E_WRONG_BOARD", error: { code: "E_WRONG_BOARD", cap: 1, foundBoard: m.boards.find((b) => b.id === "glizzy169") } }) },
+  "wrong-8mb": { tag: "E_WRONG_BOARD · 8 MB, neither", note: "8 MB like the 1.69 and the 1.75C, but neither's pins.", make: () => ({ state: "E_WRONG_BOARD", error: { code: "E_WRONG_BOARD", cap: 1, foundBoard: null } }) },
   "wrong-other": { tag: "E_WRONG_BOARD · E-02", note: "S3 without the 2 MB PSRAM.", make: () => ({ state: "E_WRONG_BOARD", error: { code: "E_WRONG_BOARD", cap: 0, foundBoard: null } }) },
   "wrong-chip": { tag: "E_WRONG_CHIP · E-03", note: "Not an S3.", make: () => ({ state: "E_WRONG_CHIP", error: { code: "E_WRONG_CHIP", chip: "ESP32-C3" } }) },
   "flash-size": { tag: "E_FLASH_SIZE", note: "4 MB flash.", make: () => ({ state: "E_FLASH_SIZE", error: { code: "E_FLASH_SIZE", needMb: 16, foundMb: 4 } }) },
@@ -113,19 +115,19 @@ function Frame({ name, m, inline, release }: { name: string; m: GlizzyManifest; 
   return <FlashFrame snap={snap} actions={{ ...NOOP, chooseMode: (x) => setMode(x) }} inlineDialog={inline} />;
 }
 
-/** &med=1: preview the 1.75C as if its release were out (live, the 1.28's images as stand-ins, listed first). */
-function asMedallionLive(m: GlizzyManifest): GlizzyManifest {
+/** &live=glizzy169: preview a board as if its release were out (live, the first board's images as stand-ins, listed first). */
+function asLive(m: GlizzyManifest, id: string): GlizzyManifest {
   const p = m.boards.find((b) => b.install);
-  const boards = m.boards.map((b) => (/1\.75/.test(b.board) ? { ...p, ...b, status: "live" as const, install: b.install ?? p?.install, update: b.update ?? p?.update } : b));
-  const med = (x: { board: string }) => /1\.75/.test(x.board);
-  return { ...m, boards: [...boards.filter(med), ...boards.filter((x) => !med(x))] };
+  const boards = m.boards.map((b) => (b.id === id ? { ...p, ...b, status: "live" as const, install: b.install ?? p?.install, update: b.update ?? p?.update } : b));
+  return { ...m, boards: [...boards.filter((b) => b.id === id), ...boards.filter((b) => b.id !== id)] };
 }
 
 export default function DevStates({ which, release = "current" }: { which: string; release?: Release }) {
   const { data: latest } = useGlizzyManifest();
   const { data: previous } = usePreviousManifest();
   const raw = release === "previous" ? previous ?? undefined : latest;
-  const data = raw && new URLSearchParams(window.location.search).has("med") ? asMedallionLive(raw) : raw;
+  const first = new URLSearchParams(window.location.search).get("live");
+  const data = raw && first ? asLive(raw, first) : raw;
   if (!data) return null;
   if (which !== "all" && FX[which]) return <Frame name={which} m={data} release={release} />;
   const names = which === "all" ? Object.keys(FX) : [];

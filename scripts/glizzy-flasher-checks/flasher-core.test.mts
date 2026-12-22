@@ -16,7 +16,28 @@ await ok("selectBoard ?board=glizzy175 (live) picks it", () => { const c = core.
 await ok("selectBoard ?board= a board that's not live falls back", () => { const mm = { ...m, boards: m.boards.map((x: any) => (x.id === "glizzy175" ? { ...x, status: "soon" } : x)) }; const c = core.selectBoard(mm, "glizzy175")!; assert.equal(c.board.id, "glizzy128"); assert.equal(c.fellBack!.id, "glizzy175"); });
 await ok("selectBoard unknown param", () => { assert.equal(core.selectBoard(m, "nope")!.board.id, "glizzy128"); });
 await ok("selectBoard no live", () => { assert.equal(core.selectBoard({ ...m, boards: [{ ...m.boards[1], status: "soon" }] }, null), null); });
-await ok("boardForPsramCap", () => { assert.equal(core.boardForPsramCap(m, 1).id, "glizzy175"); assert.equal(core.boardForPsramCap(m, 0), undefined); });
+/* What the loader read on real boards (glizzy tools/board_id.py, 2026-12-21/22). 13 floats. */
+const READ_169 = { 10: 1, 11: 1, 14: 1, 15: 0 }, READ_175 = { 10: 0, 11: 1, 14: 1, 15: 1 };
+const B175 = m.boards.find((x: any) => x.id === "glizzy175");
+const B169 = { ...B175, id: "glizzy169", board: "Waveshare ESP32-S3-Touch-LCD-1.69", pins: { high: [10, 11], low: [15] }, known_apps: {} };
+const three = { ...m, boards: [m.boards[0], B169, B175] };
+await ok("pinsToRead: none for the 1.28, every pin the 8 MB boards need", () => {
+  assert.deepEqual(core.pinsToRead(three, 2), []); assert.deepEqual(core.pinsToRead(three, 1), [10, 11, 14, 15]); assert.deepEqual(core.pinsToRead(three, null), []);
+});
+await ok("findBoard tells the 1.69 from the 1.75C", () => {
+  assert.equal(core.findBoard(three, 1, READ_169)!.id, "glizzy169"); assert.equal(core.findBoard(three, 1, READ_175)!.id, "glizzy175");
+  assert.equal(core.findBoard(three, 2, {})!.id, "glizzy128"); assert.equal(core.findBoard(three, 0, {}), undefined);
+  assert.equal(core.findBoard(three, 1, { 10: 0, 11: 0, 14: 0, 15: 0 }), undefined, "some other 8 MB board");
+});
+await ok("a manifest from before 1.3.0 (no pins, no 1.69) still refuses a 1.69", () => {
+  const { pins: _p, ...bare } = B175; const old = { ...m, boards: [m.boards[0], bare] };
+  assert.deepEqual(core.pinsToRead(old, 1), [10, 14, 15]); assert.equal(core.findBoard(old, 1, READ_169), undefined); assert.equal(core.findBoard(old, 1, READ_175)!.id, "glizzy175");
+  assert.equal((core.guardBoard(bare, "ESP32-S3", 1, 16, READ_169) as any).code, "E_WRONG_BOARD"); assert.deepEqual(core.guardBoard(bare, "ESP32-S3", 1, 32, READ_175), { ok: true });
+});
+await ok("guard: the 1.69's and the 1.75C's images never cross", () => {
+  assert.deepEqual(core.guardBoard(B169, "ESP32-S3", 1, 16, READ_169), { ok: true }); assert.equal((core.guardBoard(B169, "ESP32-S3", 1, 16, READ_175) as any).code, "E_WRONG_BOARD");
+  assert.equal((core.guardBoard(B175, "ESP32-S3", 1, 16, READ_169) as any).code, "E_WRONG_BOARD"); assert.equal((core.guardBoard(B169, "ESP32-S3", 1, 16, {}) as any).code, "E_WRONG_BOARD", "no reading");
+});
 
 await ok("compareVersions", () => { assert.equal(compareVersions("1.0.0", "1.1.0"), -1); assert.equal(compareVersions("1.1.0", "1.1.0"), 0); assert.equal(compareVersions("1.10.0", "1.9.9"), 1); });
 
@@ -109,12 +130,12 @@ await ok("pending freshness", () => {
   assert.equal(core.pendingIsFresh({ ...r, startedAt: Date.now() - 1000 } as any, Date.now()), true);
 });
 await ok("guard", () => {
-  assert.deepEqual(core.guardBoard(b, "ESP32-S3", 2, 16), { ok: true });
-  assert.equal((core.guardBoard(b, "ESP32-C3", null, 4) as any).code, "E_WRONG_CHIP");
-  assert.equal((core.guardBoard(b, "ESP32-S3", 1, 16) as any).code, "E_WRONG_BOARD");
-  assert.equal((core.guardBoard(b, "ESP32-S3", 0, 16) as any).code, "E_WRONG_BOARD");
-  assert.equal((core.guardBoard(b, "ESP32-S3", 2, 4) as any).code, "E_FLASH_SIZE");
-  assert.deepEqual(core.guardBoard(b, "ESP32-S3", 2, undefined), { ok: true });
+  assert.deepEqual(core.guardBoard(b, "ESP32-S3", 2, 16, {}), { ok: true });
+  assert.equal((core.guardBoard(b, "ESP32-C3", null, 4, {}) as any).code, "E_WRONG_CHIP");
+  assert.equal((core.guardBoard(b, "ESP32-S3", 1, 16, {}) as any).code, "E_WRONG_BOARD");
+  assert.equal((core.guardBoard(b, "ESP32-S3", 0, 16, {}) as any).code, "E_WRONG_BOARD");
+  assert.equal((core.guardBoard(b, "ESP32-S3", 2, 4, {}) as any).code, "E_FLASH_SIZE");
+  assert.deepEqual(core.guardBoard(b, "ESP32-S3", 2, undefined, {}), { ok: true });
   assert.equal(core.flashMb("16MB"), 16); assert.equal(core.flashMb("512KB"), 0.5); assert.equal(core.flashMb(undefined), undefined);
 });
 await ok("baud ladder", () => { assert.equal(core.nextBaud(921600), 460800); assert.equal(core.nextBaud(460800), 115200); assert.equal(core.nextBaud(115200), null); assert.equal(core.startBaud("460800"), 460800); assert.equal(core.startBaud("9"), 921600); });

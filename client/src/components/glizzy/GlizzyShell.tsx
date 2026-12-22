@@ -3,7 +3,7 @@
 // inside the site's Layout, which swaps the white card for a black one under
 // /glizzy. Design: docs/comps/glizzy-section/ (spec.md, kit.css).
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useMemo, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { DOC_VERSION, useGlizzyManifest } from "@/lib/glizzy";
 import { isFlashable } from "@/lib/glizzy-flasher-core";
@@ -17,15 +17,28 @@ const TABS = [
   { name: "how to glizzy", href: "/glizzy/help" },
 ];
 
+/** Ids of the boards this site can install today (live in the published manifest, with images). Empty while loading. */
+export function useLiveBoards(): Set<string> {
+  const { data } = useGlizzyManifest();
+  return useMemo(() => new Set(data?.boards.filter(isFlashable).map((b) => b.id)), [data]);
+}
+
+/** True once the published manifest offers the 1.75C. False while loading. */
+export function useMedallionLive(): boolean {
+  return useLiveBoards().has("glizzy175");
+}
+
+const SHORT: Record<string, string> = { glizzy128: "pendant", glizzy169: "1.69", glizzy175: "medallion" };
+
+/** Version, then what it runs on: one live board by name, several by count. */
 function VersionChip() {
   const { data } = useGlizzyManifest();
-  const live = data?.boards.filter((b) => b.status === "live") ?? [];
-  // one live board: name it; both: the version alone
-  const which = live.length === 1 ? (/1\.75/.test(live[0].board) ? " · medallion" : " · pendant") : live.length ? "" : " · firmware";
+  const live = Array.from(useLiveBoards());
+  const which = live.length > 1 ? `${live.length} boards` : (SHORT[live[0]] ?? "firmware");
   return (
     <Link href="/glizzy/install" className="chip-fw">
       <i aria-hidden="true" />
-      {(data?.version ?? DOC_VERSION) + which}
+      {`${data?.version ?? DOC_VERSION} · ${which}`}
     </Link>
   );
 }
@@ -49,12 +62,6 @@ function SubNav() {
       <VersionChip />
     </nav>
   );
-}
-
-/** True once the published manifest offers the 1.75C (live, with images). False while loading. */
-export function useMedallionLive(): boolean {
-  const { data } = useGlizzyManifest();
-  return !!data?.boards.some((b) => /1\.75/.test(b.board) && isFlashable(b));
 }
 
 export function GlizzyShell({ children }: { children: ReactNode }) {

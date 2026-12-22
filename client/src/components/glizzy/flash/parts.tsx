@@ -110,7 +110,8 @@ export interface CardOpt<K extends string> {
 
 /** role=radiogroup, roving tabindex. Arrows move focus across all cards (disabled ones too, so
  * their reason is heard) and select only enabled ones. */
-export function RadioCards<K extends string>({ label, value, options, onChange }: { label: string; value: K; options: CardOpt<K>[]; onChange: (k: K) => void }) {
+/** rows: one card per row, its picture on the left (three boards) */
+export function RadioCards<K extends string>({ label, value, options, onChange, rows }: { label: string; value: K; options: CardOpt<K>[]; onChange: (k: K) => void; rows?: boolean }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const onKey = (e: KeyboardEvent, i: number) => {
     const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
@@ -121,7 +122,7 @@ export function RadioCards<K extends string>({ label, value, options, onChange }
     refs.current[j]?.focus();
   };
   return (
-    <div className="pick" role="radiogroup" aria-label={label}>
+    <div className={rows ? "pick rows" : "pick"} role="radiogroup" aria-label={label}>
       {options.map((o, i) => {
         const on = o.key === value;
         return (

@@ -5,10 +5,11 @@
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type DragEvent, type FormEvent, type ReactNode } from "react";
 import { Link } from "wouter";
-import { Draw } from "./art";
-import { useMedallionLive } from "./GlizzyShell";
+import { DEVICE_MM, Draw, MEDIA } from "./art";
+import { useLiveBoards } from "./GlizzyShell";
 import { useOpenTry, usePickPhoto } from "./TrySheet";
 import { ASK, EXPLORE, FINE, GET, HERO, HOW, MODES, SIZES, SMUDGE, STATUS, WAVY, WILD, type AskAbout } from "@/content/glizzy-overview";
+import { useGlizzyManifest } from "@/lib/glizzy";
 import "./overview.css";
 
 /* ---------------------------------------------------------------- bits */
@@ -24,11 +25,14 @@ export function useReducedMotion() {
   return rm;
 }
 
+/** a number and its unit stay on one line */
+const glue = (s: string) => s.replace(/(\d) (s|%|mm|minutes?)(?![\w])/g, "$1\u00a0$2");
+
 /** **bold** markup to <b>. */
 export function Rich({ text }: { text: string }) {
   return (
     <>
-      {text.split(/(\*\*[^*]+\*\*)/).map((s, i) =>
+      {glue(text).split(/(\*\*[^*]+\*\*)/).map((s, i) =>
         s.startsWith("**") ? <b key={i}>{s.slice(2, -2)}</b> : <Fragment key={i}>{s}</Fragment>,
       )}
     </>
@@ -36,8 +40,6 @@ export function Rich({ text }: { text: string }) {
 }
 
 const fade = (d: string) => ({ "--d": d }) as CSSProperties;
-
-export const Marker = () => <Draw kind="marker" className="marker" />;
 
 export function Fpo({ b, span, small, className, style }: { b: string; span: string; small?: string; className: string; style?: CSSProperties }) {
   return (
@@ -162,22 +164,6 @@ export function Hero() {
   );
 }
 
-/** The medallion's pill follows the manifest: "coming soon" until its release is on the flasher. */
-function StatusPill({ board, soon, style }: { board: "pendant" | "medallion"; soon?: boolean; style?: CSSProperties }) {
-  return soon ? (
-    <span className="pill soon" style={style}>
-      <i />
-      {STATUS.medallionSoon[0]}
-      <b>{STATUS.medallionSoon[1]}</b>
-    </span>
-  ) : (
-    <span className="pill" style={style}>
-      <i />
-      {STATUS[board]}
-    </span>
-  );
-}
-
 /* ---------------------------------------------------------------- 2. in the wild */
 
 const askFor = (about: AskAbout) => {
@@ -253,11 +239,73 @@ export function Explore() {
   );
 }
 
-/* ---------------------------------------------------------------- 4. two modes, two sizes */
+/* ---------------------------------------------------------------- 4. two modes, three boards */
+
+const SCREEN = { pendant: MEDIA + "/screen-pendant.jpg", slab: MEDIA + "/screen-slab.jpg", medallion: MEDIA + "/screen-medallion.jpg" };
+
+/** The boards side by side, at their true relative size with a real screen in each and a rule as wide
+ *  as the glass, then what each one is. Live or soon is the manifest's call; until it has loaded
+ *  (or if it can't) no pill claims either. */
+export function Boards() {
+  const { data } = useGlizzyManifest();
+  const live = useLiveBoards();
+  const soon = (id: string) => !!data && !live.has(id);
+  return (
+    <div className="boards-wrap">
+      <div className="lineup">
+        {SIZES.boards.map((b) => {
+          const { box, glass } = DEVICE_MM[b.kind];
+          return (
+            <figure key={b.id} style={{ "--box": box, "--glass": glass[0] } as CSSProperties}>
+              <Draw kind={b.kind} screen={SCREEN[b.kind]} soon={soon(b.id)} label={b.title} className="dev" />
+              <figcaption>
+                <i aria-hidden="true" />
+                {glass[0] === glass[1] ? `${glass[0]} mm` : `${glass[0]} × ${glass[1]} mm`}
+                <b aria-hidden="true">{b.title}</b>
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+      <ul className="boards">
+        {SIZES.boards.map((b) => {
+          const off = soon(b.id);
+          // nothing to install yet: the installer link waits for the release
+          const cta = b.cta.filter((c) => !off || !c.href.startsWith("/glizzy/install"));
+          return (
+            <li className={"card" + (off ? " off" : "")} key={b.id}>
+              <span className={"pill" + (off ? " soon" : "")} style={data ? undefined : { visibility: "hidden" }}>
+                <i aria-hidden="true" />
+                {off ? <b>{STATUS.soon}</b> : STATUS.live}
+              </span>
+              <h3>{b.title}</h3>
+              <p className="board">{b.board}</p>
+              <p className="body">{b.p}</p>
+              <div className="tags">
+                {b.tags.map((t) => (
+                  <span className="tag" key={t}>
+                    {t}
+                  </span>
+                ))}
+              </div>
+              {cta.length ? (
+                <div className="cta">
+                  {cta.map((c) => (
+                    <Btn key={c.href} href={c.href} pri={c.pri}>
+                      {c.label}
+                    </Btn>
+                  ))}
+                </div>
+              ) : null}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
 
 export function Modes() {
-  const medLive = useMedallionLive();
-  const p = SIZES.pendant, m = SIZES.medallion;
   return (
     <section className="sec" id="modes" aria-labelledby="h-modes">
       <p className="eyebrow">{MODES.eyebrow}</p>
@@ -278,30 +326,6 @@ export function Modes() {
           </div>
         ))}
       </div>
-      <div className="sizes-head" id="sizes">
-        <p className="eyebrow">{SIZES.eyebrow}</p>
-        <h2 className="h-sec">{SIZES.title}</h2>
-      </div>
-      <div className="sizes2">
-        <div className="card">
-          <Fpo className="r11 shot" {...p.fpo} />
-          <div>
-            <StatusPill board="pendant" />
-            <h3>{p.title}</h3>
-            <p className="body">{p.p}</p>
-            <p className="board">{p.board}</p>
-          </div>
-        </div>
-        <div className="card">
-          <Fpo className="r11 shot" {...m.fpo} />
-          <div>
-            <StatusPill board="medallion" soon={!medLive} />
-            <h3>{m.title}</h3>
-            <p className="body">{m.p}</p>
-            <p className="board">{m.board}</p>
-          </div>
-        </div>
-      </div>
       <div className="foot-links">
         {MODES.links.map((l) => (
           <Link key={l.href} href={l.href} className="go">
@@ -309,6 +333,12 @@ export function Modes() {
           </Link>
         ))}
       </div>
+      <div className="sizes-head" id="sizes">
+        <p className="eyebrow">{SIZES.eyebrow}</p>
+        <h2 className="h-sec">{SIZES.title}</h2>
+        {SIZES.lead ? <p className="lead">{SIZES.lead}</p> : null}
+      </div>
+      <Boards />
     </section>
   );
 }
@@ -370,7 +400,6 @@ export function HowWavyWorks() {
           <div className="disc">
             <img src={WAVY.still.src} alt={WAVY.still.alt} loading="lazy" decoding="async" />
           </div>
-          <p className="cap mock-cap">{WAVY.still.cap}</p>
         </div>
         <div>
           <p className="eyebrow">{WAVY.eyebrow}</p>
@@ -379,7 +408,7 @@ export function HowWavyWorks() {
           </h2>
           <p className="lead">{WAVY.lead}</p>
           <p className="body" style={{ marginTop: 12 }}>
-            {WAVY.body}
+            <Rich text={WAVY.body} />
           </p>
           <p className="cap" style={{ marginTop: 16 }}>
             {WAVY.styles.label}
@@ -496,6 +525,9 @@ export function MakeYourOwn() {
             {GET.title}
           </h2>
           <p className="lead">{GET.lead}</p>
+          <p className="body" style={{ marginTop: 10 }}>
+            {GET.which}
+          </p>
           <ol className="get">
             {GET.steps.map((s, i) => (
               <li key={s.href}>

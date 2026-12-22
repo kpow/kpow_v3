@@ -242,7 +242,7 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
   ),
   "/glizzy": page(
     "Glizzy: something to stare into",
-    "A round screen you wear. You build it: the board, the case files and the firmware, installed from your browser.",
+    "A kaleidoscope you wear. You build it from a small Waveshare touch board and install it from your browser.",
     CARDS.glizzy,
     glizzyExtra,
   ),
@@ -254,7 +254,7 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
   ),
   "/glizzy/install": page(
     "install Glizzy",
-    "Put the Glizzy firmware on your board from Chrome or Edge on a computer. Install fresh or update and keep your looks.",
+    "Put Glizzy on your board from Chrome or Edge on a computer. Install fresh, or update and keep your looks.",
     CARDS.glizzy,
     glizzyExtra,
   ),
@@ -272,7 +272,7 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
   ),
   "/glizzy/help": page(
     "How to Glizzy",
-    "The controls, then fixes for installing, turning it on, charging and the phone page.",
+    "The buttons, gestures and menus on each board, then fixes for installing, turning it on and the phone page.",
     CARDS.glizzy,
     glizzyExtra,
   ),

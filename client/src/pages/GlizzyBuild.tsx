@@ -33,7 +33,7 @@ const PARTS: ReactNode[][] = [
     <Part name="Waveshare ESP32-S3-Touch-LCD-1.28" />,
     "1",
     <>
-      The <b>Touch</b> version. 240 × 240 round screen, ESP32-S3 with 2 MB PSRAM
+      The <b>Touch</b> version. 240 × 240 round screen, ESP32-S3 with 2 MB PSRAM
     </>,
     <>
       <a className="link" href="#">
@@ -47,7 +47,7 @@ const PARTS: ReactNode[][] = [
     <Part name="LiPo battery" />,
     "1",
     <>
-      3.7 V, <b>500 mAh</b>, size 103020 (30 × 20 × 10 mm), <b>MX1.25</b> 2-pin plug
+      3.7 V, <b>500 mAh</b>, with a protection circuit, size 103020 (30 × 20 × 10 mm), <b>MX1.25</b> 2-pin plug
     </>,
     <>
       <a className="link" href="#">
@@ -151,6 +151,14 @@ export default function GlizzyBuild() {
           <div>
             <section className="dsec" id="parts" aria-labelledby="h-parts">
               <h2 id="h-parts">What to buy</h2>
+              <Callout style={{ marginTop: 14 }}>
+                <b>Got a 1.69 or a 1.75C?</b> This page is for the 1.28. There's no parts list or case for the other two yet. To install you need only the board
+                and a USB-C data cable:{" "}
+                <Link href="/glizzy/install" className="link">
+                  open the installer
+                </Link>
+                .
+              </Callout>
               <StackTable head={["Part", "Qty", "What to look for", "Buy", "Notes"]} rows={PARTS} />
               <p className="cap" style={{ marginTop: 10 }}>
                 No screws needed. I'm not paid for these links.
@@ -273,7 +281,7 @@ export default function GlizzyBuild() {
                   <br />
                   <span className="body">
                     Tap Rolly or Wavy to start, or see{" "}
-                    <Link href="/glizzy#play" className="link">
+                    <Link href="/glizzy/help#controls" className="link">
                       how you play it
                     </Link>
                     .
@@ -288,7 +296,7 @@ export default function GlizzyBuild() {
                 Any USB-C charger, into the slot on the bottom. It keeps running while it charges.
               </p>
               <p className="body" style={{ marginTop: 8 }}>
-                Battery level is in Rolly's <b>Settings</b> and on the Web UI page in either mode. <Tbc>does the screen show charging?</Tbc>
+                With a battery connected, its level is beside the <b>Settings</b> title in the menu, and on the phone page. <Tbc>does the screen show charging?</Tbc>
               </p>
             </section>
 

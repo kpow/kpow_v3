@@ -76,17 +76,31 @@ export function pendant(o: PendantOpts = {}): string {
   </svg>`;
 }
 
-/* The medallion. o.soon = the dashed "not out yet" silhouette; otherwise a plain dark bezel
+/** Real sizes in millimetres. `box` is what a drawing's 200-unit viewBox width stands for, so giving each
+ *  one that many mm of width shows the three glasses at their true relative size. */
+export const DEVICE_MM = {
+  pendant: { box: 46.3, glass: [32.4, 32.4] },
+  slab: { box: 46.3, glass: [27.9, 32.6] },
+  medallion: { box: 54.3, glass: [44.5, 44.5] },
+} as const;
+
+interface BoardOpts {
+  screen?: string;
+  soon?: boolean;
+  label?: string;
+}
+
+/* The medallion (1.75C). o.soon = the dashed "not out yet" outline; otherwise a plain dark bezel
    (no case: there are no medallion case files). TODO(asset): a 1.75C photo once the shoot happens. */
-export const medallion = (o: { screen?: string; soon?: boolean } = {}): string => {
+export const medallion = (o: BoardOpts = {}): string => {
   const id = "gzmc" + uid++;
-  const glass = o.screen ? `<clipPath id="${id}"><circle cx="100" cy="128" r="82"/></clipPath><image href="${o.screen}" x="18" y="46" width="164" height="164" clip-path="url(#${id})" opacity=".9"/>` : "";
+  const glass = o.screen ? `<clipPath id="${id}"><circle cx="100" cy="128" r="82"/></clipPath><image href="${o.screen}" x="18" y="46" width="164" height="164" clip-path="url(#${id})"/>` : "";
   return o.soon
-    ? `<svg class="gz-dev" viewBox="0 0 200 236" role="img" aria-label="Glizzy medallion, not out yet">
+    ? `<svg class="gz-dev" viewBox="0 0 200 236" role="img" aria-label="${o.label || "Glizzy medallion, not out yet"}">
   <circle cx="100" cy="128" r="98" fill="none" stroke="#6B7385" stroke-width="2" stroke-dasharray="7 6"/>
   <circle cx="100" cy="128" r="84" fill="#000" stroke="#6B7385" stroke-width="1.2" stroke-dasharray="3 5"/>${glass}
 </svg>`
-    : `<svg class="gz-dev" viewBox="0 0 200 236" role="img" aria-label="Glizzy medallion">
+    : `<svg class="gz-dev" viewBox="0 0 200 236" role="img" aria-label="${o.label || "Glizzy medallion"}">
   <circle cx="100" cy="128" r="98" fill="#1A1C20" stroke="#3A3F4A" stroke-width="2"/>
   <circle cx="100" cy="128" r="84" fill="#000"/>${glass}
   <circle cx="100" cy="128" r="84" fill="none" stroke="rgba(255,255,255,.08)"/>
@@ -94,15 +108,34 @@ export const medallion = (o: { screen?: string; soon?: boolean } = {}): string =
 </svg>`;
 };
 
+/* The 1.69, at the pendant's scale: glass 27.9 x 32.6 mm with the panel's own 5 mm corners.
+   No published case, so the same plain dark bezel as the medallion. */
+export const slab = (o: BoardOpts = {}): string => {
+  const id = "gzsl" + uid++;
+  const box = (m: number, rest: string) => `<rect x="${f(39.7 - m)}" y="${f(57.6 - m)}" width="${f(120.6 + 2 * m)}" height="${f(140.8 + 2 * m)}" rx="${f(21.6 + m)}" ${rest}/>`;
+  const glass = o.screen ? `<clipPath id="${id}">${box(0, "")}</clipPath><image href="${o.screen}" x="39.7" y="57.6" width="120.6" height="140.8" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>` : "";
+  return o.soon
+    ? `<svg class="gz-dev" viewBox="0 0 200 236" role="img" aria-label="${o.label || "Glizzy 1.69, not out yet"}">
+  ${box(14, 'fill="none" stroke="#6B7385" stroke-width="2" stroke-dasharray="7 6"')}
+  ${box(2, 'fill="#000" stroke="#6B7385" stroke-width="1.2" stroke-dasharray="3 5"')}${glass}
+</svg>`
+    : `<svg class="gz-dev" viewBox="0 0 200 236" role="img" aria-label="${o.label || "Glizzy 1.69"}">
+  ${box(14, 'fill="#1A1C20" stroke="#3A3F4A" stroke-width="2"')}
+  ${box(2, 'fill="#000"')}${glass}
+  ${box(2, 'fill="none" stroke="rgba(255,255,255,.08)"')}
+  <path d="M46 94V79.6a16 16 0 0 1 16-16h15" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2" stroke-linecap="round"/>
+</svg>`;
+};
+
 /* Gesture tiles: pendant face, a soft finger dot, a drift trail. Wavy's kinds (stretch, spin, pinch-wavy)
    show a Wavy still; pinch (medallion only) shows the medallion's dark bezel instead of the lime case.
    The tiles are aria-hidden: the card's words carry them. */
-const WAVY_STILL = MEDIA + "/wavy-mock.jpg"; // TODO(asset): a mock-up; swap for a frame of the real Wavy loop
+const WAVY_STILL = MEDIA + "/screen-wavy.jpg";
 export function gesture(kind: string, screen?: string): string {
-  const wavy = kind === "stretch" || kind === "spin" || kind === "pinch-wavy";
+  const wavy = kind === "stretch" || kind === "spin" || kind === "tap" || kind.endsWith("-wavy");
   kind = kind.replace(/-wavy$/, "");
   const id = "gzg" + uid++, scr = screen || (wavy ? WAVY_STILL : MEDIA + "/disc-ember.jpg");
-  const face = `<circle cx="60" cy="60" r="56" fill="${kind === "pinch" ? "#3A3F4A" : "#C9EE1F"}"/><circle cx="60" cy="60" r="49" fill="#1A1C20"/><clipPath id="${id}c"><circle cx="60" cy="60" r="44"/></clipPath>`;
+  const face = `<circle cx="60" cy="60" r="56" fill="${kind === "pinch" || kind === "two" ? "#3A3F4A" : "#C9EE1F"}"/><circle cx="60" cy="60" r="49" fill="#1A1C20"/><clipPath id="${id}c"><circle cx="60" cy="60" r="44"/></clipPath>`;
   const glass = (dim?: boolean) => `<image href="${scr}" x="16" y="16" width="88" height="88" clip-path="url(#${id}c)" opacity="${dim ? .18 : .55}"/>`;
   const dot = (x: number, y: number) => `<circle cx="${x}" cy="${y}" r="7" fill="#fff" opacity=".85"/><circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#fff" stroke-opacity=".3"/>`;
   const trail = (d: string) => `<path d="${d}" fill="none" stroke="url(#${id})" stroke-width="5" stroke-linecap="round"/>`;
@@ -116,6 +149,8 @@ export function gesture(kind: string, screen?: string): string {
     case "tap3": g = face + glass() + dot(60, 60) + `<circle cx="60" cy="60" r="18" fill="none" stroke="#3DE8FF" stroke-opacity=".7"/><circle cx="60" cy="60" r="26" fill="none" stroke="#3DE8FF" stroke-opacity=".45"/><circle cx="60" cy="60" r="34" fill="none" stroke="#3DE8FF" stroke-opacity=".22"/>`; break;
     case "circle": g = face + glass() + trail("M60 36A24 24 0 1 1 36 60") + dot(36, 60); break;
     case "pinch": g = face + glass() + trail("M54 54L38 38") + trail("M66 66L82 82") + dot(38, 38) + dot(82, 82); break;
+    case "two": g = face + glass() + trail("M47 84C44 70 44 58 47 44") + trail("M73 84C76 70 76 58 73 44") + dot(47, 42) + dot(73, 42); break;
+    case "tap": g = face + glass() + dot(60, 60) + `<circle cx="60" cy="60" r="22" fill="none" stroke="#3DE8FF" stroke-opacity=".6"/>`; break;
     case "stretch": g = face + glass() + trail("M46 74L74 46") + dot(74, 46) + `<path d="M64 66l-10 10" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4"/>`; break;
     case "spin": g = face + glass() + trail("M22 70A40 40 0 0 1 60 20") + dot(60, 20) + `<path d="M74 22a40 40 0 0 1 22 22" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/>`; break;
     case "shake": g = `<g transform="rotate(-10 60 60)">${face}${glass()}</g>` + trail("M6 40q-6 20 0 40") + trail("M114 40q6 20 0 40"); break;
@@ -128,7 +163,8 @@ type DrawProps =
   | { kind: "marker" }
   | { kind: "mark" }
   | ({ kind: "pendant" } & PendantOpts)
-  | { kind: "medallion"; screen?: string; soon?: boolean }
+  | ({ kind: "medallion" } & BoardOpts)
+  | ({ kind: "slab" } & BoardOpts)
   | { kind: "gesture"; gesture: string; screen?: string };
 
 /** One drawing as inline SVG. The strings are built here from constants, never from input. */
@@ -140,7 +176,8 @@ export function Draw(props: DrawProps & { className?: string; style?: CSSPropert
     case "marker": svg = marker(); break;
     case "mark": svg = mark(); break;
     case "pendant": svg = pendant(props); break;
-    case "medallion": svg = medallion({ screen: props.screen, soon: props.soon }); break;
+    case "medallion": svg = medallion(props); break;
+    case "slab": svg = slab(props); break;
     case "gesture": svg = gesture(props.gesture, props.screen); break;
   }
   return <span className={className} style={style} dangerouslySetInnerHTML={{ __html: svg }} />;
