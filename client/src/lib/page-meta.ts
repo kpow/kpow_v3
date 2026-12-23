@@ -241,7 +241,7 @@ export const STATIC_PAGES: Record<string, PageMeta> = {
     CARDS.tinyradar,
   ),
   "/glizzy": page(
-    "Glizzy: something to stare into",
+    "Glizzy: not the hot dog",
     "A kaleidoscope you wear. You build it from a small Waveshare touch board and install it from your browser.",
     CARDS.glizzy,
     glizzyExtra,
