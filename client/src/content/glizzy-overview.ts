@@ -11,7 +11,7 @@ const caseLine = (board: string) => (board in cases ? "The files for its case ar
 
 export const HERO = {
   wordmark: "Glizzy",
-  title: "Something to stare into.",
+  title: "Not the hot dog.",
   lead: "A screen you wear. It folds any picture into a mandala, live on the chip. You build it yourself, free.",
   cta: { photo: "Try your photo", build: { label: "Build one", href: "#make" } },
   video: {
