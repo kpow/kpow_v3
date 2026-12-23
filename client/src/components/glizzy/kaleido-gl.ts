@@ -98,7 +98,7 @@ export function swatch(i: number): string {
 const VS = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
 const FS = `precision highp float;
 uniform vec2 R;uniform vec4 V;uniform float T,Src,Zoom,Rot,Fold,Grade,Feather,Mix,PalMix,Hue,Viv,Con,Inv,Sv;uniform vec2 Off;
-uniform vec3 A,B;uniform vec3 Pal[6];uniform sampler2D Img;
+uniform vec2 A,B;uniform vec3 Ln;uniform vec2 LnI;uniform vec3 Pal[6];uniform sampler2D Img;
 vec3 hsv(float h,float s,float v){vec3 k=clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);return v*mix(vec3(1.),k,s);}
 vec3 lava(vec2 p){p*=.8;float v=0.;for(int k=0;k<7;k++){float f=float(k);vec2 c=vec2(.5+.5*sin(T*.07+f*2.1)+.2*sin(T*.05+f),.5+.5*cos(T*.06+f*1.7)+.2*cos(T*.04+f*2.9));vec2 d=fract(p-c+.5)-.5;v+=.009/(dot(d,d)+.003);}
  float e=smoothstep(.85,1.35,v),rim=exp(-pow((v-1.)*3.,2.));vec3 bg=hsv(.78-.06*v,.85,.04+.3*smoothstep(.25,.95,v));
@@ -121,32 +121,40 @@ float seg(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;return length(pa-ba*clamp(dot
 float fol(vec2 p){float k=.29,d=abs(length(p)-3.*k);for(int i=0;i<5;i++)for(int j=0;j<5;j++){float fi=float(i)-2.,fj=float(j)-2.;if(abs(fi+fj)>2.5)continue;vec2 c=k*(fi*vec2(1.,0.)+fj*vec2(.5,.8660254));d=min(d,abs(length(p-c)-k));}return d;}
 vec2 mcc(float k){if(k<.5)return vec2(0.);float a=mod(k-1.,6.)*1.0471976+.5235988;return (k<6.5?.4:.8)*vec2(cos(a),sin(a));}
 float meta(vec2 p){float d=1.;for(int i=0;i<13;i++){vec2 a=mcc(float(i));d=min(d,abs(length(p-a)-.2));for(int j=0;j<13;j++){if(j<=i)continue;d=min(d,seg(p,a,mcc(float(j))));}}return d;}
-vec3 shade(vec2 p,vec3 S){float N=S.x,r=length(p),a0=atan(p.y,p.x),w=6.2831853/N,h=w*.5,a=mod(a0,w);a=min(a,w-a);
- vec2 q=r*vec2(cos(a),sin(a));
- if(S.y>.5){q=vec2(-log(max(r,.002))*.6+T*.05,(a/h)*.9-.15);}
+vec2 fold(vec2 p,vec2 S,out float a,out float h){float r=length(p),w=6.2831853/S.x;h=w*.5;a=mod(atan(p.y,p.x),w);a=min(a,w-a);
+ return S.y>.5?vec2(-log(max(r,.002))*.6+T*.05,(a/h)*.9-.15):r*vec2(cos(a),sin(a));}
+vec3 shade(vec2 p,vec2 S){float a,h;vec2 q=fold(p,S,a,h);
  float cr=cos(Rot),sr=sin(Rot);vec2 s=mat2(cr,sr,-sr,cr)*q*Zoom+Off;
  vec3 c=grade(src(s));
- if(S.y>.5)c*=smoothstep(.0,.22,r);
- float px=2.5/R.x,d=1.;
- float gt=T*.03;vec2 g=mat2(cos(gt),sin(gt),-sin(gt),cos(gt))*p;
- if(S.z>.5&&S.z<1.5){d=fol(g);}
- else if(S.z>1.5&&S.z<2.5){d=min(abs(length(q-vec2(.5,0.))-.5),abs(r-.97));}
- else if(S.z>2.5&&S.z<3.5){d=meta(g);}
- else if(S.z>3.5&&S.z<4.5){d=min(abs(fract(r*5.)-.5)/5.,r*sin(a));d=min(d,abs(length(q-vec2(.6,.6*tan(h)*.5))-.18));}
- else if(S.z>4.5){float sp=fract((a0/6.2831853)*N*.5-log(max(r,.01))*1.4+T*.02);d=abs(sp-.5)*r*.6;}
- if(S.z>.5){float ln=.8*smoothstep(px*1.2,0.,d)+.22*exp(-d/(px*4.));float L=dot(c,vec3(.3,.5,.2));c+=drift(r*.8+T*.01)*ln*(1.-smoothstep(.12,.55,L))*.9;}
+ if(S.y>.5)c*=smoothstep(.0,.22,length(p));
  return c;}
+vec3 lines(vec3 c,vec2 p){float a,h,r=length(p),px=2.5/R.x,d=1.;vec2 q=fold(p,Ln.xy,a,h);
+ float gt=T*.03;vec2 g=mat2(cos(gt),sin(gt),-sin(gt),cos(gt))*p;
+ if(Ln.z<1.5){d=fol(g);}
+ else if(Ln.z<2.5){d=min(abs(length(q-vec2(.5,0.))-.5),abs(r-.97));}
+ else if(Ln.z<3.5){d=meta(g);}
+ else if(Ln.z<4.5){d=min(abs(fract(r*5.)-.5)/5.,r*sin(a));d=min(d,abs(length(q-vec2(.6,.6*tan(h)*.5))-.18));}
+ else{float sp=fract((atan(p.y,p.x)/6.2831853)*Ln.x*.5-log(max(r,.01))*1.4+T*.02);d=abs(sp-.5)*r*.6;}
+ float ln=LnI.x*.8*smoothstep(px*1.2,0.,d)+LnI.y*.22*exp(-d/(px*4.));float L=dot(c,vec3(.3,.5,.2));
+ return c+drift(r*.8+T*.01)*ln*(1.-smoothstep(.12,.55,L))*.9;}
 void main(){vec2 uv=(gl_FragCoord.xy-V.xy)/V.zw;vec2 p=uv*2.-1.;float r=length(p);vec3 c;
  if(Fold<.5){vec3 s=src(Off+p*Sv);c=Grade>.5?grade(s):s;gl_FragColor=vec4(c,1.);return;}
  c=shade(p,A);if(Mix>.002)c=mix(c,shade(p,B),Mix);
+ if(Ln.z>.5&&LnI.x>.002)c=lines(c,p);
  c*=smoothstep(1.,1.-Feather,r);gl_FragColor=vec4(c,1.);}`;
 
-const UNIFORMS = "R V T Src Zoom Rot Fold Grade Feather Mix PalMix Hue Viv Con Inv Sv Off A B Pal Img".split(" ");
+const UNIFORMS = "R V T Src Zoom Rot Fold Grade Feather Mix PalMix Hue Viv Con Inv Sv Off A B Ln LnI Pal Img".split(" ");
 
 type RGB = [number, number, number];
-type Shape = [mirrors: number, sym: number, lines: number];
+type Shape = [mirrors: number, sym: number];
+type Plate = [mirrors: number, sym: number, lines: number];
 const hex = (h: number): RGB => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
 const ramp = (i: number): RGB[] => (PALS[i][1] ?? []).map(hex);
+/** Geometry light, as the device does it (glizzy ko_lines.c, app_kaleido.c). */
+const PULSE_S = 9; // the whole plate breathes over this
+const LINE_OUT_S = 0.4; // a change: the old plate fades out ...
+const LINE_IN_S = 1; // ... then the new one fades in
+const wave = (t: number, s: number) => Math.sin((2 * Math.PI * t) / s);
 const ease = (a: number, b: number, k: number) => a + (b - a) * k;
 
 export interface EngineHooks {
@@ -171,6 +179,9 @@ export class KaleidoEngine {
   private shapeB: Shape;
   private mix = 0;
   private mixDur = 1;
+  private plate: Plate; // on screen; trails P through a fade
+  private lineFade = 0;
+  private lineT = PULSE_S / 2; // real seconds (not Speed); opens at the pulse's peak
   private t = 0;
   private rot = 0;
   private off: [number, number] = [0, 0];
@@ -251,8 +262,9 @@ export class KaleidoEngine {
     this.sctx = slice?.getContext("2d") ?? null;
 
     this.applyLook(P.look, true);
-    this.shapeA = [P.mirrors, P.sym, P.lines];
-    this.shapeB = [P.mirrors, P.sym, P.lines];
+    this.shapeA = [P.mirrors, P.sym];
+    this.shapeB = [P.mirrors, P.sym];
+    this.plate = this.plateTarget();
     this.L.pal = this.palTarget();
     screen.prepend(cv);
     this.size();
@@ -263,8 +275,36 @@ export class KaleidoEngine {
     return this.P.pal ? ramp(this.P.pal) : this.L.pal;
   }
 
+  private plateTarget(): Plate {
+    return [this.P.mirrors, this.P.sym, this.P.lines];
+  }
+
+  /** The plate on screen trails the look's: fade out, swap, fade in. */
+  private stepLines(dt: number) {
+    const to = this.plateTarget(), now = this.plate;
+    // Flower of Life and Metatron's Cube don't follow the mirrors: no fade for those
+    const follows = to[2] === 2 || to[2] >= 4;
+    if (to[2] !== now[2] || (follows && (to[0] !== now[0] || to[1] !== now[1]))) {
+      this.lineFade = now[2] ? this.lineFade - dt / (this.rm ? 0.1 : LINE_OUT_S) : 0;
+      if (this.lineFade <= 0) {
+        this.lineFade = 0;
+        this.plate = to;
+      }
+    } else {
+      this.lineFade = Math.min(1, this.lineFade + dt / (this.rm ? 0.1 : LINE_IN_S));
+    }
+  }
+
+  /** Light of the lines and of their halo, 0..1. Pulse low: line 30 %, halo 8 %. */
+  private lineLight(): [number, number] {
+    const f = this.lineFade, t = this.lineT;
+    const glow = 0.5 - 0.5 * Math.cos((2 * Math.PI * t) / PULSE_S);
+    const gain = (f * f * (3 - 2 * f) * (0.5 + 0.08 * wave(t, 17))) / 0.58;
+    return [gain * (0.3 + 0.7 * glow), gain * (0.08 + 0.92 * glow)];
+  }
+
   private setShape(dur: number) {
-    const P = this.P, nb: Shape = [P.mirrors, P.sym, P.lines];
+    const P = this.P, nb: Shape = [P.mirrors, P.sym];
     if (nb.every((v, i) => v === this.shapeB[i])) return;
     if (this.mix > 0.5) this.shapeA = [...this.shapeB];
     this.shapeB = nb;
@@ -280,7 +320,7 @@ export class KaleidoEngine {
       lines: l[6], pal: l[7], hue: l[8], vivid: l[9], contrast: l[10], invert: 0,
     });
     if (quiet) {
-      this.shapeB = [this.P.mirrors, this.P.sym, this.P.lines];
+      this.shapeB = [this.P.mirrors, this.P.sym];
       return;
     }
     this.setShape(1.2);
@@ -294,7 +334,7 @@ export class KaleidoEngine {
     P[key] = v;
     if (key !== "pal" && key !== "morph") P.edited = true;
     if (key === "pal") this.palClock = 0;
-    if (key === "mirrors" || key === "sym" || key === "lines") this.setShape(0.6);
+    if (key === "mirrors" || key === "sym") this.setShape(0.6);
     this.kick();
   }
 
@@ -347,8 +387,10 @@ export class KaleidoEngine {
     gl.uniform1f(U.Inv, L.invert);
     gl.uniform1f(U.Sv, L.zoom * 1.25);
     gl.uniform2f(U.Off, this.off[0] + this.drag[0], this.off[1] + this.drag[1]);
-    gl.uniform3f(U.A, ...this.shapeA);
-    gl.uniform3f(U.B, ...this.shapeB);
+    gl.uniform2f(U.A, ...this.shapeA);
+    gl.uniform2f(U.B, ...this.shapeB);
+    gl.uniform3f(U.Ln, ...this.plate);
+    gl.uniform2f(U.LnI, ...this.lineLight());
     gl.uniform3fv(U.Pal, new Float32Array(L.pal.flat()));
   }
 
@@ -417,6 +459,7 @@ export class KaleidoEngine {
     const moving = !this.paused;
     if (moving) {
       this.t += dt * P.speed;
+      this.lineT += dt;
       this.rot += ((dt * P.spin) / 100) * 0.35 * P.speed;
       this.off[0] += dt * 0.02 * Math.sin(this.t * 0.05);
       this.off[1] += dt * 0.02 * Math.cos(this.t * 0.037);
@@ -446,8 +489,9 @@ export class KaleidoEngine {
         this.mix = 0;
       }
     }
+    this.stepLines(dt);
     this.frame();
-    const settling = this.mix > 0 || Math.abs(L.zoom - P.zoom) > 1e-3 || Math.abs(L.palMix - (P.pal ? 1 : 0)) > 1e-3;
+    const settling = this.mix > 0 || this.lineFade < 1 || Math.abs(L.zoom - P.zoom) > 1e-3 || Math.abs(L.palMix - (P.pal ? 1 : 0)) > 1e-3;
     if (this.visible && (moving || settling || this.dragging || now - this.lastInput < 1200)) this.raf = requestAnimationFrame(this.step);
     else this.running = false;
   };
@@ -465,7 +509,7 @@ export class KaleidoEngine {
   private thumb(n: number, setup: () => void): string {
     const saved = {
       P: { ...this.P }, A: [...this.shapeA] as Shape, B: [...this.shapeB] as Shape, mix: this.mix,
-      pal: this.L.pal, palMix: this.L.palMix, zoom: this.L.zoom, rot: this.rot,
+      plate: this.plate, lineFade: this.lineFade, lineT: this.lineT, pal: this.L.pal, palMix: this.L.palMix, zoom: this.L.zoom, rot: this.rot,
     };
     setup();
     this.size();
@@ -476,6 +520,9 @@ export class KaleidoEngine {
     this.shapeA = saved.A;
     this.shapeB = saved.B;
     this.mix = saved.mix;
+    this.plate = saved.plate;
+    this.lineFade = saved.lineFade;
+    this.lineT = saved.lineT;
     this.L.pal = saved.pal;
     this.L.palMix = saved.palMix;
     this.L.zoom = saved.zoom;
@@ -488,6 +535,9 @@ export class KaleidoEngine {
       this.applyLook(i, true);
       this.shapeA = [...this.shapeB];
       this.mix = 0;
+      this.plate = this.plateTarget();
+      this.lineFade = 1;
+      this.lineT = PULSE_S / 2;
       this.L.pal = this.palTarget();
       this.L.palMix = this.P.pal ? 1 : 0;
       this.L.zoom = this.P.zoom;
