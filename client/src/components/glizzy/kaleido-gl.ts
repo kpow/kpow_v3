@@ -28,16 +28,16 @@ export const LINES = ["Off", "Flower of Life", "Seed of Life", "Metatron's Cube"
 export const MORPH = ["Off", "Slow", "Medium", "Fast"];
 const MORPH_S = [0, 30, 15, 8];
 
-/** Presets: name, mirrors, symmetry, zoom, spin %, speed, lines, palette, hue, vivid %, contrast %.
+/** Presets: name, mirrors, symmetry, zoom, spin %, speed, lines, palette, hue, vivid %, contrast %, hue drift %.
  *  No 6-mirror preset (no six-pointed core). */
-type Look = [string, number, number, number, number, number, number, number, number, number, number];
+type Look = [string, number, number, number, number, number, number, number, number, number, number, number];
 export const LOOKS: Look[] = [
-  ["Rose Window", 8, 0, 1.1, 20, 1, 1, 2, 0, 110, 110],
-  ["Ember", 10, 0, 1.3, -15, 1, 4, 3, 0, 120, 115],
-  ["Ice", 12, 0, 0.9, 10, 0.8, 3, 4, 0, 100, 105],
-  ["Bloom", 5, 0, 1.2, 25, 1, 0, 0, 0, 120, 100],
-  ["Tidepool", 7, 0, 1.5, -20, 0.7, 5, 5, 0, 110, 110],
-  ["Tunnel", 9, 1, 1.0, 10, 1, 0, 1, 0, 120, 110],
+  ["Rose Window", 8, 0, 1.1, 20, 1, 1, 2, 0, 110, 110, 0],
+  ["Ember", 10, 0, 1.3, -15, 1, 4, 3, 0, 120, 115, 0],
+  ["Ice", 12, 0, 0.9, 10, 0.8, 3, 4, 0, 100, 105, 0],
+  ["Bloom", 5, 0, 1.2, 25, 1, 0, 0, 0, 120, 100, 30],
+  ["Tidepool", 7, 0, 1.5, -20, 0.7, 5, 5, 0, 110, 110, 10],
+  ["Tunnel", 9, 1, 1.0, 10, 1, 0, 1, 0, 120, 110, 0],
 ];
 
 export interface ToyParams {
@@ -52,6 +52,7 @@ export interface ToyParams {
   lines: number;
   pal: number;
   hue: number;
+  drift: number;
   vivid: number;
   contrast: number;
   invert: number;
@@ -61,7 +62,7 @@ export type ParamKey = Exclude<keyof ToyParams, "look" | "edited" | "pic">;
 
 export const INITIAL: ToyParams = {
   pic: 0, look: 0, edited: false, mirrors: 8, sym: 0, zoom: 1.1, spin: 20, speed: 1, lines: 1,
-  pal: 2, hue: 0, vivid: 110, contrast: 110, invert: 0, morph: 0,
+  pal: 2, hue: 0, drift: 0, vivid: 110, contrast: 110, invert: 0, morph: 0,
 };
 
 export type Control =
@@ -82,6 +83,7 @@ export const COLOUR: Control[] = [
   { kind: "seg", key: "pal", name: "Palette", hint: "Starting colours (Morph moves on from it)", opts: PALS.map((p) => p[0]), cols: 3 },
   { kind: "seg", key: "morph", name: "Morph", hint: "Drift through every palette, slowly", opts: MORPH },
   { kind: "range", key: "hue", name: "Hue", hint: "Shift every colour", min: 0, max: 345, step: 15, fmt: (v) => v + "°" },
+  { kind: "range", key: "drift", name: "Hue drift", hint: "Colours cycle over time", min: 0, max: 100, step: 5, fmt: (v) => (v ? v + "%" : "Off") },
   { kind: "range", key: "vivid", name: "Vivid", hint: "Colour strength", min: 0, max: 200, step: 10, fmt: (v) => v + "%" },
   { kind: "range", key: "contrast", name: "Contrast", hint: "Darks darker, lights lighter", min: 50, max: 200, step: 10, fmt: (v) => v + "%" },
   { kind: "bool", key: "invert", name: "Invert", hint: "Photo-negative colours" },
@@ -150,6 +152,8 @@ type Shape = [mirrors: number, sym: number];
 type Plate = [mirrors: number, sym: number, lines: number];
 const hex = (h: number): RGB => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
 const ramp = (i: number): RGB[] => (PALS[i][1] ?? []).map(hex);
+/** Hue drift: 100 % = this many radians a second at Speed 1x (the device's 1 rad/s x its 0.75 speed scale x a look's usual 0.75 pace). */
+const DRIFT_RATE = 0.56;
 /** Geometry light, as the device does it (glizzy ko_lines.c, app_kaleido.c). */
 const PULSE_S = 9; // the whole plate breathes over this
 const LINE_OUT_S = 0.4; // a change: the old plate fades out ...
@@ -187,6 +191,7 @@ export class KaleidoEngine {
   private off: [number, number] = [0, 0];
   private drag: [number, number] = [0, 0];
   private palClock = 0;
+  private hueT = 0; // how far Hue drift has turned the colours, radians
 
   // loop
   private last = 0;
@@ -317,12 +322,16 @@ export class KaleidoEngine {
     const l = LOOKS[i];
     Object.assign(this.P, {
       look: i, edited: false, mirrors: l[1], sym: l[2], zoom: l[3], spin: l[4], speed: l[5],
-      lines: l[6], pal: l[7], hue: l[8], vivid: l[9], contrast: l[10], invert: 0,
+      lines: l[6], pal: l[7], hue: l[8], vivid: l[9], contrast: l[10], drift: l[11], invert: 0,
     });
     if (quiet) {
       this.shapeB = [this.P.mirrors, this.P.sym];
       return;
     }
+    // a new look starts at its own hue: glide back the short way from wherever drift got to
+    const full = 2 * Math.PI, to = (this.P.hue * Math.PI) / 180, from = this.L.hue + this.hueT - to;
+    this.L.hue = to + from - full * Math.round(from / full);
+    this.hueT = 0;
     this.setShape(1.2);
     this.kick();
   }
@@ -381,7 +390,7 @@ export class KaleidoEngine {
     gl.uniform1f(U.Feather, 0.012);
     gl.uniform1f(U.Mix, this.mix);
     gl.uniform1f(U.PalMix, L.palMix);
-    gl.uniform1f(U.Hue, L.hue);
+    gl.uniform1f(U.Hue, L.hue + this.hueT);
     gl.uniform1f(U.Viv, L.vivid);
     gl.uniform1f(U.Con, L.contrast);
     gl.uniform1f(U.Inv, L.invert);
@@ -460,6 +469,7 @@ export class KaleidoEngine {
     if (moving) {
       this.t += dt * P.speed;
       this.lineT += dt;
+      this.hueT = (this.hueT + (P.drift / 100) * DRIFT_RATE * P.speed * dt) % (2 * Math.PI);
       this.rot += ((dt * P.spin) / 100) * 0.35 * P.speed;
       this.off[0] += dt * 0.02 * Math.sin(this.t * 0.05);
       this.off[1] += dt * 0.02 * Math.cos(this.t * 0.037);
