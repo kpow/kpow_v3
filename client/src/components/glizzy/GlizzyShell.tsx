@@ -69,6 +69,9 @@ function SubNav() {
 export function GlizzyShell({ children }: { children: ReactNode }) {
   return (
     <div className="glizzy">
+      <p className="wip" role="note">
+        <b>Work in progress.</b> Use at your own risk :)
+      </p>
       <SubNav />
       {children}
     </div>

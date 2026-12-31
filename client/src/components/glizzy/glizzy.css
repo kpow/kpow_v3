@@ -28,6 +28,9 @@
 @media (min-width: 640px) {
 .glizzy { padding: 16px; }
 }
+/* work-in-progress banner, above the nav on every page */
+.glizzy .wip { margin-bottom: 12px; padding: 10px 16px; border-radius: 12px; background: var(--gz-warn); color: var(--gz-ink); font-size: 15px; line-height: 1.4; text-align: center; text-wrap: balance; }
+.glizzy .wip b { font-weight: 700; }
 .glizzy .subnav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; justify-content: space-between; margin-bottom: 20px; }
 .glizzy .brand { display: flex; align-items: center; gap: 9px; min-height: 44px; text-decoration: none; }
 .glizzy .brand svg { width: 28px; height: 28px; }
